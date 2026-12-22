@@ -1,6 +1,6 @@
 # 计网 W1 学习站（net-w1-drill）
 
-为王依然 2026-12-26 第一次计算机网络课（W1：网络分层地图）制作的课前预习学习站。
+为 2026-12-26 第一次计算机网络课（W1：网络分层地图）制作的课前预习学习站。
 
 不是单页 HTML，而是 **React 前端（Vite + TypeScript + React Router + shared-core）+ Cloudflare 后端（Pages Functions + D1）** 的完整项目。
 
