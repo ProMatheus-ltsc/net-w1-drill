@@ -1,0 +1,8 @@
+name = "net-w1-drill"
+compatibility_date = "2026-08-31"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "net-w1-drill-db"
+database_id = "638fa8af-4050-47de-b51b-63bc453c68ca"
