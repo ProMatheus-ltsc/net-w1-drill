@@ -48,7 +48,7 @@ export function LearnPage() {
       <div className="topline">
         <div>
           <h2>{subject.name} · 知识点学习</h2>
-          <p>{subject.textbook} · 每张卡配 1 道小练，答完自动记入学习统计</p>
+          <p>{subject.textbook} · 简单模块三档全过、复杂模块过基础关，即完成本模块课前预习</p>
         </div>
         <div className="learn-progress">
           <small><span>学习进度</span><span>{state.learned.length} / {modules.length}</span></small>
@@ -74,6 +74,7 @@ export function LearnPage() {
         <article className="lesson card">
           <div className="lesson-meta">
             <span className="pill">知识点 {mod.no} / {String(modules.length).padStart(2, '0')}</span>
+            <span className="pill">{mod.preview === 'full' ? '课前要求：三档全部通关' : '课前要求：完成基础关'}</span>
             <span className="pill orange">{mod.minutes}</span>
             <span className="pill gray">来源：{mod.source}</span>
           </div>

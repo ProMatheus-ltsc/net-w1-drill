@@ -10,7 +10,7 @@ export const DB_MODULES: Module[] = [
   {
     id: 1,
     no: '01',
-    title: '数据库系统与数据模型',
+    title: '数据库系统与数据模型', preview: 'full',
     sub: 'DBMS、三级模式与两级映像、E-R 模型、关系模型',
     minutes: '5 分钟',
     source: '教材第1章1.2—1.4节；第2章2.2、2.5节',
@@ -40,7 +40,7 @@ export const DB_MODULES: Module[] = [
   {
     id: 2,
     no: '02',
-    title: '关系代数与 SQL 查询',
+    title: '关系代数与 SQL 查询', preview: 'basic',
     sub: '选择/投影/连接、SELECT、分组排序、子查询与连接',
     minutes: '6 分钟',
     source: '教材第3章3.4节；第6章6.3节',
@@ -71,7 +71,7 @@ export const DB_MODULES: Module[] = [
   {
     id: 3,
     no: '03',
-    title: 'SQL 更新、视图与完整性',
+    title: 'SQL 更新、视图与完整性', preview: 'full',
     sub: '增删改、视图、主键/外键/CHECK、索引与权限',
     minutes: '5 分钟',
     source: '教材第3章3.2、3.3、3.6节；第4章4.1、4.2、4.4节',
@@ -106,7 +106,7 @@ export const DB_MODULES: Module[] = [
   {
     id: 4,
     no: '04',
-    title: '函数依赖与范式',
+    title: '函数依赖与范式', preview: 'basic',
     sub: '候选键、部分/传递依赖、1NF—BCNF 与模式分解',
     minutes: '6 分钟',
     source: '教材第7章7.1—7.3节',
@@ -136,7 +136,7 @@ export const DB_MODULES: Module[] = [
   {
     id: 5,
     no: '05',
-    title: '事务、并发、恢复与数据库设计',
+    title: '事务、并发、恢复与数据库设计', preview: 'basic',
     sub: 'ACID、隔离级别、封锁与死锁、日志恢复、设计六阶段',
     minutes: '6 分钟',
     source: '教材第8章8.1—8.5节；第9章9.1—9.3节',

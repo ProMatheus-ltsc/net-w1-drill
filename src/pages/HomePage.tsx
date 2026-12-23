@@ -5,10 +5,10 @@ import { LEVELS, SUBJECT_ORDER, SUBJECTS } from '../data/subjects';
 import {
   last7,
   learnedCount,
-  moduleDoneCount,
   nextTask,
   passedCount,
   planUnits,
+  previewDoneCount,
   totalTiers,
   wrongCount,
 } from '../state/selectors';
@@ -24,6 +24,7 @@ export function HomePage() {
   const week = last7(state);
   const total = totalTiers(modules);
   const questionCount = modules.length * 30;
+  const preDone = previewDoneCount(state, modules);
   const plan = [
     {
       key: 'learn',
@@ -88,8 +89,8 @@ export function HomePage() {
           {SUBJECT_ORDER.map((id) => {
             const s = SUBJECTS[id];
             const st = subjectStates[id];
-            const learned = learnedCount(st);
             const passed = passedCount(st, s.modules);
+            const pre = previewDoneCount(st, s.modules);
             const active = id === subjectId;
             return (
               <button
@@ -105,7 +106,7 @@ export function HomePage() {
                 <h3>{s.name}</h3>
                 <p>{s.desc}</p>
                 <div className="subject-card-foot">
-                  <span>知识卡 {learned}/{s.modules.length}</span>
+                  <span>预习 {pre}/{s.modules.length}</span>
                   <span>关卡 {passed}/{totalTiers(s.modules)}</span>
                 </div>
               </button>
@@ -119,7 +120,7 @@ export function HomePage() {
           <p className="eyebrow">{subject.name} · 每日练习 · 知识学习 · 错题复盘</p>
           <h1>把每一次预习，<br /><em>变成看得见的进步</em></h1>
           <p className="lede">
-            当前科目：<b>{subject.name}</b>。{modules.length} 张知识卡 + 每个知识点独立的基础 / 提升 / 挑战三档练习 + 错题间隔复习 + 限时模考，放在同一条学习闭环里。不是把题目混在一起，而是按知识点逐档过关。
+            当前科目：<b>{subject.name}</b>。{modules.length} 张知识卡 + 每个知识点独立的基础 / 提升 / 挑战三档练习 + 错题间隔复习 + 限时模考。简单模块的三档全部通关作为课前预习，复杂模块课前只需完成基础关，其余档位用于课后巩固。
           </p>
           <div className="hero-actions">
             <Link className="btn primary" to="/learn">开始知识点学习</Link>
@@ -167,7 +168,7 @@ export function HomePage() {
       </section>
 
       <div className="stat-row">
-        <div className="stat"><span>知识点</span><strong>{lc}<small>/ {modules.length} 张</small></strong></div>
+        <div className="stat"><span>课前预习</span><strong>{preDone}<small>/ {modules.length} 个</small></strong></div>
         <div className="stat"><span>专项关卡</span><strong>{pc}<small>/ {total} 档</small></strong></div>
         <div className="stat"><span>待复习错题</span><strong>{wc}<small>道</small></strong></div>
         <div className="stat"><span>模考最佳</span><strong>{state.mockBest}<small>/ {subject.mock.questions.length}</small></strong></div>
@@ -186,8 +187,8 @@ export function HomePage() {
         <Link className="module-card card" to="/practice">
           <div className="module-icon"><ListChecks size={17} /></div>
           <h3>每知识点三档练习</h3>
-          <p>每个知识点都包含基础关、提升关、挑战关，每档 10 题、8 题过关；同知识点逐档解锁，不混在一起。</p>
-          <div className="mc-link">已过关 {pc}/{total} 档 · 已通关 {moduleDoneCount(state, modules)}/{modules.length} 个知识点 →</div>
+          <p>每个知识点都包含基础关、提升关、挑战关，每档 10 题、8 题过关；标“课前预习”的档位课前完成，简单模块三档全通关、复杂模块过基础关。</p>
+          <div className="mc-link">课前达标 {preDone}/{modules.length} 个 · 已过关 {pc}/{total} 档 →</div>
         </Link>
         <Link className="module-card card" to="/wrong">
           <div className="module-icon"><RotateCcw size={17} /></div>

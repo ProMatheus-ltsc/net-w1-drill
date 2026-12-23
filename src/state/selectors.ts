@@ -25,6 +25,18 @@ export function modulePassedCount(state: StudyState, moduleId: number) {
   const mp = getModuleProgress(state, moduleId);
   return TIER_ORDER.filter((tier) => mp[tier].passed).length;
 }
+export function previewTiers(mod: Module): TierId[] {
+  return mod.preview === 'full' ? TIER_ORDER : ['basic'];
+}
+export function isPreviewTier(mod: Module, tier: TierId): boolean {
+  return previewTiers(mod).includes(tier);
+}
+export function modulePreviewDone(state: StudyState, mod: Module) {
+  return previewTiers(mod).every((tier) => getModuleProgress(state, mod.id)[tier].passed);
+}
+export function previewDoneCount(state: StudyState, modules: Module[]) {
+  return modules.filter((mod) => modulePreviewDone(state, mod)).length;
+}
 export function passedCount(state: StudyState, modules: Module[]) {
   return modules.reduce((n, mod) => n + modulePassedCount(state, mod.id), 0);
 }

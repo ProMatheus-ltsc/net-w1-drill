@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SUBJECT_ORDER, SUBJECTS, TIER_ORDER } from './subjects';
-import { emptyRoot, normalizeRoot } from '../state/study';
+import { emptyModuleProgress, emptyRoot, emptyState, normalizeRoot } from '../state/study';
+import { modulePreviewDone, previewDoneCount } from '../state/selectors';
 
 describe('multi-subject fixed question bank', () => {
   it('has 3 subjects with 5 modules × 3 tiers × 10 fixed questions and 20-question mock', () => {
@@ -54,5 +55,26 @@ describe('multi-subject fixed question bank', () => {
     expect(root.subjects.ds.learned).toEqual([]);
     expect(root.subjects.db.learned).toEqual([]);
     expect(normalizeRoot(emptyRoot())).toEqual(emptyRoot());
+  });
+
+  it('requires all tiers for simple modules and basic only for complex modules as preview', () => {
+    const net = SUBJECTS.network;
+    expect(net.modules.map((m) => m.preview)).toEqual(['full', 'full', 'basic', 'full', 'basic']);
+    expect(SUBJECTS.ds.modules.map((m) => m.preview)).toEqual(['full', 'basic', 'basic', 'basic', 'basic']);
+    expect(SUBJECTS.db.modules.map((m) => m.preview)).toEqual(['full', 'basic', 'full', 'basic', 'basic']);
+
+    const passedAllButChallenge = { ...emptyModuleProgress(), basic: { best: 9, passed: true, attempts: 1 }, improve: { best: 9, passed: true, attempts: 1 } };
+    const basicOnly = { ...emptyModuleProgress(), basic: { best: 9, passed: true, attempts: 1 } };
+    let state = { ...emptyState(), progress: { '1': passedAllButChallenge, '3': basicOnly } };
+    expect(modulePreviewDone(state, net.modules[0])).toBe(false);
+    expect(modulePreviewDone(state, net.modules[2])).toBe(true);
+    expect(previewDoneCount(state, net.modules)).toBe(1);
+
+    state = {
+      ...state,
+      progress: { ...state.progress, '1': { ...passedAllButChallenge, challenge: { best: 8, passed: true, attempts: 1 } } },
+    };
+    expect(modulePreviewDone(state, net.modules[0])).toBe(true);
+    expect(previewDoneCount(state, net.modules)).toBe(2);
   });
 });

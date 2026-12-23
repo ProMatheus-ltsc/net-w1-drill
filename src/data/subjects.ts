@@ -1,10 +1,10 @@
-import { ALL_QUESTIONS as NET_ALL_QUESTIONS, MOCK as NET_MOCK, MODULES as NET_MODULES, LEVELS, TIER_ORDER, type Module } from './course';
+import { ALL_QUESTIONS as NET_ALL_QUESTIONS, MOCK as NET_MOCK, MODULES as NET_MODULES, LEVELS, TIER_ORDER, type Module, type PreviewMode } from './course';
 import { DS_ALL_QUESTIONS, DS_MOCK, DS_MODULES } from './ds-course';
 import { DB_ALL_QUESTIONS, DB_MOCK, DB_MODULES } from './db-course';
 import type { Question, TierId } from './types';
 
 export { LEVELS, TIER_ORDER };
-export type { Module, Question, TierId };
+export type { Module, PreviewMode, Question, TierId };
 
 export type SubjectId = 'network' | 'ds' | 'db';
 

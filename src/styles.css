@@ -394,3 +394,17 @@ h1,h2,h3,h4,p { margin-top: 0; }
   .subject-grid { grid-template-columns: 1fr; }
   .subject-card p { min-height: 0; }
 }
+
+/* 课前预习与课后巩固分层 */
+.preview-summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; margin-top: 14px; flex-wrap: wrap; }
+.preview-summary > div:first-child { display: flex; flex-direction: column; gap: 3px; }
+.preview-summary b { font-size: 13.5px; color: var(--navy); }
+.preview-summary span { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+.preview-legend { display: flex; gap: 6px; flex-wrap: wrap; }
+.preview-badge { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.preview-badge.on { background: var(--teal-soft); color: var(--teal); }
+.preview-badge.off { background: #eef1f0; color: #6a7a78; }
+.kp-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: 0 0 auto; }
+.kp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.kp-req { font-size: 11px; color: var(--muted); font-weight: 700; }
+.subject-card-foot { flex-wrap: wrap; }

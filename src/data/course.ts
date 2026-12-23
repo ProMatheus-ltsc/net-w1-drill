@@ -3,6 +3,8 @@ import type { Question, TierId } from './types';
 
 export type { Question, TierId } from './types';
 
+export type PreviewMode = 'full' | 'basic';
+
 export type Module = {
   id: number;
   no: string;
@@ -14,6 +16,7 @@ export type Module = {
   tip: string;
   mini: Question;
   levels: Record<TierId, Question[]>;
+  preview: PreviewMode;
 };
 
 export const TIER_ORDER: TierId[] = ['basic', 'improve', 'challenge'];
@@ -44,7 +47,7 @@ export const LEVELS: Record<TierId, { id: TierId; name: string; subtitle: string
 
 export const MODULES: Module[] = [
   {
-    id: 1, no: '01', title: '网络概念与协议', sub: '定义、组成、功能与协议三要素', minutes: '3 分钟', source: '教材第1章1.2节、1.3节；第3章3.1.2节',
+    id: 1, no: '01', title: '网络概念与协议', preview: 'full', sub: '定义、组成、功能与协议三要素', minutes: '3 分钟', source: '教材第1章1.2节、1.3节；第3章3.1.2节',
     content: `
       <h3>先抓住三个关键词</h3>
       <p>计算机网络：多台具有独立功能的计算机，通过通信设备和线路连接，在协议控制下实现资源共享和信息传递。</p>
@@ -67,7 +70,7 @@ export const MODULES: Module[] = [
     levels: MODULE_QUESTIONS[1],
   },
   {
-    id: 2, no: '02', title: '网络分类与拓扑', sub: 'LAN / MAN / WAN，四种常见拓扑', minutes: '3 分钟', source: '教材第1章1.2.2.1节、1.4节',
+    id: 2, no: '02', title: '网络分类与拓扑', preview: 'full', sub: 'LAN / MAN / WAN，四种常见拓扑', minutes: '3 分钟', source: '教材第1章1.2.2.1节、1.4节',
     content: `
       <h3>按覆盖范围分类</h3>
       <table><thead><tr><th>类型</th><th>覆盖范围</th><th>典型场景</th></tr></thead><tbody>
@@ -90,7 +93,7 @@ export const MODULES: Module[] = [
     levels: MODULE_QUESTIONS[2],
   },
   {
-    id: 3, no: '03', title: '性能指标与计算', sub: '带宽、发送时延、传播时延', minutes: '4 分钟', source: '教材第1章1.5节（1.5.2 时延、1.5.3 传输率）',
+    id: 3, no: '03', title: '性能指标与计算', preview: 'basic', sub: '带宽、发送时延、传播时延', minutes: '4 分钟', source: '教材第1章1.5节（1.5.2 时延、1.5.3 传输率）',
     content: `
       <h3>带宽与传输速率</h3>
       <p><b>带宽</b>（数字信道）表示每秒能传输的二进制位数，单位 bit/s 或 bps。<b>100 Mbps</b> 表示每秒传输 100×10⁶ bit，不是 100 MB。</p>
@@ -108,7 +111,7 @@ export const MODULES: Module[] = [
     levels: MODULE_QUESTIONS[3],
   },
   {
-    id: 4, no: '04', title: 'OSI 七层与 TCP/IP 四层', sub: '层名、顺序、职责与对应关系', minutes: '4 分钟', source: '教材第3章3.1节、3.3节、3.4节',
+    id: 4, no: '04', title: 'OSI 七层与 TCP/IP 四层', preview: 'full', sub: '层名、顺序、职责与对应关系', minutes: '4 分钟', source: '教材第3章3.1节、3.3节、3.4节',
     content: `
       <h3>OSI 七层（从下到上）</h3>
       <div class="osi">
@@ -134,7 +137,7 @@ export const MODULES: Module[] = [
     levels: MODULE_QUESTIONS[4],
   },
   {
-    id: 5, no: '05', title: '封装与设备归层', sub: '封装顺序、设备归层三步', minutes: '3 分钟', source: '教材第3章3.1节、3.3节、3.4节；牛客题库设备题',
+    id: 5, no: '05', title: '封装与设备归层', preview: 'basic', sub: '封装顺序、设备归层三步', minutes: '3 分钟', source: '教材第3章3.1节、3.3节、3.4节；牛客题库设备题',
     content: `
       <h3>封装顺序</h3>
       <div class="flow"><span>报文</span><i>→</i><span>报文段</span><i>→</i><span>分组</span><i>→</i><span>帧</span><i>→</i><span>比特</span></div>

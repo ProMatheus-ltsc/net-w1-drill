@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { LEVELS, TIER_ORDER, type Module, type Question, type TierId } from '../data/subjects';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, emptyModuleProgress, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
-import { getModuleProgress, modulePassedCount, tierUnlocked } from '../state/selectors';
+import { getModuleProgress, isPreviewTier, modulePassedCount, previewDoneCount, tierUnlocked } from '../state/selectors';
 import { TagChips } from '../components/TagChips';
 
 type Round = {
@@ -244,14 +244,26 @@ function PracticeOverview() {
   const { state, subject } = useStudy();
   const modules = subject.modules;
   const wc = Object.keys(state.wrong).length;
+  const preDone = previewDoneCount(state, modules);
   return (
     <div className="page">
       <div className="topline">
         <div>
           <h2>{subject.name} · 专项练习 · 按知识点三档通关</h2>
-          <p>每个知识点都包含基础关、提升关、挑战关；每档 10 题，8 题过关后解锁同知识点下一档。</p>
+          <p>简单模块作为课前预习，要求基础、提升、挑战三档全部通关；复杂模块课前只要求完成基础关。每档 10 题，8 题过关后解锁同知识点下一档。</p>
         </div>
         <Link className="btn ghost small" to="/wrong">错题本 {wc ? `(${wc})` : ''}</Link>
+      </div>
+
+      <div className="preview-summary card">
+        <div>
+          <b>课前预习达标 {preDone} / {modules.length} 个知识点</b>
+          <span>标“课前预习”的档位需要在课前完成；标“课后巩固”的档位放在上课之后练习，不占用课前预习任务。</span>
+        </div>
+        <div className="preview-legend">
+          <span className="preview-badge on">课前预习</span>
+          <span className="preview-badge off">课后巩固</span>
+        </div>
       </div>
 
       <div className="kp-grid">
@@ -266,26 +278,33 @@ function PracticeOverview() {
                   <h3>{mod.title}</h3>
                   <p>{mod.sub}</p>
                 </div>
-                <span className={`pill ${done === 3 ? '' : 'gray'}`}>{done} / 3 档</span>
+                <div className="kp-badges">
+                  <span className={`pill ${mod.preview === 'full' ? '' : 'gray'}`}>
+                    {mod.preview === 'full' ? '简单 · 三档全通关' : '复杂 · 基础关'}
+                  </span>
+                  <span className={`pill ${done === 3 ? '' : 'gray'}`}>{done} / 3 档</span>
+                </div>
               </div>
               <div className="kp-levels">
                 {TIER_ORDER.map((tier) => {
                   const level = LEVELS[tier];
                   const ts = mp[tier];
                   const unlocked = tierUnlocked(state, mod.id, tier);
+                  const isPre = isPreviewTier(mod, tier);
                   const status = ts.passed ? '已过关' : unlocked ? (ts.attempts ? '待过关' : '可开始') : '未解锁';
                   return (
                     <div key={tier} className={`kp-level-row ${unlocked ? '' : 'locked'}`}>
                       <div className="kp-level-main">
                         <div className="kp-level-name">
                           <b>{level.name}</b>
+                          <span className={`preview-badge ${isPre ? 'on' : 'off'}`}>{isPre ? '课前预习' : '课后巩固'}</span>
                           <span className={`tier-status ${ts.passed ? 'pass' : unlocked ? 'now' : ''}`}>{status}</span>
                         </div>
                         <small>{level.subtitle} · {level.pass}/10 过关 · 最高 {ts.best}/10 · 已练 {ts.attempts} 次</small>
                       </div>
                       {unlocked ? (
-                        <Link className={`btn ${ts.passed ? 'ghost' : 'accent'} small`} to={`/practice/${mod.id}/${tier}`}>
-                          {ts.passed ? '再练' : '开始'}
+                        <Link className={`btn ${ts.passed ? 'ghost' : isPre ? 'accent' : 'ghost'} small`} to={`/practice/${mod.id}/${tier}`}>
+                          {ts.passed ? '再练' : isPre ? '开始预习' : '课后练习'}
                         </Link>
                       ) : (
                         <button type="button" className="btn ghost small" disabled>先过上一档</button>
@@ -295,6 +314,7 @@ function PracticeOverview() {
                 })}
               </div>
               <div className="kp-foot">
+                <span className="kp-req">课前要求：{mod.preview === 'full' ? '三档全部通关' : '完成基础关'}</span>
                 <Link to="/learn">回看本知识点知识卡 →</Link>
               </div>
             </article>

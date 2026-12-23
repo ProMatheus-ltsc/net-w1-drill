@@ -10,7 +10,7 @@ export const DS_MODULES: Module[] = [
   {
     id: 1,
     no: '01',
-    title: '复杂度与线性表',
+    title: '复杂度与线性表', preview: 'full',
     sub: '时间复杂度、空间复杂度、顺序表与单链表',
     minutes: '5 分钟',
     source: '教材第1章1.2、1.4节；第2章2.2、2.3节',
@@ -44,7 +44,7 @@ export const DS_MODULES: Module[] = [
   {
     id: 2,
     no: '02',
-    title: '栈、队列与串',
+    title: '栈、队列与串', preview: 'basic',
     sub: '后进先出、先进先出、循环队列与模式匹配',
     minutes: '5 分钟',
     source: '教材第3章3.1、3.2、3.4节；第4章4.1、4.3节',
@@ -74,7 +74,7 @@ export const DS_MODULES: Module[] = [
   {
     id: 3,
     no: '03',
-    title: '树与二叉树',
+    title: '树与二叉树', preview: 'basic',
     sub: '二叉树性质、四种遍历、哈夫曼树与二叉排序树',
     minutes: '6 分钟',
     source: '教材第6章6.1、6.2、6.3、6.6节；第9章9.2节',
@@ -105,7 +105,7 @@ export const DS_MODULES: Module[] = [
   {
     id: 4,
     no: '04',
-    title: '图',
+    title: '图', preview: 'basic',
     sub: '存储结构、DFS/BFS、最小生成树与最短路径',
     minutes: '6 分钟',
     source: '教材第7章7.1—7.6节',
@@ -138,7 +138,7 @@ export const DS_MODULES: Module[] = [
   {
     id: 5,
     no: '05',
-    title: '查找与排序',
+    title: '查找与排序', preview: 'basic',
     sub: '折半查找、散列表、快排/堆排/归并排序与稳定性',
     minutes: '6 分钟',
     source: '教材第9章9.1、9.3节；第10章10.1—10.7节',
