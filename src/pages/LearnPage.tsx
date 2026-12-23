@@ -38,7 +38,7 @@ export function LearnPage() {
         learned: prev.learned.includes(mod.id) ? prev.learned : [...prev.learned, mod.id],
       }));
     }
-    if (last) navigate('/practice/basic');
+    if (last) navigate('/practice');
     else { setActive(active + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   };
 

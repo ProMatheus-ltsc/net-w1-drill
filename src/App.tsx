@@ -47,7 +47,9 @@ function Shell() {
           <Route path="/" element={<HomePage />} />
           <Route path="/learn" element={<LearnPage />} />
           <Route path="/practice" element={<PracticePage />} />
-          <Route path="/practice/:level" element={<PracticePage />} />
+          <Route path="/practice/wrong" element={<PracticePage />} />
+          <Route path="/practice/:moduleId/:level" element={<PracticePage />} />
+          <Route path="/practice/:legacy" element={<PracticePage />} />
           <Route path="/wrong" element={<WrongPage />} />
           <Route path="/mock" element={<MockPage />} />
           <Route path="/report" element={<ReportPage />} />

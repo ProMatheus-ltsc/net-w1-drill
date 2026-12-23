@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ALL_QUESTIONS, LEVELS, TIER_ORDER, type Question, type TierId } from '../data/course';
+import { ALL_QUESTIONS, LEVELS, MODULES, TIER_ORDER, type Module, type Question, type TierId } from '../data/course';
 import { useStudy } from '../state/StudyContext';
-import { addWrong, bumpDaily, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
-import { nextTier, tierUnlocked } from '../state/selectors';
+import { addWrong, bumpDaily, emptyModuleProgress, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
+import { getModuleProgress, modulePassedCount, tierUnlocked } from '../state/selectors';
 import { TagChips } from '../components/TagChips';
 
 type Round = {
+  moduleId: number | null;
+  moduleTitle: string;
   levelId: TierId | 'wrong';
   questions: Question[];
   index: number;
@@ -18,34 +20,55 @@ type Round = {
   recorded: boolean;
 };
 
-function questionListFor(state: StudyState, levelId: TierId | 'wrong'): Question[] {
-  if (levelId === 'wrong') {
-    return Object.keys(state.wrong)
-      .map((id) => ALL_QUESTIONS[id])
-      .filter(Boolean)
-      .slice(0, 10);
-  }
-  return LEVELS[levelId].questions.slice();
+function wrongQuestionList(state: StudyState): Question[] {
+  return Object.keys(state.wrong)
+    .map((id) => ALL_QUESTIONS[id])
+    .filter(Boolean)
+    .slice(0, 10);
 }
 
 export function PracticePage() {
-  const { level } = useParams<{ level?: string }>();
+  const { moduleId: moduleParam, level } = useParams<{ moduleId?: string; level?: string }>();
   const navigate = useNavigate();
   const { state, commit } = useStudy();
   const [round, setRound] = useState<Round | null>(null);
 
-  const begin = (levelId: TierId | 'wrong') => {
-    if (levelId !== 'wrong' && !tierUnlocked(state, levelId)) {
+  const moduleIdNum = moduleParam ? Number(moduleParam) : null;
+  const mod = moduleIdNum ? MODULES.find((m) => m.id === moduleIdNum) ?? null : null;
+  const isWrongRoute = !moduleParam && level === 'wrong';
+  const isRoundRoute = Boolean(mod && level && (level === 'basic' || level === 'improve' || level === 'challenge'));
+
+  const beginRound = (targetModule: Module, tier: TierId) => {
+    if (!tierUnlocked(state, targetModule.id, tier)) {
       navigate('/practice', { replace: true });
       return;
     }
-    const questions = questionListFor(state, levelId);
+    const questions = targetModule.levels[tier].slice();
+    setRound({
+      moduleId: targetModule.id,
+      moduleTitle: targetModule.title,
+      levelId: tier,
+      questions,
+      index: 0,
+      answers: new Array(questions.length).fill(null),
+      correct: 0,
+      done: false,
+      startTime: Date.now(),
+      seconds: 0,
+      recorded: false,
+    });
+  };
+
+  const beginWrongRound = () => {
+    const questions = wrongQuestionList(state);
     if (!questions.length) {
       navigate('/wrong', { replace: true });
       return;
     }
     setRound({
-      levelId,
+      moduleId: null,
+      moduleTitle: '错题重练',
+      levelId: 'wrong',
       questions,
       index: 0,
       answers: new Array(questions.length).fill(null),
@@ -58,14 +81,17 @@ export function PracticePage() {
   };
 
   useEffect(() => {
-    if (!level) { setRound(null); return; }
-    if (level !== 'basic' && level !== 'improve' && level !== 'challenge' && level !== 'wrong') {
-      navigate('/practice', { replace: true });
+    if (isWrongRoute) {
+      beginWrongRound();
       return;
     }
-    begin(level);
+    if (isRoundRoute && mod && level) {
+      beginRound(mod, level as TierId);
+      return;
+    }
+    setRound(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [level]);
+  }, [moduleParam, level]);
 
   const selectAnswer = (option: number) => {
     if (!round || round.done || round.answers[round.index] !== null) return;
@@ -94,39 +120,35 @@ export function PracticePage() {
   const finish = () => {
     if (!round || round.recorded) return;
     const levelId = round.levelId;
+    const moduleId = round.moduleId;
     const seconds = Math.max(1, Math.round((Date.now() - round.startTime) / 1000));
-    const finished = { ...round, done: true, seconds, recorded: true };
-    setRound(finished);
+    setRound({ ...round, done: true, seconds, recorded: true });
     commit((prev) => {
       let next = { ...prev };
-      if (levelId !== 'wrong') {
-        const tierId = levelId;
-        const tier = prev.tiers[tierId];
+      if (levelId !== 'wrong' && moduleId != null) {
+        const key = String(moduleId);
+        const current = prev.progress[key] ?? emptyModuleProgress();
+        const tier = current[levelId];
         next = {
           ...next,
-          tiers: {
-            ...prev.tiers,
-            [tierId]: {
-              ...tier,
-              attempts: tier.attempts + 1,
-              best: Math.max(tier.best, round.correct),
-              passed: tier.passed || round.correct >= LEVELS[tierId].pass,
+          progress: {
+            ...prev.progress,
+            [key]: {
+              ...current,
+              [levelId]: {
+                ...tier,
+                attempts: tier.attempts + 1,
+                best: Math.max(tier.best, round.correct),
+                passed: tier.passed || round.correct >= LEVELS[levelId].pass,
+              },
             },
           },
         };
       }
-      const attempt = {
-        type: levelId === 'wrong' ? 'wrong' : 'tier',
-        tier: levelId,
-        score: round.correct,
-        total: round.questions.length,
-        seconds,
-        at: Date.now(),
-      } as const;
-      next = {
-        ...next,
-        attempts: [attempt, ...next.attempts].slice(0, 30),
-      };
+      const attempt = levelId === 'wrong'
+        ? { type: 'wrong' as const, tier: 'wrong' as const, score: round.correct, total: round.questions.length, seconds, at: Date.now() }
+        : { type: 'tier' as const, moduleId: moduleId ?? undefined, tier: levelId, score: round.correct, total: round.questions.length, seconds, at: Date.now() };
+      next = { ...next, attempts: [attempt, ...next.attempts].slice(0, 30) };
       return next;
     });
   };
@@ -142,16 +164,25 @@ export function PracticePage() {
     }
   };
 
-  if (!level) return <TierOverview />;
+  if (!isWrongRoute && !isRoundRoute) return <PracticeOverview />;
   if (!round) return <div className="page"><div className="empty card">正在准备题目…</div></div>;
 
   if (round.done) {
+    const nextTier = round.levelId !== 'wrong' && round.moduleId != null
+      ? TIER_ORDER[TIER_ORDER.indexOf(round.levelId) + 1] ?? null
+      : null;
     return (
       <div className="practice-shell">
         <ResultView
           round={round}
-          onRetry={() => begin(round.levelId)}
-          onNext={(next) => navigate(`/practice/${next}`)}
+          onRetry={() => {
+            if (round.levelId === 'wrong') beginWrongRound();
+            else if (mod) beginRound(mod, round.levelId);
+          }}
+          onNext={(next) => {
+            if (mod) navigate(`/practice/${mod.id}/${next}`);
+          }}
+          nextTier={nextTier}
         />
       </div>
     );
@@ -167,7 +198,7 @@ export function PracticePage() {
     <div className="practice-shell">
       <div className="quiz card">
         <div className="quiz-top">
-          <span className="quiz-info">{levelName} · 第 {round.index + 1} / {round.questions.length} 题</span>
+          <span className="quiz-info">{round.moduleTitle} · {levelName} · 第 {round.index + 1} / {round.questions.length} 题</span>
           <span className="quiz-score">已答对 {round.correct} 题</span>
         </div>
         <div className="progress quiz-progress"><i style={{ width: `${percent(round.index + (answered ? 1 : 0), round.questions.length)}%` }} /></div>
@@ -207,81 +238,109 @@ export function PracticePage() {
   );
 }
 
-function TierOverview() {
+function PracticeOverview() {
   const { state } = useStudy();
   const wc = Object.keys(state.wrong).length;
-  const nt = nextTier(state);
   return (
     <div className="page">
-      <div className="practice-shell">
-        <div className="topline">
-          <div><h2>专项练习 · 三档闯关</h2><p>基础关 → 提升关 → 挑战关；每档 10 题，8 题过关后解锁下一档。</p></div>
-          <Link className="btn ghost small" to="/wrong">错题本 {wc ? `(${wc})` : ''}</Link>
+      <div className="topline">
+        <div>
+          <h2>专项练习 · 按知识点三档通关</h2>
+          <p>每个知识点都包含基础关、提升关、挑战关；每档 10 题，8 题过关后解锁同知识点下一档。</p>
         </div>
-        <div className="tier-grid">
-          {TIER_ORDER.map((id, idx) => {
-            const level = LEVELS[id];
-            const t = state.tiers[id];
-            const unlocked = tierUnlocked(state, id);
-            const status = t.passed
-              ? <span className="tier-status pass">已过关</span>
-              : unlocked
-                ? <span className="tier-status now">{nt === id ? '当前关卡' : '可练习'}</span>
-                : <span className="tier-status">未解锁</span>;
-            return (
-              <div key={id} className={`tier-card card ${unlocked ? '' : 'locked'}`}>
-                <div className="tier-top"><span className="tier-tag">LEVEL 0{idx + 1}</span>{status}</div>
-                <h3>{level.name}</h3>
-                <p>{level.desc}</p>
-                <div className="tier-meta">
-                  <div><b>10 题</b>题量</div><div><b>{level.pass}/10</b>过关线</div>
-                  <div><b>{t.best}/10</b>最高分</div><div><b>{t.attempts}</b>练习次数</div>
+        <Link className="btn ghost small" to="/wrong">错题本 {wc ? `(${wc})` : ''}</Link>
+      </div>
+
+      <div className="kp-grid">
+        {MODULES.map((mod) => {
+          const mp = getModuleProgress(state, mod.id);
+          const done = modulePassedCount(state, mod.id);
+          return (
+            <article key={mod.id} className="kp-card card">
+              <div className="kp-head">
+                <div className="module-icon">{mod.no}</div>
+                <div className="kp-title">
+                  <h3>{mod.title}</h3>
+                  <p>{mod.sub}</p>
                 </div>
-                <div className="tier-actions">
-                  <span className={`tier-best ${unlocked ? '' : 'lock'}`}>{t.passed ? '已通关' : unlocked ? '可开始' : '先过上一档'}</span>
-                  {unlocked
-                    ? <Link className="btn accent small" to={`/practice/${id}`}>{t.passed ? '再练' : '开始'}</Link>
-                    : <button className="btn ghost small" disabled>先过上一档</button>}
-                </div>
+                <span className={`pill ${done === 3 ? '' : 'gray'}`}>{done} / 3 档</span>
               </div>
-            );
-          })}
+              <div className="kp-levels">
+                {TIER_ORDER.map((tier) => {
+                  const level = LEVELS[tier];
+                  const ts = mp[tier];
+                  const unlocked = tierUnlocked(state, mod.id, tier);
+                  const status = ts.passed ? '已过关' : unlocked ? (ts.attempts ? '待过关' : '可开始') : '未解锁';
+                  return (
+                    <div key={tier} className={`kp-level-row ${unlocked ? '' : 'locked'}`}>
+                      <div className="kp-level-main">
+                        <div className="kp-level-name">
+                          <b>{level.name}</b>
+                          <span className={`tier-status ${ts.passed ? 'pass' : unlocked ? 'now' : ''}`}>{status}</span>
+                        </div>
+                        <small>{level.subtitle} · {level.pass}/10 过关 · 最高 {ts.best}/10 · 已练 {ts.attempts} 次</small>
+                      </div>
+                      {unlocked ? (
+                        <Link className={`btn ${ts.passed ? 'ghost' : 'accent'} small`} to={`/practice/${mod.id}/${tier}`}>
+                          {ts.passed ? '再练' : '开始'}
+                        </Link>
+                      ) : (
+                        <button type="button" className="btn ghost small" disabled>先过上一档</button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="kp-foot">
+                <Link to="/learn">回看本知识点知识卡 →</Link>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {wc > 0 && (
+        <div className="wrong-cta card" style={{ marginTop: 16 }}>
+          <div><b>错题本里有 {wc} 道待复习</b><span>连续答对 2 次才移出；可以先重做错题，再继续关卡。</span></div>
+          <Link className="btn ghost" to="/practice/wrong">重练错题</Link>
         </div>
-        {wc > 0 && (
-          <div className="wrong-cta card">
-            <div><b>错题本里有 {wc} 道待复习</b><span>连续答对 2 次才移出；可以先重做错题，再开新关卡。</span></div>
-            <Link className="btn ghost" to="/practice/wrong">重练错题</Link>
-          </div>
-        )}
-        <div className="source-note">
-          <b>固定题库：</b>三档共 30 题，均来自牛客博客公开《计算机网络试题库》与教材章节概念/习题；每题在作答后显示来源。不是程序随机生成，也不是官方真题。
-        </div>
+      )}
+      <div className="source-note">
+        <b>固定题库：</b>5 个知识点 × 3 档 × 10 题，共 150 道；另设 20 题限时模考。题目均来自教材章节与牛客博客公开《计算机网络试题库》，由人工整理并在每题标注来源；不是程序随机生成，也不是官方真题。
       </div>
     </div>
   );
 }
 
-function ResultView({ round, onRetry, onNext }: { round: Round; onRetry: () => void; onNext: (next: TierId) => void }) {
+function ResultView({ round, onRetry, onNext, nextTier }: {
+  round: Round;
+  onRetry: () => void;
+  onNext: (next: TierId) => void;
+  nextTier: TierId | null;
+}) {
   const { state } = useStudy();
   const total = round.questions.length;
   const score = round.correct;
-  const isWrongRound = round.levelId === 'wrong';
-  const tierId: TierId | null = round.levelId === 'wrong' ? null : round.levelId;
+  const tierId = round.levelId === 'wrong' ? null : round.levelId;
+  const isWrongRound = tierId === null;
   const level = tierId ? LEVELS[tierId] : null;
   const pass = isWrongRound ? true : Boolean(level && score >= level.pass);
   const wrongQs = round.questions.filter((q, i) => round.answers[i] && !round.answers[i]?.correct);
   const topics = [...new Set(wrongQs.map((q) => q.topic))];
-  const next = tierId ? TIER_ORDER[TIER_ORDER.indexOf(tierId) + 1] ?? null : null;
   const wc = Object.keys(state.wrong).length;
   return (
     <div className="result card">
       <div className="result-head">
         <div className="result-score">{score}<small> / {total}</small></div>
-        <h2>{isWrongRound ? '错题重练完成' : pass ? '过关了' : '再练一次就稳了'}</h2>
+        <h2>{isWrongRound ? '错题重练完成' : pass ? (nextTier ? '本档过关' : '本知识点三档已通关') : '再练一次就稳了'}</h2>
         <p>
           {isWrongRound
             ? wc ? `还剩 ${wc} 道错题待复习；连续答对 2 次才会移出。` : '错题本已清空，保持这个状态。'
-            : pass ? `达到 ${level?.pass ?? 8}/10 过关线，可以继续下一档。` : `先看下面错题解析，再回错题本重练；不要只记答案。`}
+            : pass
+              ? nextTier
+                ? `达到 ${level?.pass ?? 8}/10 过关线，可以继续本知识点的${LEVELS[nextTier].name}。`
+                : `「${round.moduleTitle}」的基础、提升、挑战三档已全部通关，可以换下一个知识点。`
+              : `先看下面错题解析；回到本知识点对应知识卡复习后，再重练一次。`}
         </p>
       </div>
       <div className="result-stats">
@@ -289,6 +348,7 @@ function ResultView({ round, onRetry, onNext }: { round: Round; onRetry: () => v
         <div className="result-stat"><span>用时</span><b>{formatSeconds(round.seconds || 1)}</b></div>
         <div className="result-stat"><span>错题</span><b>{wrongQs.length} 道</b></div>
       </div>
+      {!isWrongRound && <div className="note-box"><b>当前知识点：</b>{round.moduleTitle} · {level?.name}。三档逐档解锁，建议先把同一知识点的三档都过关，再换下一个知识点。</div>}
       {topics.length > 0 && <div className="note-box"><b>需要回看的知识点：</b>{topics.join('、')}。可以回到“知识点”对应卡片，把判据再看一遍。</div>}
       <h3 style={{ fontSize: 14, color: 'var(--navy)', margin: '0 0 7px' }}>错题回看</h3>
       {wrongQs.length > 0 ? (
@@ -306,13 +366,16 @@ function ResultView({ round, onRetry, onNext }: { round: Round; onRetry: () => v
       )}
       <div className="result-actions">
         {isWrongRound ? (
-          wc > 0 ? <button className="btn primary" onClick={onRetry}>再练一轮错题</button> : <Link className="btn primary" to="/practice">去专项练习</Link>
-        ) : pass && next ? (
-          <button className="btn primary" onClick={() => onNext(next)}>进入{LEVELS[next].name}</button>
+          wc > 0 ? <button type="button" className="btn primary" onClick={onRetry}>再练一轮错题</button> : <Link className="btn primary" to="/practice">去专项练习</Link>
+        ) : pass && nextTier ? (
+          <button type="button" className="btn primary" onClick={() => onNext(nextTier)}>进入本知识点{LEVELS[nextTier].name}</button>
+        ) : pass ? (
+          <Link className="btn primary" to="/practice">看下一个知识点</Link>
         ) : (
-          <button className="btn primary" onClick={onRetry}>再练一次</button>
+          <button type="button" className="btn primary" onClick={onRetry}>再练一次</button>
         )}
         <Link className="btn ghost" to="/learn">回看知识点</Link>
+        <Link className="btn ghost" to="/practice">返回知识点列表</Link>
         <Link className="btn ghost" to="/wrong">看错题本</Link>
       </div>
     </div>

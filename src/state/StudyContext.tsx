@@ -19,7 +19,7 @@ type StudyContextValue = {
 };
 
 const StudyContext = createContext<StudyContextValue | null>(null);
-const LOCAL_KEY = 'net-w1-study-v2';
+const LOCAL_KEY = 'net-w1-study-v3';
 
 function loadLocal(): StudyState {
   try {

@@ -1,31 +1,55 @@
-import { LEVELS, MOCK, TIER_ORDER, type TierId } from '../data/course';
-import { todayKey, type StudyState } from './study';
+import { LEVELS, MODULES, MOCK, TIER_ORDER, type TierId } from '../data/course';
+import { emptyModuleProgress, todayKey, type ModuleProgress, type StudyState } from './study';
 
+export function getModuleProgress(state: StudyState, moduleId: number): ModuleProgress {
+  return state.progress[String(moduleId)] ?? emptyModuleProgress();
+}
 export function learnedCount(state: StudyState) {
   return state.learned.length;
 }
 export function wrongCount(state: StudyState) {
   return Object.keys(state.wrong).length;
 }
+export function tierUnlocked(state: StudyState, moduleId: number, tier: TierId) {
+  if (tier === 'basic') return true;
+  const mp = getModuleProgress(state, moduleId);
+  if (tier === 'improve') return mp.basic.passed;
+  return mp.improve.passed;
+}
+export function nextTierForModule(state: StudyState, moduleId: number): TierId | null {
+  const mp = getModuleProgress(state, moduleId);
+  for (const tier of TIER_ORDER) if (!mp[tier].passed) return tier;
+  return null;
+}
+export function modulePassedCount(state: StudyState, moduleId: number) {
+  const mp = getModuleProgress(state, moduleId);
+  return TIER_ORDER.filter((tier) => mp[tier].passed).length;
+}
 export function passedCount(state: StudyState) {
-  return TIER_ORDER.filter((id) => state.tiers[id].passed).length;
+  return MODULES.reduce((n, mod) => n + modulePassedCount(state, mod.id), 0);
 }
-export function tierUnlocked(state: StudyState, id: TierId) {
-  if (id === 'basic') return true;
-  if (id === 'improve') return state.tiers.basic.passed;
-  return state.tiers.improve.passed;
+export const TOTAL_TIERS = MODULES.length * TIER_ORDER.length;
+export function moduleDoneCount(state: StudyState) {
+  return MODULES.filter((mod) => modulePassedCount(state, mod.id) === TIER_ORDER.length).length;
 }
-export function nextTier(state: StudyState): TierId | null {
-  for (const id of TIER_ORDER) if (!state.tiers[id].passed) return id;
+export function nextTask(state: StudyState): { moduleId: number; moduleTitle: string; tier: TierId; to: string } | null {
+  for (const mod of MODULES) {
+    const tier = nextTierForModule(state, mod.id);
+    if (tier) {
+      return {
+        moduleId: mod.id,
+        moduleTitle: mod.title,
+        tier,
+        to: `/practice/${mod.id}/${tier}`,
+      };
+    }
+  }
   return null;
 }
 export function planUnits(state: StudyState) {
-  const units =
-    learnedCount(state) +
-    passedCount(state) +
-    (state.mockBest > 0 ? 1 : 0) +
-    (state.attempts.length > 0 && wrongCount(state) === 0 ? 1 : 0);
-  return { done: units, total: 10, pct: Math.min(100, Math.round((units / 10) * 100)) };
+  const done = learnedCount(state) + passedCount(state) + (state.mockBest > 0 ? 1 : 0);
+  const total = MODULES.length + TOTAL_TIERS + 1;
+  return { done, total, pct: Math.min(100, Math.round((done / total) * 100)) };
 }
 export function last7(state: StudyState) {
   const rows = [];
@@ -51,12 +75,13 @@ export function weakTopics(state: StudyState) {
     .sort((a, b) => a.acc - b.acc);
 }
 export function nextAdvice(state: StudyState) {
-  const weak = weakTopics(state).filter((t) => t.total >= 2 && t.acc < 0.8);
-  if (learnedCount(state) < 5) return `先把剩下的 ${5 - learnedCount(state)} 张知识卡看完，并完成每张卡的小练。`;
-  if (!state.tiers.basic.passed) return `基础关还没过关；先做基础关，达到 ${LEVELS.basic.pass}/10 后再进提升关。`;
+  if (learnedCount(state) < MODULES.length) return `先把剩下的 ${MODULES.length - learnedCount(state)} 张知识卡看完，并完成每张卡的小练。`;
   if (wrongCount(state) > 0) return `错题本还有 ${wrongCount(state)} 道待复习；先把它们连续答对 2 次移出，再开新关卡。`;
-  if (weak.length) return `正确率偏低的知识点是「${weak[0].name}」；回看对应知识卡，再做一次提升关。`;
-  if (!state.tiers.challenge.passed) return '基础与提升已稳，继续完成挑战关，然后做一次限时模考。';
-  if (state.mockBest < MOCK.pass) return `模考还没到 ${MOCK.pass}/15；先看模考错题，再重考一次。`;
-  return '三档关卡和模考都已达标；保持每天 15 分钟复习错题，等待课堂讲评。';
+  const task = nextTask(state);
+  if (task) {
+    if (!tierUnlocked(state, task.moduleId, task.tier)) return `继续完成「${task.moduleTitle}」的${LEVELS[task.tier].name}，逐档解锁。`;
+    return `下一个推荐任务：「${task.moduleTitle}」的${LEVELS[task.tier].name}；每个知识点都要完成基础、提升、挑战三档。`;
+  }
+  if (state.mockBest < MOCK.pass) return `15 个知识点关卡已全部通关；模考还没到 ${MOCK.pass}/${MOCK.questions.length}，先看模考错题再重考。`;
+  return '所有知识点的三档关卡和模考都已达标；保持每天复习错题，等待课堂讲评。';
 }

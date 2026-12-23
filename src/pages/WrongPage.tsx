@@ -26,7 +26,7 @@ export function WrongPage() {
         <div className="empty card">
           <h3>错题本目前是空的</h3>
           <p>在知识点小练或专项练习里答错的题，会自动进入这里。</p>
-          <Link className="btn ghost" to="/practice/basic">去基础关练习</Link>
+          <Link className="btn ghost" to="/practice">去专项练习</Link>
         </div>
       ) : (
         <div className="wrong-list">

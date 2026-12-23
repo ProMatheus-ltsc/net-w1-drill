@@ -81,14 +81,14 @@ export function MockPage() {
     return (
       <div className="page">
         <div className="mock-intro card" style={{ maxWidth: 820, margin: '0 auto' }}>
-          <p className="eyebrow">限时模考 · 15 题</p>
+          <p className="eyebrow">限时模考 · {MOCK.questions.length} 题</p>
           <h2>计网 W1 综合模考</h2>
           <p>覆盖 5 个知识点模块；限时 {MOCK.minutes} 分钟，交卷后显示分数、正确率、用时与错题解析。答错会进入错题本，建议先完成三档练习再模考。</p>
           <div className="mock-facts">
-            <div className="mock-fact"><span>题量</span><b>15 题</b></div>
+            <div className="mock-fact"><span>题量</span><b>{MOCK.questions.length} 题</b></div>
             <div className="mock-fact"><span>时限</span><b>{MOCK.minutes} 分钟</b></div>
-            <div className="mock-fact"><span>目标</span><b>{MOCK.pass}/15</b></div>
-            <div className="mock-fact"><span>最佳</span><b>{state.mockBest}/15</b></div>
+            <div className="mock-fact"><span>目标</span><b>{MOCK.pass}/{MOCK.questions.length}</b></div>
+            <div className="mock-fact"><span>最佳</span><b>{state.mockBest}/{MOCK.questions.length}</b></div>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="btn primary" onClick={start}>开始模考</button>
@@ -158,14 +158,14 @@ export function MockPage() {
         <div className="result-head">
           <div className="result-score">{correct}<small> / {MOCK.questions.length}</small></div>
           <h2>{pass ? '模考达标' : '还没到目标线'}</h2>
-          <p>{pass ? `达到 ${MOCK.pass}/15 目标线；继续看错题解析，把薄弱点补上。` : `目标是 ${MOCK.pass}/15；先看错题回看，再回对应知识点复习后重考。`}</p>
+          <p>{pass ? `达到 ${MOCK.pass}/${MOCK.questions.length} 目标线；继续看错题解析，把薄弱点补上。` : `目标是 ${MOCK.pass}/${MOCK.questions.length}；先看错题回看，再回对应知识点复习后重考。`}</p>
         </div>
         <div className="result-stats">
           <div className="result-stat"><span>正确率</span><b>{percent(correct, MOCK.questions.length)}%</b></div>
           <div className="result-stat"><span>用时</span><b>{formatSeconds(usedSeconds)}</b></div>
           <div className="result-stat"><span>错题</span><b>{wrongItems.length} 道</b></div>
         </div>
-        <div className="note-box"><b>今日完成：</b>模考成绩 {correct}/15；错题已加入错题本，弱项诊断可在“学习报告”查看。</div>
+        <div className="note-box"><b>今日完成：</b>模考成绩 {correct}/{MOCK.questions.length}；错题已加入错题本，弱项诊断可在“学习报告”查看。</div>
         <h3 style={{ fontSize: 14, color: 'var(--navy)', margin: '0 0 7px' }}>错题回看</h3>
         {wrongItems.length > 0 ? (
           <div className="review-list">

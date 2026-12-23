@@ -1,9 +1,12 @@
-export type TierId = 'basic' | 'improve' | 'challenge';
+import type { TierId } from '../data/types';
+
+export type { TierId } from '../data/types';
 
 export type WrongItem = { count: number; streak: number; due: number; last: number; tag: string };
 export type TopicStat = { correct: number; total: number };
 export type Attempt = {
   type: 'tier' | 'wrong' | 'mock';
+  moduleId?: number;
   tier?: TierId | 'wrong';
   score: number;
   total: number;
@@ -12,12 +15,13 @@ export type Attempt = {
 };
 export type MockLast = { score: number; total: number; seconds: number; at: number; auto: boolean };
 export type TierState = { best: number; passed: boolean; attempts: number };
+export type ModuleProgress = Record<TierId, TierState>;
 
 export type StudyState = {
-  version: 2;
+  version: 3;
   learned: number[];
   mini: Record<string, { selected: number; correct: boolean }>;
-  tiers: Record<TierId, TierState>;
+  progress: Record<string, ModuleProgress>;
   wrong: Record<string, WrongItem>;
   attempts: Attempt[];
   topicStats: Record<string, TopicStat>;
@@ -26,14 +30,19 @@ export type StudyState = {
   mockLast: MockLast | null;
 };
 
-const emptyTier = (): TierState => ({ best: 0, passed: false, attempts: 0 });
+export const emptyTier = (): TierState => ({ best: 0, passed: false, attempts: 0 });
+export const emptyModuleProgress = (): ModuleProgress => ({
+  basic: emptyTier(),
+  improve: emptyTier(),
+  challenge: emptyTier(),
+});
 
 export function emptyState(): StudyState {
   return {
-    version: 2,
+    version: 3,
     learned: [],
     mini: {},
-    tiers: { basic: emptyTier(), improve: emptyTier(), challenge: emptyTier() },
+    progress: {},
     wrong: {},
     attempts: [],
     topicStats: {},
@@ -43,23 +52,41 @@ export function emptyState(): StudyState {
   };
 }
 
+function normalizeModuleProgress(value: unknown): ModuleProgress {
+  const src = (value && typeof value === 'object' ? value : {}) as Partial<ModuleProgress>;
+  return {
+    basic: { ...emptyTier(), ...(src.basic ?? {}) },
+    improve: { ...emptyTier(), ...(src.improve ?? {}) },
+    challenge: { ...emptyTier(), ...(src.challenge ?? {}) },
+  };
+}
+
 export function normalizeState(value: unknown): StudyState {
   const base = emptyState();
   if (!value || typeof value !== 'object') return base;
-  const d = value as Partial<StudyState>;
+  const d = value as Partial<StudyState> & { version?: number };
+  const learned = Array.isArray(d.learned) ? d.learned.filter((n) => typeof n === 'number') : [];
+  const mini = d.mini && typeof d.mini === 'object' ? d.mini : {};
+  const daily = d.daily && typeof d.daily === 'object' ? d.daily : {};
+  // v2 是全局三档状态，题库已按“知识点 × 三档”重组；只保留学习卡与每日记录，避免旧题号错配。
+  if (d.version !== 3) {
+    return { ...base, learned, mini, daily };
+  }
+  const progress: Record<string, ModuleProgress> = {};
+  if (d.progress && typeof d.progress === 'object') {
+    for (const [key, value] of Object.entries(d.progress)) {
+      if (/^[1-5]$/.test(key)) progress[key] = normalizeModuleProgress(value);
+    }
+  }
   return {
     ...base,
-    learned: Array.isArray(d.learned) ? d.learned.filter((n) => typeof n === 'number') : [],
-    mini: d.mini && typeof d.mini === 'object' ? d.mini : {},
-    tiers: {
-      basic: { ...emptyTier(), ...(d.tiers?.basic ?? {}) },
-      improve: { ...emptyTier(), ...(d.tiers?.improve ?? {}) },
-      challenge: { ...emptyTier(), ...(d.tiers?.challenge ?? {}) },
-    },
+    learned,
+    mini,
+    progress,
     wrong: d.wrong && typeof d.wrong === 'object' ? d.wrong : {},
     attempts: Array.isArray(d.attempts) ? d.attempts.slice(0, 30) : [],
     topicStats: d.topicStats && typeof d.topicStats === 'object' ? d.topicStats : {},
-    daily: d.daily && typeof d.daily === 'object' ? d.daily : {},
+    daily,
     mockBest: Number(d.mockBest) || 0,
     mockLast: d.mockLast ?? null,
   };
