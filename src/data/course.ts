@@ -32,8 +32,8 @@ export const LEVELS: Record<TierId, { id: TierId; name: string; subtitle: string
   improve: {
     id: 'improve',
     name: '提升关',
-    subtitle: '10 题 · 辨析与计算',
-    desc: '在基础之上做概念辨析、单位换算和简单计算，检验是否真的会用。',
+    subtitle: '10 题 · 牛客专项过渡',
+    desc: '选自牛客网专项练习，以概念辨析、简单计算和单点应用为主，衔接基础关与真题挑战关。',
     pass: 8,
   },
   challenge: {

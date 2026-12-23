@@ -251,7 +251,7 @@ function PracticeOverview() {
         <div>
           <h2>{subject.name} · 专项练习 · 按知识点三档通关</h2>
           <p>简单模块作为课前预习，要求基础、提升、挑战三档全部通关；复杂模块课前只要求完成基础关。每档 10 题，8 题过关后解锁同知识点下一档。</p>
-          <p className="muted">基础关、提升关为教材同步练习；挑战关题目来自 408、04735 历年真题，题源标注在每道题下方。</p>
+          <p className="muted">基础关为教材同步练习；提升关为牛客网专项过渡题；挑战关题目来自 408、04735 历年真题，题源标注在每道题下方。</p>
         </div>
         <Link className="btn ghost small" to="/wrong">错题本 {wc ? `(${wc})` : ''}</Link>
       </div>

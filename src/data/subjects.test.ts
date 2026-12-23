@@ -79,6 +79,19 @@ describe('multi-subject fixed question bank', () => {
     expect(previewDoneCount(state, net.modules)).toBe(2);
   });
 
+  it('uses Nowcoder transitional questions for every improve tier without duplicating challenge stems', () => {
+    for (const id of SUBJECT_ORDER) {
+      const improve = SUBJECTS[id].modules.flatMap((m) => m.levels.improve);
+      const challenge = SUBJECTS[id].modules.flatMap((m) => m.levels.challenge);
+      expect(improve).toHaveLength(50);
+      for (const q of improve) {
+        expect(q.source).toMatch(/^牛客网专项练习·/);
+      }
+      const challengeStems = new Set(challenge.map((q) => q.q.replace(/\s+/g, '')));
+      expect(improve.some((q) => challengeStems.has(q.q.replace(/\s+/g, '')))).toBe(false);
+    }
+  });
+
   it('uses real exam questions for every challenge tier', () => {
     for (const id of SUBJECT_ORDER) {
       const challenge = SUBJECTS[id].modules.flatMap((m) => m.levels.challenge);
