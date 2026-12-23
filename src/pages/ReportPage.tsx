@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
-import { LEVELS, MODULES, MOCK } from '../data/course';
+import { LEVELS } from '../data/subjects';
 import { useStudy } from '../state/StudyContext';
 import { formatSeconds, percent } from '../state/study';
-import { last7, learnedCount, nextAdvice, nextTask, passedCount, TOTAL_TIERS, weakTopics, wrongCount } from '../state/selectors';
+import { last7, learnedCount, nextAdvice, nextTask, passedCount, totalTiers, weakTopics, wrongCount } from '../state/selectors';
 
 export function ReportPage() {
-  const { state } = useStudy();
+  const { state, subject } = useStudy();
+  const modules = subject.modules;
+  const MOCK = subject.mock;
   const topics = weakTopics(state);
   const weak = topics.filter((t) => t.total >= 2 && t.acc < 0.8);
   const week = last7(state);
@@ -18,7 +20,7 @@ export function ReportPage() {
     <div className="page">
       <div className="topline">
         <div>
-          <h2>学习报告 · 弱项诊断</h2>
+          <h2>{subject.name} · 学习报告 · 弱项诊断</h2>
           <p>只统计你已经做过的题；数据来自知识卡小练、三档专项、错题重练与模考。</p>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
@@ -36,8 +38,8 @@ export function ReportPage() {
       ) : (
         <>
           <div className="report-grid">
-            <div className="stat"><span>知识卡</span><strong>{learnedCount(state)}<small>/ 5</small></strong></div>
-            <div className="stat"><span>关卡通过</span><strong>{passedCount(state)}<small>/ {TOTAL_TIERS} 档</small></strong></div>
+            <div className="stat"><span>知识卡</span><strong>{learnedCount(state)}<small>/ {modules.length}</small></strong></div>
+            <div className="stat"><span>关卡通过</span><strong>{passedCount(state, modules)}<small>/ {totalTiers(modules)} 档</small></strong></div>
             <div className="stat"><span>综合正确率</span><strong>{percent(avgAcc, 1)}<small>%</small></strong></div>
             <div className="stat"><span>待复习错题</span><strong>{wrongCount(state)}<small>道</small></strong></div>
           </div>
@@ -74,13 +76,13 @@ export function ReportPage() {
             <h3>下一步怎么练</h3>
             <div className="advice">
               <b>{weak.length ? `优先补：${weak[0].name}` : '当前没有明显薄弱点'}</b><br />
-              {nextAdvice(state)}
+              {nextAdvice(state, modules, MOCK)}
               {weak.length > 1 && <><br />其他正确率偏低：{weak.slice(1).map((t) => t.name).join('、')}。</>}
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
               <Link className="btn ghost small" to="/learn">回看知识卡</Link>
               <Link className="btn ghost small" to="/wrong">清错题</Link>
-              {(() => { const task = nextTask(state); return task ? <Link className="btn ghost small" to={task.to}>去练{LEVELS[task.tier].name}</Link> : null; })()}
+              {(() => { const task = nextTask(state, modules); return task ? <Link className="btn ghost small" to={task.to}>去练{LEVELS[task.tier].name}</Link> : null; })()}
             </div>
           </div>
 
@@ -96,7 +98,7 @@ export function ReportPage() {
                       ? '限时模考'
                       : a.tier === 'wrong'
                         ? '错题重练'
-                        : `${MODULES.find((m) => m.id === a.moduleId)?.title ?? '专项练习'} · ${a.tier ? LEVELS[a.tier as 'basic' | 'improve' | 'challenge'].name : ''}`}
+                        : `${modules.find((m) => m.id === a.moduleId)?.title ?? '专项练习'} · ${a.tier ? LEVELS[a.tier as 'basic' | 'improve' | 'challenge'].name : ''}`}
                     {' · '}{new Date(a.at).toLocaleDateString('zh-CN', { month: 'numeric', day: 'numeric' })}
                     {' · '}{formatSeconds(a.seconds)}
                   </span>
@@ -109,7 +111,7 @@ export function ReportPage() {
       )}
 
       <div className="source-note">
-        <b>通过线说明：</b>5 个知识点各含基础关、提升关、挑战关，每档 10 题、{LEVELS.basic.pass}/10 过关，同知识点逐档解锁；模考 {MOCK.questions.length} 题、目标 {MOCK.pass}/{MOCK.questions.length}。报告仅反映已完成练习，不代表正式考试成绩。
+        <b>通过线说明：</b>{modules.length} 个知识点各含基础关、提升关、挑战关，每档 10 题、{LEVELS.basic.pass}/10 过关，同知识点逐档解锁；模考 {MOCK.questions.length} 题、目标 {MOCK.pass}/{MOCK.questions.length}。报告仅反映本科目已完成练习，不代表正式考试成绩。
       </div>
     </div>
   );

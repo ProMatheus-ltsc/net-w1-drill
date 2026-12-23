@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
-import { ALL_QUESTIONS } from '../data/course';
 import { useStudy } from '../state/StudyContext';
 import { TagChips } from '../components/TagChips';
 
 export function WrongPage() {
-  const { state } = useStudy();
+  const { state, subject } = useStudy();
+  const allQuestions = subject.allQuestions;
   const items = Object.entries(state.wrong)
     .flatMap(([qid, w]) => {
-      const q = ALL_QUESTIONS[qid];
+      const q = allQuestions[qid];
       return q ? [{ qid, w, q }] : [];
     })
     .sort((a, b) => a.w.due - b.w.due);
@@ -16,7 +16,7 @@ export function WrongPage() {
     <div className="page">
       <div className="topline">
         <div>
-          <h2>错题本 · 间隔复习</h2>
+          <h2>{subject.name} · 错题本 · 间隔复习</h2>
           <p>记录错因标签和复习状态；连续答对 2 次才移出，答错会把连续次数清零。</p>
         </div>
         {items.length > 0 && <Link className="btn primary" to="/practice/wrong">开始重练 {items.length} 道</Link>}

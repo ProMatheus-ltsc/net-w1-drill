@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { api, ApiError } from '../api/client';
-import { emptyState, normalizeState, type StudyState } from './study';
+import { SUBJECTS, type Subject, type SubjectId } from '../data/subjects';
+import { emptyRoot, normalizeRoot, normalizeState, type RootState, type StudyState } from './study';
 
 export type User = { id: string; nickname: string; email: string };
 export type SyncStatus = 'idle' | 'local' | 'saving' | 'saved' | 'error';
@@ -9,6 +10,10 @@ type StudyContextValue = {
   user: User | null;
   authReady: boolean;
   ready: boolean;
+  subject: Subject;
+  subjectId: SubjectId;
+  subjectStates: Record<SubjectId, StudyState>;
+  setSubjectId: (id: SubjectId) => void;
   state: StudyState;
   commit: (updater: (prev: StudyState) => StudyState) => void;
   login: (email: string, password: string) => Promise<User>;
@@ -20,14 +25,18 @@ type StudyContextValue = {
 };
 
 const StudyContext = createContext<StudyContextValue | null>(null);
-const LOCAL_KEY = 'net-w1-study-v3';
+const LOCAL_KEY = 'cs-degree-study-v4';
+const LEGACY_KEY = 'net-w1-study-v3';
 
-function loadLocal(): StudyState {
+function loadLocal(): RootState {
   try {
     const raw = localStorage.getItem(LOCAL_KEY);
-    return raw ? normalizeState(JSON.parse(raw)) : emptyState();
+    if (raw) return normalizeRoot(JSON.parse(raw));
+    const legacy = localStorage.getItem(LEGACY_KEY);
+    if (legacy) return normalizeRoot(JSON.parse(legacy));
+    return emptyRoot();
   } catch {
-    return emptyState();
+    return emptyRoot();
   }
 }
 
@@ -35,14 +44,18 @@ export function StudyProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [ready, setReady] = useState(false);
-  const [state, setState] = useState<StudyState>(() => loadLocal());
+  const [root, setRoot] = useState<RootState>(() => loadLocal());
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('local');
   const [lastSaved, setLastSaved] = useState<string | null>(null);
-  const stateRef = useRef(state);
-  stateRef.current = state;
+  const rootRef = useRef(root);
+  rootRef.current = root;
   const saveTimer = useRef<number | null>(null);
 
-  const persist = useCallback((next: StudyState, currentUser: User | null) => {
+  const subjectId = root.activeSubject;
+  const subject = SUBJECTS[subjectId];
+  const state = root.subjects[subjectId];
+
+  const persist = useCallback((next: RootState, currentUser: User | null) => {
     try {
       localStorage.setItem(LOCAL_KEY, JSON.stringify(next));
     } catch {
@@ -70,10 +83,28 @@ export function StudyProvider({ children }: { children: ReactNode }) {
 
   const commit = useCallback(
     (updater: (prev: StudyState) => StudyState) => {
-      const next = normalizeState(updater(stateRef.current));
-      stateRef.current = next;
-      setState(next);
-      persist(next, user);
+      const current = rootRef.current;
+      const id = current.activeSubject;
+      const nextSubject = normalizeState(updater(current.subjects[id]));
+      const nextRoot: RootState = {
+        ...current,
+        subjects: { ...current.subjects, [id]: nextSubject },
+      };
+      rootRef.current = nextRoot;
+      setRoot(nextRoot);
+      persist(nextRoot, user);
+    },
+    [persist, user],
+  );
+
+  const setSubjectId = useCallback(
+    (id: SubjectId) => {
+      const current = rootRef.current;
+      if (current.activeSubject === id) return;
+      const nextRoot: RootState = { ...current, activeSubject: id };
+      rootRef.current = nextRoot;
+      setRoot(nextRoot);
+      persist(nextRoot, user);
     },
     [persist, user],
   );
@@ -93,8 +124,8 @@ export function StudyProvider({ children }: { children: ReactNode }) {
       if (!user) {
         const local = loadLocal();
         if (!cancelled) {
-          stateRef.current = local;
-          setState(local);
+          rootRef.current = local;
+          setRoot(local);
           setSyncStatus('local');
           setLastSaved(null);
           setReady(true);
@@ -102,19 +133,19 @@ export function StudyProvider({ children }: { children: ReactNode }) {
         return;
       }
       try {
-        const data = await api<{ state: StudyState | null; updatedAt: string | null }>('/state');
+        const data = await api<{ state: unknown; updatedAt: string | null }>('/state');
         if (cancelled) return;
         if (data.state) {
-          const normalized = normalizeState(data.state);
-          stateRef.current = normalized;
-          setState(normalized);
+          const normalized = normalizeRoot(data.state);
+          rootRef.current = normalized;
+          setRoot(normalized);
           try { localStorage.setItem(LOCAL_KEY, JSON.stringify(normalized)); } catch { /* ignore */ }
           setLastSaved(data.updatedAt);
           setSyncStatus('saved');
         } else {
           const local = loadLocal();
-          stateRef.current = local;
-          setState(local);
+          rootRef.current = local;
+          setRoot(local);
           const saved = await api<{ saved: boolean; updatedAt: string }>('/state', {
             method: 'PUT',
             body: JSON.stringify(local),
@@ -176,7 +207,25 @@ export function StudyProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <StudyContext.Provider value={{ user, authReady, ready, state, commit, login, sendRegisterCode, register, logout, syncStatus, lastSaved }}>
+    <StudyContext.Provider
+      value={{
+        user,
+        authReady,
+        ready,
+        subject,
+        subjectId,
+        subjectStates: root.subjects,
+        setSubjectId,
+        state,
+        commit,
+        login,
+        sendRegisterCode,
+        register,
+        logout,
+        syncStatus,
+        lastSaved,
+      }}
+    >
       {children}
     </StudyContext.Provider>
   );

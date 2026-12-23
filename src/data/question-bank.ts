@@ -1,6 +1,6 @@
 import type { Question, RawQuestion, TierId } from './types';
 
-function makeModule(topic: string, raw: Record<TierId, RawQuestion[]>): Record<TierId, Question[]> {
+export function makeModule(topic: string, raw: Record<TierId, RawQuestion[]>): Record<TierId, Question[]> {
   const out = {} as Record<TierId, Question[]>;
   (Object.keys(raw) as TierId[]).forEach((tier) => {
     out[tier] = raw[tier].map(([id, q, options, answer, source, explain]) => ({

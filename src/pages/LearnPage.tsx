@@ -1,19 +1,20 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { MODULES } from '../data/course';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, percent, recordTopic } from '../state/study';
 import { TagChips } from '../components/TagChips';
 
 export function LearnPage() {
-  const { state, commit } = useStudy();
+  const { state, commit, subject } = useStudy();
   const navigate = useNavigate();
   const [active, setActive] = useState(0);
-  const mod = MODULES[active];
+  const modules = subject.modules;
+  const idx = Math.min(active, modules.length - 1);
+  const mod = modules[idx];
   const q = mod.mini;
   const ans = state.mini[q.id];
   const done = state.learned.includes(mod.id);
-  const last = active === MODULES.length - 1;
+  const last = idx === modules.length - 1;
 
   const answerMini = (option: number) => {
     if (ans) return;
@@ -39,29 +40,29 @@ export function LearnPage() {
       }));
     }
     if (last) navigate('/practice');
-    else { setActive(active + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else { setActive(idx + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   };
 
   return (
     <div className="page">
       <div className="topline">
         <div>
-          <h2>知识点学习</h2>
-          <p>依据教材第 1 章、第 3 章整理 · 每张卡配 1 道小练，答完自动记入学习统计</p>
+          <h2>{subject.name} · 知识点学习</h2>
+          <p>{subject.textbook} · 每张卡配 1 道小练，答完自动记入学习统计</p>
         </div>
         <div className="learn-progress">
-          <small><span>学习进度</span><span>{state.learned.length} / {MODULES.length}</span></small>
-          <div className="progress"><i style={{ width: `${percent(state.learned.length, MODULES.length)}%` }} /></div>
+          <small><span>学习进度</span><span>{state.learned.length} / {modules.length}</span></small>
+          <div className="progress"><i style={{ width: `${percent(state.learned.length, modules.length)}%` }} /></div>
         </div>
       </div>
 
       <div className="learn-layout">
         <aside className="module-nav card">
-          {MODULES.map((m, i) => (
+          {modules.map((m, i) => (
             <button
               key={m.id}
               type="button"
-              className={`module-btn ${i === active ? 'active' : ''} ${state.learned.includes(m.id) ? 'done' : ''}`}
+              className={`module-btn ${i === idx ? 'active' : ''} ${state.learned.includes(m.id) ? 'done' : ''}`}
               onClick={() => { setActive(i); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             >
               <span className="dot">{state.learned.includes(m.id) ? '✓' : m.no}</span>
@@ -72,7 +73,7 @@ export function LearnPage() {
 
         <article className="lesson card">
           <div className="lesson-meta">
-            <span className="pill">知识点 {mod.no} / 05</span>
+            <span className="pill">知识点 {mod.no} / {String(modules.length).padStart(2, '0')}</span>
             <span className="pill orange">{mod.minutes}</span>
             <span className="pill gray">来源：{mod.source}</span>
           </div>
@@ -113,7 +114,7 @@ export function LearnPage() {
           <div className="lesson-tip"><b>记住这一句：</b>{mod.tip}</div>
 
           <div className="lesson-actions">
-            <button type="button" className="btn ghost small" disabled={active === 0} onClick={() => { setActive(active - 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>← 上一张</button>
+            <button type="button" className="btn ghost small" disabled={idx === 0} onClick={() => { setActive(idx - 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>← 上一张</button>
             <div className="right">
               <Link className="btn ghost small" to="/practice">去专项练习</Link>
               <button type="button" className="btn primary small" onClick={markLearn}>

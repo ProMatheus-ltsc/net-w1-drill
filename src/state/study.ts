@@ -18,7 +18,7 @@ export type TierState = { best: number; passed: boolean; attempts: number };
 export type ModuleProgress = Record<TierId, TierState>;
 
 export type StudyState = {
-  version: 3;
+  version: 4;
   learned: number[];
   mini: Record<string, { selected: number; correct: boolean }>;
   progress: Record<string, ModuleProgress>;
@@ -30,6 +30,13 @@ export type StudyState = {
   mockLast: MockLast | null;
 };
 
+export type SubjectId = 'network' | 'ds' | 'db';
+export type RootState = {
+  version: 4;
+  activeSubject: SubjectId;
+  subjects: Record<SubjectId, StudyState>;
+};
+
 export const emptyTier = (): TierState => ({ best: 0, passed: false, attempts: 0 });
 export const emptyModuleProgress = (): ModuleProgress => ({
   basic: emptyTier(),
@@ -39,7 +46,7 @@ export const emptyModuleProgress = (): ModuleProgress => ({
 
 export function emptyState(): StudyState {
   return {
-    version: 3,
+    version: 4,
     learned: [],
     mini: {},
     progress: {},
@@ -49,6 +56,14 @@ export function emptyState(): StudyState {
     daily: {},
     mockBest: 0,
     mockLast: null,
+  };
+}
+
+export function emptyRoot(): RootState {
+  return {
+    version: 4,
+    activeSubject: 'network',
+    subjects: { network: emptyState(), ds: emptyState(), db: emptyState() },
   };
 }
 
@@ -64,12 +79,13 @@ function normalizeModuleProgress(value: unknown): ModuleProgress {
 export function normalizeState(value: unknown): StudyState {
   const base = emptyState();
   if (!value || typeof value !== 'object') return base;
-  const d = value as Partial<StudyState> & { version?: number };
+  const d = value as Omit<Partial<StudyState>, 'version'> & { version?: number };
   const learned = Array.isArray(d.learned) ? d.learned.filter((n) => typeof n === 'number') : [];
   const mini = d.mini && typeof d.mini === 'object' ? d.mini : {};
   const daily = d.daily && typeof d.daily === 'object' ? d.daily : {};
   // v2 是全局三档状态，题库已按“知识点 × 三档”重组；只保留学习卡与每日记录，避免旧题号错配。
-  if (d.version !== 3) {
+  // v3 为单科（计网）状态，按旧科目并入 network；v4 为当前多科目结构中的单科状态。
+  if (d.version !== 3 && d.version !== 4) {
     return { ...base, learned, mini, daily };
   }
   const progress: Record<string, ModuleProgress> = {};
@@ -89,6 +105,34 @@ export function normalizeState(value: unknown): StudyState {
     daily,
     mockBest: Number(d.mockBest) || 0,
     mockLast: d.mockLast ?? null,
+  };
+}
+
+export function normalizeRoot(value: unknown): RootState {
+  const base = emptyRoot();
+  if (!value || typeof value !== 'object') return base;
+  const d = value as Omit<Partial<RootState>, 'version' | 'subjects'> & { version?: number; subjects?: Partial<Record<SubjectId, unknown>> };
+  if (d.version === 4 && d.subjects && typeof d.subjects === 'object') {
+    const subjects = d.subjects;
+    const active: SubjectId =
+      d.activeSubject === 'ds' || d.activeSubject === 'db' || d.activeSubject === 'network'
+        ? d.activeSubject
+        : 'network';
+    return {
+      version: 4,
+      activeSubject: active,
+      subjects: {
+        network: normalizeState(subjects.network ?? emptyState()),
+        ds: normalizeState(subjects.ds ?? emptyState()),
+        db: normalizeState(subjects.db ?? emptyState()),
+      },
+    };
+  }
+  // 旧版 v3 单科状态迁移为计网科目。
+  const legacy = normalizeState(value);
+  return {
+    ...base,
+    subjects: { ...base.subjects, network: legacy },
   };
 }
 

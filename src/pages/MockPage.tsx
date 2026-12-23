@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MOCK } from '../data/course';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, formatSeconds, percent, recordTopic, type Attempt, type MockLast } from '../state/study';
 import { TagChips } from '../components/TagChips';
@@ -8,7 +7,8 @@ import { TagChips } from '../components/TagChips';
 type Mode = 'idle' | 'running' | 'result';
 
 export function MockPage() {
-  const { state, commit } = useStudy();
+  const { state, commit, subject } = useStudy();
+  const MOCK = subject.mock;
   const [mode, setMode] = useState<Mode>('idle');
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Array<number | null>>(new Array(MOCK.questions.length).fill(null));
@@ -74,7 +74,7 @@ export function MockPage() {
   const answeredCount = answers.filter((a) => a !== null).length;
   const correct = useMemo(
     () => MOCK.questions.reduce((n, q, i) => n + (answers[i] === q.answer ? 1 : 0), 0),
-    [answers],
+    [answers, MOCK],
   );
 
   if (mode === 'idle') {
@@ -82,8 +82,8 @@ export function MockPage() {
       <div className="page">
         <div className="mock-intro card" style={{ maxWidth: 820, margin: '0 auto' }}>
           <p className="eyebrow">限时模考 · {MOCK.questions.length} 题</p>
-          <h2>计网 W1 综合模考</h2>
-          <p>覆盖 5 个知识点模块；限时 {MOCK.minutes} 分钟，交卷后显示分数、正确率、用时与错题解析。答错会进入错题本，建议先完成三档练习再模考。</p>
+          <h2>{subject.name} · 综合模考</h2>
+          <p>覆盖 {subject.modules.length} 个知识点模块；限时 {MOCK.minutes} 分钟，交卷后显示分数、正确率、用时与错题解析。答错会进入错题本，建议先完成三档练习再模考。</p>
           <div className="mock-facts">
             <div className="mock-fact"><span>题量</span><b>{MOCK.questions.length} 题</b></div>
             <div className="mock-fact"><span>时限</span><b>{MOCK.minutes} 分钟</b></div>

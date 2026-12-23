@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ALL_QUESTIONS, LEVELS, MODULES, TIER_ORDER, type Module, type Question, type TierId } from '../data/course';
+import { LEVELS, TIER_ORDER, type Module, type Question, type TierId } from '../data/subjects';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, emptyModuleProgress, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
 import { getModuleProgress, modulePassedCount, tierUnlocked } from '../state/selectors';
@@ -20,9 +20,9 @@ type Round = {
   recorded: boolean;
 };
 
-function wrongQuestionList(state: StudyState): Question[] {
+function wrongQuestionList(state: StudyState, allQuestions: Record<string, Question>): Question[] {
   return Object.keys(state.wrong)
-    .map((id) => ALL_QUESTIONS[id])
+    .map((id) => allQuestions[id])
     .filter(Boolean)
     .slice(0, 10);
 }
@@ -30,11 +30,13 @@ function wrongQuestionList(state: StudyState): Question[] {
 export function PracticePage() {
   const { moduleId: moduleParam, level } = useParams<{ moduleId?: string; level?: string }>();
   const navigate = useNavigate();
-  const { state, commit } = useStudy();
+  const { state, commit, subject } = useStudy();
+  const modules = subject.modules;
+  const allQuestions = subject.allQuestions;
   const [round, setRound] = useState<Round | null>(null);
 
   const moduleIdNum = moduleParam ? Number(moduleParam) : null;
-  const mod = moduleIdNum ? MODULES.find((m) => m.id === moduleIdNum) ?? null : null;
+  const mod = moduleIdNum ? modules.find((m) => m.id === moduleIdNum) ?? null : null;
   const isWrongRoute = !moduleParam && level === 'wrong';
   const isRoundRoute = Boolean(mod && level && (level === 'basic' || level === 'improve' || level === 'challenge'));
 
@@ -60,7 +62,7 @@ export function PracticePage() {
   };
 
   const beginWrongRound = () => {
-    const questions = wrongQuestionList(state);
+    const questions = wrongQuestionList(state, allQuestions);
     if (!questions.length) {
       navigate('/wrong', { replace: true });
       return;
@@ -239,20 +241,21 @@ export function PracticePage() {
 }
 
 function PracticeOverview() {
-  const { state } = useStudy();
+  const { state, subject } = useStudy();
+  const modules = subject.modules;
   const wc = Object.keys(state.wrong).length;
   return (
     <div className="page">
       <div className="topline">
         <div>
-          <h2>专项练习 · 按知识点三档通关</h2>
+          <h2>{subject.name} · 专项练习 · 按知识点三档通关</h2>
           <p>每个知识点都包含基础关、提升关、挑战关；每档 10 题，8 题过关后解锁同知识点下一档。</p>
         </div>
         <Link className="btn ghost small" to="/wrong">错题本 {wc ? `(${wc})` : ''}</Link>
       </div>
 
       <div className="kp-grid">
-        {MODULES.map((mod) => {
+        {modules.map((mod) => {
           const mp = getModuleProgress(state, mod.id);
           const done = modulePassedCount(state, mod.id);
           return (
@@ -306,7 +309,7 @@ function PracticeOverview() {
         </div>
       )}
       <div className="source-note">
-        <b>固定题库：</b>5 个知识点 × 3 档 × 10 题，共 150 道；另设 20 题限时模考。题目均来自教材章节与牛客博客公开《计算机网络试题库》，由人工整理并在每题标注来源；不是程序随机生成，也不是官方真题。
+        <b>固定题库：</b>5 个知识点 × 3 档 × 10 题，共 150 道；另设 20 题限时模考。{subject.sourceNote}
       </div>
     </div>
   );

@@ -95,7 +95,7 @@ async function consumeRateLimit(db: Database, key: string, limit: number, window
 async function sendVerificationEmail(c: AppContext, to: string, code: string) {
   const apiKey = c.env.RESEND_API_KEY;
   if (!apiKey) return false;
-  const siteName = c.env.SITE_NAME || "计网 W1 学习站";
+  const siteName = c.env.SITE_NAME || "计算机学位考试学习站";
   const safeCode = escapeHtml(code);
   const safeName = escapeHtml(siteName);
   const subject = `${siteName} · 注册验证码`;
@@ -113,7 +113,7 @@ async function sendVerificationEmail(c: AppContext, to: string, code: string) {
       "content-type": "application/json",
     },
     body: JSON.stringify({
-      from: c.env.MAIL_FROM || "计网 W1 学习站 <onboarding@resend.dev>",
+      from: c.env.MAIL_FROM || "计算机学位考试学习站 <onboarding@resend.dev>",
       to: [to],
       subject,
       text,
