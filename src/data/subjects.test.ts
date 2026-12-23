@@ -18,6 +18,7 @@ describe('multi-subject fixed question bank', () => {
         expect(mod.mini.answer).toBeLessThan(4);
       }
       expect(s.mock.questions).toHaveLength(20);
+      expect(s.mock.questions.every((q) => q && q.options.length === 4)).toBe(true);
       const all = Object.values(s.allQuestions);
       expect(all).toHaveLength(155);
       for (const q of all) {
@@ -76,5 +77,15 @@ describe('multi-subject fixed question bank', () => {
     };
     expect(modulePreviewDone(state, net.modules[0])).toBe(true);
     expect(previewDoneCount(state, net.modules)).toBe(2);
+  });
+
+  it('uses real exam questions for every challenge tier', () => {
+    for (const id of SUBJECT_ORDER) {
+      const challenge = SUBJECTS[id].modules.flatMap((m) => m.levels.challenge);
+      expect(challenge).toHaveLength(50);
+      for (const q of challenge) {
+        expect(q.source).toMatch(/408真题|04735真题/);
+      }
+    }
   });
 });

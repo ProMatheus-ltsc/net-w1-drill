@@ -39,8 +39,8 @@ export const LEVELS: Record<TierId, { id: TierId; name: string; subtitle: string
   challenge: {
     id: 'challenge',
     name: '挑战关',
-    subtitle: '10 题 · 综合与应用',
-    desc: '把易混概念、跨知识点关系和典型计算放在一起辨析。',
+    subtitle: '10 题 · 历年真题',
+    desc: '选自 408、04735 历年考试选择题真题，按考试难度检验综合运用。',
     pass: 8,
   },
 };
