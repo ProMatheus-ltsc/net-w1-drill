@@ -14,7 +14,7 @@
 - **错题间隔复习**：答错自动进入错题本，可标错因（概念混淆 / 审题偏差 / 记忆不牢 / 计算失误）；在错题重练中连续答对 2 次才移出。
 - **限时模考**：20 题、20 分钟，16 题达标；交卷即出分数、正确率、用时、错题回看。
 - **学习报告**：分知识点正确率、近 7 天练习量、下一步建议与最近练习记录。
-- **账号与云同步（可选）**：不登录也可使用（localStorage 本地保存）；邮箱注册/登录后，学习状态同步到 Cloudflare D1。
+- **账号与云同步（可选）**：不登录也可使用（localStorage 本地保存）；邮箱注册必须通过 **6 位邮箱验证码** 验证（10 分钟有效、60 秒重发、最多尝试 5 次、验证成功即删除防重放），注册/登录后学习状态同步到 Cloudflare D1。
 
 ## 题目来源
 
@@ -38,7 +38,9 @@
 
 后端接口：
 
-- `POST /api/auth/register`、`POST /api/auth/login`、`POST /api/auth/logout`
+- `POST /api/auth/send-code`：发送注册邮箱验证码（按 IP 与邮箱限流；本地开发未配置 Resend 时返回 `devCode`）
+- `POST /api/auth/register`：必须携带 `code`（6 位邮箱验证码），验证通过后才创建账号
+- `POST /api/auth/login`、`POST /api/auth/logout`
 - `GET /api/auth/me`（未登录返回 `user: null`，不报 401）
 - `GET /api/state`、`PUT /api/state`（需登录）
 - `GET /api/health`
@@ -79,15 +81,26 @@ npm run build
 `wrangler.toml` 已配置 D1 绑定（绑定名 `DB`，数据库 `net-w1-drill-db`）：
 
 ```bash
+# 1. 应用数据库迁移（0002 含 email_codes / auth_rate_limits）
 npx wrangler d1 migrations apply net-w1-drill-db --remote
+
+# 2. 配置发信（Cloudflare Pages 项目环境变量/Secret）
+npx wrangler pages secret put RESEND_API_KEY --project-name net-w1-drill
+npx wrangler pages secret put MAIL_FROM --project-name net-w1-drill
+# 可选：SITE_NAME="计网 W1 学习站"
+
+# 3. 构建并部署
 npm run deploy
 ```
+
+邮箱验证码通过 Resend HTTPS API 发送；生产未配置 `RESEND_API_KEY` 时，发送验证码接口会返回 503 并拒绝注册，不会绕过验证。本地 `127.0.0.1` 开发且未配置 Key 时，接口会在响应中返回 `devCode` 方便调试（页面会显示开发模式验证码）。
 
 ## 目录结构
 
 ```
 functions/api/[[path]].ts   Cloudflare Pages Functions API（Hono）
-migrations/0001_initial.sql D1 初始化表结构
+migrations/0001_initial.sql D1 初始化表结构（users / sessions / user_state）
+migrations/0002_email_verification.sql 注册邮箱验证码 email_codes 与限流表 auth_rate_limits
 src/data/question-bank.ts   固定人工题库：5 知识点 × 3 档 × 10 题 + 20 题模考
 src/data/course.ts          5 个知识模块 + 每模块 levels 三档 + 模考配置
 src/state/study.ts          学习状态类型与纯函数（错题、统计、每日计数）

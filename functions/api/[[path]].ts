@@ -16,6 +16,9 @@ interface Database {
 }
 type Bindings = {
   DB: Database;
+  RESEND_API_KEY?: string;
+  MAIL_FROM?: string;
+  SITE_NAME?: string;
 };
 type Variables = {
   userId: string;
@@ -30,6 +33,9 @@ const encoder = new TextEncoder();
 const SESSION_COOKIE = "net_w1_session";
 const SESSION_DAYS = 30;
 const PASSWORD_ITERATIONS = 100_000;
+const CODE_TTL_MS = 10 * 60_000;
+const CODE_RESEND_MS = 60_000;
+const CODE_MAX_ATTEMPTS = 5;
 
 const app = new Hono<AppEnv>().basePath("/api");
 
@@ -50,6 +56,74 @@ function toHex(bytes: Uint8Array) {
 }
 async function sha(value: string) {
   return toHex(new Uint8Array(await crypto.subtle.digest("SHA-256", encoder.encode(value))));
+}
+function newCode() {
+  return String(crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000).padStart(6, "0");
+}
+async function codeDigest(code: string, salt: string) {
+  return sha(`${code}:${salt}`);
+}
+function safeEqual(a: string, b: string) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+function isLocalRequest(c: AppContext) {
+  const host = new URL(c.req.url).hostname;
+  return host === "127.0.0.1" || host === "localhost" || host === "[::1]" || host === "::1";
+}
+function escapeHtml(value: string) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+async function consumeRateLimit(db: Database, key: string, limit: number, windowMs: number) {
+  const now = Date.now();
+  const resetAt = iso(new Date(now + windowMs));
+  const nowIso = iso(new Date(now));
+  await db.prepare("DELETE FROM auth_rate_limits WHERE reset_at<=?").bind(nowIso).run();
+  await db.prepare(
+    "INSERT INTO auth_rate_limits(bucket_key,count,reset_at) VALUES(?,1,?) ON CONFLICT(bucket_key) DO UPDATE SET count=CASE WHEN auth_rate_limits.reset_at<=? THEN 1 ELSE auth_rate_limits.count+1 END, reset_at=CASE WHEN auth_rate_limits.reset_at<=? THEN excluded.reset_at ELSE auth_rate_limits.reset_at END",
+  ).bind(key, resetAt, nowIso, nowIso).run();
+  const row = await db.prepare("SELECT count,reset_at AS resetAt FROM auth_rate_limits WHERE bucket_key=?")
+    .bind(key)
+    .first<{ count: number; resetAt: string }>();
+  return {
+    ok: (row?.count ?? 0) <= limit,
+    retryAfter: Math.max(1, Math.ceil((Date.parse(row?.resetAt ?? resetAt) - now) / 1000)),
+  };
+}
+async function sendVerificationEmail(c: AppContext, to: string, code: string) {
+  const apiKey = c.env.RESEND_API_KEY;
+  if (!apiKey) return false;
+  const siteName = c.env.SITE_NAME || "计网 W1 学习站";
+  const safeCode = escapeHtml(code);
+  const safeName = escapeHtml(siteName);
+  const subject = `${siteName} · 注册验证码`;
+  const text = `${siteName}\n\n你的注册验证码是：${code}\n10 分钟内有效，请勿转发给他人。\n若非本人操作，请忽略此邮件。`;
+  const html = `<div style="font-family:system-ui,-apple-system,sans-serif;line-height:1.7;color:#1f2937">
+  <h2 style="margin:0 0 12px">${safeName}</h2>
+  <p>你的注册验证码是：</p>
+  <div style="font-size:32px;font-weight:700;letter-spacing:6px;color:#0f6f78;padding:12px 0">${safeCode}</div>
+  <p style="color:#6b7280;font-size:14px">10 分钟内有效，请勿转发给他人。若非本人操作，请忽略此邮件。</p>
+</div>`;
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${apiKey}`,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({
+      from: c.env.MAIL_FROM || "计网 W1 学习站 <onboarding@resend.dev>",
+      to: [to],
+      subject,
+      text,
+      html,
+    }),
+  });
+  if (!response.ok) {
+    console.error(`[auth] verification email failed: ${response.status} ${(await response.text().catch(() => "")).slice(0, 300)}`);
+  }
+  return response.ok;
 }
 function toBase64(bytes: Uint8Array) {
   let text = "";
@@ -99,8 +173,10 @@ async function createSession(c: AppContext, userId: string) {
   return expiresAt;
 }
 
-const emailSchema = z.string().trim().min(3).max(254).email("邮箱格式不正确").transform((v) => v.toLocaleLowerCase("en-US"));
-const passwordSchema = z.string().min(8, "密码至少 8 位").max(72, "密码最多 72 位");
+class InputError extends Error {}
+const emailSchema = z.string({ required_error: "请输入邮箱", invalid_type_error: "邮箱格式不正确" }).trim().min(3, "邮箱格式不正确").max(254, "邮箱格式不正确").email("邮箱格式不正确").transform((v) => v.toLocaleLowerCase("en-US"));
+const passwordSchema = z.string({ required_error: "请输入密码", invalid_type_error: "密码格式不正确" }).min(8, "密码至少 8 位").max(72, "密码最多 72 位");
+const codeSchema = z.string({ required_error: "请填写 6 位邮箱验证码", invalid_type_error: "请填写 6 位邮箱验证码" }).trim().regex(/^\d{6}$/, "请填写 6 位邮箱验证码");
 const stateSchema = z.object({ version: z.number().optional() }).passthrough();
 
 async function readJson<T>(request: Request, schema: z.ZodType<T>): Promise<T> {
@@ -108,28 +184,101 @@ async function readJson<T>(request: Request, schema: z.ZodType<T>): Promise<T> {
   try {
     raw = await request.json();
   } catch {
-    throw new Error("请求内容不是合法 JSON");
+    throw new InputError("请求内容不是合法 JSON");
   }
   const parsed = schema.safeParse(raw);
-  if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "参数不正确");
+  if (!parsed.success) throw new InputError(parsed.error.issues[0]?.message ?? "参数不正确");
   return parsed.data;
 }
 
 app.onError((error, c) => {
+  if (error instanceof InputError) return c.json(fail("BAD_REQUEST", error.message), 400);
   console.error("API error", error);
   const message = error instanceof Error ? error.message : "服务器开小差了";
   return c.json(fail("INTERNAL_ERROR", message), 500);
 });
 
-// 公开路由：注册、登录、退出、健康检查
+// 公开路由：发送验证码、注册、登录、退出、健康检查
+app.post("/auth/send-code", async (c) => {
+  const body = await readJson(c.req.raw, z.object({ email: emailSchema }));
+  const clientIp = c.req.header("CF-Connecting-IP") ?? "local";
+  const ipLimit = await consumeRateLimit(c.env.DB, `code-ip:${await sha(clientIp)}`, 20, 3600_000);
+  if (!ipLimit.ok) return c.json(fail("RATE_LIMITED", "验证码请求过于频繁，请稍后再试"), 429);
+  const emailLimit = await consumeRateLimit(c.env.DB, `code-email:${await sha(body.email)}`, 5, 3600_000);
+  if (!emailLimit.ok) return c.json(fail("RATE_LIMITED", "该邮箱验证码请求过多，请稍后再试"), 429);
+
+  const existing = await c.env.DB.prepare("SELECT id FROM users WHERE email_normalized=?").bind(body.email).first<{ id: string }>();
+  if (existing) return c.json(fail("EMAIL_TAKEN", "该邮箱已注册，请直接登录"), 409);
+
+  const now = Date.now();
+  const previous = await c.env.DB.prepare("SELECT created_at AS createdAt FROM email_codes WHERE email=?")
+    .bind(body.email)
+    .first<{ createdAt: string }>();
+  if (previous && now - Date.parse(previous.createdAt) < CODE_RESEND_MS) {
+    return c.json(fail("TOO_SOON", "验证码已发送，请 60 秒后再试"), 429);
+  }
+
+  const local = isLocalRequest(c);
+  if (!local && !c.env.RESEND_API_KEY) {
+    return c.json(fail("MAIL_UNAVAILABLE", "注册邮箱验证暂未开放，请稍后再试"), 503);
+  }
+
+  const code = newCode();
+  const salt = crypto.randomUUID();
+  const createdAt = iso(new Date(now));
+  const expiresAt = iso(new Date(now + CODE_TTL_MS));
+  await c.env.DB.prepare(
+    "INSERT INTO email_codes(email,code_hash,salt,expires_at,attempts,created_at) VALUES(?,?,?,?,0,?) ON CONFLICT(email) DO UPDATE SET code_hash=excluded.code_hash,salt=excluded.salt,expires_at=excluded.expires_at,attempts=0,created_at=excluded.created_at",
+  ).bind(body.email, await codeDigest(code, salt), salt, expiresAt, createdAt).run();
+
+  let dev = false;
+  let sentOk = true;
+  if (local && !c.env.RESEND_API_KEY) {
+    console.log(`[DEV mail] to=${body.email} code=${code}`);
+    dev = true;
+  } else {
+    sentOk = await sendVerificationEmail(c, body.email, code);
+  }
+  if (!sentOk) {
+    await c.env.DB.prepare("DELETE FROM email_codes WHERE email=?").bind(body.email).run();
+    return c.json(fail("MAIL_FAILED", "验证码发送失败，请稍后重试"), 502);
+  }
+  return c.json(ok({ sent: true, expiresIn: CODE_TTL_MS / 1000, ...(dev ? { devCode: code } : {}) }));
+});
+
 app.post("/auth/register", async (c) => {
   const body = await readJson(c.req.raw, z.object({
     email: emailSchema,
     password: passwordSchema,
+    code: codeSchema,
     nickname: z.string().trim().max(24).optional(),
   }));
+  const clientIp = c.req.header("CF-Connecting-IP") ?? "local";
+  const regLimit = await consumeRateLimit(c.env.DB, `reg-ip:${await sha(clientIp)}`, 10, 3600_000);
+  if (!regLimit.ok) return c.json(fail("RATE_LIMITED", "注册请求过于频繁，请稍后再试"), 429);
+
   const existing = await c.env.DB.prepare("SELECT id FROM users WHERE email_normalized=?").bind(body.email).first<{ id: string }>();
   if (existing) return c.json(fail("EMAIL_TAKEN", "该邮箱已注册，请直接登录"), 409);
+
+  const record = await c.env.DB.prepare(
+    "SELECT email,code_hash AS codeHash,salt,expires_at AS expiresAt,attempts FROM email_codes WHERE email=?",
+  ).bind(body.email).first<{ email: string; codeHash: string; salt: string; expiresAt: string; attempts: number }>();
+  if (!record || Date.parse(record.expiresAt) <= Date.now() || Number(record.attempts) >= CODE_MAX_ATTEMPTS) {
+    if (record) await c.env.DB.prepare("DELETE FROM email_codes WHERE email=?").bind(body.email).run();
+    return c.json(fail("CODE_EXPIRED", "验证码已失效，请重新获取"), 400);
+  }
+  if (!safeEqual(await codeDigest(body.code, record.salt), record.codeHash)) {
+    const attempts = Number(record.attempts) + 1;
+    if (attempts >= CODE_MAX_ATTEMPTS) {
+      await c.env.DB.prepare("DELETE FROM email_codes WHERE email=?").bind(body.email).run();
+      return c.json(fail("CODE_WRONG", "验证码不正确，请重新获取"), 400);
+    }
+    await c.env.DB.prepare("UPDATE email_codes SET attempts=? WHERE email=?").bind(attempts, body.email).run();
+    return c.json(fail("CODE_WRONG", `验证码不正确，还可尝试 ${CODE_MAX_ATTEMPTS - attempts} 次`), 400);
+  }
+  // 验证码一次有效：校验通过即删，防止重放。
+  await c.env.DB.prepare("DELETE FROM email_codes WHERE email=?").bind(body.email).run();
+
   const nickname = (body.nickname || body.email.split("@")[0] || "同学").slice(0, 24);
   const user = { id: uuid("usr"), nickname, email: body.email };
   try {
@@ -169,7 +318,7 @@ app.post("/auth/logout", async (c) => {
 // 需要登录的路由
 app.use("*", async (c, next) => {
   const path = c.req.path;
-  if (path === "/api/auth/login" || path === "/api/auth/register" || path === "/api/auth/logout" || path === "/api/health") {
+  if (path === "/api/auth/login" || path === "/api/auth/register" || path === "/api/auth/send-code" || path === "/api/auth/logout" || path === "/api/health") {
     return next();
   }
   const optional = path === "/api/auth/me";

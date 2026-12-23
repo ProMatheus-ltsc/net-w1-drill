@@ -12,7 +12,8 @@ type StudyContextValue = {
   state: StudyState;
   commit: (updater: (prev: StudyState) => StudyState) => void;
   login: (email: string, password: string) => Promise<User>;
-  register: (email: string, password: string, nickname?: string) => Promise<User>;
+  sendRegisterCode: (email: string) => Promise<{ sent: boolean; expiresIn: number; devCode?: string }>;
+  register: (email: string, password: string, code: string, nickname?: string) => Promise<User>;
   logout: () => Promise<void>;
   syncStatus: SyncStatus;
   lastSaved: string | null;
@@ -152,10 +153,17 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     return data.user;
   }, []);
 
-  const register = useCallback(async (email: string, password: string, nickname?: string) => {
+  const sendRegisterCode = useCallback(async (email: string) => {
+    return api<{ sent: boolean; expiresIn: number; devCode?: string }>('/auth/send-code', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    });
+  }, []);
+
+  const register = useCallback(async (email: string, password: string, code: string, nickname?: string) => {
     const data = await api<{ user: User }>('/auth/register', {
       method: 'POST',
-      body: JSON.stringify({ email, password, ...(nickname ? { nickname } : {}) }),
+      body: JSON.stringify({ email, password, code, ...(nickname ? { nickname } : {}) }),
     });
     setUser(data.user);
     return data.user;
@@ -168,7 +176,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <StudyContext.Provider value={{ user, authReady, ready, state, commit, login, register, logout, syncStatus, lastSaved }}>
+    <StudyContext.Provider value={{ user, authReady, ready, state, commit, login, sendRegisterCode, register, logout, syncStatus, lastSaved }}>
       {children}
     </StudyContext.Provider>
   );

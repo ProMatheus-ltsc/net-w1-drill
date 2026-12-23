@@ -357,3 +357,12 @@ h1,h2,h3,h4,p { margin-top: 0; }
   .kp-level-row { padding: 9px 10px; align-items: flex-start; flex-direction: column; }
   .kp-level-row .btn { width: 100%; justify-content: center; }
 }
+
+/* 注册邮箱验证码 */
+.code-row { display: flex; gap: 8px; align-items: stretch; }
+.code-row input { flex: 1; min-width: 0; }
+.code-btn { flex: 0 0 auto; border: 1px solid var(--teal); color: var(--teal); background: #fff; border-radius: 10px; padding: 0 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; min-height: 42px; }
+.code-btn:hover:not(:disabled) { background: var(--teal-soft); }
+.code-btn:disabled { opacity: .55; cursor: not-allowed; }
+.auth-ok { background: var(--green-soft); color: #2c5e47; border: 1px solid #cfe7da; border-radius: 10px; padding: 9px 11px; font-size: 12px; margin: 0; }
+.dev-code { margin-left: 6px; font-size: 15px; letter-spacing: 1px; color: var(--navy); }
