@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, percent, recordTopic } from '../state/study';
 import { TagChips } from '../components/TagChips';
@@ -7,8 +7,10 @@ import { TagChips } from '../components/TagChips';
 export function LearnPage() {
   const { state, commit, subject } = useStudy();
   const navigate = useNavigate();
-  const [active, setActive] = useState(0);
+  const [params] = useSearchParams();
   const modules = subject.modules;
+  const initial = Number(params.get('module') || 1) - 1;
+  const [active, setActive] = useState(Number.isFinite(initial) ? Math.min(Math.max(initial, 0), modules.length - 1) : 0);
   const idx = Math.min(active, modules.length - 1);
   const mod = modules[idx];
   const q = mod.mini;
@@ -48,7 +50,7 @@ export function LearnPage() {
       <div className="topline">
         <div>
           <h2>{subject.name} · 知识点学习</h2>
-          <p>{subject.textbook} · 简单模块三档全过、复杂模块过基础关，即完成本模块课前预习</p>
+          <p>{subject.textbook} · 简单模块三档全过、复杂模块过基础关，即完成本模块课前预习 · <Link to="/syllabus">查看三科 25 个考纲点覆盖 →</Link></p>
         </div>
         <div className="learn-progress">
           <small><span>学习进度</span><span>{state.learned.length} / {modules.length}</span></small>

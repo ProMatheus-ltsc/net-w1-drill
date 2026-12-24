@@ -3,11 +3,12 @@ import { HashRouter, Route, Routes, useLocation, useNavigate } from 'react-route
 import { Layout } from '@shared/core/components/Layout';
 import { ToastContainer } from '@shared/core/components/Toast';
 import { useToast } from '@shared/core/hooks/useToast';
-import { BarChart3, BookOpen, GraduationCap, Home, ListChecks, LogIn, RotateCcw, Timer } from 'lucide-react';
+import { BarChart3, BookMarked, BookOpen, GraduationCap, Home, ListChecks, LogIn, RotateCcw, Timer } from 'lucide-react';
 import { useStudy } from './state/StudyContext';
 import { SUBJECT_ORDER, SUBJECTS, type SubjectId } from './data/subjects';
 import { HomePage } from './pages/HomePage';
 import { LearnPage } from './pages/LearnPage';
+import { SyllabusPage } from './pages/SyllabusPage';
 import { PracticePage } from './pages/PracticePage';
 import { WrongPage } from './pages/WrongPage';
 import { MockPage } from './pages/MockPage';
@@ -70,6 +71,7 @@ function Shell() {
   const navItems = [
     { to: '/', icon: Home, label: '首页', end: true },
     { to: '/learn', icon: BookOpen, label: '知识点' },
+    { to: '/syllabus', icon: BookMarked, label: '考纲覆盖' },
     { to: '/practice', icon: ListChecks, label: '专项练习' },
     { to: '/wrong', icon: RotateCcw, label: '错题本' },
     { to: '/mock', icon: Timer, label: '限时模考' },
@@ -93,6 +95,7 @@ function Shell() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/learn" element={<LearnPage />} />
+            <Route path="/syllabus" element={<SyllabusPage />} />
             <Route path="/practice" element={<PracticePage />} />
             <Route path="/practice/wrong" element={<PracticePage />} />
             <Route path="/practice/:moduleId/:level" element={<PracticePage />} />
