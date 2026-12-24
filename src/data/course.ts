@@ -40,7 +40,7 @@ export const LEVELS: Record<TierId, { id: TierId; name: string; subtitle: string
     id: 'challenge',
     name: '挑战关',
     subtitle: '10 题 · 历年真题',
-    desc: '选自 408、04735 历年考试选择题真题（仅保留本节点已学知识点范围内、年份题号可核实的题），按考试难度检验综合运用。',
+    desc: '以 408、04735 历年考试选择题真题为主，存量不足的节点用可核实的牛客网真题·难题补齐（仅保留本节点已学知识点范围内、来源可追溯的题），按考试难度检验综合运用。',
     pass: 8,
   },
 };

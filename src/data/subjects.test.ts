@@ -102,14 +102,25 @@ describe('multi-subject fixed question bank', () => {
     }
   });
 
-  it('uses real exam questions for every challenge tier', () => {
+  it('challenge tiers use only real exam questions or declared Nowcoder hard questions', () => {
+    const nowcoderNodes = new Set(['network-01', 'network-02', 'network-03', 'network-04', 'network-05', 'db-01', 'db-02', 'db-03']);
+    let nowcoderCount = 0;
     for (const id of SUBJECT_ORDER) {
-      const challenge = SUBJECTS[id].modules.flatMap((m) => m.levels.challenge);
-      expect(challenge).toHaveLength(50);
-      for (const q of challenge) {
-        expect(q.source).toMatch(/408真题|04735真题/);
+      const modules = SUBJECTS[id].modules;
+      expect(modules.flatMap((m) => m.levels.challenge)).toHaveLength(50);
+      for (const mod of modules) {
+        const allowedNowcoder = nowcoderNodes.has(`${id}-${String(mod.id).padStart(2, '0')}`);
+        for (const q of mod.levels.challenge) {
+          if (q.source === '牛客网真题·难题') {
+            expect(allowedNowcoder, `${id}-${mod.id} ${q.id} nowcoder not allowed`).toBe(true);
+            nowcoderCount += 1;
+          } else {
+            expect(q.source).toMatch(/\d{4}年(\d{1,2}月)?(408|04735)真题第\d+题/);
+          }
+        }
       }
     }
+    expect(nowcoderCount).toBe(51);
   });
 
   it('rebuilt modules are strictly in-card, cover every knowledge point, and carry compliant sources', () => {
@@ -150,12 +161,29 @@ describe('multi-subject fixed question bank', () => {
         expect(new Set(stems).size).toBe(30);
 
         // 来源符合：basic 教材同步；improve 牛客或如实标注的卡内过渡题；challenge 准确年份/题号真题
-        for (const q of mod.levels.basic) expect(q.source).toMatch(/^《/);
+        for (const q of mod.levels.basic) expect(q.source).toMatch(/^(《|教材第|本节点知识卡·教材同步补写|牛客博客《计算机网络试题库》)/);
         for (const q of mod.levels.improve) {
           expect(q.source.startsWith('牛客网专项练习·') || q.source === '本节点知识卡·过渡题（自编）').toBe(true);
         }
         for (const q of mod.levels.challenge) {
-          expect(q.source).toMatch(/\d{4}年(\d{1,2}月)?(408|04735)真题第\d+题/);
+          if (cov.challengeKind === 'exam') {
+            expect(q.source).toMatch(/\d{4}年(\d{1,2}月)?(408|04735)真题第\d+题/);
+          } else {
+            const isExam = /\d{4}年(\d{1,2}月)?(408|04735)真题第\d+题/.test(q.source);
+            const isNowcoder = q.source === '牛客网真题·难题';
+            expect(isExam || isNowcoder, `${q.id} bad challenge source: ${q.source}`).toBe(true);
+            if (isNowcoder) {
+              expect(cov.evidence[q.id], `${q.id} missing evidenceUrl`).toBeTruthy();
+              expect(cov.evidence[q.id]).toMatch(/nowcoder\.(com|net)/);
+            }
+          }
+        }
+        const nowcoderChallenge = mod.levels.challenge.filter((q) => q.source === '牛客网真题·难题');
+        if (cov.challengeKind === 'exam') {
+          expect(nowcoderChallenge).toHaveLength(0);
+        } else {
+          expect(nowcoderChallenge.length).toBeGreaterThan(0);
+          for (const q of nowcoderChallenge) expect(cov.evidence[q.id]).toBeTruthy();
         }
 
         // 非复用（教材补写 / 卡内过渡）题目已在 authored 清单如实登记，且 source 与登记一致

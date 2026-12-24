@@ -40,6 +40,7 @@ export const DS_BANK_1: Record<number, Record<TierId, RawQuestion[]>> = {
       ["ds1c13", "已知头指针 h 指向一个带头结点的非空单循环链表，结点结构为 data|next，next 是指向直接后继结点的指针，p 是尾指针，q 是临时指针。现要删除该链表的第一个元素，正确的语句序列是（ ）。", ["h->next = h->next->next; q = h->next; free(q);","q = h->next; h->next = h->next->next; free(q);","q = h->next; h->next = q->next; if (p != q) p = h; free(q);","q = h->next; h->next = q->next; if (p == q) p = h; free(q);"], 3, "2021年408真题第1题", "q=h->next 暂存待删首结点，h->next=q->next 摘链；若链表仅有一个元素结点，尾指针 p 与 q 相同，删后须将 p 重置为头结点 h，即 if (p==q) p=h，最后 free(q)。"],
     ],
   },
+
   2: {
     basic: [
       ["ds2b01", "栈是一种操作受限的线性表，其特点是（ ）。", ["先进先出","后进先出","随机存取","按关键字有序"], 1, "《数据结构（C 语言版）》第3章3.1节", "栈只允许在栈顶插入和删除，后入栈的元素先出栈，即 LIFO。"],
@@ -78,6 +79,7 @@ export const DS_BANK_1: Record<number, Record<TierId, RawQuestion[]>> = {
       ["ds2c11", "已知循环队列存储在一维数组 A[0..n-1] 中，队列非空时 front 和 rear 分别指向队头元素和队尾元素。若初始时队列为空，且要求第一个进入队列的元素存储在 A[0] 处，则初始时 front 和 rear 的值分别是（ ）。", ["0, 0","0, n-1","n-1, 0","n-1, n-1"], 1, "2011年408真题第3题", "入队只修改 rear=(rear+1)%n、不动 front；要使第一次入队落到 A[0]，rear 初值应为 n-1，front 初值为 0。"],
     ],
   },
+
   3: {
     basic: [
       ["ds3b01", "一棵含 n 个结点的树，其边数为（ ）。", ["n","n-1","n+1","2n"], 1, "《数据结构（C 语言版）》第6章6.1节", "树中每个结点（除根外）有且仅有一条入边，共 n-1 条边。"],
