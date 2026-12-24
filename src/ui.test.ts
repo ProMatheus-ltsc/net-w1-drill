@@ -42,6 +42,14 @@ describe('导航与首页：只有三科板块，无「计网W2」独立入口�
     expect(appSource).toContain('<LearnPage key={subjectId} />');
   });
 
+  it('顶部科目切换是轻量分段控件，只显示科目名、不塞进度档数', () => {
+    const bar = appSource.slice(appSource.indexOf('function SubjectBar()'), appSource.indexOf('function Shell()'));
+    expect(bar).not.toContain('subjectStates');
+    expect(bar).not.toContain('<small>');
+    expect(bar).not.toContain('档');
+    expect(bar).toContain('aria-label={`切换到${s.name}`}');
+  });
+
   it('学习页 / 练习页不再有「计网W2」独立入口或「考纲覆盖」链接', () => {
     for (const src of [learnSource, practiceSource]) {
       expect(src).not.toContain('计网W2');

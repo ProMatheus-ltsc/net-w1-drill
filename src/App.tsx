@@ -15,7 +15,7 @@ import { ReportPage } from './pages/ReportPage';
 import { LoginPage } from './pages/LoginPage';
 
 function SubjectBar() {
-  const { subjectId, subjectStates, setSubjectId } = useStudy();
+  const { subjectId, setSubjectId } = useStudy();
   const location = useLocation();
   const navigate = useNavigate();
   if (location.pathname === '/login') return null;
@@ -30,26 +30,22 @@ function SubjectBar() {
   return (
     <div className="subject-bar">
       <div className="subject-bar-inner">
-        <span className="subject-bar-label">当前科目</span>
+        <span className="subject-bar-label">科目</span>
         <div className="subject-pills" role="tablist" aria-label="切换考试科目">
           {SUBJECT_ORDER.map((id) => {
             const s = SUBJECTS[id];
-            const st = subjectStates[id];
-            const passed = Object.values(st.progress).reduce(
-              (n, mp) => n + (['basic', 'improve', 'challenge'] as const).filter((t) => mp[t]?.passed).length,
-              0,
-            );
             return (
               <button
                 key={id}
                 type="button"
                 role="tab"
                 aria-selected={id === subjectId}
+                aria-label={`切换到${s.name}`}
+                title={s.name}
                 className={`subject-pill ${id === subjectId ? 'active' : ''}`}
                 onClick={() => switchTo(id)}
               >
                 <b>{s.short}</b>
-                <small>{passed}/{s.modules.length * 3} 档</small>
               </button>
             );
           })}
