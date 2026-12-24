@@ -33,14 +33,14 @@ export const LEVELS: Record<TierId, { id: TierId; name: string; subtitle: string
     id: 'improve',
     name: '提升关',
     subtitle: '10 题 · 牛客专项过渡',
-    desc: '选自牛客网专项练习，以概念辨析、简单计算和单点应用为主，衔接基础关与真题挑战关。',
+    desc: '以牛客网专项练习为主（缺口处用本节点知识卡过渡题补齐并如实标注来源），以概念辨析、简单计算和单点应用为主，衔接基础关与真题挑战关。',
     pass: 8,
   },
   challenge: {
     id: 'challenge',
     name: '挑战关',
     subtitle: '10 题 · 历年真题',
-    desc: '选自 408、04735 历年考试选择题真题，按考试难度检验综合运用。',
+    desc: '选自 408、04735 历年考试选择题真题（仅保留本节点已学知识点范围内、年份题号可核实的题），按考试难度检验综合运用。',
     pass: 8,
   },
 };

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SUBJECT_ORDER, SUBJECTS, TIER_ORDER } from './subjects';
+import { REBUILT_COVERAGE, type RebuiltModuleCoverage } from './coverage';
 import { emptyModuleProgress, emptyRoot, emptyState, normalizeRoot } from '../state/study';
 import { modulePreviewDone, previewDoneCount } from '../state/selectors';
 
@@ -79,13 +80,22 @@ describe('multi-subject fixed question bank', () => {
     expect(previewDoneCount(state, net.modules)).toBe(2);
   });
 
-  it('uses Nowcoder transitional questions for every improve tier without duplicating challenge stems', () => {
+  it('uses Nowcoder transitional questions for improve tiers (self-authored card transitions only in rebuilt modules)', () => {
     for (const id of SUBJECT_ORDER) {
-      const improve = SUBJECTS[id].modules.flatMap((m) => m.levels.improve);
-      const challenge = SUBJECTS[id].modules.flatMap((m) => m.levels.challenge);
+      const modules = SUBJECTS[id].modules;
+      const improve = modules.flatMap((m) => m.levels.improve);
+      const challenge = modules.flatMap((m) => m.levels.challenge);
       expect(improve).toHaveLength(50);
-      for (const q of improve) {
-        expect(q.source).toMatch(/^牛客网专项练习·/);
+      for (const mod of modules) {
+        const rebuilt = Boolean((REBUILT_COVERAGE as Partial<Record<string, Record<number, RebuiltModuleCoverage>>>)[id]?.[mod.id]);
+        for (const q of mod.levels.improve) {
+          if (rebuilt) {
+            // 重建节点允许“牛客题 + 如实标注的卡内自编过渡题”两种来源
+            expect(q.source.startsWith('牛客网专项练习·') || q.source === '本节点知识卡·过渡题（自编）').toBe(true);
+          } else {
+            expect(q.source).toMatch(/^牛客网专项练习·/);
+          }
+        }
       }
       const challengeStems = new Set(challenge.map((q) => q.q.replace(/\s+/g, '')));
       expect(improve.some((q) => challengeStems.has(q.q.replace(/\s+/g, '')))).toBe(false);
@@ -98,6 +108,62 @@ describe('multi-subject fixed question bank', () => {
       expect(challenge).toHaveLength(50);
       for (const q of challenge) {
         expect(q.source).toMatch(/408真题|04735真题/);
+      }
+    }
+  });
+
+  it('rebuilt modules are strictly in-card, cover every knowledge point, and carry compliant sources', () => {
+    const rebuiltSubjects = Object.keys(REBUILT_COVERAGE) as (keyof typeof REBUILT_COVERAGE)[];
+    for (const subject of rebuiltSubjects) {
+      for (const [moduleNo, cov] of Object.entries(REBUILT_COVERAGE[subject]) as [
+        string,
+        (typeof REBUILT_COVERAGE)[typeof subject][number],
+      ][]) {
+        const mod = SUBJECTS[subject].modules[Number(moduleNo) - 1];
+        expect(mod).toBeTruthy();
+        expect(mod.id).toBe(Number(moduleNo));
+        const kpIds = new Set(cov.kps.map((k) => k.id));
+        expect(kpIds.size).toBeGreaterThan(0);
+
+        // 每档 10 题，且题目 ID 与重建清单逐一对应
+        const all = TIER_ORDER.flatMap((tier) => mod.levels[tier]);
+        for (const tier of TIER_ORDER) {
+          expect(mod.levels[tier]).toHaveLength(10);
+          expect(mod.levels[tier].map((q) => q.id)).toEqual(cov.tiers[tier]);
+        }
+        expect(Object.keys(cov.questionKps).sort()).toEqual(all.map((q) => q.id).sort());
+
+        // 严格在卡内：每题至少命中 1 个本节点 KP，且所有 KP 编号都在冻结范围内
+        for (const q of all) {
+          const kps = cov.questionKps[q.id];
+          expect(kps, `${q.id} missing kp mapping`).toBeTruthy();
+          expect(kps.length).toBeGreaterThan(0);
+          for (const k of kps) expect(kpIds.has(k), `${q.id} -> ${k} out of card`).toBe(true);
+        }
+
+        // 覆盖全部知识点：30 题合起来每个 KP 至少被 1 道题覆盖
+        const covered = new Set(Object.values(cov.questionKps).flat());
+        expect(cov.kps.filter((k) => !covered.has(k.id))).toEqual([]);
+
+        // 无重复题干（同模块三档之间）
+        const stems = all.map((q) => q.q.replace(/\s+/g, ''));
+        expect(new Set(stems).size).toBe(30);
+
+        // 来源符合：basic 教材同步；improve 牛客或如实标注的卡内过渡题；challenge 准确年份/题号真题
+        for (const q of mod.levels.basic) expect(q.source).toMatch(/^《/);
+        for (const q of mod.levels.improve) {
+          expect(q.source.startsWith('牛客网专项练习·') || q.source === '本节点知识卡·过渡题（自编）').toBe(true);
+        }
+        for (const q of mod.levels.challenge) {
+          expect(q.source).toMatch(/\d{4}年(\d{1,2}月)?(408|04735)真题第\d+题/);
+        }
+
+        // 非复用（教材补写 / 卡内过渡）题目已在 authored 清单如实登记，且 source 与登记一致
+        const authoredBasic = mod.levels.basic.filter((q) => cov.authored.basic.includes(q.id));
+        const authoredImprove = mod.levels.improve.filter((q) => cov.authored.improve.includes(q.id));
+        expect(authoredBasic).toHaveLength(cov.authored.basic.length);
+        expect(authoredImprove).toHaveLength(cov.authored.improve.length);
+        for (const q of authoredImprove) expect(q.source).toBe('本节点知识卡·过渡题（自编）');
       }
     }
   });
