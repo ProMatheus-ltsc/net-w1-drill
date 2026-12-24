@@ -83,7 +83,7 @@ export function HomePage() {
         <div className="section-head compact">
           <div>
             <h2>学位考试专业课</h2>
-            <p>三科各自独立的知识点、三档题库、错题本与模考；账号共用，切换科目不影响彼此进度。</p>
+            <p>三科 + 计网 W2 专项各自独立的知识点、三档题库、错题本与模考；账号共用，切换科目不影响彼此进度。</p>
           </div>
         </div>
         <div className="subject-grid">

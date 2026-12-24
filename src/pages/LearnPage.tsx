@@ -52,7 +52,7 @@ export function LearnPage() {
       <div className="topline">
         <div>
           <h2>{subject.name} · 知识点学习</h2>
-          <p>{subject.textbook} · 简单模块三档全过、复杂模块过基础关，即完成本模块课前预习 · <Link to="/syllabus">查看三科 25 个考纲点覆盖 →</Link></p>
+          <p>{subject.textbook} · {subject.kind === 'week' ? '5 个知识点均需基础、提升、挑战三档全过，即完成本模块课前预习' : '简单模块三档全过、复杂模块过基础关，即完成本模块课前预习'} · <Link to="/syllabus">{subject.kind === 'week' ? '查看 W2 知识卡 25 个知识点覆盖 →' : '查看三科 25 个考纲点覆盖 →'}</Link></p>
         </div>
         <div className="learn-progress">
           <small><span>学习进度</span><span>{state.learned.length} / {modules.length}</span></small>

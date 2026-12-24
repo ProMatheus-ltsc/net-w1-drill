@@ -118,6 +118,7 @@ export function MockPage() {
           <div className="progress quiz-progress"><i style={{ width: `${percent(answeredCount, MOCK.questions.length)}%` }} /></div>
           <span className="q-topic">{q.topic}</span>
           <h2 className="q-title">{q.q}</h2>
+          {q.figure && <div className="q-figure-note">原题含图：请对照 408 原卷题图作答（本站未附原图）</div>}
           <div className="options">
             {q.options.map((opt, i) => (
               <button key={opt} type="button" className={`option ${picked === i ? 'selected' : ''}`} onClick={() => pick(i)}>

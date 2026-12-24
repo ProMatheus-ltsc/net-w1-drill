@@ -30,7 +30,7 @@ export type StudyState = {
   mockLast: MockLast | null;
 };
 
-export type SubjectId = 'network' | 'ds' | 'db';
+export type SubjectId = 'network' | 'networkW2' | 'ds' | 'db';
 export type RootState = {
   version: 4;
   activeSubject: SubjectId;
@@ -63,7 +63,7 @@ export function emptyRoot(): RootState {
   return {
     version: 4,
     activeSubject: 'network',
-    subjects: { network: emptyState(), ds: emptyState(), db: emptyState() },
+    subjects: { network: emptyState(), networkW2: emptyState(), ds: emptyState(), db: emptyState() },
   };
 }
 
@@ -115,7 +115,7 @@ export function normalizeRoot(value: unknown): RootState {
   if (d.version === 4 && d.subjects && typeof d.subjects === 'object') {
     const subjects = d.subjects;
     const active: SubjectId =
-      d.activeSubject === 'ds' || d.activeSubject === 'db' || d.activeSubject === 'network'
+      d.activeSubject === 'ds' || d.activeSubject === 'db' || d.activeSubject === 'network' || d.activeSubject === 'networkW2'
         ? d.activeSubject
         : 'network';
     return {
@@ -123,6 +123,7 @@ export function normalizeRoot(value: unknown): RootState {
       activeSubject: active,
       subjects: {
         network: normalizeState(subjects.network ?? emptyState()),
+        networkW2: normalizeState(subjects.networkW2 ?? emptyState()),
         ds: normalizeState(subjects.ds ?? emptyState()),
         db: normalizeState(subjects.db ?? emptyState()),
       },

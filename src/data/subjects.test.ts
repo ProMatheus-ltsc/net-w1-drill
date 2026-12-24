@@ -6,8 +6,10 @@ import { emptyModuleProgress, emptyRoot, emptyState, normalizeRoot } from '../st
 import { modulePreviewDone, previewDoneCount } from '../state/selectors';
 
 describe('multi-subject fixed question bank', () => {
-  it('has 3 subjects with 5 modules, three tiers (10 core + syllabus supplements) and 20-question mock', () => {
-    expect(SUBJECT_ORDER).toEqual(['network', 'ds', 'db']);
+  it('has 3 exam subjects + 计网 W2 专项, each with 5 modules, three tiers (10 core + syllabus supplements) and 20-question mock', () => {
+    expect(SUBJECT_ORDER).toEqual(['network', 'networkW2', 'ds', 'db']);
+    expect(SUBJECTS.networkW2.kind).toBe('week');
+    expect(SUBJECTS.network.kind).toBe('exam');
     for (const id of SUBJECT_ORDER) {
       const s = SUBJECTS[id];
       expect(s.modules).toHaveLength(5);
@@ -58,6 +60,7 @@ describe('multi-subject fixed question bank', () => {
     expect(root.subjects.network.progress['1'].basic.passed).toBe(true);
     expect(root.subjects.ds.learned).toEqual([]);
     expect(root.subjects.db.learned).toEqual([]);
+    expect(root.subjects.networkW2.learned).toEqual([]);
     expect(normalizeRoot(emptyRoot())).toEqual(emptyRoot());
   });
 

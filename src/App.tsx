@@ -49,7 +49,7 @@ function SubjectBar() {
                 onClick={() => switchTo(id)}
               >
                 <b>{s.short}</b>
-                <small>{passed}/15 档</small>
+                <small>{passed}/{s.modules.length * 3} 档</small>
               </button>
             );
           })}

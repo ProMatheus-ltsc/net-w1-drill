@@ -44,12 +44,17 @@ export function SyllabusPage() {
   const missing = points.filter((p) => p.status === 'missing').length;
   const shown = onlyGaps ? points.filter((p) => p.status !== 'covered') : points;
 
+  const isWeek = subject.kind === 'week';
   return (
     <div className="page">
       <div className="topline">
         <div>
-          <h2>{subject.name} · 考纲知识点覆盖</h2>
-          <p>对照三科官方考点表逐点核对：25 个考点已全部并入 5 个知识点模块；其中原知识卡已覆盖 {covered} 点，部分覆盖并补充 {partial} 点，本次新并入 {missing} 点。</p>
+          <h2>{subject.name} · {isWeek ? '知识卡知识点覆盖' : '考纲知识点覆盖'}</h2>
+          {isWeek ? (
+            <p>对照 W2 课前讲义 5 张知识卡逐点核对：{points.length} 个知识点已全部并入 5 个知识点模块，并在基础 / 提升 / 挑战三档练习中均有题覆盖（覆盖 {covered} 点）。</p>
+          ) : (
+            <p>对照三科官方考点表逐点核对：25 个考点已全部并入 5 个知识点模块；其中原知识卡已覆盖 {covered} 点，部分覆盖并补充 {partial} 点，本次新并入 {missing} 点。</p>
+          )}
         </div>
         <div className="learn-progress">
           <small><span>考纲覆盖</span><span>{points.length} / 25</span></small>
@@ -59,8 +64,8 @@ export function SyllabusPage() {
 
       <div className="syllabus-toolbar card">
         <div>
-          <b>25 个考点全部已并入知识点模块</b>
-          <small>原仅在本页展示的 28 个考点，已拆分进 5 个知识点模块并补齐基础 / 提升 / 挑战三档题；点对应知识点即可学习。</small>
+          <b>{points.length} 个{isWeek ? '知识点' : '考点'}全部已并入知识点模块</b>
+          <small>{isWeek ? '按 W2 五张知识卡拆分 25 个知识点，每个知识点在对应模块的基础 / 提升 / 挑战三档中均有题覆盖；点对应知识点即可学习。' : '原仅在本页展示的 28 个考点，已拆分进 5 个知识点模块并补齐基础 / 提升 / 挑战三档题；点对应知识点即可学习。'}</small>
         </div>
         <div className="syllabus-filter">
           <button type="button" className={!onlyGaps ? 'active' : ''} onClick={() => setOnlyGaps(false)}>全部 {points.length}</button>
