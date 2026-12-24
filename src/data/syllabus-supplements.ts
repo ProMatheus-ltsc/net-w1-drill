@@ -49,7 +49,7 @@ function combine(...parts: Record<TierId, Question[]>[]): Record<TierId, Questio
 export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
   network: {
     1: {
-      ...triple('net03', '网络基础与物理层', 'net-03', '教材第2章', {
+      ...triple('net03', 'W1 · 网络基础与物理层', 'net-03', '教材第2章', {
         q: '物理层的主要功能是（ ）。',
         o: ['把比特流透明地传送到传输介质上', '按 MAC 地址转发帧', '进行路由选择', '为应用进程提供端到端可靠传输'],
         a: 0,
@@ -67,7 +67,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
       }),
     },
     2: combine(
-      triple('net04', '网络分类、拓扑与数据链路层', 'net-04', '教材第3章', {
+      triple('net04', 'W1 · 网络分类、拓扑与数据链路层', 'net-04', '教材第3章', {
         q: '下列功能中，不属于数据链路层的是（ ）。',
         o: ['封装成帧', '差错检测', '路由选择', '流量控制'],
         a: 2,
@@ -83,7 +83,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: 'CRC 是检错码而不是纠错码，某些特殊比特错误可能使余数仍为 0，因此不能把“未检出”等同于“绝对无差错”。',
       }),
-      triple('net05', '网络分类、拓扑与数据链路层', 'net-05', '教材第3章', {
+      triple('net05', 'W1 · 网络分类、拓扑与数据链路层', 'net-05', '教材第3章', {
         q: '以太网 CSMA/CD 的基本机制是（ ）。',
         o: ['先听后发、边发边听、冲突停发、随机重发', '预约带宽后发送', '按优先级分配带宽', '令牌循环传递'],
         a: 0,
@@ -99,7 +99,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: '最小帧长对应的发送时延应不小于争用期：100×10⁶ bit/s × 5.12×10⁻⁶ s = 512 bit = 64 B。',
       }),
-      triple('net06', '网络分类、拓扑与数据链路层', 'net-06', '教材第3章', {
+      triple('net06', 'W1 · 网络分类、拓扑与数据链路层', 'net-06', '教材第3章', {
         q: '关于 VLAN，下列说法正确的是（ ）。',
         o: ['一个 VLAN 是一个逻辑广播域', 'VLAN 只减少冲突域，不划分广播域', '不同 VLAN 之间无需三层设备即可二层直接互通', '802.1Q 标签长度为 2 字节'],
         a: 0,
@@ -115,7 +115,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: '生成树协议 STP 通过逻辑上阻塞部分冗余端口，把有环的物理拓扑变为无环树形拓扑，从而消除二层环路。RIP、OSPF 是路由协议，ARP 用于地址解析。',
       }),
-      triple('net24', '网络分类、拓扑与数据链路层', 'net-24', '教材第8章', {
+      triple('net24', 'W1 · 网络分类、拓扑与数据链路层', 'net-24', '教材第8章', {
         q: 'IEEE 802.11 无线局域网的介质访问控制协议是（ ）。',
         o: ['CSMA/CA', 'CSMA/CD', '令牌环', '时隙 ALOHA'],
         a: 0,
@@ -133,7 +133,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
       }),
     ),
     3: combine(
-      triple('net07', '性能计算与网络层路由', 'net-07', '教材第4章', {
+      triple('net07', 'W1 · 性能计算与网络层路由', 'net-07', '教材第4章', {
         q: 'IPv4 首部中用于防止分组在网络中无限循环的字段是（ ）。',
         o: ['TTL', '总长度', '标识', '协议'],
         a: 0,
@@ -149,7 +149,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: '分组每经过一个路由器 TTL 减 1；TTL 减为 0 时必须丢弃，并通过 ICMP 时间超过报文通知源主机。',
       }),
-      triple('net08', '性能计算与网络层路由', 'net-08', '教材第4章', {
+      triple('net08', 'W1 · 性能计算与网络层路由', 'net-08', '教材第4章', {
         q: 'IP 地址 159.226.181.1 属于（ ）地址。',
         o: ['A 类', 'B 类', 'C 类', 'D 类'],
         a: 1,
@@ -165,7 +165,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: '主机号全 0 的 192.168.1.0 是网络地址，主机号全 1 的 192.168.1.255 是广播地址，均不能分配给主机。',
       }),
-      triple('net09', '性能计算与网络层路由', 'net-09', '教材第4章', {
+      triple('net09', 'W1 · 性能计算与网络层路由', 'net-09', '教材第4章', {
         q: '将一个 C 类网络划分为 8 个子网，采用的子网掩码应是（ ）。',
         o: ['255.255.255.224', '255.255.255.192', '255.255.255.128', '255.255.255.240'],
         a: 0,
@@ -181,7 +181,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: '至少 500 个可用主机地址需要 9 位主机号（2⁹−2=510），网络前缀为 /23，掩码 255.255.254.0。',
       }),
-      triple('net10', '性能计算与网络层路由', 'net-10', '教材第4章', {
+      triple('net10', 'W1 · 性能计算与网络层路由', 'net-10', '教材第4章', {
         q: 'ARP 协议的作用是（ ）。',
         o: ['将 IP 地址解析为 MAC 地址', '将 MAC 地址解析为 IP 地址', '将域名解析为 IP 地址', '建立 TCP 连接'],
         a: 0,
@@ -197,7 +197,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: 'traceroute 通过逐跳增加 TTL，让路由器在 TTL 耗尽时返回 ICMP 超时报文，从而探测路径；ping 使用 ICMP 回送请求/应答。',
       }),
-      triple('net11', '性能计算与网络层路由', 'net-11', '教材第4章', {
+      triple('net11', 'W1 · 性能计算与网络层路由', 'net-11', '教材第4章', {
         q: '路由器转发 IP 分组时，选择下一跳的依据是（ ）。',
         o: ['目的 IP 地址与最长前缀匹配', '源 IP 地址', '目的 MAC 地址', '目的端口号'],
         a: 0,
@@ -213,7 +213,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 2,
         e: '10.1.2.9 同时匹配多项，但 10.1.2.0/24 前缀最长、最具体，按最长前缀匹配原则选择该项。',
       }),
-      triple('net12', '性能计算与网络层路由', 'net-12', '教材第4章', {
+      triple('net12', 'W1 · 性能计算与网络层路由', 'net-12', '教材第4章', {
         q: 'RIP 路由协议采用的度量标准是（ ）。',
         o: ['跳数', '带宽', '时延', '负载'],
         a: 0,
@@ -229,7 +229,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: 'RIP 收到邻居路由后把距离加 1：邻居到 N 为 2，则本机经该邻居到 N 为 3；比现有 5 更短，应更新为 3。',
       }),
-      triple('net13', '性能计算与网络层路由', 'net-13', '教材第4章', {
+      triple('net13', 'W1 · 性能计算与网络层路由', 'net-13', '教材第4章', {
         q: 'OSPF 路由协议属于（ ）。',
         o: ['链路状态路由协议', '距离向量路由协议', '静态路由协议', '应用层协议'],
         a: 0,
@@ -247,7 +247,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
       }),
     ),
     4: combine(
-      triple('net14', 'OSI/TCP-IP 与传输层', 'net-14', '教材第5章', {
+      triple('net14', 'W1 · OSI/TCP-IP 与传输层', 'net-14', '教材第5章', {
         q: '传输层用于标识同一主机上不同应用进程的是（ ）。',
         o: ['端口号', 'MAC 地址', 'IP 地址', '帧类型'],
         a: 0,
@@ -263,7 +263,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: 'HTTP 默认 80，HTTPS 默认 443，DNS 通常使用 53；SMTP 默认 25，POP3 默认 110。',
       }),
-      triple('net15', 'OSI/TCP-IP 与传输层', 'net-15', '教材第5章', {
+      triple('net15', 'W1 · OSI/TCP-IP 与传输层', 'net-15', '教材第5章', {
         q: 'TCP 三次握手中，第二次握手报文的标志位是（ ）。',
         o: ['SYN 和 ACK', '仅 SYN', '仅 ACK', 'FIN 和 ACK'],
         a: 0,
@@ -279,7 +279,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: '第一次 SYN 消耗一个序号，服务器确认 100+1=101；第二次服务器 SYN 消耗一个序号 300，客户端第三次确认 300+1=301，自己的序号为 101。',
       }),
-      triple('net16', 'OSI/TCP-IP 与传输层', 'net-16', '教材第5章', {
+      triple('net16', 'W1 · OSI/TCP-IP 与传输层', 'net-16', '教材第5章', {
         q: 'TCP 主动关闭方发送最后一个 ACK 后进入（ ）状态，并等待 2MSL。',
         o: ['TIME-WAIT', 'CLOSE-WAIT', 'LAST-ACK', 'FIN-WAIT-1'],
         a: 0,
@@ -295,7 +295,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: '等待 2MSL 可确保最后一个 ACK 丢失时能重传，同时让本连接产生的旧报文在网络中消失，避免影响后续新连接。',
       }),
-      triple('net17', 'OSI/TCP-IP 与传输层', 'net-17', '教材第5章', {
+      triple('net17', 'W1 · OSI/TCP-IP 与传输层', 'net-17', '教材第5章', {
         q: 'TCP 慢开始阶段，拥塞窗口 cwnd 的增长特点是（ ）。',
         o: ['从 1 MSS 开始，每收到一个 ACK 加 1 MSS，呈指数增长', '每个 RTT 固定加 1 MSS，呈线性增长', '始终保持不变', '每个 RTT 减半'],
         a: 0,
@@ -311,7 +311,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: '收到 3 个重复 ACK 说明个别报文段丢失而非网络严重拥塞，发送方立即快重传丢失段，并把 ssthresh 和 cwnd 设为当前 cwnd 的一半，进入快恢复/拥塞避免。',
       }),
-      triple('net18', 'OSI/TCP-IP 与传输层', 'net-18', '教材第5章', {
+      triple('net18', 'W1 · OSI/TCP-IP 与传输层', 'net-18', '教材第5章', {
         q: 'UDP 首部长度是（ ）字节。',
         o: ['8', '4', '16', '20'],
         a: 0,
@@ -329,7 +329,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
       }),
     ),
     5: combine(
-      triple('net19', '封装、应用层、安全与排障', 'net-19', '教材第6章', {
+      triple('net19', 'W1 · 封装、应用层、安全与排障', 'net-19', '教材第6章', {
         q: 'DNS 的主要作用是（ ）。',
         o: ['把域名解析为 IP 地址', '把 IP 地址解析为 MAC 地址', '在路由器间选择路径', '为应用进程分配端口号'],
         a: 0,
@@ -345,7 +345,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: 'MX（Mail Exchange）记录指定该域的邮件服务器；A 记录映射 IPv4 地址，CNAME 是别名，NS 指定域名服务器。',
       }),
-      triple('net20', '封装、应用层、安全与排障', 'net-20', '教材第6章', {
+      triple('net20', 'W1 · 封装、应用层、安全与排障', 'net-20', '教材第6章', {
         q: 'HTTP 与 HTTPS 的默认端口分别是（ ）。',
         o: ['80、443', '443、80', '21、25', '53、80'],
         a: 0,
@@ -361,7 +361,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: 'HTTPS 即 HTTP over TLS，通过 TLS 提供加密、完整性保护和服务器身份认证，默认使用 TCP 443。',
       }),
-      triple('net21', '封装、应用层、安全与排障', 'net-21', '教材第6章', {
+      triple('net21', 'W1 · 封装、应用层、安全与排障', 'net-21', '教材第6章', {
         q: '用户代理从邮件服务器读取邮件通常使用（ ）。',
         o: ['POP3', 'SMTP', 'HTTP', 'FTP'],
         a: 0,
@@ -377,7 +377,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: 'MIME 扩展邮件格式，用 Base64 等编码传输二进制附件；IMAP 让邮件保留在服务器上，便于多设备同步查看。',
       }),
-      triple('net22', '封装、应用层、安全与排障', 'net-22', '教材第7章', {
+      triple('net22', 'W1 · 封装、应用层、安全与排障', 'net-22', '教材第7章', {
         q: '数字签名主要使用（ ）生成和验证。',
         o: ['发送方私钥签名、接收方用发送方公钥验证', '发送方公钥签名、接收方用私钥验证', '双方共享对称密钥签名', '只对哈希值加密而不验证'],
         a: 0,
@@ -393,7 +393,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: '保密性要求只有乙能解密，因此消息用乙的公钥加密；数字签名要求甲不能抵赖，因此摘要用甲的私钥签名，乙用甲的公钥验证。',
       }),
-      triple('net23', '封装、应用层、安全与排障', 'net-23', '教材第7章', {
+      triple('net23', 'W1 · 封装、应用层、安全与排障', 'net-23', '教材第7章', {
         q: '防火墙的主要作用是（ ）。',
         o: ['按照安全规则控制进出网络的流量', '提高网络带宽', '自动修复系统漏洞', '加密所有应用数据'],
         a: 0,
@@ -409,7 +409,7 @@ export const SYLLABUS_SUPPLEMENTS: SupplementBank = {
         a: 0,
         e: 'TLS 握手阶段通过非对称加密和证书验证身份、协商会话密钥；之后用对称加密传输数据，并配合 MAC/AEAD 提供完整性保护。',
       }),
-      triple('net25', '封装、应用层、安全与排障', 'net-25', '教材第9章', {
+      triple('net25', 'W1 · 封装、应用层、安全与排障', 'net-25', '教材第9章', {
         q: '排查本机 TCP/IP 协议栈是否正常，通常首先 ping（ ）。',
         o: ['127.0.0.1', '默认网关', '8.8.8.8', '任意域名'],
         a: 0,

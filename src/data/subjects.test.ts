@@ -13,6 +13,8 @@ describe('multi-subject fixed question bank', () => {
     // 「计网 W2」不再是独立科目/独立卡片
     expect((SUBJECTS as Record<string, unknown>).networkW2).toBeUndefined();
     expect(SUBJECTS.network.modules.map((m) => m.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(SUBJECTS.network.modules.slice(0, 5).every((m) => m.title.startsWith('W1 · '))).toBe(true);
+    expect(SUBJECTS.network.modules.slice(5).every((m) => m.title.startsWith('W2 · '))).toBe(true);
     for (const id of SUBJECT_ORDER) {
       const s = SUBJECTS[id];
       expect(s.modules).toHaveLength(id === 'network' ? 10 : 5);
