@@ -23,7 +23,8 @@ function SubjectBar() {
   const switchTo = (id: SubjectId) => {
     if (id === subjectId) return;
     setSubjectId(id);
-    navigate('/');
+    // 保留当前页面：练习详情页可换成该科练习列表，其余页面原地刷新为所选科目
+    if (location.pathname.startsWith('/practice/')) navigate('/practice', { replace: true });
   };
 
   return (
@@ -59,7 +60,7 @@ function SubjectBar() {
 }
 
 function Shell() {
-  const { user, logout, syncStatus, ready } = useStudy();
+  const { user, logout, syncStatus, ready, subjectId } = useStudy();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
@@ -92,7 +93,7 @@ function Shell() {
           <SubjectBar />
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/learn" element={<LearnPage />} />
+            <Route path="/learn" element={<LearnPage key={subjectId} />} />
             <Route path="/practice" element={<PracticePage />} />
             <Route path="/practice/wrong" element={<PracticePage />} />
             <Route path="/practice/:moduleId/:level" element={<PracticePage />} />

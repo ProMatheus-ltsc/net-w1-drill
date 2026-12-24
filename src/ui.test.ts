@@ -35,6 +35,13 @@ describe('导航与首页：只有三科板块，无「计网W2」独立入口�
     expect(homeSource).toContain('SUBJECT_ORDER.map');
   });
 
+  it('切换当前科目时留在当前页面，不强制跳回首页', () => {
+    const switchBlock = appSource.slice(appSource.indexOf('const switchTo ='), appSource.indexOf('return (', appSource.indexOf('const switchTo =')));
+    expect(switchBlock).toContain('setSubjectId(id)');
+    expect(switchBlock).not.toContain("navigate('/')");
+    expect(appSource).toContain('<LearnPage key={subjectId} />');
+  });
+
   it('学习页 / 练习页不再有「计网W2」独立入口或「考纲覆盖」链接', () => {
     for (const src of [learnSource, practiceSource]) {
       expect(src).not.toContain('计网W2');
