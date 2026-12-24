@@ -3,7 +3,7 @@ import { HashRouter, Route, Routes, useLocation, useNavigate } from 'react-route
 import { Layout } from '@shared/core/components/Layout';
 import { ToastContainer } from '@shared/core/components/Toast';
 import { useToast } from '@shared/core/hooks/useToast';
-import { BarChart3, BookMarked, BookOpen, GraduationCap, Home, ListChecks, LogIn, RotateCcw, Timer } from 'lucide-react';
+import { BarChart3, BookMarked, BookOpen, FileText, GraduationCap, Home, ListChecks, LogIn, RotateCcw, Timer } from 'lucide-react';
 import { useStudy } from './state/StudyContext';
 import { SUBJECT_ORDER, SUBJECTS, type SubjectId } from './data/subjects';
 import { HomePage } from './pages/HomePage';
@@ -14,6 +14,7 @@ import { WrongPage } from './pages/WrongPage';
 import { MockPage } from './pages/MockPage';
 import { ReportPage } from './pages/ReportPage';
 import { LoginPage } from './pages/LoginPage';
+import { EssayPage } from './pages/EssayPage';
 
 function SubjectBar() {
   const { subjectId, subjectStates, setSubjectId } = useStudy();
@@ -73,6 +74,7 @@ function Shell() {
     { to: '/learn', icon: BookOpen, label: '知识点' },
     { to: '/syllabus', icon: BookMarked, label: '考纲覆盖' },
     { to: '/practice', icon: ListChecks, label: '专项练习' },
+    { to: '/essay', icon: FileText, label: '408 大题' },
     { to: '/wrong', icon: RotateCcw, label: '错题本' },
     { to: '/mock', icon: Timer, label: '限时模考' },
     { to: '/report', icon: BarChart3, label: '学习报告' },
@@ -100,6 +102,7 @@ function Shell() {
             <Route path="/practice/wrong" element={<PracticePage />} />
             <Route path="/practice/:moduleId/:level" element={<PracticePage />} />
             <Route path="/practice/:legacy" element={<PracticePage />} />
+            <Route path="/essay" element={<EssayPage />} />
             <Route path="/wrong" element={<WrongPage />} />
             <Route path="/mock" element={<MockPage />} />
             <Route path="/report" element={<ReportPage />} />

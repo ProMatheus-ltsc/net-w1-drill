@@ -456,3 +456,70 @@ h1,h2,h3,h4,p { margin-top: 0; }
 .lesson-point-copy ul { margin: 0; padding-left: 18px; }
 .lesson-point-copy li { margin-bottom: 5px; font-size: 13px; color: #3d4d59; }
 .lesson-point-copy b { color: var(--navy); }
+
+/* 408 大题 · 课堂练习 / 课后作业 */
+.essay-title-icon { display: inline-block; vertical-align: -3px; margin-right: 8px; color: var(--teal); }
+.essay-toolbar { padding: 14px 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px; }
+.essay-subject-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.essay-subject-tabs button, .essay-filter-group button {
+  border: 1px solid var(--line); background: #fff; color: var(--navy);
+  border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.essay-subject-tabs button.active, .essay-filter-group button.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+.essay-filters { display: flex; flex-direction: column; gap: 9px; }
+.essay-filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.essay-toolbar-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.essay-list { display: flex; flex-direction: column; gap: 14px; }
+.essay-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.essay-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.essay-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.essay-score { margin-left: auto; font-size: 11.5px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.essay-use-practice { background: var(--teal-soft); color: var(--teal); }
+.essay-use-homework { background: var(--orange-soft); color: #a55d2c; }
+.essay-use-both { background: #eef1f7; color: #3f5470; }
+.essay-title { margin: 0; font-size: 16px; color: var(--navy); line-height: 1.45; }
+.essay-reason { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+.essay-stem { font-size: 13px; color: #334; line-height: 1.75; }
+.essay-line { margin: 4px 0; }
+.essay-code {
+  background: #f7f9f8; border: 1px solid var(--line); border-radius: 10px;
+  padding: 11px 13px; margin: 8px 0; overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px; line-height: 1.6; color: var(--navy); white-space: pre;
+}
+.essay-icode {
+  background: #f0f4f2; border: 1px solid #e2ebe7; border-radius: 5px;
+  padding: 0 5px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px; color: var(--teal);
+}
+.essay-figure {
+  display: flex; align-items: flex-start; gap: 8px; flex-wrap: wrap;
+  padding: 10px 12px; border-radius: 11px; background: var(--orange-soft);
+  border: 1px solid #f1d8c5; color: #7b4d2b; font-size: 12px;
+}
+.essay-figure svg { flex: none; margin-top: 2px; color: var(--orange); }
+.essay-figure a { color: var(--orange); font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+.essay-subqs { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.essay-subq { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; background: #fcfdfc; }
+.essay-subq-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.essay-subq-head b { color: var(--navy); font-size: 13px; }
+.essay-subq-score { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+.essay-subq-prompt { margin: 0 0 7px; font-size: 12.5px; color: #334; line-height: 1.7; }
+.essay-subq-toggle { border: 0; background: transparent; color: var(--teal); font-size: 11.5px; font-weight: 700; padding: 0; cursor: pointer; }
+.essay-subq-toggle:hover { text-decoration: underline; }
+.essay-subq-answer { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--green-soft); color: #275840; font-size: 12.5px; line-height: 1.7; }
+.essay-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.essay-answer { border-top: 1px dashed var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.essay-answer h4 { margin: 2px 0; font-size: 13px; color: var(--navy); }
+.essay-answer-body { font-size: 12.5px; color: #334; line-height: 1.75; }
+.essay-points { margin: 0; padding-left: 18px; font-size: 12.5px; color: #334; line-height: 1.7; }
+.essay-points li { margin-bottom: 4px; }
+.essay-sources { display: flex; gap: 14px; flex-wrap: wrap; padding-top: 4px; border-top: 1px dashed var(--line); font-size: 11.5px; }
+.essay-sources a { color: var(--teal); font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+.essay-stars { display: inline-flex; gap: 2px; align-items: center; }
+.essay-star { color: #d5dedb; }
+.essay-star.on { color: var(--orange); }
+@media (max-width: 640px) {
+  .essay-card { padding: 15px 14px; }
+  .essay-sources { gap: 10px; }
+}

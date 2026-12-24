@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, ListChecks, RotateCcw, Timer, BarChart3 } from 'lucide-react';
+import { BookOpen, ListChecks, RotateCcw, Timer, BarChart3, FileText } from 'lucide-react';
 import { useStudy } from '../state/StudyContext';
 import { LEVELS, SUBJECT_ORDER, SUBJECTS, TIER_ORDER, passLine } from '../data/subjects';
 import {
@@ -208,6 +208,12 @@ export function HomePage() {
           <h3>弱项诊断</h3>
           <p>按 {modules.length} 个知识点统计正确率，结合最近练习给出下一步建议，告诉你先补哪一块。</p>
           <div className="mc-link">{Object.keys(state.topicStats).length ? '查看报告' : '完成练习后生成'} →</div>
+        </Link>
+        <Link className="module-card card" to="/essay">
+          <div className="module-icon"><FileText size={17} /></div>
+          <h3>408 大题 · 课堂练习 / 课后作业</h3>
+          <p>2017–2026 共 30 道 408 综合应用题（数据结构 20 + 计网 10），按课堂练习 / 课后作业标注，配参考答案与评分要点；独立栏目，不计入三档进度。</p>
+          <div className="mc-link">查看大题栏目 →</div>
         </Link>
       </div>
 

@@ -100,7 +100,7 @@ describe('multi-subject fixed question bank', () => {
   });
 
   it('challenge tiers use real exam questions, declared Nowcoder hard questions, or declared authored syllabus applications', () => {
-    const nowcoderNodes = new Set(['network-01', 'network-02', 'network-03', 'network-04', 'network-05', 'db-01', 'db-02', 'db-03']);
+    const nowcoderNodes = new Set(['network-01', 'db-02']);
     let nowcoderCount = 0;
     for (const id of SUBJECT_ORDER) {
       const modules = SUBJECTS[id].modules;
@@ -119,7 +119,7 @@ describe('multi-subject fixed question bank', () => {
         }
       }
     }
-    expect(nowcoderCount).toBe(51);
+    expect(nowcoderCount).toBe(11);
   });
 
   it('rebuilt modules are strictly in-card, cover every knowledge point, and carry compliant sources', () => {
