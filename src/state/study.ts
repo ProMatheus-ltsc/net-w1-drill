@@ -30,7 +30,7 @@ export type StudyState = {
   mockLast: MockLast | null;
 };
 
-export type SubjectId = 'network' | 'networkW2' | 'ds' | 'db';
+export type SubjectId = 'network' | 'ds' | 'db';
 export type RootState = {
   version: 4;
   activeSubject: SubjectId;
@@ -63,7 +63,7 @@ export function emptyRoot(): RootState {
   return {
     version: 4,
     activeSubject: 'network',
-    subjects: { network: emptyState(), networkW2: emptyState(), ds: emptyState(), db: emptyState() },
+    subjects: { network: emptyState(), ds: emptyState(), db: emptyState() },
   };
 }
 
@@ -84,14 +84,14 @@ export function normalizeState(value: unknown): StudyState {
   const mini = d.mini && typeof d.mini === 'object' ? d.mini : {};
   const daily = d.daily && typeof d.daily === 'object' ? d.daily : {};
   // v2 是全局三档状态，题库已按“知识点 × 三档”重组；只保留学习卡与每日记录，避免旧题号错配。
-  // v3 为单科（计网）状态，按旧科目并入 network；v4 为当前多科目结构中的单科状态。
+  // v3 为单科（计网）状态，按旧科目并入 network；v4 为当前多科目结构中的单科状态（计网含模块 1—10，W2 并入 6—10）。
   if (d.version !== 3 && d.version !== 4) {
     return { ...base, learned, mini, daily };
   }
   const progress: Record<string, ModuleProgress> = {};
   if (d.progress && typeof d.progress === 'object') {
     for (const [key, value] of Object.entries(d.progress)) {
-      if (/^[1-5]$/.test(key)) progress[key] = normalizeModuleProgress(value);
+      if (/^(?:[1-9]|10)$/.test(key)) progress[key] = normalizeModuleProgress(value);
     }
   }
   return {
@@ -108,22 +108,98 @@ export function normalizeState(value: unknown): StudyState {
   };
 }
 
+function mergeModuleProgress(a: ModuleProgress, b: ModuleProgress): ModuleProgress {
+  const tier = (x: TierState, y: TierState): TierState => ({
+    best: Math.max(x.best, y.best),
+    passed: x.passed || y.passed,
+    attempts: x.attempts + y.attempts,
+  });
+  return { basic: tier(a.basic, b.basic), improve: tier(a.improve, b.improve), challenge: tier(a.challenge, b.challenge) };
+}
+
+/**
+ * 一次性安全迁移：旧版学习站曾把「计网 W2」当成独立第 4 个科目（subjects.networkW2，模块 1—5）。
+ * 现在 W2 已并入「计算机网络技术」为模块 06—10，这里把旧 W2 状态映射进 network：模块号 +5，
+ * 已有计网 1—5 / 其他科目记录全部保留；冲突时按「通过优先、最高分取大、次数合并」处理。
+ */
+export function mergeW2IntoNetwork(network: StudyState, w2: StudyState): StudyState {
+  const learned = [...network.learned];
+  for (const id of w2.learned) {
+    if (id >= 1 && id <= 5 && !learned.includes(id + 5)) learned.push(id + 5);
+  }
+  const progress = { ...network.progress };
+  for (const [key, value] of Object.entries(w2.progress)) {
+    const n = Number(key);
+    if (!Number.isInteger(n) || n < 1 || n > 5) continue;
+    const target = String(n + 5);
+    progress[target] = progress[target] ? mergeModuleProgress(progress[target], value) : value;
+  }
+  const mini = { ...network.mini };
+  for (const [qid, item] of Object.entries(w2.mini)) {
+    const prev = mini[qid];
+    mini[qid] = prev ? { selected: item.selected, correct: prev.correct || item.correct } : item;
+  }
+  const wrong = { ...network.wrong };
+  for (const [qid, item] of Object.entries(w2.wrong)) {
+    const prev = wrong[qid];
+    wrong[qid] = prev
+      ? {
+          count: prev.count + item.count,
+          streak: Math.max(prev.streak, item.streak),
+          due: Math.max(prev.due, item.due),
+          last: Math.max(prev.last, item.last),
+          tag: prev.tag || item.tag,
+        }
+      : item;
+  }
+  const w2Attempts = w2.attempts.map((a) =>
+    typeof a.moduleId === 'number' && a.moduleId >= 1 && a.moduleId <= 5 ? { ...a, moduleId: a.moduleId + 5 } : a,
+  );
+  const attempts = [...network.attempts, ...w2Attempts].sort((a, b) => b.at - a.at).slice(0, 30);
+  const topicStats = { ...network.topicStats };
+  for (const [topic, stat] of Object.entries(w2.topicStats)) {
+    const mapped = topic.startsWith('W2 · ') ? topic : `W2 · ${topic}`;
+    const prev = topicStats[mapped];
+    topicStats[mapped] = prev ? { correct: prev.correct + stat.correct, total: prev.total + stat.total } : stat;
+  }
+  const daily = { ...network.daily };
+  for (const [day, count] of Object.entries(w2.daily)) daily[day] = (daily[day] ?? 0) + count;
+  const mockLast =
+    network.mockLast && w2.mockLast
+      ? w2.mockLast.at > network.mockLast.at
+        ? w2.mockLast
+        : network.mockLast
+      : (network.mockLast ?? w2.mockLast);
+  return {
+    ...network,
+    learned,
+    progress,
+    mini,
+    wrong,
+    attempts,
+    topicStats,
+    daily,
+    mockBest: Math.max(network.mockBest, w2.mockBest),
+    mockLast,
+  };
+}
+
 export function normalizeRoot(value: unknown): RootState {
   const base = emptyRoot();
   if (!value || typeof value !== 'object') return base;
-  const d = value as Omit<Partial<RootState>, 'version' | 'subjects'> & { version?: number; subjects?: Partial<Record<SubjectId, unknown>> };
+  const d = value as { version?: number; activeSubject?: unknown; subjects?: Record<string, unknown> };
   if (d.version === 4 && d.subjects && typeof d.subjects === 'object') {
     const subjects = d.subjects;
-    const active: SubjectId =
-      d.activeSubject === 'ds' || d.activeSubject === 'db' || d.activeSubject === 'network' || d.activeSubject === 'networkW2'
-        ? d.activeSubject
-        : 'network';
+    const networkBase = normalizeState(subjects.network ?? emptyState());
+    const w2Raw = subjects.networkW2;
+    const network = w2Raw !== undefined && w2Raw !== null ? mergeW2IntoNetwork(networkBase, normalizeState(w2Raw)) : networkBase;
+    // 旧 activeSubject === 'networkW2' 的会话切回计网（W2 现为计网模块 06—10）
+    const active: SubjectId = d.activeSubject === 'ds' || d.activeSubject === 'db' ? d.activeSubject : 'network';
     return {
       version: 4,
       activeSubject: active,
       subjects: {
-        network: normalizeState(subjects.network ?? emptyState()),
-        networkW2: normalizeState(subjects.networkW2 ?? emptyState()),
+        network,
         ds: normalizeState(subjects.ds ?? emptyState()),
         db: normalizeState(subjects.db ?? emptyState()),
       },

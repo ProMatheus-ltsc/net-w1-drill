@@ -2,17 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { SUBJECT_ORDER, SUBJECTS, TIER_ORDER } from './subjects';
 import { REBUILT_COVERAGE, type RebuiltModuleCoverage } from './coverage';
 import { SYLLABUS } from './syllabus';
+import { W2_COVERAGE } from './network-w2';
 import { emptyModuleProgress, emptyRoot, emptyState, normalizeRoot } from '../state/study';
 import { modulePreviewDone, previewDoneCount } from '../state/selectors';
 
 describe('multi-subject fixed question bank', () => {
-  it('has 3 exam subjects + 计网 W2 专项, each with 5 modules, three tiers (10 core + syllabus supplements) and 20-question mock', () => {
-    expect(SUBJECT_ORDER).toEqual(['network', 'networkW2', 'ds', 'db']);
-    expect(SUBJECTS.networkW2.kind).toBe('week');
-    expect(SUBJECTS.network.kind).toBe('exam');
+  it('has exactly 3 subjects: network with 10 modules (W1 01—05 + W2 06—10), ds/db with 5 modules, three tiers and 20-question mock', () => {
+    expect(SUBJECT_ORDER).toEqual(['network', 'ds', 'db']);
+    expect(SUBJECT_ORDER).toHaveLength(3);
+    // 「计网 W2」不再是独立科目/独立卡片
+    expect((SUBJECTS as Record<string, unknown>).networkW2).toBeUndefined();
+    expect(SUBJECTS.network.modules.map((m) => m.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     for (const id of SUBJECT_ORDER) {
       const s = SUBJECTS[id];
-      expect(s.modules).toHaveLength(5);
+      expect(s.modules).toHaveLength(id === 'network' ? 10 : 5);
       for (const mod of s.modules) {
         for (const tier of TIER_ORDER) {
           expect(mod.levels[tier].length).toBeGreaterThanOrEqual(10);
@@ -60,13 +63,13 @@ describe('multi-subject fixed question bank', () => {
     expect(root.subjects.network.progress['1'].basic.passed).toBe(true);
     expect(root.subjects.ds.learned).toEqual([]);
     expect(root.subjects.db.learned).toEqual([]);
-    expect(root.subjects.networkW2.learned).toEqual([]);
+    expect(Object.keys(root.subjects).sort()).toEqual(['db', 'ds', 'network']);
     expect(normalizeRoot(emptyRoot())).toEqual(emptyRoot());
   });
 
   it('requires all tiers for simple modules and basic only for complex modules as preview', () => {
     const net = SUBJECTS.network;
-    expect(net.modules.map((m) => m.preview)).toEqual(['full', 'full', 'basic', 'full', 'basic']);
+    expect(net.modules.map((m) => m.preview)).toEqual(['full', 'full', 'basic', 'full', 'basic', 'full', 'basic', 'basic', 'full', 'full']);
     expect(SUBJECTS.ds.modules.map((m) => m.preview)).toEqual(['full', 'basic', 'basic', 'basic', 'basic']);
     expect(SUBJECTS.db.modules.map((m) => m.preview)).toEqual(['full', 'basic', 'full', 'basic', 'basic']);
 
@@ -208,7 +211,10 @@ describe('multi-subject fixed question bank', () => {
       expect(points).toHaveLength(25);
       expect(points.every((p) => p.moduleId != null)).toBe(true);
       for (const mod of modules) {
-        expect(points.some((p) => p.moduleId === mod.id), `${id} module ${mod.id} has no syllabus point`).toBe(true);
+        if (points.some((p) => p.moduleId === mod.id)) continue;
+        // 计网 W2 模块 06—10 不重复挂官方 25 考点，知识点覆盖在 W2_COVERAGE 校验
+        expect(id).toBe('network');
+        expect(W2_COVERAGE[String(mod.id)], `network module ${mod.id} missing W2 coverage`).toBeTruthy();
       }
       const newPoints = points.filter((p) => p.status === 'missing');
       for (const p of newPoints) {

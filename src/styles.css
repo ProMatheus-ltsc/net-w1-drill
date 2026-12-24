@@ -409,42 +409,6 @@ h1,h2,h3,h4,p { margin-top: 0; }
 .kp-req { font-size: 11px; color: var(--muted); font-weight: 700; }
 .subject-card-foot { flex-wrap: wrap; }
 
-/* 考纲覆盖与补充知识卡 */
-.syllabus-toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 16px; margin-bottom:14px; flex-wrap:wrap; }
-.syllabus-toolbar b { display:block; color:var(--navy); font-size:13px; margin-bottom:3px; }
-.syllabus-toolbar small { color:var(--muted); font-size:11.5px; }
-.syllabus-filter { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-.syllabus-filter button { border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:8px; padding:6px 10px; font-size:11.5px; font-weight:700; cursor:pointer; }
-.syllabus-filter button.active { background:var(--teal); border-color:var(--teal); color:#fff; }
-.syllabus-list { display:grid; grid-template-columns:1fr; gap:12px; }
-.syllabus-card { padding:15px 17px; }
-.syllabus-card.status-partial, .syllabus-card.status-missing { border-left:4px solid var(--teal); }
-.syllabus-card-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
-.syllabus-card-head > div { display:flex; gap:5px; flex-wrap:wrap; }
-.syllabus-module-link { color:var(--teal); font-size:11.5px; font-weight:700; text-decoration:none; }
-.syllabus-card h3 { margin:9px 0 6px; font-size:15px; color:var(--navy); display:flex; align-items:baseline; gap:8px; }
-.syllabus-card h3 small { color:var(--muted); font-weight:500; font-size:11px; }
-.syllabus-copy { font-size:12.5px; line-height:1.75; color:#334; }
-.syllabus-copy ul { margin:4px 0 0; padding-left:18px; }
-.syllabus-copy li { margin:3px 0; }
-.syllabus-status.covered { background:var(--green-soft); color:#2c5e47; }
-.syllabus-status.partial, .syllabus-status.missing { background:#fff4de; color:#955200; }
-.syllabus-quick { margin-top:11px; padding-top:11px; border-top:1px dashed var(--line); }
-.syllabus-quick-head { display:flex; justify-content:space-between; gap:8px; align-items:center; font-size:12px; }
-.syllabus-quick-head small { color:var(--muted); font-size:10.5px; }
-.syllabus-quick p { margin:6px 0 8px; font-size:12.5px; color:var(--navy); font-weight:600; }
-.syllabus-options { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px; }
-.syllabus-option { display:flex; align-items:center; gap:6px; text-align:left; border:1px solid var(--line); background:#fff; border-radius:8px; padding:7px 9px; font-size:12px; color:#334; cursor:pointer; }
-.syllabus-option span { font-weight:800; color:var(--muted); }
-.syllabus-option:disabled { cursor:default; }
-.syllabus-option.correct { border-color:#7bb899; background:var(--green-soft); color:#245640; }
-.syllabus-option.wrong { border-color:#e2a29b; background:var(--red-soft); color:#8e2f28; }
-.syllabus-feedback { margin-top:8px; padding:8px 10px; border-radius:8px; font-size:12px; line-height:1.65; }
-.syllabus-feedback.ok { background:var(--green-soft); color:#2c5e47; }
-.syllabus-feedback.no { background:var(--red-soft); color:#8e2f28; }
-.syllabus-feedback b { margin-right:5px; }
-@media (max-width:640px) { .syllabus-options { grid-template-columns:1fr; } }
-
 /* 并入知识点模块的考纲知识卡 */
 .lesson-syllabus { margin-top: 22px; padding-top: 4px; border-top: 1px dashed var(--line); }
 .ls-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -457,7 +421,7 @@ h1,h2,h3,h4,p { margin-top: 0; }
 .lesson-point-copy li { margin-bottom: 5px; font-size: 13px; color: #3d4d59; }
 .lesson-point-copy b { color: var(--navy); }
 
-/* W2 专项：408 真题含原卷题图的提示 */
+/* W2 模块：408 真题含原卷题图的提示 */
 .q-figure-note {
   margin: 6px 0 10px;
   padding: 7px 10px;

@@ -3,6 +3,13 @@ import { SYLLABUS } from './syllabus';
 import { SUBJECT_ORDER, SUBJECTS } from './subjects';
 
 describe('syllabus coverage', () => {
+  it('keeps official syllabus data for exactly the 3 subjects (no standalone networkW2 subject)', () => {
+    expect(Object.keys(SYLLABUS).sort()).toEqual([...SUBJECT_ORDER].sort());
+    expect(SUBJECT_ORDER).toEqual(['network', 'ds', 'db']);
+    // W2 知识点已并入计网模块 06—10，不再登记为官方考纲点
+    expect(SYLLABUS.network.every((p) => (p.moduleId ?? 0) <= 5)).toBe(true);
+  });
+
   it('covers all 25 official knowledge points per subject', () => {
     for (const id of SUBJECT_ORDER) {
       const points = SYLLABUS[id];

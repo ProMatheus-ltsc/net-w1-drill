@@ -253,7 +253,7 @@ function PracticeOverview() {
         <div>
           <h2>{subject.name} · 专项练习 · 按知识点三档通关</h2>
           <p>简单模块作为课前预习，要求基础、提升、挑战三档全部通关；复杂模块课前只要求完成基础关。每档按题量 80% 过关（如 10 题需答对 8 题），过关后解锁同知识点下一档。</p>
-          <p className="muted">{subject.kind === 'week' ? '基础关为知识卡教材同步题；提升关为知识卡过渡题与牛客网专项练习题；挑战关为 408 历年真题（不足的考点如实标注为知识卡综合应用题·自编），题源标注在每道题下方。' : '基础关为教材同步练习；提升关为牛客网专项过渡题与知识卡补齐题；挑战关为 408、04735 历年真题、牛客真题难题及知识卡综合应用题，题源标注在每道题下方。'}</p>
+          <p className="muted">基础关为教材同步练习；提升关为牛客网专项过渡题与知识卡补齐题；挑战关为 408、04735 历年真题、牛客真题难题及知识卡综合应用题，题源标注在每道题下方。</p>
         </div>
         <Link className="btn ghost small" to="/wrong">错题本 {wc ? `(${wc})` : ''}</Link>
       </div>
@@ -332,7 +332,7 @@ function PracticeOverview() {
         </div>
       )}
       <div className="source-note">
-        <b>固定题库：</b>5 个知识点模块 × 3 档，共 {totalQuestions} 道；另设 20 题限时模考。{subject.sourceNote}
+        <b>固定题库：</b>{modules.length} 个知识点模块 × 3 档，共 {totalQuestions} 道；另设 {subject.mock.questions.length} 题限时模考。{subject.sourceNote}
       </div>
     </div>
   );

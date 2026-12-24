@@ -9,8 +9,6 @@ export type QuickCheck = {
   explain: string;
 };
 
-import { W2_SYLLABUS } from './network-w2';
-
 export type SyllabusPoint = {
   id: string;
   name: string;
@@ -24,7 +22,7 @@ export type SyllabusPoint = {
 
 const Q = (id: string, q: string, options: string[], answer: number, source: string, explain: string): QuickCheck => ({ id, q, options, answer, source, explain });
 
-export const SYLLABUS: Record<'network' | 'networkW2' | 'ds' | 'db', SyllabusPoint[]> = {
+export const SYLLABUS: Record<'network' | 'ds' | 'db', SyllabusPoint[]> = {
   network: [
     { id: 'net-01', name: 'OSI 七层模型', chapter: '第 1 章', priority: 'P0', moduleId: 4, status: 'covered', card: '从下到上：物理层、数据链路层、网络层、传输层、会话层、表示层、应用层（口诀：物数网传会表应）。各层负责本层功能，并通过接口向上层提供服务；服务是下层向上层提供的能力，协议是同层对等实体之间的规则。' },
     { id: 'net-02', name: 'TCP/IP 四层模型', chapter: '第 1 章', priority: 'P0', moduleId: 4, status: 'covered', card: 'TCP/IP 自下而上为网络接口层、网际层、传输层、应用层。网络接口层对应 OSI 物理层+数据链路层；网际层对应网络层；应用层对应 OSI 会话层+表示层+应用层。' },
@@ -106,16 +104,10 @@ export const SYLLABUS: Record<'network' | 'networkW2' | 'ds' | 'db', SyllabusPoi
     { id: 'db-24', name: '查询优化', chapter: '第 8 章', priority: 'P1', moduleId: 2, status: 'missing', card: '<ul><li><b>查询处理步骤</b>：语法分析 → 查询检查 → 查询优化 → 查询执行；优化分为基于规则的启发式优化和基于代价的优化。</li><li><b>启发式规则</b>：选择运算尽量下推（先筛选再连接）、投影尽早下推（只保留需要的列）、连接选择小结果集先做、使用索引。</li><li><b>代价估算</b>：统计表行数、块数、索引选择性和 I/O 代价，比较不同执行计划；EXPLAIN 可查看执行计划。</li><li><b>嵌套循环连接</b>：外表扫一遍、内表按连接条件查找；内表连接列有索引可显著减少 I/O。</li></ul>', quick: Q('db-24-q', '查询优化中将选择运算下推到连接之前的主要目的是（ ）。', ['增加数据量便于连接', '先减少参与连接的行数，降低中间结果', '去掉所有索引', '把 SELECT 改成 UPDATE'], 1, '教材同步自测·第8章8.3节', '先做选择运算筛掉不满足条件的行，可减少后续连接的数据量，从而降低代价。') },
     { id: 'db-25', name: 'E-R 模型与数据库设计', chapter: '第 9 章', priority: 'P0', moduleId: 5, status: 'covered', card: 'E-R 图矩形实体、椭圆属性、菱形联系；连接分 1:1、1:n、m:n。设计六阶段：需求分析→概念结构设计→逻辑结构设计→物理设计→数据库实施→运行维护；1:n 联系在 n 端加外键，m:n 联系单独建关系。' },
   ],
-  networkW2: W2_SYLLABUS,
 };
 
 
-export function moduleSyllabus(subjectId: 'network' | 'networkW2' | 'ds' | 'db', moduleId: number) {
+export function moduleSyllabus(subjectId: 'network' | 'ds' | 'db', moduleId: number) {
   return SYLLABUS[subjectId].filter((p) => p.moduleId === moduleId);
 }
 
-export const STATUS_LABEL: Record<CoverageStatus, string> = {
-  covered: '原知识卡已覆盖',
-  partial: '部分覆盖，已补充',
-  missing: '本次新并入',
-};

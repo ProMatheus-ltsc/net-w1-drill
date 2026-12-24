@@ -4,6 +4,7 @@ import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, percent, recordTopic } from '../state/study';
 import { TagChips } from '../components/TagChips';
 import { moduleSyllabus } from '../data/syllabus';
+import { W2_COVERAGE } from '../data/network-w2';
 
 export function LearnPage() {
   const { state, commit, subject } = useStudy();
@@ -19,6 +20,7 @@ export function LearnPage() {
   const done = state.learned.includes(mod.id);
   const last = idx === modules.length - 1;
   const points = moduleSyllabus(subject.id, mod.id);
+  const w2Kps = points.length === 0 ? (W2_COVERAGE[String(mod.id)]?.kps ?? []) : [];
 
   const answerMini = (option: number) => {
     if (ans) return;
@@ -52,7 +54,7 @@ export function LearnPage() {
       <div className="topline">
         <div>
           <h2>{subject.name} · 知识点学习</h2>
-          <p>{subject.textbook} · {subject.kind === 'week' ? '5 个知识点均需基础、提升、挑战三档全过，即完成本模块课前预习' : '简单模块三档全过、复杂模块过基础关，即完成本模块课前预习'} · <Link to="/syllabus">{subject.kind === 'week' ? '查看 W2 知识卡 25 个知识点覆盖 →' : '查看三科 25 个考纲点覆盖 →'}</Link></p>
+          <p>{subject.textbook} · 简单模块三档全过、复杂模块过基础关，即完成本模块课前预习</p>
         </div>
         <div className="learn-progress">
           <small><span>学习进度</span><span>{state.learned.length} / {modules.length}</span></small>
@@ -96,6 +98,21 @@ export function LearnPage() {
                 <div className="lesson-point" key={p.id}>
                   <h4>{p.name}<small>{p.id}</small></h4>
                   <div className="lesson-point-copy" dangerouslySetInnerHTML={{ __html: p.card }} />
+                </div>
+              ))}
+            </section>
+          )}
+
+          {w2Kps.length > 0 && (
+            <section className="lesson-syllabus">
+              <div className="ls-head">
+                <h3>本模块知识卡知识点</h3>
+                <small>共 {w2Kps.length} 个 · 已并入本知识卡与三档练习</small>
+              </div>
+              {w2Kps.map((p) => (
+                <div className="lesson-point" key={p.id}>
+                  <h4>{p.name}<small>{p.id}</small></h4>
+                  <p className="lesson-point-copy">{p.full}</p>
                 </div>
               ))}
             </section>

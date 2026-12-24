@@ -1,18 +1,17 @@
 // 由 /Users/liyunfei/IdeaProjects/swarm-w2/build_site_data.py 生成（只读数据文件，勿手改；改源稿后重跑脚本）。
-// 计网 W2 专项（王依然 2027-01-02 课前预习讲义的 5 张知识卡）：5 节点 × 3 档 × 10 题 + 25 个知识卡知识点。
+// 计网 W2 知识点（王依然 2027-01-02 课前预习讲义的 5 张知识卡）：并入「计算机网络技术」科目模块 06—10，5 节点 × 3 档 × 10 题 + 25 个知识卡知识点。
 // 题源：基础=本节点知识卡·教材同步补写；提升=本节点知识卡·过渡题（自编）/ 牛客网专项练习；挑战=408 真题 28 道（2017—2026 年 15 道 + 2014—2016 年 13 道）+ 本节点知识卡·综合应用题（自编）22 道。
 import type { Module } from './course';
 import type { Question, TierId } from './types';
-import type { SyllabusPoint } from './syllabus';
 
 type RawQuestion = { id: string; q: string; options: string[]; answer: number; source: string; explain: string; syllabusId?: string; figure?: boolean };
 type RawModule = { id: number; no: string; title: string; preview: 'full' | 'basic'; sub: string; minutes: string; source: string; content: string; tip: string; mini: Question; levels: Record<TierId, RawQuestion[]> };
 
 const RAW: RawModule[] = [
  {
-  "id": 1,
-  "no": "01",
-  "title": "数据通信与性能指标",
+  "id": 6,
+  "no": "06",
+  "title": "W2 · 数据通信与性能指标",
   "preview": "full",
   "sub": "波特率、比特率、带宽、误码率与时延",
   "minutes": "4 分钟",
@@ -21,7 +20,7 @@ const RAW: RawModule[] = [
   "tip": "先分清“码元数”和“比特数”：由状态数算出 k，再乘波特率；MB 换 Mbit 要乘 8。",
   "mini": {
    "id": "w2m1",
-   "topic": "数据通信与性能指标",
+   "topic": "W2 · 数据通信与性能指标",
    "q": "某通信系统波特率为 500 Baud，每个码元有 16 种有效状态，其比特率为（ ）。",
    "options": [
     "500 bit/s",
@@ -47,7 +46,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·教材同步补写（教材第2章2.1节）",
      "explain": "知识卡指出数据是信息的载体，信号是数据在介质上的电、光或电磁表现，并分为模拟信号与数字信号；第一项把两者关系说反，第二项、第四项否认了数据与信号的区别和联系。",
-     "syllabusId": "networkW2-01"
+     "syllabusId": "net-w2-01"
     },
     {
      "id": "w2n1b02",
@@ -61,7 +60,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·教材同步补写（教材第2章2.1节）",
      "explain": "知识卡把信号分为模拟信号与数字信号两类；有线与无线是介质分类，电与光是信号的物理载体，频率与相位不是卡内给出的信号分类。",
-     "syllabusId": "networkW2-01"
+     "syllabusId": "net-w2-01"
     },
     {
      "id": "w2n1b03",
@@ -75,7 +74,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·教材同步补写（教材第2章2.1节）",
      "explain": "知识卡定义波特率 B 是每秒传输的码元数（Baud）；每秒传输比特数是比特率 S（bit/s），二者单位与含义都不能混淆。",
-     "syllabusId": "networkW2-02"
+     "syllabusId": "net-w2-02"
     },
     {
      "id": "w2n1b04",
@@ -89,7 +88,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·教材同步补写（教材第2章2.1节）",
      "explain": "由 2^k=N，N=4 时 k=2，即每码元携带 2 比特；误把状态数 4 直接当作比特数，会错选 4 bit 这一项。",
-     "syllabusId": "networkW2-02"
+     "syllabusId": "net-w2-02"
     },
     {
      "id": "w2n1b05",
@@ -103,7 +102,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第2章2.1节）",
      "explain": "知识卡说明模拟信道带宽用 Hz，数字信道带宽用 bit/s；dB 是衰减或功率单位，m 是距离单位，都不是带宽单位。",
-     "syllabusId": "networkW2-03"
+     "syllabusId": "net-w2-03"
     },
     {
      "id": "w2n1b06",
@@ -117,7 +116,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·教材同步补写（教材第2章2.1节）",
      "explain": "知识卡明确 100 Mbps 表示每秒 100×10^6 bit，不是 100 MB，也不一定是 100 M 个码元；按字节理解还需要再做换算。",
-     "syllabusId": "networkW2-03"
+     "syllabusId": "net-w2-03"
     },
     {
      "id": "w2n1b07",
@@ -131,7 +130,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·教材同步补写（教材第2章2.1节）",
      "explain": "知识卡定义误码率为传输出错的码元数除以总码元数，是一个比例；除以传输时间得到的是出错速率，与误码率不是同一个概念。",
-     "syllabusId": "networkW2-04"
+     "syllabusId": "net-w2-04"
     },
     {
      "id": "w2n1b08",
@@ -145,7 +144,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·教材同步补写（教材第2章2.1节）",
      "explain": "知识卡强调误码率是比例而非速率，没有 bit/s 单位；误码比例越大表示错误越多、信道质量越差，其余三项都与卡内结论不符。",
-     "syllabusId": "networkW2-04"
+     "syllabusId": "net-w2-04"
     },
     {
      "id": "w2n1b09",
@@ -159,7 +158,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第2章2.1节）",
      "explain": "知识卡给出发送时延 = 数据量 ÷ 发送速率；信道长度除以传播速度是传播时延，两者公式不能记反。",
-     "syllabusId": "networkW2-05"
+     "syllabusId": "net-w2-05"
     },
     {
      "id": "w2n1b10",
@@ -173,7 +172,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·教材同步补写（教材第2章2.1节）",
      "explain": "知识卡提醒字节换比特要乘 8；计算发送时延前必须先把数据量统一成比特，否则结果会相差 8 倍。",
-     "syllabusId": "networkW2-05"
+     "syllabusId": "net-w2-05"
     }
    ],
    "improve": [
@@ -189,7 +188,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "数据是信息的载体，文字、指令、图片数据都属于待传输的数据；信号是数据在介质上的电、光或电磁表现，双绞线中的电脉冲属于信号。",
-     "syllabusId": "networkW2-01"
+     "syllabusId": "net-w2-01"
     },
     {
      "id": "w2n1i02",
@@ -203,7 +202,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "由 2^k=4 得 k=2，S=B·k=200×2=400 bit/s；这正是知识卡给出的示例，未乘每码元比特数会错选 200 bit/s。",
-     "syllabusId": "networkW2-02"
+     "syllabusId": "net-w2-02"
     },
     {
      "id": "w2n1i03",
@@ -217,7 +216,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "知识卡给出 S=B·k，比特率由波特率与每码元比特数共同决定；状态数相同时波特率越大比特率越大，其余三项都颠倒了两者关系。",
-     "syllabusId": "networkW2-02"
+     "syllabusId": "net-w2-02"
     },
     {
      "id": "w2n1i04",
@@ -231,7 +230,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "1 Gbps 即每秒 10^9 bit，属于数字信道带宽；每秒码元数取决于每码元比特数，不一定等于比特数，换算成字节还需再除以 8。",
-     "syllabusId": "networkW2-03"
+     "syllabusId": "net-w2-03"
     },
     {
      "id": "w2n1i05",
@@ -245,7 +244,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "由 S=B·k，B=S÷k=100 M÷4=25 M 码元/s；知识卡“想一想”也明确 100 Mbps 不一定是每秒 100 M 个码元。",
-     "syllabusId": "networkW2-03"
+     "syllabusId": "net-w2-03"
     },
     {
      "id": "w2n1i06",
@@ -259,7 +258,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "误码率 = 出错码元数 ÷ 总码元数 = 2÷10000，是无量纲比例；带时间单位的那一项把误码率当成了速率，不符合定义。",
-     "syllabusId": "networkW2-04"
+     "syllabusId": "net-w2-04"
     },
     {
      "id": "w2n1i07",
@@ -273,7 +272,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "误码率是出错码元占总码元的比例；比特率、波特率都是每秒计数的速率，传播时延是时间量，三者都不属于比例指标。",
-     "syllabusId": "networkW2-04"
+     "syllabusId": "net-w2-04"
     },
     {
      "id": "w2n1i08",
@@ -287,7 +286,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "传播时延 = 信道长度 ÷ 传播速度 = 1000÷(2×10^8) s；除以发送速率是发送时延的公式，不能用于计算传播时延。",
-     "syllabusId": "networkW2-05"
+     "syllabusId": "net-w2-05"
     },
     {
      "id": "w2n1i09",
@@ -301,7 +300,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "10 MB 换成比特为 10×8=80 Mbit，发送时延 = 80÷100=0.8 s；忘记乘 8 会得到偏小的错误结果，1.6 s 对应的是 20 MB 数据。",
-     "syllabusId": "networkW2-05"
+     "syllabusId": "net-w2-05"
     },
     {
      "id": "w2n1i10",
@@ -315,7 +314,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "数据是信息的载体，说话内容属于数据；信号是数据在介质上的电、光或电磁表现，电话线中的电流变化属于信号；其余选项颠倒或混淆二者。",
-     "syllabusId": "networkW2-01"
+     "syllabusId": "net-w2-01"
     }
    ],
    "challenge": [
@@ -331,7 +330,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "2017年408真题第34题",
      "explain": "奈奎斯特公式 C1=2W·log2V；香农公式 C2=W·log2(1+S/N)。30 dB 即 S/N=1000，log2(1001)≈10，故 C2≈10W。要求 C1≥C2：2W·log2V≥10W，log2V≥5，V≥32，信号状态数至少 32。",
-     "syllabusId": "networkW2-03"
+     "syllabusId": "net-w2-03"
     },
     {
      "id": "w2n1c02",
@@ -345,7 +344,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "2022年408真题第34题",
      "explain": "奈奎斯特公式 C=2W·log2V。W=200 kHz，4 个幅值即 V=4，log2V=2，C=2×200k×2=800 kbps。",
-     "syllabusId": "networkW2-03"
+     "syllabusId": "net-w2-03"
     },
     {
      "id": "w2n1c03",
@@ -359,7 +358,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "2023年408真题第34题",
      "explain": "奈奎斯特公式 C=2W·log2V。48 Mbps=2×4 MHz×log2V，log2V=6，V=64，即 QAM-64。",
-     "syllabusId": "networkW2-03"
+     "syllabusId": "net-w2-03"
     },
     {
      "id": "w2n1c04",
@@ -373,7 +372,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "2024年408真题第34题",
      "explain": "2FSK 用两种不同频率的载波分别表示 0 和 1；ASK 改变幅度、PSK/DPSK 改变相位。",
-     "syllabusId": "networkW2-03"
+     "syllabusId": "net-w2-03"
     },
     {
      "id": "w2n1c05",
@@ -387,7 +386,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "2026年408真题第34题",
      "explain": "香农公式 C=W·log2(1+S/N)=200k×log2(1024)=200k×10=2 Mbps；分组 1500 B=12000 bit，发送时延=12000÷2×10^6=6 ms。",
-     "syllabusId": "networkW2-05"
+     "syllabusId": "net-w2-05"
     },
     {
      "id": "w2n1c06",
@@ -401,7 +400,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "2011年408真题第34题",
      "explain": "比特率 S=B·log2N。4 相位即 N=4，log2N=2，B=S÷2=2400÷2=1200 波特。",
-     "syllabusId": "networkW2-02"
+     "syllabusId": "net-w2-02"
     },
     {
      "id": "w2n1c07",
@@ -415,7 +414,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "2016年408真题第34题",
      "explain": "香农公式 C=W·log2(1+S/N)。30 dB 即 S/N=1000，C=8k×log2(1001)≈8k×10=80 kbps；实际按 50% 计算为 40 kbps。",
-     "syllabusId": "networkW2-03"
+     "syllabusId": "net-w2-03"
     },
     {
      "id": "w2n1c08",
@@ -429,7 +428,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "2014年408真题第35题",
      "explain": "信噪比、带宽（频率范围）、调制速度决定信道能传多快；信号传播速度只影响传播时延（距离÷速度），不影响信道数据传输速率。",
-     "syllabusId": "networkW2-03"
+     "syllabusId": "net-w2-03"
     },
     {
      "id": "w2n1c09",
@@ -443,7 +442,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "2023年408真题第33题",
      "explain": "分组数 N=1 MB÷1000 B=1000；发送时延 Ts=1000 B×8÷100 Mbps=80 μs；传播时延 Tp=时延带宽积÷带宽=1000 bit÷100 Mbps=10 μs；总时间=(N+1)×Ts+2×Tp=1001×80 μs+20 μs=80.10 ms。",
-     "syllabusId": "networkW2-05"
+     "syllabusId": "net-w2-05"
     },
     {
      "id": "w2n1c10",
@@ -457,15 +456,15 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "知识卡指出数据是信息载体、信号是介质上的电、光或电磁表现；由 2^k=16 得 k=4，S=500×4=2000 bit/s。第一项把数据与信号颠倒且未乘 k；第二项把 100 Mbps 当成字节、把误码率当速率；第三项混淆发送时延与传播时延公式，字节换比特应乘 8 而非除 8。",
-     "syllabusId": "networkW2-01"
+     "syllabusId": "net-w2-01"
     }
    ]
   }
  },
  {
-  "id": 2,
-  "no": "02",
-  "title": "传输介质与复用",
+  "id": 7,
+  "no": "07",
+  "title": "W2 · 传输介质与复用",
   "preview": "basic",
   "sub": "双绞线、同轴、光纤、无线；FDM/TDM/WDM/CDM",
   "minutes": "4 分钟",
@@ -474,7 +473,7 @@ const RAW: RawModule[] = [
   "tip": "双绞线最大 100 m；光纤单模长距、多模短距；复用记“频、时、波、码”。",
   "mini": {
    "id": "w2m2",
-   "topic": "传输介质与复用",
+   "topic": "W2 · 传输介质与复用",
    "q": "双绞线在局域网布线中的最大传输距离约为（ ）。",
    "options": [
     "50 m",
@@ -500,7 +499,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第2章2.2节、2.3节）",
      "explain": "知识卡指出双绞线使用 RJ-45 水晶头；BNC 是同轴电缆接头，SC 是光纤接头，USB 不属于网络布线接头。",
-     "syllabusId": "networkW2-06"
+     "syllabusId": "net-w2-06"
     },
     {
      "id": "w2n2b02",
@@ -514,7 +513,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·教材同步补写（教材第2章2.2节、2.3节）",
      "explain": "知识卡区分 UTP 非屏蔽与 STP 屏蔽两种双绞线；第一项把二者关系说反，第二项归错介质，第四项否认了二者的结构差别。",
-     "syllabusId": "networkW2-06"
+     "syllabusId": "net-w2-06"
     },
     {
      "id": "w2n2b03",
@@ -528,7 +527,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·教材同步补写（教材第2章2.2节、2.3节）",
      "explain": "知识卡说明同轴电缆抗干扰比双绞线好；它曾用作早期共享介质和早期总线型以太网，并非不存在干扰问题。",
-     "syllabusId": "networkW2-07"
+     "syllabusId": "net-w2-07"
     },
     {
      "id": "w2n2b04",
@@ -542,7 +541,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·教材同步补写（教材第2章2.2节、2.3节）",
      "explain": "知识卡记载同轴电缆用作早期共享介质、早期总线型以太网；桌面双绞线、骨干光纤、无线接入分别对应其他介质。",
-     "syllabusId": "networkW2-07"
+     "syllabusId": "net-w2-07"
     },
     {
      "id": "w2n2b05",
@@ -556,7 +555,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第2章2.2节、2.3节）",
      "explain": "知识卡指出单模光纤长距离、采用激光；多模光纤短距离、采用 LED；微波与红外属于无线介质，不是光纤光源。",
-     "syllabusId": "networkW2-08"
+     "syllabusId": "net-w2-08"
     },
     {
      "id": "w2n2b06",
@@ -570,7 +569,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·教材同步补写（教材第2章2.2节、2.3节）",
      "explain": "知识卡总结光纤抗电磁干扰、带宽高、衰减小，多用于园区或骨干链路；前两项与特点相反，最后一项把光纤与双绞线混为一谈。",
-     "syllabusId": "networkW2-08"
+     "syllabusId": "net-w2-08"
     },
     {
      "id": "w2n2b07",
@@ -584,7 +583,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·教材同步补写（教材第2章2.2节、2.3节）",
      "explain": "知识卡把微波、红外、Wi-Fi 归为无线介质；双绞线、同轴电缆、光纤都是导向传输介质。",
-     "syllabusId": "networkW2-09"
+     "syllabusId": "net-w2-09"
     },
     {
      "id": "w2n2b08",
@@ -598,7 +597,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·教材同步补写（教材第2章2.2节、2.3节）",
      "explain": "知识卡指出无线介质无需布线、适合移动接入，但易受遮挡和干扰；前两项描述的是有线介质特点，带宽一定高于有线的说法也与实际不符。",
-     "syllabusId": "networkW2-09"
+     "syllabusId": "net-w2-09"
     },
     {
      "id": "w2n2b09",
@@ -612,7 +611,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第2章2.2节、2.3节）",
      "explain": "知识卡说明 FDM 按频段划分，各用户同时传输、各占一段频率；时间片对应 TDM，波长对应 WDM，码型对应 CDM。",
-     "syllabusId": "networkW2-10"
+     "syllabusId": "net-w2-10"
     },
     {
      "id": "w2n2b10",
@@ -626,7 +625,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·教材同步补写（教材第2章2.2节、2.3节）",
      "explain": "知识卡指出 TDM 在同一频段内按时间片轮流通行；各占频率是 FDM，按波长是 WDM，按码型是 CDM。",
-     "syllabusId": "networkW2-10"
+     "syllabusId": "net-w2-10"
     }
    ],
    "improve": [
@@ -642,7 +641,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "知识卡记载双绞线多用于星型局域网布线，配 RJ-45 水晶头、最大约 100 m；同轴用于早期总线网，光纤多用于骨干链路，微波属无线。",
-     "syllabusId": "networkW2-06"
+     "syllabusId": "net-w2-06"
     },
     {
      "id": "w2n2i02",
@@ -656,7 +655,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "知识卡给出双绞线最大传输距离约 100 m；超过该距离通常需要中继器延长，或改用光纤等其他介质。",
-     "syllabusId": "networkW2-06"
+     "syllabusId": "net-w2-06"
     },
     {
      "id": "w2n2i03",
@@ -670,7 +669,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "知识卡明确同轴电缆抗干扰优于双绞线，曾用于早期共享介质和总线型以太网；第二项把优劣说反，后两项否认两者区别。",
-     "syllabusId": "networkW2-07"
+     "syllabusId": "net-w2-07"
     },
     {
      "id": "w2n2i04",
@@ -684,7 +683,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "知识卡记载多模光纤短距离、采用 LED；激光用于单模长距离光纤；红外、微波属于无线介质，不是光纤光源。",
-     "syllabusId": "networkW2-08"
+     "syllabusId": "net-w2-08"
     },
     {
      "id": "w2n2i05",
@@ -698,7 +697,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "知识卡列出光纤带宽高、抗电磁干扰、衰减小、距离长，故适合园区与骨干链路；光纤恰恰不受电磁干扰影响，这一项不是选用理由。",
-     "syllabusId": "networkW2-08"
+     "syllabusId": "net-w2-08"
     },
     {
      "id": "w2n2i06",
@@ -712,7 +711,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "知识卡指出无线介质无需布线、适合移动接入；固定骨干、密封专线、远距离主干更适合有线介质，且无线易受遮挡和干扰。",
-     "syllabusId": "networkW2-09"
+     "syllabusId": "net-w2-09"
     },
     {
      "id": "w2n2i07",
@@ -726,7 +725,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "知识卡说明微波、红外、Wi-Fi 等无线介质无需布线、便于移动，但易受遮挡和干扰；第一项、第三项描述有线或光纤特征，最后一项与缺点相反。",
-     "syllabusId": "networkW2-09"
+     "syllabusId": "net-w2-09"
     },
     {
      "id": "w2n2i08",
@@ -740,7 +739,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "知识卡把 WDM 归为按波长划分，是光纤里的“频分”；时间片是 TDM，码型是 CDM，频段是 FDM。",
-     "syllabusId": "networkW2-10"
+     "syllabusId": "net-w2-10"
     },
     {
      "id": "w2n2i09",
@@ -754,7 +753,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "知识卡指出 CDM 按码型区分用户，可在同一时间、同一频段内用不同码型识别；其余选项分别对应 TDM、WDM、FDM。",
-     "syllabusId": "networkW2-10"
+     "syllabusId": "net-w2-10"
     },
     {
      "id": "w2n2i10",
@@ -768,7 +767,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "知识卡配对为 FDM 按频段、TDM 按时间片、WDM 按波长、CDM 按码型；前两项把频分与时分说反，最后一项把波分与码分混在一起。",
-     "syllabusId": "networkW2-10"
+     "syllabusId": "net-w2-10"
     }
    ],
    "challenge": [
@@ -784,7 +783,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "2014年408真题第37题",
      "explain": "规格化内积：C 分别与 A、B 的码片序列求内积再除以码片数 4。与 A 的内积结果依次为 +1、−1、+1（对应 1、0、1），与 B 的内积为 0（未发送），故 C 收到 A 的数据是 101。",
-     "syllabusId": "networkW2-10"
+     "syllabusId": "net-w2-10"
     },
     {
      "id": "w2n2c02",
@@ -798,7 +797,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "星型局域网桌面布线在 100 m 内通常用 UTP 非屏蔽双绞线配 RJ-45；光纤多用于骨干长距，微波属无线接入，同轴是早期总线型介质，均不符合该场景。",
-     "syllabusId": "networkW2-06"
+     "syllabusId": "net-w2-06"
     },
     {
      "id": "w2n2c03",
@@ -812,7 +811,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "知识卡给出双绞线最大约 100 m，120 m 已超限；加中继器延长或改用光纤是常见做法，屏蔽类型改变或换接头型号都不会把距离上限提到千米级。",
-     "syllabusId": "networkW2-06"
+     "syllabusId": "net-w2-06"
     },
     {
      "id": "w2n2c04",
@@ -826,7 +825,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "知识卡记载同轴电缆抗干扰优于双绞线，用作早期共享介质和早期总线型以太网；它既不是现代桌面主力，也不涉及波长复用。",
-     "syllabusId": "networkW2-07"
+     "syllabusId": "net-w2-07"
     },
     {
      "id": "w2n2c05",
@@ -840,7 +839,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "知识卡指出单模光纤长距离、配激光，抗电磁干扰、带宽高、衰减小，适合园区骨干；多模光纤短距离，双绞线限于约 100 m，无线易受遮挡干扰。",
-     "syllabusId": "networkW2-08"
+     "syllabusId": "net-w2-08"
     },
     {
      "id": "w2n2c06",
@@ -854,7 +853,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "知识卡区分单模长距离激光、多模短距离 LED，二者都抗电磁干扰；第一项把光源与距离配对说反，第二项混入同轴，最后一项与带宽、衰减特点不符。",
-     "syllabusId": "networkW2-08"
+     "syllabusId": "net-w2-08"
     },
     {
      "id": "w2n2c07",
@@ -868,7 +867,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "知识卡总结微波、红外、Wi-Fi 无需布线、适合移动接入，但易受遮挡和干扰；固定长距离骨干仍以有线光纤更稳妥，前三项与卡内结论相反。",
-     "syllabusId": "networkW2-09"
+     "syllabusId": "net-w2-09"
     },
     {
      "id": "w2n2c08",
@@ -882,7 +881,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "知识卡按“频、时、波、码”配对：FDM 占频段、TDM 分时间片、WDM 按波长、CDM 按码型；其余选项把四组关键词交叉打乱。",
-     "syllabusId": "networkW2-10"
+     "syllabusId": "net-w2-10"
     },
     {
      "id": "w2n2c09",
@@ -896,7 +895,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "100 个时间片分给 5 个用户，每用户 100÷5=20 个；1 s=1000 ms，单个时间片 1000÷100=10 ms。TDM 是同一频段内按时间片轮流通，不按频率或码型区分用户。",
-     "syllabusId": "networkW2-10"
+     "syllabusId": "net-w2-10"
     },
     {
      "id": "w2n2c10",
@@ -910,15 +909,15 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "知识卡指出 WDM 按波长划分，可看作光纤里的“频分”；按时间片是 TDM，按码型是 CDM，普通频段划分是铜线或无线中的 FDM，均不符合题意。",
-     "syllabusId": "networkW2-10"
+     "syllabusId": "net-w2-10"
     }
    ]
   }
  },
  {
-  "id": 3,
-  "no": "03",
-  "title": "数据交换：电路、报文、分组",
+  "id": 8,
+  "no": "08",
+  "title": "W2 · 数据交换：电路、报文、分组",
   "preview": "basic",
   "sub": "三种交换方式的核心机制与适用场景",
   "minutes": "4 分钟",
@@ -927,7 +926,7 @@ const RAW: RawModule[] = [
   "tip": "电路“先通后发”，报文“整块转发”，分组“切块转发”；电话→电路、电报→报文、网页/文件→分组。",
   "mini": {
    "id": "w2m3",
-   "topic": "数据交换",
+   "topic": "W2 · 数据交换：电路、报文、分组",
    "q": "传统固定电话通话最适合的交换方式是（ ）。",
    "options": [
     "电路交换",
@@ -953,7 +952,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第2章2.3节）",
      "explain": "电路交换的机制是先建立连接、再独占通路，这是它与报文交换、分组交换的首要区别；切块逐跳转发属于分组交换，整块缓存转发属于报文交换。",
-     "syllabusId": "networkW2-11"
+     "syllabusId": "net-w2-11"
     },
     {
      "id": "w2n3b02",
@@ -967,7 +966,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·教材同步补写（教材第2章2.3节）",
      "explain": "电路交换建立连接后通路被独占，数据按序到达、时延小；但空闲时段通路不能给他人使用，因此信道利用率低。需要大缓存是报文交换特点，可能乱序是分组交换特点。",
-     "syllabusId": "networkW2-11"
+     "syllabusId": "net-w2-11"
     },
     {
      "id": "w2n3b03",
@@ -981,7 +980,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·教材同步补写（教材第2章2.3节）",
      "explain": "报文交换对整块报文做存储转发，不预先切块；切块逐跳转发是分组交换的做法，独占时隙是电路交换的做法。",
-     "syllabusId": "networkW2-12"
+     "syllabusId": "net-w2-12"
     },
     {
      "id": "w2n3b04",
@@ -995,7 +994,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·教材同步补写（教材第2章2.3节）",
      "explain": "报文交换不独占通路，节点先完整存储整块报文再转发，因此时延大、对缓存容量要求高；独占通路是电路交换特点，可能乱序是分组交换特点。",
-     "syllabusId": "networkW2-12"
+     "syllabusId": "net-w2-12"
     },
     {
      "id": "w2n3b05",
@@ -1009,7 +1008,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第2章2.3节）",
      "explain": "分组交换先把报文切成小分组，再逐跳存储转发、共享链路；整块转发是报文交换，先通后发是电路交换。",
-     "syllabusId": "networkW2-13"
+     "syllabusId": "net-w2-13"
     },
     {
      "id": "w2n3b06",
@@ -1023,7 +1022,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·教材同步补写（教材第2章2.3节）",
      "explain": "分组交换的分组可能走不同路径、乱序到达，接收端要按序号重组；独占通路是电路交换特点，整块缓存是报文交换特点。",
-     "syllabusId": "networkW2-13"
+     "syllabusId": "net-w2-13"
     },
     {
      "id": "w2n3b07",
@@ -1037,7 +1036,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·教材同步补写（教材第2章2.3节）",
      "explain": "知识卡对照表中，电路交换核心动作为先通后发，报文交换为整块转发，分组交换为切块转发；其余选项把三者动作交叉混淆。",
-     "syllabusId": "networkW2-14"
+     "syllabusId": "net-w2-14"
     },
     {
      "id": "w2n3b08",
@@ -1051,7 +1050,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·教材同步补写（教材第2章2.3节）",
      "explain": "分组交换共享链路、效率高，但分组可能乱序；电路交换独占通路、按序到达，报文交换整块存储转发、时延大。",
-     "syllabusId": "networkW2-14"
+     "syllabusId": "net-w2-14"
     },
     {
      "id": "w2n3b09",
@@ -1065,7 +1064,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第2章2.3节）",
      "explain": "按知识卡场景配对：传统电话是电路交换，电报式短报文是报文交换，网页加载和文件传输是分组交换；其余选项把三类业务交叉配错。",
-     "syllabusId": "networkW2-15"
+     "syllabusId": "net-w2-15"
     },
     {
      "id": "w2n3b10",
@@ -1079,7 +1078,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·教材同步补写（教材第2章2.3节）",
      "explain": "网页和文件可拆成小分组并行或逐跳传输，属于分组交换的典型场景；电话对应电路交换，电报对应报文交换。",
-     "syllabusId": "networkW2-15"
+     "syllabusId": "net-w2-15"
     }
    ],
    "improve": [
@@ -1095,7 +1094,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "电路交换在连接期间独占通路，空闲时段不能被他人使用，因此利用率低；共享链路是分组交换特点，整块缓存转发是报文交换特点。",
-     "syllabusId": "networkW2-11"
+     "syllabusId": "net-w2-11"
     },
     {
      "id": "w2n3i02",
@@ -1109,7 +1108,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "电路交换独占一条通路，数据沿同一路径按序到达；乱序重组是分组交换的问题，整块缓存转发是报文交换的处理方式。",
-     "syllabusId": "networkW2-11"
+     "syllabusId": "net-w2-11"
     },
     {
      "id": "w2n3i03",
@@ -1123,7 +1122,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "报文交换属于存储转发，不独占通路，但每个节点要先完整存下整块报文；独占通路是电路交换，切块逐跳转发是分组交换。",
-     "syllabusId": "networkW2-12"
+     "syllabusId": "net-w2-12"
     },
     {
      "id": "w2n3i04",
@@ -1137,7 +1136,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "报文交换以整块报文为单位存储转发，节点必须先存下整块报文再转发，因此缓存需求大；保存分组序号、转发表项都属于分组交换场景。",
-     "syllabusId": "networkW2-12"
+     "syllabusId": "net-w2-12"
     },
     {
      "id": "w2n3i05",
@@ -1151,7 +1150,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "分组交换共享链路，空闲时段可被其他分组使用，效率高；独占通路是电路交换，整块缓存是报文交换。",
-     "syllabusId": "networkW2-13"
+     "syllabusId": "net-w2-13"
     },
     {
      "id": "w2n3i06",
@@ -1165,7 +1164,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "分组交换中各分组可能独立选路、乱序到达，接收端按序号重组；整块缓存是报文交换，独占通路是电路交换。",
-     "syllabusId": "networkW2-13"
+     "syllabusId": "net-w2-13"
     },
     {
      "id": "w2n3i07",
@@ -1179,7 +1178,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "报文交换是整块存储转发，时延大且需大缓存；切块共享链路属于分组交换，独占通路按序到达属于电路交换，先建连接再发属于电路交换。",
-     "syllabusId": "networkW2-14"
+     "syllabusId": "net-w2-14"
     },
     {
      "id": "w2n3i08",
@@ -1193,7 +1192,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "知识卡对照表中，电路交换先建立连接再发数据，即先通后发；报文交换是整块转发，分组交换是切块转发。",
-     "syllabusId": "networkW2-14"
+     "syllabusId": "net-w2-14"
     },
     {
      "id": "w2n3i09",
@@ -1207,7 +1206,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "知识卡场景配对中，电报式短报文属于报文交换；传统电话属于电路交换，网页加载和文件传输属于分组交换。",
-     "syllabusId": "networkW2-15"
+     "syllabusId": "net-w2-15"
     },
     {
      "id": "w2n3i10",
@@ -1221,7 +1220,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "分组交换的分组可并行或逐跳传输，接收端按序号重组；独占通路是电路交换，整块缓存一次性转发是报文交换，分组也可能乱序。",
-     "syllabusId": "networkW2-15"
+     "syllabusId": "net-w2-15"
     }
    ],
    "challenge": [
@@ -1237,7 +1236,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "2024年408真题第33题",
      "explain": "端到端吞吐量受路径上带宽最小的瓶颈链路限制；按题图各段带宽取最小值约为 10 Mbps。",
-     "syllabusId": "networkW2-13",
+     "syllabusId": "net-w2-13",
      "figure": true
     },
     {
@@ -1252,7 +1251,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "2025年408真题第33题",
      "explain": "三种方式分别计算总时延：电路交换=建立时间+发送时间；报文交换=整块逐跳存储转发；分组交换=分组流水线转发。比较得 Tms>Tps>Tcs。",
-     "syllabusId": "networkW2-14",
+     "syllabusId": "net-w2-14",
      "figure": true
     },
     {
@@ -1267,7 +1266,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "利用率按传数据时间占比计算，6÷10=60%；电路交换通路被独占，4 分钟空闲时段不能被他人使用，因此利用率低。40% 把空闲时间当成了传数据时间，可共享则是分组交换的特点。",
-     "syllabusId": "networkW2-11"
+     "syllabusId": "net-w2-11"
     },
     {
      "id": "w2n3c04",
@@ -1281,7 +1280,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "报文交换是整块报文存储转发，节点要先存完整块报文再转发，时延大、需大缓存；先通后发独占通路是电路交换，切块共享是分组交换。",
-     "syllabusId": "networkW2-12"
+     "syllabusId": "net-w2-12"
     },
     {
      "id": "w2n3c05",
@@ -1295,7 +1294,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "分组交换的分组可能乱序到达，接收端按序号重组；整块缓存一次性转发是报文交换，独占通路是电路交换。",
-     "syllabusId": "networkW2-13"
+     "syllabusId": "net-w2-13"
     },
     {
      "id": "w2n3c06",
@@ -1309,7 +1308,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "对照知识卡：电路交换先通后发、独占通路、按序到达；报文交换整块转发、存储转发、时延大；分组交换切块转发、共享链路、可能乱序。其余选项把三者特点交叉错位。",
-     "syllabusId": "networkW2-14"
+     "syllabusId": "net-w2-14"
     },
     {
      "id": "w2n3c07",
@@ -1323,7 +1322,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "文件传输和网页加载一样属于分组交换的典型场景，配成电路交换是错误的；电话对应电路交换、电报对应报文交换、网页对应分组交换均正确。",
-     "syllabusId": "networkW2-15"
+     "syllabusId": "net-w2-15"
     },
     {
      "id": "w2n3c08",
@@ -1337,7 +1336,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "切块逐跳、可能乱序重组是分组交换特点；整块存储转发、时延大、需大缓存是报文交换特点；独占通路是电路交换特点。",
-     "syllabusId": "networkW2-12"
+     "syllabusId": "net-w2-12"
     },
     {
      "id": "w2n3c09",
@@ -1351,7 +1350,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "独占通路、按序到达、时延小是电路交换的特点，对应传统固定电话；报文交换时延大、需大缓存，分组交换可能乱序，均不符合该要求。",
-     "syllabusId": "networkW2-11"
+     "syllabusId": "net-w2-11"
     },
     {
      "id": "w2n3c10",
@@ -1365,15 +1364,15 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "共享空闲链路避免了通路空等，提高了链路利用率和效率；它不提高独占程度，缓存需求是报文交换的关注点，分组交换反而不保证到达顺序。",
-     "syllabusId": "networkW2-13"
+     "syllabusId": "net-w2-13"
     }
    ]
   }
  },
  {
-  "id": 4,
-  "no": "04",
-  "title": "网络互联设备与层次",
+  "id": 9,
+  "no": "09",
+  "title": "W2 · 网络互联设备与层次",
   "preview": "full",
   "sub": "网卡、中继器、集线器、交换机、路由器、网关",
   "minutes": "4 分钟",
@@ -1382,7 +1381,7 @@ const RAW: RawModule[] = [
   "tip": "判断设备层次只问“它看什么”：比特→物理层，MAC/帧→数据链路层，IP/分组→网络层，协议转换→网关。",
   "mini": {
    "id": "w2m4",
-   "topic": "网络互联设备与层次",
+   "topic": "W2 · 网络互联设备与层次",
    "q": "交换机在 OSI 参考模型中所处的层次是（ ）。",
    "options": [
     "物理层",
@@ -1408,7 +1407,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3.1、3.3.2、3.3.3节）",
      "explain": "网卡是主机接入局域网的接口，位于物理层和数据链路层，并带有 MAC 地址；只放大信号的中继器才属于物理层。",
-     "syllabusId": "networkW2-16"
+     "syllabusId": "net-w2-16"
     },
     {
      "id": "w2n4b02",
@@ -1422,7 +1421,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3.1、3.3.2、3.3.3节）",
      "explain": "中继器是物理层设备，只对信号放大整形以延长距离，不识别帧内容；按 MAC 转发是交换机，按 IP 选路是路由器，协议转换是网关。",
-     "syllabusId": "networkW2-16"
+     "syllabusId": "net-w2-16"
     },
     {
      "id": "w2n4b03",
@@ -1436,7 +1435,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3.1、3.3.2、3.3.3节）",
      "explain": "集线器是物理层的多端口中继器，不识别帧；按 MAC 转发帧的交换机属于数据链路层。",
-     "syllabusId": "networkW2-17"
+     "syllabusId": "net-w2-17"
     },
     {
      "id": "w2n4b04",
@@ -1450,7 +1449,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3.1、3.3.2、3.3.3节）",
      "explain": "集线器本质是多端口中继器，所有端口共享带宽、同属一个冲突域；独立冲突域是交换机端口的特点，隔离广播域是路由器的特点。",
-     "syllabusId": "networkW2-17"
+     "syllabusId": "net-w2-17"
     },
     {
      "id": "w2n4b05",
@@ -1464,7 +1463,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3.1、3.3.2、3.3.3节）",
      "explain": "交换机是数据链路层设备，按 MAC 地址表转发帧；按 IP 地址选路是路由器的工作。",
-     "syllabusId": "networkW2-18"
+     "syllabusId": "net-w2-18"
     },
     {
      "id": "w2n4b06",
@@ -1478,7 +1477,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3.1、3.3.2、3.3.3节）",
      "explain": "交换机每个端口是独立冲突域，这是它与集线器的重要区别；交换机默认不隔离广播域，但并不把所有端口划入同一个冲突域。",
-     "syllabusId": "networkW2-18"
+     "syllabusId": "net-w2-18"
     },
     {
      "id": "w2n4b07",
@@ -1492,7 +1491,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3.1、3.3.2、3.3.3节）",
      "explain": "路由器工作在网络层，按 IP 地址选路并隔离广播域；按 MAC 地址转发帧是交换机，端口号属于传输层及以上的处理。",
-     "syllabusId": "networkW2-19"
+     "syllabusId": "net-w2-19"
     },
     {
      "id": "w2n4b08",
@@ -1506,7 +1505,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3.1、3.3.2、3.3.3节）",
      "explain": "网关工作在传输层及以上，负责协议转换，连接不同体系结构的网络；中继器在物理层，交换机在数据链路层，路由器在网络层。",
-     "syllabusId": "networkW2-19"
+     "syllabusId": "net-w2-19"
     },
     {
      "id": "w2n4b09",
@@ -1520,7 +1519,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3.1、3.3.2、3.3.3节）",
      "explain": "路由器在网络层隔离广播域；集线器和中继器属于物理层设备，交换机默认不隔离广播域。",
-     "syllabusId": "networkW2-20"
+     "syllabusId": "net-w2-20"
     },
     {
      "id": "w2n4b10",
@@ -1534,7 +1533,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3.1、3.3.2、3.3.3节）",
      "explain": "交换机每个端口是独立冲突域，因此隔离冲突域；但默认情况下它不隔离广播域，广播帧会被转发到除入端口外的其他端口。",
-     "syllabusId": "networkW2-20"
+     "syllabusId": "net-w2-20"
     }
    ],
    "improve": [
@@ -1550,7 +1549,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "网卡带有 MAC 地址，是主机接入局域网的接口；IP 地址由网络层分配，端口号用于传输层及以上区分应用。",
-     "syllabusId": "networkW2-16"
+     "syllabusId": "net-w2-16"
     },
     {
      "id": "w2n4i02",
@@ -1564,7 +1563,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "中继器是物理层设备，只放大整形信号，不解析帧；识别 MAC 地址转发是交换机，按 IP 选路是路由器，协议转换是网关。",
-     "syllabusId": "networkW2-16"
+     "syllabusId": "net-w2-16"
     },
     {
      "id": "w2n4i03",
@@ -1578,7 +1577,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "集线器是物理层的多端口中继器，共享带宽、一个冲突域；交换机在数据链路层按 MAC 转发，路由器在网络层按 IP 选路。",
-     "syllabusId": "networkW2-17"
+     "syllabusId": "net-w2-17"
     },
     {
      "id": "w2n4i04",
@@ -1592,7 +1591,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "交换机端口之间独立冲突域，集线器共享带宽、一个冲突域；两者默认都不隔离广播域，隔离广播域靠路由器等设备。",
-     "syllabusId": "networkW2-18"
+     "syllabusId": "net-w2-18"
     },
     {
      "id": "w2n4i05",
@@ -1606,7 +1605,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "路由器在网络层按 IP 地址选路，隔离广播域；MAC 转发属于交换机，信号放大属于中继器，协议转换属于网关。",
-     "syllabusId": "networkW2-19"
+     "syllabusId": "net-w2-19"
     },
     {
      "id": "w2n4i06",
@@ -1620,7 +1619,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "交换机每端口独立冲突域、隔离冲突域，但默认不隔离广播域；路由器、三层交换机、VLAN 可隔离广播域。集线器和中继器既不隔离冲突域也不隔离广播域。",
-     "syllabusId": "networkW2-20"
+     "syllabusId": "net-w2-20"
     },
     {
      "id": "w2n4i07",
@@ -1634,7 +1633,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "网关位于传输层及以上，做协议转换、连接不同体系结构的网络；路由器位于网络层，按 IP 地址选路、隔离广播域。",
-     "syllabusId": "networkW2-19"
+     "syllabusId": "net-w2-19"
     },
     {
      "id": "w2n4i08",
@@ -1648,7 +1647,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "牛客网专项练习·计算机网络",
      "explain": "中继器只对信号进行再生放大，工作在物理层。",
-     "syllabusId": "networkW2-16"
+     "syllabusId": "net-w2-16"
     },
     {
      "id": "w2n4i09",
@@ -1662,7 +1661,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "牛客网专项练习·计算机网络",
      "explain": "以太网数据链路层使用 MAC 地址标识网络接口；看 MAC 地址对应数据链路层。",
-     "syllabusId": "networkW2-18"
+     "syllabusId": "net-w2-18"
     },
     {
      "id": "w2n4i10",
@@ -1676,7 +1675,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "牛客网专项练习·计算机网络",
      "explain": "路由选择协议负责网络层寻路，如 RIP、OSPF 等都属于网络层协议。",
-     "syllabusId": "networkW2-19"
+     "syllabusId": "net-w2-19"
     }
    ],
    "challenge": [
@@ -1692,7 +1691,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "2015年408真题第37题",
      "explain": "交换机本质是多端口网桥（A 对）；每个端口是独立冲突域（B 错）；默认所有端口同属一个广播域，不隔离广播域（C 错）；交换机只做链路层转发，不识别网络层协议（D 错）。",
-     "syllabusId": "networkW2-18"
+     "syllabusId": "net-w2-18"
     },
     {
      "id": "w2n4c02",
@@ -1706,7 +1705,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "2013年408真题第38题",
      "explain": "直通交换读到目的 MAC 地址（前 6 B）即开始转发：6 B×8÷100 Mbps=48 bit÷100×10^6 bit/s=0.48 μs。",
-     "syllabusId": "networkW2-18"
+     "syllabusId": "net-w2-18"
     },
     {
      "id": "w2n4c03",
@@ -1720,7 +1719,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "2020年408真题第35题",
      "explain": "交换机每个端口是一个独立冲突域，集线器所有端口共处一个冲突域；路由器每个接口一侧是一个广播域，交换机与集线器不隔离广播域。",
-     "syllabusId": "networkW2-20",
+     "syllabusId": "net-w2-20",
      "figure": true
     },
     {
@@ -1735,7 +1734,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "2016年408真题第35题",
      "explain": "集线器把信号向除接收端口外的所有端口广播；交换机按目的 MAC 只向 H2 所在端口转发、隔离冲突域，所以除 H4 外只有与 Hub 同侧的主机和上联口收到。",
-     "syllabusId": "networkW2-17",
+     "syllabusId": "net-w2-17",
      "figure": true
     },
     {
@@ -1750,7 +1749,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "2016年408真题第36题",
      "explain": "100 Mb/s 以太网最短帧 64 B=512 bit，发送时延 512 bit÷100 Mbps=5.12 μs；往返传播时延=5.12−1.535×2=2.05 μs；最远距离=2.05 μs×200 m/μs÷2≈205 m。",
-     "syllabusId": "networkW2-17",
+     "syllabusId": "net-w2-17",
      "figure": true
     },
     {
@@ -1765,7 +1764,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "2018年408真题第37题",
      "explain": "H1 与 H2 不在同一网段，H1 先发给默认网关 R：目的 MAC 是 R 入接口的 MAC，源 MAC 是 H1 的 MAC；R 转发给 H2 时重新封装，源 MAC 为 R 出接口 MAC、目的 MAC 为 H2 的 MAC。",
-     "syllabusId": "networkW2-19",
+     "syllabusId": "net-w2-19",
      "figure": true
     },
     {
@@ -1780,7 +1779,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "集线器共享带宽、一个冲突域；交换机每端口独立冲突域；路由器在网络层隔离广播域。按 MAC 转发是交换机，按 IP 选路是路由器，其余选项混淆了设备层次。",
-     "syllabusId": "networkW2-18"
+     "syllabusId": "net-w2-18"
     },
     {
      "id": "w2n4c08",
@@ -1794,7 +1793,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "按知识卡：网卡跨物理层和数据链路层；中继器、集线器在物理层；交换机在数据链路层；路由器在网络层；网关在传输层及以上。其余选项把层次整体错位。",
-     "syllabusId": "networkW2-16"
+     "syllabusId": "net-w2-16"
     },
     {
      "id": "w2n4c09",
@@ -1808,7 +1807,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "交换机隔离冲突域但默认不隔离广播域，广播帧泛洪到其他端口；路由器隔离广播域，广播帧不会跨网络转发。隔离冲突域不等于隔离广播域。",
-     "syllabusId": "networkW2-20"
+     "syllabusId": "net-w2-20"
     },
     {
      "id": "w2n4c10",
@@ -1822,15 +1821,15 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·综合应用题（自编）",
      "explain": "交换机按 MAC 地址转发、每个端口是独立冲突域，可减少冲突域；路由器在网络层按 IP 地址选路并隔离广播域；不同体系结构的协议转换由传输层及以上的网关完成。A 把设备职责对调，C 把集线器与路由器的作用说反，D 把路由器和网关的作用说错。",
-     "syllabusId": "networkW2-16"
+     "syllabusId": "net-w2-16"
     }
    ]
   }
  },
  {
-  "id": 5,
-  "no": "05",
-  "title": "以太网、CSMA/CD 与 VLAN",
+  "id": 10,
+  "no": "10",
+  "title": "W2 · 以太网、CSMA/CD 与 VLAN",
   "preview": "full",
   "sub": "共享式以太网冲突处理、交换机转发与 VLAN 逻辑隔离",
   "minutes": "4 分钟",
@@ -1839,7 +1838,7 @@ const RAW: RawModule[] = [
   "tip": "CSMA/CD 记“先听、边发边听、冲突停、随机重发”；VLAN 记“逻辑广播域、4 字节标签、跨 VLAN 要三层设备”。",
   "mini": {
    "id": "w2m5",
-   "topic": "以太网、CSMA/CD 与 VLAN",
+   "topic": "W2 · 以太网、CSMA/CD 与 VLAN",
    "q": "VLAN 的主要作用是（ ）。",
    "options": [
     "提高物理链路传输速率",
@@ -1865,7 +1864,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3节；第8、9章局域网与 VLAN）",
      "explain": "知识卡明确以太网遵循 IEEE 802.3，使用 MAC 地址寻址；802.1Q 是 VLAN 标签标准，TCP/IP 体系与 X.25 分组交换都不是局域网以太网标准。",
-     "syllabusId": "networkW2-21"
+     "syllabusId": "net-w2-21"
     },
     {
      "id": "w2n5b02",
@@ -1879,7 +1878,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3节；第8、9章局域网与 VLAN）",
      "explain": "知识卡给出以太网最小帧长 64 B、最大帧长 1518 B；1500 B 只是常用最大数据字段长度，不是帧的总长，64 B 是最小帧长而非最大帧长。",
-     "syllabusId": "networkW2-21"
+     "syllabusId": "net-w2-21"
     },
     {
      "id": "w2n5b03",
@@ -1893,7 +1892,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3节；第8、9章局域网与 VLAN）",
      "explain": "CSMA/CD 四步依次为：先听后发、边发边听、冲突停发、随机重发；其余选项把停发、边听或重发的先后次序颠倒了，不符合知识卡顺序。",
-     "syllabusId": "networkW2-22"
+     "syllabusId": "net-w2-22"
     },
     {
      "id": "w2n5b04",
@@ -1907,7 +1906,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3节；第8、9章局域网与 VLAN）",
      "explain": "交换式全双工链路每个端口独立、点对点通信，没有多个站点共享同一介质同时发送的冲突，因此无需 CSMA/CD；限制帧长、借助路由器或共享冲突域都不是其原因。",
-     "syllabusId": "networkW2-22"
+     "syllabusId": "net-w2-22"
     },
     {
      "id": "w2n5b05",
@@ -1921,7 +1920,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3节；第8、9章局域网与 VLAN）",
      "explain": "自学习记录的是“源 MAC—入端口”，即帧从哪个端口进来、发送方是哪个 MAC；目的 MAC 用于后续查表转发，不能与源地址和入端口的记录混为一谈。",
-     "syllabusId": "networkW2-23"
+     "syllabusId": "net-w2-23"
     },
     {
      "id": "w2n5b06",
@@ -1935,7 +1934,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3节；第8、9章局域网与 VLAN）",
      "explain": "查不到目的 MAC 表项时，交换机会把帧除入端口外向其他所有端口泛洪；直接丢弃、退回入端口或等待重发都不符合交换机未知单播帧的转发规则。",
-     "syllabusId": "networkW2-23"
+     "syllabusId": "net-w2-23"
     },
     {
      "id": "w2n5b07",
@@ -1949,7 +1948,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3节；第8、9章局域网与 VLAN）",
      "explain": "VLAN 划分的对象是广播域，借此减少广播流量并实现逻辑隔离；交换机端口本身隔离冲突域，VLAN 并不改变物理网段或物理传输链路的划分。",
-     "syllabusId": "networkW2-24"
+     "syllabusId": "net-w2-24"
     },
     {
      "id": "w2n5b08",
@@ -1963,7 +1962,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3节；第8、9章局域网与 VLAN）",
      "explain": "知识卡明确不同 VLAN 之间通信需要路由器或三层交换机；集线器、中继器工作在物理层，普通二层交换机只按 MAC 转发同 VLAN 帧，不能完成跨 VLAN 转发。",
-     "syllabusId": "networkW2-24"
+     "syllabusId": "net-w2-24"
     },
     {
      "id": "w2n5b09",
@@ -1977,7 +1976,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3节；第8、9章局域网与 VLAN）",
      "explain": "802.1Q 在帧中插入 4 字节标记，用于标识帧所属的 VLAN；2、6、8 字节都不是知识卡给出的标签长度。",
-     "syllabusId": "networkW2-25"
+     "syllabusId": "net-w2-25"
     },
     {
      "id": "w2n5b10",
@@ -1991,7 +1990,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·教材同步补写（教材第3章3.3节；第8、9章局域网与 VLAN）",
      "explain": "Trunk 端口用 VLAN 标记在一条链路上承载多个 VLAN 的帧；收发无标记帧、只接一台终端是 Access 端口的特点，Trunk 端口不会把带标记帧一律丢弃。",
-     "syllabusId": "networkW2-25"
+     "syllabusId": "net-w2-25"
     }
    ],
    "improve": [
@@ -2007,7 +2006,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "以太网在数据链路层按 MAC 地址寻址；IP 地址由网络层路由器使用，端口号属于传输层，VLAN 编号用于逻辑划分广播域，三者都不是以太网帧的寻址地址。",
-     "syllabusId": "networkW2-21"
+     "syllabusId": "net-w2-21"
     },
     {
      "id": "w2n5i02",
@@ -2021,7 +2020,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "发送前先监听信道属于“先听后发”；边发边听是发送过程中持续检测，冲突停发是检测到碰撞后停止发送，随机重发是等待后再重传，三者对应的动作阶段不同。",
-     "syllabusId": "networkW2-22"
+     "syllabusId": "net-w2-22"
     },
     {
      "id": "w2n5i03",
@@ -2035,7 +2034,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "只有多台主机共享同一介质、工作在半双工模式下才可能同时发送发生冲突，需要 CSMA/CD；全双工点对点链路两端独立收发，不存在共享介质冲突，不需要 CSMA/CD。",
-     "syllabusId": "networkW2-22"
+     "syllabusId": "net-w2-22"
     },
     {
      "id": "w2n5i04",
@@ -2049,7 +2048,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "该表项说明 MAC-A 所连端口为 1，查表命中后单方向端口1转发；表项是目的转发依据，既不会泛洪到其他端口，也不表示丢弃，转发前仍要查表匹配。",
-     "syllabusId": "networkW2-23"
+     "syllabusId": "net-w2-23"
     },
     {
      "id": "w2n5i05",
@@ -2063,7 +2062,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "主机换端口后，交换机按最新帧的入端口更新“源 MAC—入端口”记录，用 M1—端口2 覆盖旧表项；一台主机在同一时刻不会被登记到两个端口，也不应清空表或丢帧不学习。",
-     "syllabusId": "networkW2-23"
+     "syllabusId": "net-w2-23"
     },
     {
      "id": "w2n5i06",
@@ -2077,7 +2076,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "隔离广播、减少广播流量、便于管理和安全隔离都是 VLAN 的作用；VLAN 是逻辑划分手段，不改变线缆物理性能，不能延长双绞线的传输距离。",
-     "syllabusId": "networkW2-24"
+     "syllabusId": "net-w2-24"
     },
     {
      "id": "w2n5i07",
@@ -2091,7 +2090,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "跨 VLAN 通信必须经过路由器或三层交换机，普通二层交换机不能直接转发不同 VLAN 的帧；MAC 地址不同是正常现象，泛洪仍限于本 VLAN，100 m 限制属于介质问题，与跨 VLAN 无关。",
-     "syllabusId": "networkW2-24"
+     "syllabusId": "net-w2-24"
     },
     {
      "id": "w2n5i08",
@@ -2105,7 +2104,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "Access 端口通常收发无标记帧，一般只连接一台终端；带标记承载多个 VLAN 是 Trunk 端口的特点，802.1Q 标签长度为 4 字节而非 8 字节。",
-     "syllabusId": "networkW2-25"
+     "syllabusId": "net-w2-25"
     },
     {
      "id": "w2n5i09",
@@ -2119,7 +2118,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "本节点知识卡·过渡题（自编）",
      "explain": "Trunk 端口用标记承载多个 VLAN，Access 端口通常收发无标记帧；把携带标签、多 VLAN 承载的特征安到 Access 端口上，或把标签记成 2 字节，都与知识卡不符。",
-     "syllabusId": "networkW2-25"
+     "syllabusId": "net-w2-25"
     },
     {
      "id": "w2n5i10",
@@ -2133,7 +2132,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "牛客网专项练习·计算机网络",
      "explain": "以太网（Ethernet）的介质访问控制采用 CSMA/CD 协议。",
-     "syllabusId": "networkW2-22"
+     "syllabusId": "net-w2-22"
     }
    ],
    "challenge": [
@@ -2149,7 +2148,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "2019年408真题第36题",
      "explain": "最小帧长 128 B=1024 bit，发送时延=1024÷100 Mbps=10.24 μs；最小帧长要保证发送时延≥2×单程传播时延，故单程传播时延≤5.12 μs。",
-     "syllabusId": "networkW2-21"
+     "syllabusId": "net-w2-21"
     },
     {
      "id": "w2n5c02",
@@ -2163,7 +2162,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "2023年408真题第36题",
      "explain": "二进制指数退避：第 i 次冲突后从 0～2^k−1 个时间片（k=min(i,10)）中随机选择；连续 4 次冲突 k=4，最多等待 (2^4−1)=15 个时间片=15×51.2 μs=768 μs。",
-     "syllabusId": "networkW2-22"
+     "syllabusId": "net-w2-22"
     },
     {
      "id": "w2n5c03",
@@ -2177,7 +2176,7 @@ const RAW: RawModule[] = [
      "answer": 2,
      "source": "2025年408真题第35题",
      "explain": "连续 11 次冲突时 k=min(11,10)=10，退避范围 0～2^10−1=1023 个时间片，最大时间间隔=1023×51.2 μs≈52.4 ms。",
-     "syllabusId": "networkW2-22"
+     "syllabusId": "net-w2-22"
     },
     {
      "id": "w2n5c04",
@@ -2191,7 +2190,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "2009年408真题第37题",
      "explain": "CSMA/CD 要求最小帧长≥2×传播时延×速率；最小帧长减少 800 bit 对应传播时延减少 800÷1 Gbps=0.8 μs；最远距离减少=0.8 μs×200 000 km/s÷2=80 m。",
-     "syllabusId": "networkW2-21"
+     "syllabusId": "net-w2-21"
     },
     {
      "id": "w2n5c05",
@@ -2205,7 +2204,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "2015年408真题第36题",
      "explain": "CSMA/CD 用于有线共享式以太网，边发边听检测冲突；无线网络存在隐藏站、难以边发边检测，改用 CSMA/CA，故 B 错。",
-     "syllabusId": "networkW2-22"
+     "syllabusId": "net-w2-22"
     },
     {
      "id": "w2n5c06",
@@ -2219,7 +2218,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "2013年408真题第36题",
      "explain": "CSMA 是随机访问（先听后发），多个站点可能同时发送而冲突；CDMA、TDMA、FDMA 是预先划分（码/时间/频率），不会冲突。",
-     "syllabusId": "networkW2-21"
+     "syllabusId": "net-w2-21"
     },
     {
      "id": "w2n5c07",
@@ -2233,7 +2232,7 @@ const RAW: RawModule[] = [
      "answer": 0,
      "source": "2012年408真题第35题",
      "explain": "以太网 MAC 不建立连接、不编号、不确认，提供无连接不可靠服务；差错重交由上层负责。",
-     "syllabusId": "networkW2-21"
+     "syllabusId": "net-w2-21"
     },
     {
      "id": "w2n5c08",
@@ -2247,7 +2246,7 @@ const RAW: RawModule[] = [
      "answer": 3,
      "source": "2024年408真题第35题",
      "explain": "按端口划分 VLAN 后，ARP 请求以广播发送，只在同一 VLAN 内广播；不同 VLAN 的主机收不到该广播，因此只有同一 VLAN 内的主机应答，结合 ARP 表逐项判断。",
-     "syllabusId": "networkW2-24",
+     "syllabusId": "net-w2-24",
      "figure": true
     },
     {
@@ -2262,7 +2261,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "2026年408真题第36题",
      "explain": "交换机只向同一 VLAN 的其他端口转发帧（不会转回入端口），广播帧仅在所属 VLAN 内泛洪；不同 VLAN 的端口收不到，逐帧判断 H3 能收到哪些。",
-     "syllabusId": "networkW2-24",
+     "syllabusId": "net-w2-24",
      "figure": true
     },
     {
@@ -2277,7 +2276,7 @@ const RAW: RawModule[] = [
      "answer": 1,
      "source": "2014年408真题第34题",
      "explain": "首帧目的 MAC 不在转发表中，交换机除入端口外泛洪到 {2,3}；同时自学习“源 MAC—入端口”；H4 的确认帧目的 MAC 已在表中，单播转发到 {1}。",
-     "syllabusId": "networkW2-23",
+     "syllabusId": "net-w2-23",
      "figure": true
     }
    ]
@@ -2295,246 +2294,11 @@ for (const mod of W2_MODULES) {
   W2_ALL_QUESTIONS[mod.mini.id] = mod.mini;
 }
 
-export const W2_MOCK = {
-  id: 'w2-mock',
-  name: '计网 W2 限时模考',
-  pass: 16,
-  minutes: 20,
-  questions: W2_MODULES.flatMap((mod) => [mod.levels.basic[0], mod.levels.improve[2], mod.levels.challenge[5], mod.levels.challenge[9]]),
-};
-
-export const W2_SYLLABUS: SyllabusPoint[] = [
- {
-  "id": "networkW2-01",
-  "name": "数据与信号",
-  "chapter": "W2 知识卡 01",
-  "priority": "P0",
-  "moduleId": 1,
-  "status": "covered",
-  "card": "<b>数据</b>是信息的载体；<b>信号</b>是数据在介质上的电、光或电磁表现，分为模拟信号与数字信号。"
- },
- {
-  "id": "networkW2-02",
-  "name": "波特率与比特率",
-  "chapter": "W2 知识卡 01",
-  "priority": "P0",
-  "moduleId": 1,
-  "status": "covered",
-  "card": "<b>波特率</b>是每秒码元数（Baud），<b>比特率</b>是每秒比特数（bit/s）；由 2^k=N 得 k，再按 S=B·k 计算。"
- },
- {
-  "id": "networkW2-03",
-  "name": "带宽",
-  "chapter": "W2 知识卡 01",
-  "priority": "P0",
-  "moduleId": 1,
-  "status": "covered",
-  "card": "<b>带宽</b>：模拟信道用 Hz，数字信道用 bit/s；100 Mbps 表示每秒 100×10^6 bit，不是 100 MB，也不一定是 100 M 个码元。"
- },
- {
-  "id": "networkW2-04",
-  "name": "误码率",
-  "chapter": "W2 知识卡 01",
-  "priority": "P0",
-  "moduleId": 1,
-  "status": "covered",
-  "card": "<b>误码率</b>=出错码元数÷总码元数，是一个误码比例，不是速率，没有 bit/s 一类单位。"
- },
- {
-  "id": "networkW2-05",
-  "name": "发送时延与传播时延",
-  "chapter": "W2 知识卡 01",
-  "priority": "P0",
-  "moduleId": 1,
-  "status": "covered",
-  "card": "<b>发送时延</b>=数据量÷发送速率；<b>传播时延</b>=信道长度÷传播速度；字节换算为比特要乘 8。"
- },
- {
-  "id": "networkW2-06",
-  "name": "双绞线",
-  "chapter": "W2 知识卡 02",
-  "priority": "P0",
-  "moduleId": 2,
-  "status": "covered",
-  "card": "<b>双绞线</b>分 UTP 非屏蔽 / STP 屏蔽，用 RJ-45 水晶头，最大传输距离约 100 m，多用于星型局域网布线。"
- },
- {
-  "id": "networkW2-07",
-  "name": "同轴电缆",
-  "chapter": "W2 知识卡 02",
-  "priority": "P0",
-  "moduleId": 2,
-  "status": "covered",
-  "card": "<b>同轴电缆</b>抗干扰比双绞线好，用作早期共享介质和早期总线型以太网。"
- },
- {
-  "id": "networkW2-08",
-  "name": "光纤",
-  "chapter": "W2 知识卡 02",
-  "priority": "P0",
-  "moduleId": 2,
-  "status": "covered",
-  "card": "<b>光纤</b>单模长距离配激光、多模短距离配 LED，抗电磁干扰、带宽高、衰减小，多用于园区或骨干链路。"
- },
- {
-  "id": "networkW2-09",
-  "name": "无线介质",
-  "chapter": "W2 知识卡 02",
-  "priority": "P0",
-  "moduleId": 2,
-  "status": "covered",
-  "card": "<b>无线介质</b>含微波、红外、Wi-Fi 等，无需布线、适合移动接入，但易受遮挡和干扰。"
- },
- {
-  "id": "networkW2-10",
-  "name": "复用技术 FDM/TDM/WDM/CDM",
-  "chapter": "W2 知识卡 02",
-  "priority": "P0",
-  "moduleId": 2,
-  "status": "covered",
-  "card": "<b>复用技术</b>：FDM 按频段、TDM 按时间片、WDM 按波长（光纤里的频分）、CDM 按码型区分用户。"
- },
- {
-  "id": "networkW2-11",
-  "name": "电路交换",
-  "chapter": "W2 知识卡 03",
-  "priority": "P0",
-  "moduleId": 3,
-  "status": "covered",
-  "card": "<b>电路交换</b>：先建立连接、再独占通路；数据按序到达、时延小，但信道利用率低，典型为传统固定电话。"
- },
- {
-  "id": "networkW2-12",
-  "name": "报文交换",
-  "chapter": "W2 知识卡 03",
-  "priority": "P0",
-  "moduleId": 3,
-  "status": "covered",
-  "card": "<b>报文交换</b>：整块报文存储转发；不独占通路，但时延大、需要较大缓存，典型为电报式短报文。"
- },
- {
-  "id": "networkW2-13",
-  "name": "分组交换",
-  "chapter": "W2 知识卡 03",
-  "priority": "P0",
-  "moduleId": 3,
-  "status": "covered",
-  "card": "<b>分组交换</b>：报文切成小分组、逐跳存储转发、共享链路；效率高，但可能乱序、接收端要重组，典型为网页加载和文件传输。"
- },
- {
-  "id": "networkW2-14",
-  "name": "三种交换方式对比",
-  "chapter": "W2 知识卡 03",
-  "priority": "P0",
-  "moduleId": 3,
-  "status": "covered",
-  "card": "<b>三种交换对比</b>：电路“先通后发”、报文“整块转发”、分组“切块转发”，核心动作与主要特点不可混淆。"
- },
- {
-  "id": "networkW2-15",
-  "name": "交换方式与场景配对",
-  "chapter": "W2 知识卡 03",
-  "priority": "P0",
-  "moduleId": 3,
-  "status": "covered",
-  "card": "<b>场景配对</b>：传统电话→电路交换，电报式短报文→报文交换，网页加载、文件传输→分组交换；分组可并行或逐跳传输并由接收端按序号重组。"
- },
- {
-  "id": "networkW2-16",
-  "name": "网卡与中继器",
-  "chapter": "W2 知识卡 04",
-  "priority": "P0",
-  "moduleId": 4,
-  "status": "covered",
-  "card": "<b>网卡与中继器</b>：网卡位于物理层和数据链路层，有 MAC 地址，是主机接入局域网的接口；中继器在物理层放大整形信号、延长距离、不识别帧。"
- },
- {
-  "id": "networkW2-17",
-  "name": "集线器",
-  "chapter": "W2 知识卡 04",
-  "priority": "P0",
-  "moduleId": 4,
-  "status": "covered",
-  "card": "<b>集线器</b>：物理层的多端口中继器，所有端口共享带宽，形成一个冲突域。"
- },
- {
-  "id": "networkW2-18",
-  "name": "交换机",
-  "chapter": "W2 知识卡 04",
-  "priority": "P0",
-  "moduleId": 4,
-  "status": "covered",
-  "card": "<b>交换机</b>：数据链路层设备，按 MAC 地址表转发帧，每个端口是独立冲突域，默认不隔离广播域。"
- },
- {
-  "id": "networkW2-19",
-  "name": "路由器与网关",
-  "chapter": "W2 知识卡 04",
-  "priority": "P0",
-  "moduleId": 4,
-  "status": "covered",
-  "card": "<b>路由器与网关</b>：路由器在网络层按 IP 地址选路、隔离广播域、连接不同网络；网关在传输层及以上做协议转换，连接不同体系结构的网络。"
- },
- {
-  "id": "networkW2-20",
-  "name": "冲突域与广播域",
-  "chapter": "W2 知识卡 04",
-  "priority": "P0",
-  "moduleId": 4,
-  "status": "covered",
-  "card": "<b>冲突域与广播域</b>：交换机隔离冲突域但不隔离广播域；路由器、三层交换机、VLAN 可隔离广播域。"
- },
- {
-  "id": "networkW2-21",
-  "name": "以太网与 MAC 地址",
-  "chapter": "W2 知识卡 05",
-  "priority": "P0",
-  "moduleId": 5,
-  "status": "covered",
-  "card": "<p><b>以太网</b>遵循 IEEE 802.3，使用 <b>MAC 地址</b>寻址；共享式/半双工以太网使用 CSMA/CD；帧长范围为 <code>64 B—1518 B</code>。</p>"
- },
- {
-  "id": "networkW2-22",
-  "name": "CSMA/CD 四步",
-  "chapter": "W2 知识卡 05",
-  "priority": "P0",
-  "moduleId": 5,
-  "status": "covered",
-  "card": "<p><b>CSMA/CD</b> 四步：先听后发 → 边发边听 → 冲突停发 → 随机重发；<b>交换式全双工</b>以太网每端口点对点独立，不存在共享介质冲突，不需要 CSMA/CD。</p>"
- },
- {
-  "id": "networkW2-23",
-  "name": "交换机自学习",
-  "chapter": "W2 知识卡 05",
-  "priority": "P0",
-  "moduleId": 5,
-  "status": "covered",
-  "card": "<p>交换机<b>自学习</b>：收到帧先记录“源 MAC—入端口”；再查目的 MAC，有表项则转发，无表项则除入端口外<b>泛洪</b>。</p>"
- },
- {
-  "id": "networkW2-24",
-  "name": "VLAN 的作用",
-  "chapter": "W2 知识卡 05",
-  "priority": "P0",
-  "moduleId": 5,
-  "status": "covered",
-  "card": "<p><b>VLAN</b> 把一个物理局域网逻辑划分成多个广播域，减少广播流量、便于管理和安全隔离；不同 VLAN 之间通信需要<b>路由器或三层交换机</b>。</p>"
- },
- {
-  "id": "networkW2-25",
-  "name": "802.1Q 标签与端口",
-  "chapter": "W2 知识卡 05",
-  "priority": "P0",
-  "moduleId": 5,
-  "status": "covered",
-  "card": "<p><b>802.1Q</b> 在帧中插入 <b>4 字节</b>标记；<b>Access</b> 端口通常收发无标记帧，<b>Trunk</b> 端口用标记在一条链路上承载多个 VLAN。</p>"
- }
-];
 
 export type W2ModuleCoverage = { title: string; kps: { id: string; name: string; full: string }[]; tiers: Record<TierId, string[]>; questionKps: Record<string, string[]>; authored: { basic: string[]; improve: string[]; challenge: string[] }; nowcoderReuse: string[]; exam408: string[]; exam408Refs: Record<string, string>; figureQuestions: string[] };
 
 export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
- "1": {
+ "6": {
   "title": "数据通信与性能指标",
   "kps": [
    {
@@ -2752,7 +2516,7 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
   },
   "figureQuestions": []
  },
- "2": {
+ "7": {
   "title": "传输介质与复用",
   "kps": [
    {
@@ -2957,7 +2721,7 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
   },
   "figureQuestions": []
  },
- "3": {
+ "8": {
   "title": "数据交换：电路、报文、分组",
   "kps": [
    {
@@ -3170,7 +2934,7 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
    "w2n3c02"
   ]
  },
- "4": {
+ "9": {
   "title": "网络互联设备与层次",
   "kps": [
    {
@@ -3396,7 +3160,7 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
    "w2n4c06"
   ]
  },
- "5": {
+ "10": {
   "title": "以太网、CSMA/CD 与 VLAN",
   "kps": [
    {

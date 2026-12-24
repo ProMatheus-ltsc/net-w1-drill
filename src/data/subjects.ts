@@ -1,13 +1,13 @@
 import { ALL_QUESTIONS as NET_ALL_QUESTIONS, MOCK as NET_MOCK, MODULES as NET_MODULES, LEVELS, TIER_ORDER, passLine, type Module, type PreviewMode } from './course';
 import { DS_ALL_QUESTIONS, DS_MOCK, DS_MODULES } from './ds-course';
 import { DB_ALL_QUESTIONS, DB_MOCK, DB_MODULES } from './db-course';
-import { W2_ALL_QUESTIONS, W2_MOCK, W2_MODULES } from './network-w2';
+import { W2_ALL_QUESTIONS, W2_MODULES } from './network-w2';
 import type { Question, TierId } from './types';
 
 export { LEVELS, TIER_ORDER, passLine };
 export type { Module, PreviewMode, Question, TierId };
 
-export type SubjectId = 'network' | 'networkW2' | 'ds' | 'db';
+export type SubjectId = 'network' | 'ds' | 'db';
 
 export type SubjectMock = {
   id: string;
@@ -19,8 +19,6 @@ export type SubjectMock = {
 
 export type Subject = {
   id: SubjectId;
-  /** exam：学位考试/自考科目（25 个官方考纲点）；week：课次专项（如计网 W2，25 个知识卡知识点） */
-  kind: 'exam' | 'week';
   short: string;
   name: string;
   english: string;
@@ -32,26 +30,24 @@ export type Subject = {
   sourceNote: string;
 };
 
-export const SUBJECT_ORDER: SubjectId[] = ['network', 'networkW2', 'ds', 'db'];
+export const SUBJECT_ORDER: SubjectId[] = ['network', 'ds', 'db'];
 
 export const SUBJECTS: Record<SubjectId, Subject> = {
   network: {
     id: 'network',
-    kind: 'exam',
     short: '计网',
     name: '计算机网络技术',
     english: 'Computer Networks',
-    desc: '网络体系与物理层、数据链路层、网络层路由、传输层、应用层与安全排障',
+    desc: '网络体系与物理层、数据链路层、网络层路由、传输层、应用层与安全排障；模块 06—10 为 W2 知识点（数据通信与性能指标、传输介质与复用、数据交换、网络互联设备与层次、以太网/CSMA/CD/VLAN）',
     textbook: '《计算机网络技术》（刘五苟，东北师范大学出版社）',
-    modules: NET_MODULES,
-    allQuestions: NET_ALL_QUESTIONS,
+    modules: [...NET_MODULES, ...W2_MODULES],
+    allQuestions: { ...NET_ALL_QUESTIONS, ...W2_ALL_QUESTIONS },
     mock: NET_MOCK,
     sourceNote:
-      '知识卡依据《计算机网络技术》（刘五苟，东北师范大学出版社）第 1—9 章及 25 个考纲考点整理；5 个知识点模块均含三档练习，核心题库 150 题 + 23 个原缺口考点补齐题 69 题；挑战关以近十年 408 真题为主（含少量 2009—2016 早年真题），模块 1 因卡内 408 真题不足，保留 8 道牛客网真题·难题；每题标明出处，自编综合应用题已如实标注，不是程序随机生成，也不冒充官方真题。',
+      '知识卡依据《计算机网络技术》（刘五苟，东北师范大学出版社）第 1—9 章及 25 个考纲考点整理；模块 01—05 均含三档练习，核心题库 150 题 + 23 个原缺口考点补齐题 69 题；挑战关以近十年 408 真题为主（含少量 2009—2016 早年真题），模块 1 因卡内 408 真题不足，保留 8 道牛客网真题·难题；模块 06—10 为 W2 课前讲义五张知识卡（数据通信与性能指标、传输介质与复用、数据交换、网络互联设备与层次、以太网/CSMA/CD/VLAN），每模块 3 档 × 10 题 = 150 题（基础 50 题为知识卡教材同步补写；提升 50 题为知识卡过渡题与牛客网专项练习题；挑战 50 题为 408 真题 28 道 + 知识卡综合应用题自编 22 道）；每题标明出处，自编综合应用题已如实标注，不是程序随机生成，也不冒充官方真题。',
   },
   ds: {
     id: 'ds',
-    kind: 'exam',
     short: '数据结构',
     name: '数据结构',
     english: 'Data Structures',
@@ -65,7 +61,6 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
   },
   db: {
     id: 'db',
-    kind: 'exam',
     short: '数据库',
     name: '数据库原理',
     english: 'Database Systems',
@@ -76,20 +71,6 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     mock: DB_MOCK,
     sourceNote:
       '知识卡依据《数据库原理（第四版）》第 1—9 章整理；25 个考纲考点已全部并入 5 个知识点模块，核心题库 150 题 + 原缺口考点补齐题 3 题；挑战关选自自考 04735 真题，模块 2 因卡内真题不足，保留 1 道早年真题与 3 道牛客网真题·难题；每题标明出处，不是程序随机生成，也不冒充官方真题。',
-  },
-  networkW2: {
-    id: 'networkW2',
-    kind: 'week',
-    short: '计网W2',
-    name: '计算机网络技术 · W2 专项',
-    english: 'Computer Networks · W2',
-    desc: 'W2 五张知识卡：数据通信与性能指标、传输介质与复用、数据交换、网络互联设备与层次、以太网 CSMA/CD 与 VLAN',
-    textbook: '《计算机网络技术》（刘五苟，东北师范大学出版社）',
-    modules: W2_MODULES,
-    allQuestions: W2_ALL_QUESTIONS,
-    mock: W2_MOCK,
-    sourceNote:
-      '知识卡依据 2027-01-02《计算机网络技术 · W2 课前学习讲义》5 张知识卡整理；5 个知识点模块 × 3 档 × 10 题 = 150 题 + 20 题限时模考。基础关为知识卡教材同步题；提升关为知识卡过渡题与牛客网专项练习题；挑战关含 408 真题 28 道（2017—2026 年 15 道 + 2014—2016 年备用年份 13 道；其中 19 道为新题、9 道与计网 W1 题库同题复用）+ 知识卡综合应用题（自编）22 道（408 真题不足的考点如实标注）。每题标明出处，自编题如实标注，不冒充真题。',
   },
 };
 
