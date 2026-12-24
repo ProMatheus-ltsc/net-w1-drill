@@ -2,6 +2,7 @@ import { makeModule } from './question-bank';
 import { DB_BANK_1 } from './db-bank-1';
 import { DB_BANK_2 } from './db-bank-2';
 import type { Module } from './course';
+import { mergeSyllabusSupplements } from './syllabus-supplements';
 import type { Question } from './types';
 
 const DB_BANK = { ...DB_BANK_1, ...DB_BANK_2 };
@@ -165,6 +166,8 @@ export const DB_MODULES: Module[] = [
     levels: makeModule('事务、并发、恢复与数据库设计', DB_BANK[5]),
   },
 ];
+
+mergeSyllabusSupplements('db', DB_MODULES);
 
 export const DB_ALL_QUESTIONS: Record<string, Question> = {};
 for (const mod of DB_MODULES) {

@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, percent, recordTopic } from '../state/study';
 import { TagChips } from '../components/TagChips';
+import { moduleSyllabus } from '../data/syllabus';
 
 export function LearnPage() {
   const { state, commit, subject } = useStudy();
@@ -17,6 +18,7 @@ export function LearnPage() {
   const ans = state.mini[q.id];
   const done = state.learned.includes(mod.id);
   const last = idx === modules.length - 1;
+  const points = moduleSyllabus(subject.id, mod.id);
 
   const answerMini = (option: number) => {
     if (ans) return;
@@ -83,6 +85,21 @@ export function LearnPage() {
           <h2>{mod.title}</h2>
           <p className="sub">{mod.sub}</p>
           <div className="lesson-copy" dangerouslySetInnerHTML={{ __html: mod.content }} />
+
+          {points.length > 0 && (
+            <section className="lesson-syllabus">
+              <div className="ls-head">
+                <h3>本模块考纲知识点</h3>
+                <small>共 {points.length} 个 · 已并入本知识卡与三档练习</small>
+              </div>
+              {points.map((p) => (
+                <div className="lesson-point" key={p.id}>
+                  <h4>{p.name}<small>{p.id}</small></h4>
+                  <div className="lesson-point-copy" dangerouslySetInnerHTML={{ __html: p.card }} />
+                </div>
+              ))}
+            </section>
+          )}
 
           <div className="mini">
             <div className="mini-head">

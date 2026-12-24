@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { LEVELS, TIER_ORDER, type Module, type Question, type TierId } from '../data/subjects';
+import { LEVELS, TIER_ORDER, passLine, type Module, type Question, type TierId } from '../data/subjects';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, emptyModuleProgress, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
 import { getModuleProgress, isPreviewTier, modulePassedCount, previewDoneCount, tierUnlocked } from '../state/selectors';
@@ -141,7 +141,7 @@ export function PracticePage() {
                 ...tier,
                 attempts: tier.attempts + 1,
                 best: Math.max(tier.best, round.correct),
-                passed: tier.passed || round.correct >= LEVELS[levelId].pass,
+                passed: tier.passed || round.correct >= passLine(round.questions.length),
               },
             },
           },
@@ -245,13 +245,14 @@ function PracticeOverview() {
   const modules = subject.modules;
   const wc = Object.keys(state.wrong).length;
   const preDone = previewDoneCount(state, modules);
+  const totalQuestions = modules.reduce((n, m) => n + TIER_ORDER.reduce((s, t) => s + m.levels[t].length, 0), 0);
   return (
     <div className="page">
       <div className="topline">
         <div>
           <h2>{subject.name} · 专项练习 · 按知识点三档通关</h2>
-          <p>简单模块作为课前预习，要求基础、提升、挑战三档全部通关；复杂模块课前只要求完成基础关。每档 10 题，8 题过关后解锁同知识点下一档。</p>
-          <p className="muted">基础关为教材同步练习；提升关为牛客网专项过渡题；挑战关题目来自 408、04735 历年真题，题源标注在每道题下方。</p>
+          <p>简单模块作为课前预习，要求基础、提升、挑战三档全部通关；复杂模块课前只要求完成基础关。每档按题量 80% 过关（如 10 题需答对 8 题），过关后解锁同知识点下一档。</p>
+          <p className="muted">基础关为教材同步练习；提升关为牛客网专项过渡题与知识卡补齐题；挑战关为 408、04735 历年真题、牛客真题难题及知识卡综合应用题，题源标注在每道题下方。</p>
         </div>
         <Link className="btn ghost small" to="/wrong">错题本 {wc ? `(${wc})` : ''}</Link>
       </div>
@@ -301,7 +302,7 @@ function PracticeOverview() {
                           <span className={`preview-badge ${isPre ? 'on' : 'off'}`}>{isPre ? '课前预习' : '课后巩固'}</span>
                           <span className={`tier-status ${ts.passed ? 'pass' : unlocked ? 'now' : ''}`}>{status}</span>
                         </div>
-                        <small>{level.subtitle} · {level.pass}/10 过关 · 最高 {ts.best}/10 · 已练 {ts.attempts} 次</small>
+                        <small>{level.subtitle} · 答对 {passLine(mod.levels[tier].length)}/{mod.levels[tier].length} 过关 · 最高 {ts.best}/{mod.levels[tier].length} · 已练 {ts.attempts} 次</small>
                       </div>
                       {unlocked ? (
                         <Link className={`btn ${ts.passed ? 'ghost' : isPre ? 'accent' : 'ghost'} small`} to={`/practice/${mod.id}/${tier}`}>
@@ -330,7 +331,7 @@ function PracticeOverview() {
         </div>
       )}
       <div className="source-note">
-        <b>固定题库：</b>5 个知识点 × 3 档 × 10 题，共 150 道；另设 20 题限时模考。{subject.sourceNote}
+        <b>固定题库：</b>5 个知识点模块 × 3 档，共 {totalQuestions} 道；另设 20 题限时模考。{subject.sourceNote}
       </div>
     </div>
   );
@@ -348,7 +349,7 @@ function ResultView({ round, onRetry, onNext, nextTier }: {
   const tierId = round.levelId === 'wrong' ? null : round.levelId;
   const isWrongRound = tierId === null;
   const level = tierId ? LEVELS[tierId] : null;
-  const pass = isWrongRound ? true : Boolean(level && score >= level.pass);
+  const pass = isWrongRound ? true : Boolean(level && score >= passLine(total));
   const wrongQs = round.questions.filter((q, i) => round.answers[i] && !round.answers[i]?.correct);
   const topics = [...new Set(wrongQs.map((q) => q.topic))];
   const wc = Object.keys(state.wrong).length;
@@ -362,7 +363,7 @@ function ResultView({ round, onRetry, onNext, nextTier }: {
             ? wc ? `还剩 ${wc} 道错题待复习；连续答对 2 次才会移出。` : '错题本已清空，保持这个状态。'
             : pass
               ? nextTier
-                ? `达到 ${level?.pass ?? 8}/10 过关线，可以继续本知识点的${LEVELS[nextTier].name}。`
+                ? `达到 ${passLine(total)}/${total} 过关线，可以继续本知识点的${LEVELS[nextTier].name}。`
                 : `「${round.moduleTitle}」的基础、提升、挑战三档已全部通关，可以换下一个知识点。`
               : `先看下面错题解析；回到本知识点对应知识卡复习后，再重练一次。`}
         </p>

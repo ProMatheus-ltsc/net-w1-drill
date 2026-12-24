@@ -444,3 +444,15 @@ h1,h2,h3,h4,p { margin-top: 0; }
 .syllabus-feedback.no { background:var(--red-soft); color:#8e2f28; }
 .syllabus-feedback b { margin-right:5px; }
 @media (max-width:640px) { .syllabus-options { grid-template-columns:1fr; } }
+
+/* 并入知识点模块的考纲知识卡 */
+.lesson-syllabus { margin-top: 22px; padding-top: 4px; border-top: 1px dashed var(--line); }
+.ls-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.ls-head h3 { margin: 0; font-size: 16px; color: var(--navy); }
+.ls-head small { color: var(--muted); font-size: 12px; }
+.lesson-point { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: #fcfdfc; }
+.lesson-point h4 { margin: 0 0 8px; font-size: 14px; color: var(--navy); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lesson-point h4 small { font-weight: 500; color: var(--muted); font-size: 11px; }
+.lesson-point-copy ul { margin: 0; padding-left: 18px; }
+.lesson-point-copy li { margin-bottom: 5px; font-size: 13px; color: #3d4d59; }
+.lesson-point-copy b { color: var(--navy); }

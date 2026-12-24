@@ -2,6 +2,7 @@ import { makeModule } from './question-bank';
 import { DS_BANK_1 } from './ds-bank-1';
 import { DS_BANK_2 } from './ds-bank-2';
 import type { Module } from './course';
+import { mergeSyllabusSupplements } from './syllabus-supplements';
 import type { Question } from './types';
 
 const DS_BANK = { ...DS_BANK_1, ...DS_BANK_2 };
@@ -165,6 +166,8 @@ export const DS_MODULES: Module[] = [
     levels: makeModule('查找与排序', DS_BANK[5]),
   },
 ];
+
+mergeSyllabusSupplements('ds', DS_MODULES);
 
 export const DS_ALL_QUESTIONS: Record<string, Question> = {};
 for (const mod of DS_MODULES) {

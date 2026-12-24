@@ -49,7 +49,7 @@ export function SyllabusPage() {
       <div className="topline">
         <div>
           <h2>{subject.name} · 考纲知识点覆盖</h2>
-          <p>对照三科官方考点表逐点核对：原知识卡已覆盖 {covered} 点，部分覆盖并补充 {partial} 点，本次新增 {missing} 点，共 {points.length}/25 点。</p>
+          <p>对照三科官方考点表逐点核对：25 个考点已全部并入 5 个知识点模块；其中原知识卡已覆盖 {covered} 点，部分覆盖并补充 {partial} 点，本次新并入 {missing} 点。</p>
         </div>
         <div className="learn-progress">
           <small><span>考纲覆盖</span><span>{points.length} / 25</span></small>
@@ -59,12 +59,12 @@ export function SyllabusPage() {
 
       <div className="syllabus-toolbar card">
         <div>
-          <b>25 个考点全部有知识卡</b>
-          <small>“原知识卡已覆盖”可回到对应知识点学习；“部分覆盖/本次补充”已在本页补齐知识卡与即时自测。</small>
+          <b>25 个考点全部已并入知识点模块</b>
+          <small>原仅在本页展示的 28 个考点，已拆分进 5 个知识点模块并补齐基础 / 提升 / 挑战三档题；点对应知识点即可学习。</small>
         </div>
         <div className="syllabus-filter">
           <button type="button" className={!onlyGaps ? 'active' : ''} onClick={() => setOnlyGaps(false)}>全部 {points.length}</button>
-          <button type="button" className={onlyGaps ? 'active' : ''} onClick={() => setOnlyGaps(true)}>只看补充 {partial + missing}</button>
+          <button type="button" className={onlyGaps ? 'active' : ''} onClick={() => setOnlyGaps(true)}>只看补充/新并入 {partial + missing}</button>
           <Link className="btn ghost small" to="/learn">回知识点学习</Link>
         </div>
       </div>

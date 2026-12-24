@@ -111,7 +111,7 @@ export function ReportPage() {
       )}
 
       <div className="source-note">
-        <b>通过线说明：</b>{modules.length} 个知识点各含基础关、提升关、挑战关，每档 10 题、{LEVELS.basic.pass}/10 过关，同知识点逐档解锁；模考 {MOCK.questions.length} 题、目标 {MOCK.pass}/{MOCK.questions.length}。报告仅反映本科目已完成练习，不代表正式考试成绩。
+        <b>通过线说明：</b>{modules.length} 个知识点各含基础关、提升关、挑战关，每档按题量 80% 过关（如 10 题需答对 8 题），同知识点逐档解锁；模考 {MOCK.questions.length} 题、目标 {MOCK.pass}/{MOCK.questions.length}。报告仅反映本科目已完成练习，不代表正式考试成绩。
       </div>
     </div>
   );

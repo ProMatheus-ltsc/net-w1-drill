@@ -1,4 +1,5 @@
 import { MODULE_QUESTIONS, MOCK_IDS } from './question-bank';
+import { mergeSyllabusSupplements } from './syllabus-supplements';
 import type { Question, TierId } from './types';
 
 export type { Question, TierId } from './types';
@@ -25,29 +26,34 @@ export const LEVELS: Record<TierId, { id: TierId; name: string; subtitle: string
   basic: {
     id: 'basic',
     name: '基础关',
-    subtitle: '10 题 · 概念与识记',
-    desc: '先把本知识点的核心概念、分类和公式认准，答完立即看解析。',
+    subtitle: '概念与识记',
+    desc: '先把本知识点的核心概念、分类和公式认准，答完立即看解析；按本档题量的 80% 过关。',
     pass: 8,
   },
   improve: {
     id: 'improve',
     name: '提升关',
-    subtitle: '10 题 · 牛客专项过渡',
-    desc: '以牛客网专项练习为主（缺口处用本节点知识卡过渡题补齐并如实标注来源），以概念辨析、简单计算和单点应用为主，衔接基础关与真题挑战关。',
+    subtitle: '专项过渡',
+    desc: '以牛客网专项练习为主（缺口处用本节点知识卡过渡题、考纲补齐题补齐并如实标注来源），以概念辨析、简单计算和单点应用为主，衔接基础关与真题挑战关；按本档题量的 80% 过关。',
     pass: 8,
   },
   challenge: {
     id: 'challenge',
     name: '挑战关',
-    subtitle: '10 题 · 历年真题',
-    desc: '以 408、04735 历年考试选择题真题为主，存量不足的节点用可核实的牛客网真题·难题补齐（仅保留本节点已学知识点范围内、来源可追溯的题），按考试难度检验综合运用。',
+    subtitle: '真题与综合应用',
+    desc: '以 408、04735 历年考试选择题真题及牛客网真题·难题为主；新并入考纲点配本节点知识卡综合应用题并如实标注来源，按本档题量的 80% 过关。',
     pass: 8,
   },
 };
 
+/** 每档按题量的 80% 向上取整过关（10 题即 8 题过关）。 */
+export function passLine(total: number): number {
+  return Math.max(1, Math.ceil(total * 0.8));
+}
+
 export const MODULES: Module[] = [
   {
-    id: 1, no: '01', title: '网络概念与协议', preview: 'full', sub: '定义、组成、功能与协议三要素', minutes: '3 分钟', source: '教材第1章1.2节、1.3节；第3章3.1.2节',
+    id: 1, no: '01', title: '网络基础与物理层', preview: 'full', sub: '定义、组成、协议与物理层传输介质', minutes: '5 分钟', source: '教材第1章1.2、1.3节；第2章2.1、2.2节',
     content: `
       <h3>先抓住三个关键词</h3>
       <p>计算机网络：多台具有独立功能的计算机，通过通信设备和线路连接，在协议控制下实现资源共享和信息传递。</p>
@@ -66,11 +72,11 @@ export const MODULES: Module[] = [
       </tbody></table>
       <details class="think"><summary>想一想：为什么“能上网”不等于“网络”的定义？</summary><p>“能上网”只是现象。定义强调多台独立计算机、通信设备和线路、协议三个要素；网页和浏览器只是网络之上的应用，不是网络的完整定义。</p></details>`,
     tip: '看到“协议”先想三问：交流什么（语义）？怎么交流（语法）？什么时候交流（时序）？',
-    mini: { id: 'm1', topic: '网络概念与协议', q: 'TCP/IP 协议是 Internet 中计算机之间通信所必须共同遵循的一种（ ）。', options: ['信息资源', '通信规定', '软件', '硬件'], answer: 1, source: '牛客博客《计算机网络试题库》1.77', explain: 'TCP/IP 是通信双方共同遵守的协议集合，属于通信规定，不是软件或硬件。' },
+    mini: { id: 'm1', topic: '网络基础与物理层', q: 'TCP/IP 协议是 Internet 中计算机之间通信所必须共同遵循的一种（ ）。', options: ['信息资源', '通信规定', '软件', '硬件'], answer: 1, source: '牛客博客《计算机网络试题库》1.77', explain: 'TCP/IP 是通信双方共同遵守的协议集合，属于通信规定，不是软件或硬件。' },
     levels: MODULE_QUESTIONS[1],
   },
   {
-    id: 2, no: '02', title: '网络分类与拓扑', preview: 'full', sub: 'LAN / MAN / WAN，四种常见拓扑', minutes: '3 分钟', source: '教材第1章1.2.2.1节、1.4节',
+    id: 2, no: '02', title: '网络分类、拓扑与数据链路层', preview: 'full', sub: 'LAN/MAN/WAN、拓扑、成帧、以太网、VLAN 与无线局域网', minutes: '8 分钟', source: '教材第1章1.2.2.1节、1.4节；第3章；第8章',
     content: `
       <h3>按覆盖范围分类</h3>
       <table><thead><tr><th>类型</th><th>覆盖范围</th><th>典型场景</th></tr></thead><tbody>
@@ -89,11 +95,11 @@ export const MODULES: Module[] = [
       <div class="note-box">易错：星型拓扑中“支路故障”和“中心节点故障”不是一回事。题目问中心节点，就要选“影响全网”。</div>
       <details class="think"><summary>想一想：为什么网络不能按“接入计算机多少”分类？</summary><p>网络的分类标准可以按覆盖范围、拓扑、传输介质等；“接入计算机多少”不是教材的划分依据。按覆盖范围分为 LAN、MAN、WAN 是本章重点。</p></details>`,
     tip: '先记覆盖范围排序，再用“中心节点/单条支路”区分星型故障；看到闭合环路就想到环型。',
-    mini: { id: 'm2', topic: '网络分类与拓扑', q: '一座大楼内的一个计算机网络系统，属于（ ）。', options: ['PAN', 'LAN', 'MAN', 'WAN'], answer: 1, source: '牛客博客《计算机网络试题库》1.39', explain: '一栋楼、校园等范围通常属于局域网（LAN）。' },
+    mini: { id: 'm2', topic: '网络分类、拓扑与数据链路层', q: '一座大楼内的一个计算机网络系统，属于（ ）。', options: ['PAN', 'LAN', 'MAN', 'WAN'], answer: 1, source: '牛客博客《计算机网络试题库》1.39', explain: '一栋楼、校园等范围通常属于局域网（LAN）。' },
     levels: MODULE_QUESTIONS[2],
   },
   {
-    id: 3, no: '03', title: '性能指标与计算', preview: 'basic', sub: '带宽、发送时延、传播时延', minutes: '4 分钟', source: '教材第1章1.5节（1.5.2 时延、1.5.3 传输率）',
+    id: 3, no: '03', title: '性能计算与网络层路由', preview: 'basic', sub: '带宽时延、IPv4、子网、ARP/ICMP 与路由协议', minutes: '12 分钟', source: '教材第1章1.5节；第4章',
     content: `
       <h3>带宽与传输速率</h3>
       <p><b>带宽</b>（数字信道）表示每秒能传输的二进制位数，单位 bit/s 或 bps。<b>100 Mbps</b> 表示每秒传输 100×10⁶ bit，不是 100 MB。</p>
@@ -107,11 +113,11 @@ export const MODULES: Module[] = [
       <div class="note-box">高频错法：直接用 20 ÷ 100 = 0.2 s，忘记 MB 与 Mbit 的 8 倍换算。先换单位，再代公式。</div>
       <details class="think"><summary>想一想：发送时延和传播时延，哪个和“距离”直接相关？</summary><p>传播时延 = 信道长度 ÷ 传播速度，和距离直接相关；发送时延 = 数据量 ÷ 发送速率，和文件大小、带宽有关。</p></details>`,
     tip: '计算题固定两步：MB → Mbit（乘 8），再用“数据量 ÷ 速率”。单位写全，别把 MB 当 Mbit。',
-    mini: { id: 'm3', topic: '性能指标与计算', q: '传播时延的计算公式是（ ）。', options: ['数据量 ÷ 发送速率', '信道长度 ÷ 传播速度', '数据量 × 发送速率', '信道长度 × 传播速度'], answer: 1, source: '教材第1章1.5.2节', explain: '传播时延 = 信道长度 ÷ 传播速度；发送时延 = 数据量 ÷ 发送速率。' },
+    mini: { id: 'm3', topic: '性能计算与网络层路由', q: '传播时延的计算公式是（ ）。', options: ['数据量 ÷ 发送速率', '信道长度 ÷ 传播速度', '数据量 × 发送速率', '信道长度 × 传播速度'], answer: 1, source: '教材第1章1.5.2节', explain: '传播时延 = 信道长度 ÷ 传播速度；发送时延 = 数据量 ÷ 发送速率。' },
     levels: MODULE_QUESTIONS[3],
   },
   {
-    id: 4, no: '04', title: 'OSI 七层与 TCP/IP 四层', preview: 'full', sub: '层名、顺序、职责与对应关系', minutes: '4 分钟', source: '教材第3章3.1节、3.3节、3.4节',
+    id: 4, no: '04', title: 'OSI/TCP-IP 与传输层', preview: 'full', sub: 'OSI/TCP-IP、端口复用、TCP 三次握手/四次挥手/拥塞控制与 UDP', minutes: '10 分钟', source: '教材第3章3.1、3.3、3.4节；第5章',
     content: `
       <h3>OSI 七层（从下到上）</h3>
       <div class="osi">
@@ -133,11 +139,11 @@ export const MODULES: Module[] = [
       </tbody></table>
       <details class="think"><summary>想一想：TCP/IP 的网络接口层为什么对应 OSI 的两层？</summary><p>TCP/IP 把 OSI 的物理层和数据链路层合并为网络接口层，所以它对应的是“物理层 + 数据链路层”，不是只对应物理层。</p></details>`,
     tip: '先背“物数网传会表应”，再记 TCP/IP 的合并关系：上面三层并应用，下面两层并接口。',
-    mini: { id: 'm4', topic: 'OSI 七层与 TCP/IP 四层', q: '中继器处于 OSI 的（ ）。', options: ['物理层', '数据链路层', '网络层', '高层'], answer: 0, source: '牛客博客《计算机网络试题库》1.41', explain: '中继器在物理层对信号进行再生和放大。' },
+    mini: { id: 'm4', topic: 'OSI/TCP-IP 与传输层', q: '中继器处于 OSI 的（ ）。', options: ['物理层', '数据链路层', '网络层', '高层'], answer: 0, source: '牛客博客《计算机网络试题库》1.41', explain: '中继器在物理层对信号进行再生和放大。' },
     levels: MODULE_QUESTIONS[4],
   },
   {
-    id: 5, no: '05', title: '封装与设备归层', preview: 'basic', sub: '封装顺序、设备归层三步', minutes: '3 分钟', source: '教材第3章3.1节、3.3节、3.4节；牛客题库设备题',
+    id: 5, no: '05', title: '封装、应用层、安全与排障', preview: 'basic', sub: '封装归层、DNS/HTTP/邮件、网络安全与故障排查', minutes: '10 分钟', source: '教材第3章3.1、3.3、3.4节；第6章；第7章；第9章',
     content: `
       <h3>封装顺序</h3>
       <div class="flow"><span>报文</span><i>→</i><span>报文段</span><i>→</i><span>分组</span><i>→</i><span>帧</span><i>→</i><span>比特</span></div>
@@ -159,10 +165,12 @@ export const MODULES: Module[] = [
       <div class="note-box">常见错法：把交换机说成网络层设备。交换机主要看 MAC 地址（数据链路层）；按 IP 地址选路的是路由器。</div>
       <details class="think"><summary>想一想：为什么“物理层不参与数据封装”？</summary><p>物理层只把比特流送到传输介质上，不添加协议首部；封装首部发生在数据链路层、网络层、传输层等上层。</p></details>`,
     tip: '做题先问“它看什么地址/负责什么”：看比特是物理层，看 MAC 是数据链路层，看 IP 是网络层。',
-    mini: { id: 'm5', topic: '封装与设备归层', q: '数据链路层封装得到的数据单位是（ ）。', options: ['比特', '帧', '分组', '报文段'], answer: 1, source: '教材第3章3.3节', explain: '数据链路层把比特流组织成帧，在相邻节点间传输；网络层是分组，传输层是报文段。' },
+    mini: { id: 'm5', topic: '封装、应用层、安全与排障', q: '数据链路层封装得到的数据单位是（ ）。', options: ['比特', '帧', '分组', '报文段'], answer: 1, source: '教材第3章3.3节', explain: '数据链路层把比特流组织成帧，在相邻节点间传输；网络层是分组，传输层是报文段。' },
     levels: MODULE_QUESTIONS[5],
   },
 ];
+
+mergeSyllabusSupplements('network', MODULES);
 
 export const ALL_QUESTIONS: Record<string, Question> = {};
 for (const mod of MODULES) {

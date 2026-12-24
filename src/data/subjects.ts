@@ -1,9 +1,9 @@
-import { ALL_QUESTIONS as NET_ALL_QUESTIONS, MOCK as NET_MOCK, MODULES as NET_MODULES, LEVELS, TIER_ORDER, type Module, type PreviewMode } from './course';
+import { ALL_QUESTIONS as NET_ALL_QUESTIONS, MOCK as NET_MOCK, MODULES as NET_MODULES, LEVELS, TIER_ORDER, passLine, type Module, type PreviewMode } from './course';
 import { DS_ALL_QUESTIONS, DS_MOCK, DS_MODULES } from './ds-course';
 import { DB_ALL_QUESTIONS, DB_MOCK, DB_MODULES } from './db-course';
 import type { Question, TierId } from './types';
 
-export { LEVELS, TIER_ORDER };
+export { LEVELS, TIER_ORDER, passLine };
 export type { Module, PreviewMode, Question, TierId };
 
 export type SubjectId = 'network' | 'ds' | 'db';
@@ -37,13 +37,13 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     short: '计网',
     name: '计算机网络技术',
     english: 'Computer Networks',
-    desc: '网络概念与协议、分类拓扑、性能计算、OSI/TCP-IP、封装与设备归层',
+    desc: '网络体系与物理层、数据链路层、网络层路由、传输层、应用层与安全排障',
     textbook: '《计算机网络技术》（刘五苟，东北师范大学出版社）',
     modules: NET_MODULES,
     allQuestions: NET_ALL_QUESTIONS,
     mock: NET_MOCK,
     sourceNote:
-      '知识卡依据《计算机网络技术》（刘五苟，东北师范大学出版社）第 1 章、第 3 章整理；5 个知识点 × 3 档 × 10 题 = 150 道固定题，以公开《计算机网络试题库》与教材章节概念、习题为来源，每题标明出处；不是程序随机生成，也不是官方真题。',
+      '知识卡依据《计算机网络技术》（刘五苟，东北师范大学出版社）第 1—9 章及 25 个考纲考点整理；5 个知识点模块均含三档练习，核心题库 150 题 + 23 个原缺口考点补齐题 69 题；每题标明出处，自编综合应用题已如实标注，不是程序随机生成，也不冒充官方真题。',
   },
   ds: {
     id: 'ds',
@@ -56,7 +56,7 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     allQuestions: DS_ALL_QUESTIONS,
     mock: DS_MOCK,
     sourceNote:
-      '知识卡依据《数据结构（C 语言版）》第 1—10 章及配套《数据结构题集》整理；5 个知识点 × 3 档 × 10 题 = 150 道固定题，按教材章节概念、性质与典型习题人工编写，每题标明章节来源；不是程序随机生成，也不是官方真题。',
+      '知识卡依据《数据结构（C 语言版）》第 1—10 章及配套《数据结构题集》整理；25 个考纲考点已全部并入 5 个知识点模块，核心题库 150 题 + 4 个原缺口考点补齐题 12 题；每题标明出处，不是程序随机生成，也不冒充官方真题。',
   },
   db: {
     id: 'db',
@@ -69,7 +69,7 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     allQuestions: DB_ALL_QUESTIONS,
     mock: DB_MOCK,
     sourceNote:
-      '知识卡依据《数据库原理（第四版）》第 1—9 章整理；5 个知识点 × 3 档 × 10 题 = 150 道固定题，按教材章节概念、例题与 04735 公开试题人工整理，每题标明出处；不是程序随机生成，也不是官方真题。',
+      '知识卡依据《数据库原理（第四版）》第 1—9 章整理；25 个考纲考点已全部并入 5 个知识点模块，核心题库 150 题 + 原缺口考点补齐题 3 题；每题标明出处，不是程序随机生成，也不冒充官方真题。',
   },
 };
 

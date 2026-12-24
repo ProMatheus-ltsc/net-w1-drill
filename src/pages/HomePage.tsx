@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { BookOpen, ListChecks, RotateCcw, Timer, BarChart3 } from 'lucide-react';
 import { useStudy } from '../state/StudyContext';
-import { LEVELS, SUBJECT_ORDER, SUBJECTS } from '../data/subjects';
+import { LEVELS, SUBJECT_ORDER, SUBJECTS, TIER_ORDER, passLine } from '../data/subjects';
 import {
   last7,
   learnedCount,
@@ -23,8 +23,9 @@ export function HomePage() {
   const task = nextTask(state, modules);
   const week = last7(state);
   const total = totalTiers(modules);
-  const questionCount = modules.length * 30;
+  const questionCount = modules.reduce((n, m) => n + TIER_ORDER.reduce((s, t) => s + m.levels[t].length, 0), 0);
   const preDone = previewDoneCount(state, modules);
+  const taskTotal = task ? (modules.find((m) => m.id === task.moduleId)?.levels[task.tier].length ?? 0) : 0;
   const plan = [
     {
       key: 'learn',
@@ -41,7 +42,7 @@ export function HomePage() {
           key: `task-${task.moduleId}-${task.tier}`,
           icon: '练',
           title: `${task.moduleTitle} · ${LEVELS[task.tier].name}`,
-          sub: `10 题 · ${LEVELS[task.tier].pass}/10 过关 · 同知识点三档之一`,
+          sub: `${taskTotal} 题 · 答对 ${passLine(taskTotal)}/${taskTotal} 过关 · 同知识点三档之一`,
           cta: '去练习',
           to: task.to,
           done: false,
@@ -187,7 +188,7 @@ export function HomePage() {
         <Link className="module-card card" to="/practice">
           <div className="module-icon"><ListChecks size={17} /></div>
           <h3>每知识点三档练习</h3>
-          <p>每个知识点都包含基础关、提升关、挑战关，每档 10 题、8 题过关；标“课前预习”的档位课前完成，简单模块三档全通关、复杂模块过基础关。</p>
+          <p>每个知识点模块都包含基础关、提升关、挑战关，按题量 80% 过关；标“课前预习”的档位课前完成，简单模块三档全通关、复杂模块过基础关。</p>
           <div className="mc-link">课前达标 {preDone}/{modules.length} 个 · 已过关 {pc}/{total} 档 →</div>
         </Link>
         <Link className="module-card card" to="/wrong">
@@ -213,7 +214,7 @@ export function HomePage() {
       <div className="section-head"><div><h2>三步进入自己的训练节奏</h2><p>先看知识卡小练，再按知识点冲三档，最后用报告找下一步。</p></div></div>
       <div className="steps">
         <div className="step"><span className="sn">01</span><div><b>先过知识卡</b><span>{modules.length} 张卡每张配 1 道小练，答错自动进错题本。</span></div></div>
-        <div className="step"><span className="sn">02</span><div><b>按知识点过三档</b><span>每个知识点先基础、再提升、后挑战，每档 8/10 过关。</span></div></div>
+        <div className="step"><span className="sn">02</span><div><b>按知识点过三档</b><span>每个知识点先基础、再提升、后挑战，按本档题量 80% 过关。</span></div></div>
         <div className="step"><span className="sn">03</span><div><b>用报告看进步</b><span>分知识点正确率、错题状态和模考报告，帮你判断下一步补哪里。</span></div></div>
       </div>
 

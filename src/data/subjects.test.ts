@@ -1,18 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { SUBJECT_ORDER, SUBJECTS, TIER_ORDER } from './subjects';
 import { REBUILT_COVERAGE, type RebuiltModuleCoverage } from './coverage';
+import { SYLLABUS } from './syllabus';
 import { emptyModuleProgress, emptyRoot, emptyState, normalizeRoot } from '../state/study';
 import { modulePreviewDone, previewDoneCount } from '../state/selectors';
 
 describe('multi-subject fixed question bank', () => {
-  it('has 3 subjects with 5 modules × 3 tiers × 10 fixed questions and 20-question mock', () => {
+  it('has 3 subjects with 5 modules, three tiers (10 core + syllabus supplements) and 20-question mock', () => {
     expect(SUBJECT_ORDER).toEqual(['network', 'ds', 'db']);
     for (const id of SUBJECT_ORDER) {
       const s = SUBJECTS[id];
       expect(s.modules).toHaveLength(5);
       for (const mod of s.modules) {
         for (const tier of TIER_ORDER) {
-          expect(mod.levels[tier]).toHaveLength(10);
+          expect(mod.levels[tier].length).toBeGreaterThanOrEqual(10);
         }
         expect(mod.mini.options).toHaveLength(4);
         expect(mod.mini.answer).toBeGreaterThanOrEqual(0);
@@ -21,7 +22,8 @@ describe('multi-subject fixed question bank', () => {
       expect(s.mock.questions).toHaveLength(20);
       expect(s.mock.questions.every((q) => q && q.options.length === 4)).toBe(true);
       const all = Object.values(s.allQuestions);
-      expect(all).toHaveLength(155);
+      const tierTotal = s.modules.reduce((n, m) => n + TIER_ORDER.reduce((sum, tier) => sum + m.levels[tier].length, 0), 0);
+      expect(all).toHaveLength(tierTotal + s.modules.length);
       for (const q of all) {
         expect(q.options).toHaveLength(4);
         expect(q.answer).toBeGreaterThanOrEqual(0);
@@ -80,21 +82,16 @@ describe('multi-subject fixed question bank', () => {
     expect(previewDoneCount(state, net.modules)).toBe(2);
   });
 
-  it('uses Nowcoder transitional questions for improve tiers (self-authored card transitions only in rebuilt modules)', () => {
+  it('uses Nowcoder transitional questions or declared card transitions for improve tiers', () => {
     for (const id of SUBJECT_ORDER) {
       const modules = SUBJECTS[id].modules;
       const improve = modules.flatMap((m) => m.levels.improve);
       const challenge = modules.flatMap((m) => m.levels.challenge);
-      expect(improve).toHaveLength(50);
+      expect(improve.length).toBeGreaterThanOrEqual(50);
       for (const mod of modules) {
-        const rebuilt = Boolean((REBUILT_COVERAGE as Partial<Record<string, Record<number, RebuiltModuleCoverage>>>)[id]?.[mod.id]);
         for (const q of mod.levels.improve) {
-          if (rebuilt) {
-            // 重建节点允许“牛客题 + 如实标注的卡内自编过渡题”两种来源
-            expect(q.source.startsWith('牛客网专项练习·') || q.source === '本节点知识卡·过渡题（自编）').toBe(true);
-          } else {
-            expect(q.source).toMatch(/^牛客网专项练习·/);
-          }
+          // 允许“牛客题 + 如实标注的卡内自编过渡题”两种来源
+          expect(q.source.startsWith('牛客网专项练习·') || q.source === '本节点知识卡·过渡题（自编）').toBe(true);
         }
       }
       const challengeStems = new Set(challenge.map((q) => q.q.replace(/\s+/g, '')));
@@ -102,18 +99,20 @@ describe('multi-subject fixed question bank', () => {
     }
   });
 
-  it('challenge tiers use only real exam questions or declared Nowcoder hard questions', () => {
+  it('challenge tiers use real exam questions, declared Nowcoder hard questions, or declared authored syllabus applications', () => {
     const nowcoderNodes = new Set(['network-01', 'network-02', 'network-03', 'network-04', 'network-05', 'db-01', 'db-02', 'db-03']);
     let nowcoderCount = 0;
     for (const id of SUBJECT_ORDER) {
       const modules = SUBJECTS[id].modules;
-      expect(modules.flatMap((m) => m.levels.challenge)).toHaveLength(50);
+      expect(modules.flatMap((m) => m.levels.challenge).length).toBeGreaterThanOrEqual(50);
       for (const mod of modules) {
         const allowedNowcoder = nowcoderNodes.has(`${id}-${String(mod.id).padStart(2, '0')}`);
         for (const q of mod.levels.challenge) {
           if (q.source === '牛客网真题·难题') {
             expect(allowedNowcoder, `${id}-${mod.id} ${q.id} nowcoder not allowed`).toBe(true);
             nowcoderCount += 1;
+          } else if (q.source === '本节点知识卡·综合应用题（自编）') {
+            expect(q.syllabusId, `${q.id} authored challenge must carry syllabusId`).toBeTruthy();
           } else {
             expect(q.source).toMatch(/\d{4}年(\d{1,2}月)?(408|04735)真题第\d+题/);
           }
@@ -136,36 +135,39 @@ describe('multi-subject fixed question bank', () => {
         const kpIds = new Set(cov.kps.map((k) => k.id));
         expect(kpIds.size).toBeGreaterThan(0);
 
-        // 每档 10 题，且题目 ID 与重建清单逐一对应
-        const all = TIER_ORDER.flatMap((tier) => mod.levels[tier]);
+        // 每档至少保留 10 道核心题；考纲补齐题追加在核心题之后，核心题 ID 与重建清单逐一对应
+        const core = TIER_ORDER.flatMap((tier) => mod.levels[tier].slice(0, cov.tiers[tier].length));
         for (const tier of TIER_ORDER) {
-          expect(mod.levels[tier]).toHaveLength(10);
-          expect(mod.levels[tier].map((q) => q.id)).toEqual(cov.tiers[tier]);
+          expect(mod.levels[tier].length).toBeGreaterThanOrEqual(cov.tiers[tier].length);
+          expect(mod.levels[tier].slice(0, cov.tiers[tier].length).map((q) => q.id)).toEqual(cov.tiers[tier]);
         }
-        expect(Object.keys(cov.questionKps).sort()).toEqual(all.map((q) => q.id).sort());
+        expect(Object.keys(cov.questionKps).sort()).toEqual(core.map((q) => q.id).sort());
 
-        // 严格在卡内：每题至少命中 1 个本节点 KP，且所有 KP 编号都在冻结范围内
-        for (const q of all) {
+        // 严格在卡内：核心题至少命中 1 个本节点 KP，且所有 KP 编号都在冻结范围内
+        for (const q of core) {
           const kps = cov.questionKps[q.id];
           expect(kps, `${q.id} missing kp mapping`).toBeTruthy();
           expect(kps.length).toBeGreaterThan(0);
           for (const k of kps) expect(kpIds.has(k), `${q.id} -> ${k} out of card`).toBe(true);
         }
 
-        // 覆盖全部知识点：30 题合起来每个 KP 至少被 1 道题覆盖
+        // 覆盖全部知识点：核心 30 题合起来每个 KP 至少被 1 道题覆盖
         const covered = new Set(Object.values(cov.questionKps).flat());
         expect(cov.kps.filter((k) => !covered.has(k.id))).toEqual([]);
 
-        // 无重复题干（同模块三档之间）
-        const stems = all.map((q) => q.q.replace(/\s+/g, ''));
+        // 无重复题干（同模块核心三档之间）
+        const stems = core.map((q) => q.q.replace(/\s+/g, ''));
         expect(new Set(stems).size).toBe(30);
 
         // 来源符合：basic 教材同步；improve 牛客或如实标注的卡内过渡题；challenge 准确年份/题号真题
-        for (const q of mod.levels.basic) expect(q.source).toMatch(/^(《|教材第|本节点知识卡·教材同步补写|牛客博客《计算机网络试题库》)/);
-        for (const q of mod.levels.improve) {
+        const coreBasic = mod.levels.basic.slice(0, cov.tiers.basic.length);
+        const coreImprove = mod.levels.improve.slice(0, cov.tiers.improve.length);
+        const coreChallenge = mod.levels.challenge.slice(0, cov.tiers.challenge.length);
+        for (const q of coreBasic) expect(q.source).toMatch(/^(《|教材第|本节点知识卡·教材同步补写|牛客博客《计算机网络试题库》)/);
+        for (const q of coreImprove) {
           expect(q.source.startsWith('牛客网专项练习·') || q.source === '本节点知识卡·过渡题（自编）').toBe(true);
         }
-        for (const q of mod.levels.challenge) {
+        for (const q of coreChallenge) {
           if (cov.challengeKind === 'exam') {
             expect(q.source).toMatch(/\d{4}年(\d{1,2}月)?(408|04735)真题第\d+题/);
           } else {
@@ -178,7 +180,7 @@ describe('multi-subject fixed question bank', () => {
             }
           }
         }
-        const nowcoderChallenge = mod.levels.challenge.filter((q) => q.source === '牛客网真题·难题');
+        const nowcoderChallenge = coreChallenge.filter((q) => q.source === '牛客网真题·难题');
         if (cov.challengeKind === 'exam') {
           expect(nowcoderChallenge).toHaveLength(0);
         } else {
@@ -187,12 +189,37 @@ describe('multi-subject fixed question bank', () => {
         }
 
         // 非复用（教材补写 / 卡内过渡）题目已在 authored 清单如实登记，且 source 与登记一致
-        const authoredBasic = mod.levels.basic.filter((q) => cov.authored.basic.includes(q.id));
-        const authoredImprove = mod.levels.improve.filter((q) => cov.authored.improve.includes(q.id));
+        const authoredBasic = coreBasic.filter((q) => cov.authored.basic.includes(q.id));
+        const authoredImprove = coreImprove.filter((q) => cov.authored.improve.includes(q.id));
         expect(authoredBasic).toHaveLength(cov.authored.basic.length);
         expect(authoredImprove).toHaveLength(cov.authored.improve.length);
         for (const q of authoredImprove) expect(q.source).toBe('本节点知识卡·过渡题（自编）');
       }
     }
+  });
+
+  it('integrates all 25 syllabus points into the 5 knowledge modules and gives every new point three-tier questions', () => {
+    for (const id of SUBJECT_ORDER) {
+      const points = SYLLABUS[id];
+      const modules = SUBJECTS[id].modules;
+      expect(points).toHaveLength(25);
+      expect(points.every((p) => p.moduleId != null)).toBe(true);
+      for (const mod of modules) {
+        expect(points.some((p) => p.moduleId === mod.id), `${id} module ${mod.id} has no syllabus point`).toBe(true);
+      }
+      const newPoints = points.filter((p) => p.status === 'missing');
+      for (const p of newPoints) {
+        const mod = modules.find((m) => m.id === p.moduleId);
+        expect(mod, `${p.id} has no module`).toBeTruthy();
+        for (const tier of TIER_ORDER) {
+          const tagged = mod!.levels[tier].filter((q) => q.syllabusId === p.id);
+          expect(tagged, `${p.id} missing ${tier} question`).toHaveLength(1);
+          expect(tagged[0].options).toHaveLength(4);
+          expect(tagged[0].explain.length).toBeGreaterThan(0);
+          expect(SUBJECTS[id].allQuestions[tagged[0].id]).toBeTruthy();
+        }
+      }
+    }
+    expect(SUBJECT_ORDER.reduce((n, id) => n + SYLLABUS[id].filter((p) => p.status === 'missing').length, 0)).toBe(28);
   });
 });
