@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { LEVELS, TIER_ORDER, passLine, type Module, type Question, type TierId } from '../data/subjects';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, emptyModuleProgress, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
-import { getModuleProgress, isPreviewTier, modulePassedCount, previewDoneCount, tierUnlocked } from '../state/selectors';
+import { getModuleProgress, isPreviewTier, modulePassedCount, nodeUnlocked, previewDoneCount, tierUnlocked } from '../state/selectors';
+import { enRecordCheckin, enRecordReview } from '../state/english';
 import { TagChips } from '../components/TagChips';
 import { PassageBlock } from '../components/PassageBlock';
 
@@ -38,11 +39,13 @@ function TierPracticePage() {
 
   const moduleIdNum = moduleParam ? Number(moduleParam) : null;
   const mod = moduleIdNum ? modules.find((m) => m.id === moduleIdNum) ?? null : null;
-  const isWrongRoute = !moduleParam && level === 'wrong';
+  // `/practice/wrong` 是静态路由（没有 :moduleId/:level 参数），所以同时按 pathname 判断错题重练入口
+  const { pathname } = useLocation();
+  const isWrongRoute = pathname === '/practice/wrong' || (!moduleParam && level === 'wrong');
   const isRoundRoute = Boolean(mod && level && (level === 'basic' || level === 'improve' || level === 'challenge'));
 
   const beginRound = (targetModule: Module, tier: TierId) => {
-    if (!tierUnlocked(state, targetModule.id, tier)) {
+    if (!tierUnlocked(state, targetModule.id, tier) || !nodeUnlocked(state, modules, targetModule.id)) {
       navigate('/practice', { replace: true });
       return;
     }
@@ -94,7 +97,7 @@ function TierPracticePage() {
     }
     setRound(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [moduleParam, level]);
+  }, [moduleParam, level, pathname]);
 
   const selectAnswer = (option: number) => {
     if (!round || round.done || round.answers[round.index] !== null) return;
@@ -152,6 +155,15 @@ function TierPracticePage() {
         ? { type: 'wrong' as const, tier: 'wrong' as const, score: round.correct, total: round.questions.length, seconds, at: Date.now() }
         : { type: 'tier' as const, moduleId: moduleId ?? undefined, tier: levelId, score: round.correct, total: round.questions.length, seconds, at: Date.now() };
       next = { ...next, attempts: [attempt, ...next.attempts].slice(0, 30) };
+      // 学位英语每日打卡：当日节点三档全部过关 → 自动记为今日已打卡；完成一次错题重练 → 给今天打上可选任务勾
+      if (subject.id === 'english') {
+        if (levelId !== 'wrong' && moduleId != null) {
+          const nodeMp = next.progress[String(moduleId)];
+          if (nodeMp && TIER_ORDER.every((t) => nodeMp[t].passed)) next = enRecordCheckin(next, moduleId);
+        } else if (levelId === 'wrong') {
+          next = enRecordReview(next);
+        }
+      }
       return next;
     });
   };
@@ -243,6 +255,87 @@ function TierPracticePage() {
   );
 }
 
+/**
+ * 学位英语专项练习总览：60 个单点节点的三档小练（每档固定 4 题，答对 3 题过关，逐档解锁；前一节点三档全过，下一节点才解锁）。
+ * 同一个节点只练一个单点方法，练完即完成该节点 → 当日节点完成自动记入每日打卡。
+ */
+function EnglishNodeOverview() {
+  const { state, subject } = useStudy();
+  const nodes = subject.modules;
+  const wc = Object.keys(state.wrong).length;
+  const totalQ = nodes.reduce((n, m) => n + TIER_ORDER.reduce((s, t) => s + m.levels[t].length, 0), 0);
+  const todayNodeId = nodes.find((m) => modulePassedCount(state, m.id) !== TIER_ORDER.length)?.id ?? nodes.length;
+  const passedTiers = nodes.reduce((n, m) => n + modulePassedCount(state, m.id), 0);
+  const doneNodes = nodes.filter((m) => modulePassedCount(state, m.id) === TIER_ORDER.length).length;
+
+  return (
+    <div className="page">
+      <div className="topline">
+        <div>
+          <h2>学位英语 · 专项练习 · 60 个单点知识点三档小练</h2>
+          <p>按最近发展区 1→{nodes.length} 阶梯排列：每个节点只练一个单点方法，基础关 → 提升关 → 挑战关逐档解锁；每档固定 4 题四选一，答对 3 题过关。前一节点三档全部过关，下一节点的三档才会解锁（不跳坑）。</p>
+          <p className="muted">共 {nodes.length} 个节点 × 3 档 × 4 题 = {totalQ} 题，全部为四选一客观题、自编模拟题（非官方真题），每题如实标注考点与来源；翻译、写作考点也以四选一形式练。整卷限时模考（含主观题）保留在「限时模考」，每日打卡在「今日打卡」。</p>
+        </div>
+        <Link className="btn ghost small" to="/wrong">错题本 {wc ? `(${wc})` : ''}</Link>
+      </div>
+
+      <div className="preview-summary card">
+        <div>
+          <b>已完成 {doneNodes} / {nodes.length} 个节点 · 已过关 {passedTiers} / {nodes.length * 3} 档</b>
+          <span>今天是第 {todayNodeId} / {nodes.length} 个知识点；当日节点三档全过即自动记为今日打卡。</span>
+        </div>
+        <Link className="btn primary small" to="/checkin">去今日打卡</Link>
+      </div>
+
+      <div className="en-node-list">
+        {nodes.map((mod) => {
+          const mp = getModuleProgress(state, mod.id);
+          const unlocked = nodeUnlocked(state, nodes, mod.id);
+          const done = modulePassedCount(state, mod.id);
+          const meta = mod as unknown as { moduleNo?: string; moduleTitle?: string; syllabusId?: string; syllabusName?: string };
+          return (
+            <article key={mod.id} className={`en-node-row card ${unlocked ? '' : 'locked'} ${done === 3 ? 'done' : ''}`}>
+              <div className="en-node-head">
+                <span className="en-node-no">{done === 3 ? '✓' : mod.no}</span>
+                <div className="en-node-title">
+                  <h3>{mod.title}</h3>
+                  <small>
+                    {meta.moduleNo ? `模块 ${meta.moduleNo} ${meta.moduleTitle}` : ''} · {meta.syllabusId} {meta.syllabusName} · 已过 {done}/3 档
+                  </small>
+                </div>
+                <Link className="btn ghost small" to={`/learn?module=${mod.id}`}>看卡</Link>
+              </div>
+              <div className="en-node-tiers">
+                {TIER_ORDER.map((tier, i) => {
+                  const ts = mp[tier];
+                  const tUnlocked = unlocked && (tier === 'basic' || mp[TIER_ORDER[i - 1]].passed);
+                  return tUnlocked ? (
+                    <Link key={tier} className={`btn ${ts.passed ? 'ghost' : 'accent'} small`} to={`/practice/${mod.id}/${tier}`}>
+                      {LEVELS[tier].name} · {ts.passed ? '已过关 ✓' : `${ts.attempts ? '待过关' : '开始'} · ${mod.levels[tier].length} 题`}
+                    </Link>
+                  ) : (
+                    <button key={tier} type="button" className="btn ghost small" disabled>{LEVELS[tier].name} 未解锁</button>
+                  );
+                })}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {wc > 0 && (
+        <div className="wrong-cta card" style={{ marginTop: 16 }}>
+          <div><b>错题本里有 {wc} 道待复习</b><span>连续答对 2 次才移出；可以先重做错题，再继续关卡。</span></div>
+          <Link className="btn ghost" to="/practice/wrong">重练错题</Link>
+        </div>
+      )}
+      <div className="source-note">
+        <b>固定题库：</b>{nodes.length} 个单点知识点节点 × 3 档 × 4 题 = {totalQ} 题，另设 {subject.mock.questions.length} 道客观题整卷限时模考（含主观题）。{subject.sourceNote}
+      </div>
+    </div>
+  );
+}
+
 function PracticeOverview() {
   const { state, subject } = useStudy();
   const modules = subject.modules;
@@ -250,6 +343,7 @@ function PracticeOverview() {
   const preDone = previewDoneCount(state, modules);
   const totalQuestions = modules.reduce((n, m) => n + TIER_ORDER.reduce((s, t) => s + m.levels[t].length, 0), 0);
   const isEnglish = subject.id === 'english';
+  if (isEnglish) return <EnglishNodeOverview />;
   const preLabel = isEnglish ? '起步必做' : '课前预习';
   const postLabel = isEnglish ? '进阶巩固' : '课后巩固';
   return (
@@ -362,7 +456,8 @@ function ResultView({ round, onRetry, onNext, nextTier }: {
   onNext: (next: TierId) => void;
   nextTier: TierId | null;
 }) {
-  const { state } = useStudy();
+  const { state, subject } = useStudy();
+  const isEnglish = subject.id === 'english';
   const total = round.questions.length;
   const score = round.correct;
   const tierId = round.levelId === 'wrong' ? null : round.levelId;
@@ -420,7 +515,9 @@ function ResultView({ round, onRetry, onNext, nextTier }: {
         ) : pass && nextTier ? (
           <button type="button" className="btn primary" onClick={() => onNext(nextTier)}>进入本知识点{LEVELS[nextTier].name}</button>
         ) : pass ? (
-          <Link className="btn primary" to="/practice">看下一个知识点</Link>
+          isEnglish
+            ? <Link className="btn primary" to="/checkin">去今日打卡</Link>
+            : <Link className="btn primary" to="/practice">看下一个知识点</Link>
         ) : (
           <button type="button" className="btn primary" onClick={onRetry}>再练一次</button>
         )}

@@ -1,0 +1,1092 @@
+[
+  {
+    "id": 6,
+    "no": "06",
+    "moduleId": 1,
+    "moduleNo": "01",
+    "moduleTitle": "词汇辨析与词组搭配",
+    "syllabusId": "en-07",
+    "syllabusName": "词组搭配",
+    "title": "动词+介词固定搭配",
+    "sub": "按动词本义推介词方向，锁定短语动词",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-07 词组搭配 与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>看到空格考「动词＋介词/小品词」时，先按动词本义推小品词方向，再核对后接成分，整体调取搭配。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> She <em>looked up</em> the new words in the dictionary. → look 表「看」，up 表「向上翻到」，look up 即「查阅」，后接词典条目。</li><li><b>反例 ❌</b> She looked after the words in the dictionary. → look after 是「照看人或物」，不能接词典条目，搭配对象错。</li></ul><h3>判据（做完自问三句）</h3><ol><li>空格后是介词短语还是直接宾语？</li><li>小品词方向与动词本义是否一致？</li><li>整个短语代入句中是否通顺、搭配对象是否相符？</li></ol><div class=\"note-box\"><b>常见错因：</b>只按中文释义选动词，忽略小品词；把 look after/into/up 混为一谈，凭感觉填介词。</div><details><summary>想一想</summary><p>take off 既指「飞机起飞」，也指「脱下衣物」，两义如何按宾语区分？提示：看宾语是飞机还是衣服。</p></details><h3>下一步</h3><p>接着学第 7 个节点「形容词与名词+介词词块」，把动词词块之外的形容词、名词搭配一并记牢。</p>",
+    "tip": "短语动词先拆动词本义，再看小品词方向，最后核对后接成分。",
+    "mini": {
+      "id": "en06m",
+      "topic": "动词+介词固定搭配",
+      "q": "While Lily was preparing the review sheet, she ______ the new words in the pocket dictionary.",
+      "options": [
+        "looked up",
+        "looked after",
+        "looked into",
+        "looked on"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 读句可知空格后接词典条目，动作是「查阅」 → ② 调取 look 短语：look up 表查阅 → ③ looked after 是照看、looked into 是调查、looked on 是旁观，搭配对象都不对 → ④ 选 looked up。",
+      "syllabusId": "en-07"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en06b01",
+          "topic": "动词+介词固定搭配",
+          "q": "The morning flight ______ at 8:15, so the passengers fastened their seat belts.",
+          "options": [
+            "took off",
+            "took up",
+            "took after",
+            "took over"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主语是 flight，动作与飞机离场有关 → ② take off 指起飞或脱下 → ③ took up 是开始从事、took after 是像长辈、took over 是接管，均不搭配航班 → ④ 选 took off。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en06b02",
+          "topic": "动词+介词固定搭配",
+          "q": "If the essay draft is too long, please don't ______ the meeting until next week.",
+          "options": [
+            "put up",
+            "put off",
+            "put on",
+            "put out"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 句意是把会议推迟到下周 → ② put off 表推迟、拖延 → ③ put up 是张贴或留宿、put on 是穿上或上演、put out 是扑灭，语义都不合 → ④ 选 put off。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en06b03",
+          "topic": "动词+介词固定搭配",
+          "q": "Tom promised to ______ smoking after the autumn health check-up.",
+          "options": [
+            "give in",
+            "give away",
+            "give up",
+            "give out"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 承诺与戒烟相关，需要「放弃」义 → ② give up 是放弃、戒除 → ③ give in 是屈服、give away 是赠送或泄露、give out 是分发，均不接吸烟作戒除对象 → ④ 选 give up。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en06b04",
+          "topic": "动词+介词固定搭配",
+          "q": "The workshop volunteer will ______ the elderly guests during the afternoon session.",
+          "options": [
+            "look for",
+            "look into",
+            "look at",
+            "look after"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 宾语是年长来宾，句意是照看 → ② look after 表照顾 → ③ look for 是寻找、look into 是调查、look at 是看着，对象与句意不符 → ④ 选 look after。",
+          "syllabusId": "en-07"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en06i01",
+          "topic": "动词+介词固定搭配",
+          "q": "When the rain stopped, Lily decided to ______ the bike she had left by the gate.",
+          "options": [
+            "get back",
+            "get off",
+            "get over",
+            "get away"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 句意是取回停在门口的自行车 → ② get back 表取回、找回 → ③ get off 是下车、get over 是克服、get away 是逃离，均不表取回物品 → ④ 选 get back。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en06i02",
+          "topic": "动词+介词固定搭配",
+          "q": "The coach told the players to ______ the loose ball and pass it quickly.",
+          "options": [
+            "pick out",
+            "pick up",
+            "pick on",
+            "pick at"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 场上动作是捡起球 → ② pick up 表拾起、捡起 → ③ pick out 是挑选出、pick on 是挑毛病、pick at 是抠弄，与捡球场景不符 → ④ 选 pick up。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en06i03",
+          "topic": "动词+介词固定搭配",
+          "q": "Please ______ your coat; the meeting room heater is already on.",
+          "options": [
+            "take away",
+            "take in",
+            "take off",
+            "take after"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 宾语是外套，句意是脱下衣物 → ② take off 可指脱下 → ③ take away 是带走、take in 是收留或理解、take after 是像，均不接衣物作脱去对象 → ④ 选 take off。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en06i04",
+          "topic": "动词+介词固定搭配",
+          "q": "The committee will ______ the complaint after collecting written statements.",
+          "options": [
+            "look up",
+            "look through",
+            "look over",
+            "look into"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 委员会对投诉做调查处理 → ② look into 表调查、研究 → ③ look up 是查阅、look through 是浏览、look over 是检查一遍，正式调查义最贴的是 look into → ④ 选 look into。",
+          "syllabusId": "en-07"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en06c01",
+          "topic": "动词+介词固定搭配",
+          "q": "With the degree exam only two weeks away, she had to ______ the old notes kept in the drawer.",
+          "options": [
+            "go over",
+            "go after",
+            "go by",
+            "go off"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 临考复习旧笔记，需要「复习或过一遍」义 → ② go over 表复习、仔细查看 → ③ go after 是追求、go by 是遵照或经过、go off 是离开或响起，均不合复习场景 → ④ 选 go over。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en06c02",
+          "topic": "动词+介词固定搭配",
+          "q": "The shop assistant ______ the customer's question about the refund policy patiently.",
+          "options": [
+            "replied for",
+            "replied to",
+            "replied with",
+            "replied on"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 答复问题的固定搭配是 reply to → ② 核对介词：to 指向答复对象 → ③ reply for/with/on 都不是规范搭配，属于介词乱配 → ④ 选 replied to。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en06c03",
+          "topic": "动词+介词固定搭配",
+          "q": "The team decided to ______ the abandoned plan after the budget was cut.",
+          "options": [
+            "give away",
+            "give in",
+            "give up",
+            "give out"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 预算削减后放弃原计划 → ② give up 表放弃计划或尝试 → ③ give away 是赠送、give in 是让步屈服、give out 是分发耗尽，语义不符 → ④ 选 give up。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en06c04",
+          "topic": "动词+介词固定搭配",
+          "q": "The librarian ______ the old magazines before putting them on the reading shelf.",
+          "options": [
+            "looked for",
+            "looked into",
+            "looked after",
+            "looked through"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 上架前快速翻看旧杂志 → ② look through 表浏览、快速翻阅 → ③ look for 是寻找、look into 是调查、look after 是照看，均不表翻阅 → ④ 选 looked through。",
+          "syllabusId": "en-07"
+        }
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "no": "07",
+    "moduleId": 1,
+    "moduleNo": "01",
+    "moduleTitle": "词汇辨析与词组搭配",
+    "syllabusId": "en-07",
+    "syllabusName": "词组搭配",
+    "title": "形容词与名词+介词词块",
+    "sub": "词块整体记，逐项核对介词对象",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-07 词组搭配 与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>把形容词或名词连同介词作为一个整体词块记，做题时逐项核对介词与后接对象（人还是物）。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> Tom is <em>responsible for</em> collecting the homework. → be responsible for 后接职责事项，介词 for 与「负责」搭配固定。</li><li><b>反例 ❌</b> Tom is responsible to collecting the homework. → 职责事项前用 for，用 to 只用于「对某人负责」，介词错。</li></ul><h3>判据（做完自问三句）</h3><ol><li>这个词块登记的固定介词是哪一个？</li><li>后接的是 sb 还是 sth，介词是否随之不同？</li><li>整词块代入后搭配对象与句意是否一致？</li></ol><div class=\"note-box\"><b>常见错因：</b>按中文「对…」硬套 to；混淆 grateful to sb / grateful for sth、gratitude to sb / gratitude for sth。</div><details><summary>想一想</summary><p>be keen on 与 be interested in 介词不同，记词块时怎样避免串台？提示：连介词一起背，不单背形容词。</p></details><h3>下一步</h3><p>接着学第 8 个节点「介词短语与连词搭配」，处理 in spite of、instead of 及连词不并用的规则。</p>",
+    "tip": "形容词名词搭配连同介词一起背，先分清后接人还是物。",
+    "mini": {
+      "id": "en07m",
+      "topic": "形容词与名词+介词词块",
+      "q": "The students are ______ on joining the evening English drama club.",
+      "options": [
+        "keen",
+        "responsible",
+        "proud",
+        "grateful"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 空格后有 on，需要与 on 搭配的形容词 → ② be keen on 表热衷于、喜爱 → ③ responsible/proud/grateful 分别配 for/of/to，不接 on → ④ 选 keen；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+      "syllabusId": "en-07"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en07b01",
+          "topic": "形容词与名词+介词词块",
+          "q": "As the group leader, Tom is ______ for collecting the weekly homework.",
+          "options": [
+            "responsible",
+            "keen",
+            "proud",
+            "grateful"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 空格后是 for，句意是负责收作业 → ② be responsible for 表负责某事 → ③ keen 配 on、proud 配 of、grateful 配 to 或 for 且表感激，搭配与句意不符 → ④ 选 responsible。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en07b02",
+          "topic": "形容词与名词+介词词块",
+          "q": "Lily was grateful ______ the librarian for helping her find the reference books.",
+          "options": [
+            "for",
+            "to",
+            "of",
+            "with"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 感激对象是人（librarian） → ② grateful to sb for sth 是固定词块 → ③ for 用于事由、of/with 不搭 grateful，介词对象错 → ④ 选 to；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en07b03",
+          "topic": "形容词与名词+介词词块",
+          "q": "The old nurse took care ______ the children in the after-school club.",
+          "options": [
+            "for",
+            "on",
+            "of",
+            "with"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 照顾某人的名词词块是 take care of → ② 核对介词 of 指向照看对象 → ③ for/on/with 均不进入该固定词块 → ④ 选 of。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en07b04",
+          "topic": "形容词与名词+介词词块",
+          "q": "The team felt very proud ______ their debate victory.",
+          "options": [
+            "for",
+            "of",
+            "about",
+            "with"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 为某事自豪的固定搭配是 be proud of → ② 介词 of 接自豪之事 → ③ for/about/with 都不是 proud 的规范介词 → ④ 选 of；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-07"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en07i01",
+          "topic": "形容词与名词+介词词块",
+          "q": "Most freshmen are interested ______ the online lecture on academic writing.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "about"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 感兴趣的固定搭配是 be interested in → ② 介词 in 指向兴趣对象 → ③ on/at/about 不与 interested 构成词块 → ④ 选 in；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en07i02",
+          "topic": "形容词与名词+介词词块",
+          "q": "The secretary is responsible ______ the minutes of the meeting.",
+          "options": [
+            "of",
+            "for",
+            "with",
+            "on"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 负责会议记录，需要 be responsible for → ② for 接职责事项 → ③ of/with/on 均不是 responsible 的搭配介词 → ④ 选 for；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en07i03",
+          "topic": "形容词与名词+介词词块",
+          "q": "We should be cautious ______ the answer before checking it against the key.",
+          "options": [
+            "of",
+            "for",
+            "about",
+            "at"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 对答案持谨慎态度，be cautious about 是常见词块 → ② about 指向谨慎所及之事 → ③ of/for/at 搭配不符，属于介词乱配 → ④ 选 about。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en07i04",
+          "topic": "形容词与名词+介词词块",
+          "q": "The children are very fond ______ the picture books in the reading corner.",
+          "options": [
+            "for",
+            "with",
+            "on",
+            "of"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 喜爱某物的固定搭配是 be fond of → ② 介词 of 接喜爱对象 → ③ for/with/on 不构成该词块 → ④ 选 of；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-07"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en07c01",
+          "topic": "形容词与名词+介词词块",
+          "q": "The head teacher praised the monitor, who was always ready ______ offer help to the whole class.",
+          "options": [
+            "for",
+            "to",
+            "with",
+            "of"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 空格后是动词原形 offer，需要不定式符号 → ② be ready to do 表乐意做某事 → ③ for/with/of 后不能接动词原形，结构不符 → ④ 选 to。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en07c02",
+          "topic": "形容词与名词+介词词块",
+          "q": "There is no reason ______ being late for the degree exam registration.",
+          "options": [
+            "for",
+            "of",
+            "to",
+            "about"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 做某事的理由是 reason for sth 或 doing sth → ② for 指向事由 → ③ of/to/about 不进入 reason 的固定搭配 → ④ 选 for；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en07c03",
+          "topic": "形容词与名词+介词词块",
+          "q": "The assistant was capable ______ finishing the cataloging before the deadline.",
+          "options": [
+            "for",
+            "in",
+            "of",
+            "with"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 能够做某事的固定搭配是 be capable of doing → ② of 后接动名词 → ③ for/in/with 不与 capable 搭配，介词错 → ④ 选 of；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en07c04",
+          "topic": "形容词与名词+介词词块",
+          "q": "The club members expressed their satisfaction ______ the summer reading program.",
+          "options": [
+            "for",
+            "of",
+            "to",
+            "with"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 对某事满意的固定搭配是 be satisfied with / satisfaction with → ② with 指向满意对象 → ③ for/of/to 均不搭配 satisfaction → ④ 选 with；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-07"
+        }
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "no": "08",
+    "moduleId": 1,
+    "moduleNo": "01",
+    "moduleTitle": "词汇辨析与词组搭配",
+    "syllabusId": "en-07",
+    "syllabusName": "词组搭配",
+    "title": "介词短语与连词搭配",
+    "sub": "短语整体记牢，连词不重复并用",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-07 词组搭配 与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>先认介词短语整体（in spite of / because of / instead of），再记连词不并用：although 不与 but 连用，because 不与 so 连用。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>Although</em> the lecture was long, it ended before eight. → 让步从句用 although，主句不再加 but。</li><li><b>反例 ❌</b> Although the lecture was long, but it ended before eight. → although 与 but 并用，重复连词，须删去其一。</li></ul><h3>判据（做完自问三句）</h3><ol><li>空格前后是短语还是句子？短语用介词短语，句子用连词。</li><li>句子里是否已有 although/because 又加了 but/so？</li><li>look forward to 后接的是 doing 还是原形？</li></ol><div class=\"note-box\"><b>常见错因：</b>because 与 so 成对出现；把 to 当作不定式符号，误在 look forward to 后接动词原形。</div><details><summary>想一想</summary><p>in spite of 与 because of 后都接名词短语，意思方向相反，怎样按句意前后对比定方向？</p></details><h3>下一步</h3><p>接着学第 9 个节点「时间状语定时态」，从搭配转入时态，按时间标志词选谓语形式。</p>",
+    "tip": "介词短语后接名词，连词不并用；介词后的 to 要接动名词。",
+    "mini": {
+      "id": "en08m",
+      "topic": "介词短语与连词搭配",
+      "q": "______ the heavy rain, the degree exam was held on schedule.",
+      "options": [
+        "In spite of",
+        "Because of",
+        "Instead of",
+        "Except for"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 前后让步关系：雨大仍按时考试 → ② in spite of 表尽管、不管 → ③ because of 表因为、instead of 表代替、except for 表除了，方向都相反 → ④ 选 In spite of。",
+      "syllabusId": "en-07"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en08b01",
+          "topic": "介词短语与连词搭配",
+          "q": "The plane was delayed ______ the thick fog at the airport.",
+          "options": [
+            "because of",
+            "in spite of",
+            "instead of",
+            "apart from"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 延误原因是浓雾 → ② because of 表因为，后接名词短语 → ③ in spite of 表让步、instead of 表代替、apart from 表除了，因果方向不符 → ④ 选 because of。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en08b02",
+          "topic": "介词短语与连词搭配",
+          "q": "The students went to the library ______ the classroom to review their notes.",
+          "options": [
+            "because of",
+            "instead of",
+            "in spite of",
+            "along with"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 去图书馆而不是去教室 → ② instead of 表代替、而不是 → ③ because of 表原因、in spite of 表让步、along with 表随同，均不合取舍义 → ④ 选 instead of。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en08b03",
+          "topic": "介词短语与连词搭配",
+          "q": "______ his illness, Tom still handed in the homework on time.",
+          "options": [
+            "Because of",
+            "Instead of",
+            "In spite of",
+            "Except for"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 带病仍按时交作业，是让步关系 → ② in spite of 表尽管 → ③ because of 表因为、instead of 表代替、except for 表除了，方向不符 → ④ 选 In spite of。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en08b04",
+          "topic": "介词短语与连词搭配",
+          "q": "She is looking forward ______ the summer language camp.",
+          "options": [
+            "to join",
+            "of joining",
+            "for joining",
+            "to joining"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① look forward to 中 to 是介词，后接动名词 → ② 词块为 look forward to doing → ③ to join 把 to 当不定式、of/for 介词乱配，结构都错 → ④ 选 to joining；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-07"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en08i01",
+          "topic": "介词短语与连词搭配",
+          "q": "______ the lecture was long, it ended before eight in the evening.",
+          "options": [
+            "Although",
+            "Because",
+            "If",
+            "Unless"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 前后是让步：长但结束得早 → ② although 引导让步从句，主句不再加 but → ③ because 表原因、if/unless 表条件，逻辑关系不符 → ④ 选 Although。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en08i02",
+          "topic": "介词短语与连词搭配",
+          "q": "The draft was short, ______ it covered all three required points.",
+          "options": [
+            "so",
+            "but",
+            "because",
+            "and"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 短与覆盖要点是转折关系 → ② but 表但是 → ③ so 表因果、because 表原因、and 表并列，转折方向不符 → ④ 选 but。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en08i03",
+          "topic": "介词短语与连词搭配",
+          "q": "The report was due on Friday, ______ the student stayed up late to finish it.",
+          "options": [
+            "but",
+            "because",
+            "so",
+            "although"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 截止在前，熬夜在后，是因果结果 → ② so 表所以；注意 because 与 so 不并用 → ③ but 转折、because 原因、although 让步，方向不符 → ④ 选 so。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en08i04",
+          "topic": "介词短语与连词搭配",
+          "q": "Instead of ______ the answers, the tutor asked the class to work them out together.",
+          "options": [
+            "give out",
+            "to give out",
+            "given out",
+            "giving out"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① instead of 中 of 是介词，后接动名词 → ② 形式为 instead of doing → ③ give out 原形、to give out 不定式、given out 过去分词，介词后结构都错 → ④ 选 giving out；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-07"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en08c01",
+          "topic": "介词短语与连词搭配",
+          "q": "______ the heavy traffic, Lily arrived at the examination room ten minutes early.",
+          "options": [
+            "In spite of",
+            "Because of",
+            "Instead of",
+            "In case of"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 堵车却提前到，是让步 → ② in spite of 表尽管 → ③ because of 表原因、instead of 表代替、in case of 表万一，逻辑方向不符 → ④ 选 In spite of；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en08c02",
+          "topic": "介词短语与连词搭配",
+          "q": "The essay was accepted ______ a few minor spelling mistakes.",
+          "options": [
+            "because of",
+            "in spite of",
+            "instead of",
+            "apart"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 有拼写小错仍被接受，让步关系 → ② in spite of 表尽管有 → ③ because of 表因为、instead of 表代替、apart 是形容词不能接短语，搭配错 → ④ 选 in spite of。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en08c03",
+          "topic": "介词短语与连词搭配",
+          "q": "The couple kept the old sofa instead of ______ it away after the move.",
+          "options": [
+            "throw",
+            "to throw",
+            "throwing",
+            "thrown"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① instead of 的 of 是介词，后接动名词 → ② 形式为 instead of doing → ③ throw 原形、to throw 不定式、thrown 过去分词，介词后结构错 → ④ 选 throwing；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-07"
+        },
+        {
+          "id": "en08c04",
+          "topic": "介词短语与连词搭配",
+          "q": "The textbook was expensive, ______ Tom bought a copy for his review.",
+          "options": [
+            "so",
+            "because",
+            "unless",
+            "but"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 贵与仍买是转折 → ② but 表但是 → ③ so 表结果、because 表原因、unless 表条件，方向不符 → ④ 选 but；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-07"
+        }
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "no": "09",
+    "moduleId": 2,
+    "moduleNo": "02",
+    "moduleTitle": "语法基石：时态、语态与非谓语",
+    "syllabusId": "en-08",
+    "syllabusName": "时态",
+    "title": "时间状语定时态",
+    "sub": "圈时间标志词，按时态轴选谓语",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-08 时态 与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>先圈时间标志词，定基准时间（现在、过去、将来），再看动作状态（习惯、进行、已完成），匹配对应时态。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> The lecture <em>begins</em> every Wednesday. → every Wednesday 表习惯，用一般现在时。</li><li><b>反例 ❌</b> The lecture began every Wednesday. → every Wednesday 是反复习惯，不指过去某一次，用一般过去时 began 时间轴错。</li></ul><h3>判据（做完自问三句）</h3><ol><li>句中时间标志词指向哪个时间基准？</li><li>动作是习惯、此刻进行，还是将要发生？</li><li>选项时态与时间轴、状态是否同时吻合？</li></ol><div class=\"note-box\"><b>常见错因：</b>见到 now 还选一般现在；把 yesterday/last week 配成现在完成；忽略时刻表用一般现在表将来。</div><details><summary>想一想</summary><p>tomorrow、next May 等将来标志与既定时刻表安排，分别用什么谓语形式？提示：计划安排也可用一般现在。</p></details><h3>下一步</h3><p>接着学第 10 个节点「完成时定先后」，用 for/since/already/by the time 区分现在完成与过去完成。</p>",
+    "tip": "先定时间基准再定动作状态，时刻表安排可用一般现在表将来。",
+    "mini": {
+      "id": "en09m",
+      "topic": "时间状语定时态",
+      "q": "The review lecture ______ every Wednesday evening during the preparation period.",
+      "options": [
+        "begins",
+        "began",
+        "has begun",
+        "will begin"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① every Wednesday 表反复习惯，基准时间是现在 → ② 习惯动作用一般现在时 → ③ began 是过去、has begun 是完成、will begin 是将来，时间轴都不符 → ④ 选 begins。",
+      "syllabusId": "en-08"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en09b01",
+          "topic": "时间状语定时态",
+          "q": "Lily ______ her English diary at half past nine last night.",
+          "options": [
+            "wrote",
+            "writes",
+            "is writing",
+            "will write"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① last night 是明确过去时间点 → ② 一般过去时 wrote → ③ writes 一般现在、is writing 现在进行、will write 将来，时间轴错 → ④ 选 wrote；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en09b02",
+          "topic": "时间状语定时态",
+          "q": "Be quiet, please! The students ______ an online listening test in the computer room.",
+          "options": [
+            "take",
+            "are taking",
+            "took",
+            "have taken"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 祈使句提示此刻正在发生 → ② 现在进行时 are taking → ③ take 一般现在、took 过去、have taken 完成，均不表此刻进行 → ④ 选 are taking。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en09b03",
+          "topic": "时间状语定时态",
+          "q": "The workshop ______ on Friday morning, so we will hand in the draft before that.",
+          "options": [
+            "opened",
+            "opens",
+            "will open",
+            "has opened"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 既定安排的活动，时刻表可用一般现在表将来 → ② opens 表既定安排 → ③ opened 过去、has opened 完成、will open 虽可指将来但与时刻表惯例不符 → ④ 选 opens。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en09b04",
+          "topic": "时间状语定时态",
+          "q": "Tom ______ to the campus library every afternoon to read the reference books.",
+          "options": [
+            "went",
+            "is going",
+            "will go",
+            "goes"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① every afternoon 表反复习惯 → ② 一般现在时 goes → ③ went 过去、is going 进行、will go 将来，与习惯不符 → ④ 选 goes；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-08"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en09i01",
+          "topic": "时间状语定时态",
+          "q": "The notice says the new reading room ______ from 8:00 a.m. on weekdays.",
+          "options": [
+            "opens",
+            "opened",
+            "has opened",
+            "will open"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 通知里的开放时间是既定时刻表 → ② 一般现在时 opens 表安排 → ③ opened 过去、has opened 完成、will open 不用于既定时刻表 → ④ 选 opens。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en09i02",
+          "topic": "时间状语定时态",
+          "q": "The speaker ______ a short welcome note and then introduced the guest.",
+          "options": [
+            "gives",
+            "gave",
+            "is giving",
+            "will give"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① and 后 introduced 是过去时，前后动作同序列 → ② 并列一致用过去式 gave → ③ gives 现在、is giving 进行、will give 将来，与 introduced 不同轴 → ④ 选 gave。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en09i03",
+          "topic": "时间状语定时态",
+          "q": "Right now the freshmen ______ for the English placement test in the hall.",
+          "options": [
+            "line up",
+            "lined up",
+            "are lining up",
+            "have lined up"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① Right now 提示此刻进行 → ② 现在进行时 are lining up → ③ line up 一般现在、lined up 过去、have lined up 完成，状态不符 → ④ 选 are lining up；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en09i04",
+          "topic": "时间状语定时态",
+          "q": "The degree ceremony ______ in the main hall next May.",
+          "options": [
+            "takes place",
+            "took place",
+            "has taken place",
+            "will take place"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① next May 是将来时间标志 → ② 一般将来时 will take place → ③ takes place 现在、took place 过去、has taken place 完成，时间轴错 → ④ 选 will take place；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-08"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en09c01",
+          "topic": "时间状语定时态",
+          "q": "When the bell rang, the candidates ______ the answer sheets carefully.",
+          "options": [
+            "were checking",
+            "check",
+            "checked",
+            "will check"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① rang 是过去点，铃声响时正在检查答卷 → ② 过去进行时 were checking → ③ check 现在、checked 过去完成动作、will check 将来，与背景动作不符 → ④ 选 were checking。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en09c02",
+          "topic": "时间状语定时态",
+          "q": "The library ______ for renovation last month, so we read in the dormitory.",
+          "options": [
+            "closes",
+            "closed",
+            "has closed",
+            "will close"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① last month 明确过去时间 → ② 一般过去时 closed → ③ closes 现在、has closed 完成不接过去点、will close 将来，时间轴错 → ④ 选 closed；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en09c03",
+          "topic": "时间状语定时态",
+          "q": "Every morning, Ms. Chen ______ the attendance list before the online class starts.",
+          "options": [
+            "checked",
+            "is checking",
+            "checks",
+            "will check"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① Every morning 表反复习惯，starts 也是现在时 → ② 一般现在时 checks → ③ checked 过去、is checking 进行、will check 将来，与习惯不符 → ④ 选 checks；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en09c04",
+          "topic": "时间状语定时态",
+          "q": "The weather forecast says a cold wind ______ overnight.",
+          "options": [
+            "blows",
+            "blew",
+            "is blowing",
+            "will blow"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 预报说的是夜间将来天气 → ② 一般将来时 will blow → ③ blows 现在、blew 过去、is blowing 进行，时间轴错 → ④ 选 will blow；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-08"
+        }
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "no": "10",
+    "moduleId": 2,
+    "moduleNo": "02",
+    "moduleTitle": "语法基石：时态、语态与非谓语",
+    "syllabusId": "en-08",
+    "syllabusName": "时态",
+    "title": "完成时定先后",
+    "sub": "区分现在完成与过去完成的先后关系",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-08 时态 与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>看到 for/since/already/yet 且关联现在，用现在完成；看到「过去的过去」或 by the time＋过去动作，用过去完成。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> She <em>has worked</em> here for three years. → for three years 延续到现在，用现在完成时。</li><li><b>反例 ❌</b> She has worked here yesterday. → yesterday 是明确过去点，不能配现在完成，应改为 worked。</li></ul><h3>判据（做完自问三句）</h3><ol><li>动作结果是否延续到现在？还是只发生在过去？</li><li>句中是否有两个过去动作，需要分出先后？</li><li>by the time 后接的是过去动作还是将来动作？</li></ol><div class=\"note-box\"><b>常见错因：</b>过去完成时滥用在无先后对比的句子；for/since 后误用一般过去；把 already 放在句中却选一般过去。</div><details><summary>想一想</summary><p>By the end of last term 与 By the end of next term 分别配什么完成时？提示：参照时间在过去还是将来。</p></details><h3>下一步</h3><p>接着学第 11 个节点「时态呼应：主从一致」，看主句过去时如何带动宾语从句与条件句的时态。</p>",
+    "tip": "延续到现在用现在完成，两个过去动作分出先后用过去完成。",
+    "mini": {
+      "id": "en10m",
+      "topic": "完成时定先后",
+      "q": "Lily ______ in the language center for three years, so she knows every corner of it.",
+      "options": [
+        "has worked",
+        "worked",
+        "works",
+        "will work"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① for three years 延续到现在，后半句 knows 是现在 → ② 现在完成时 has worked → ③ worked 过去不延续、works 现在不表完成、will work 将来，时间关系不符 → ④ 选 has worked。",
+      "syllabusId": "en-08"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en10b01",
+          "topic": "完成时定先后",
+          "q": "Tom ______ already finished reviewing the model essay before the lunch break.",
+          "options": [
+            "has",
+            "had",
+            "have",
+            "will"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① already 与现在关联，主语 Tom 单数 → ② 现在完成时助动词 has → ③ had 是过去完成、have 与主语单数不一致、will 不接 finished 分词 → ④ 选 has。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en10b02",
+          "topic": "完成时定先后",
+          "q": "We ______ each other since we entered the online degree program.",
+          "options": [
+            "knew",
+            "have known",
+            "know",
+            "will know"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① since 引导起点，动作持续到现在 → ② 现在完成时 have known → ③ knew 过去、know 一般现在、will know 将来，不表延续 → ④ 选 have known；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en10b03",
+          "topic": "完成时定先后",
+          "q": "The meeting ______ when I arrived at the conference room.",
+          "options": [
+            "begins",
+            "has begun",
+            "had begun",
+            "will begin"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① arrived 是过去点，会议在到达之前开始 → ② 过去的过去用过去完成 had begun → ③ begins 现在、has begun 现在完成、will begin 将来，先后关系错 → ④ 选 had begun。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en10b04",
+          "topic": "完成时定先后",
+          "q": "The students haven't ______ the listening recording yet.",
+          "options": [
+            "finish",
+            "finishing",
+            "finishes",
+            "finished"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① haven't 后接过去分词构成完成时 → ② finished 是过去分词 → ③ finish 原形、finishing 现在分词、finishes 第三人称单数，结构都错 → ④ 选 finished。",
+          "syllabusId": "en-08"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en10i01",
+          "topic": "完成时定先后",
+          "q": "By the end of last term, we ______ twelve units of the textbook.",
+          "options": [
+            "had covered",
+            "cover",
+            "have covered",
+            "will cover"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① By the end of last term 参照时间在过去 → ② 过去完成时 had covered → ③ cover 现在、have covered 现在完成、will cover 将来，参照时间不符 → ④ 选 had covered；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en10i02",
+          "topic": "完成时定先后",
+          "q": "She ______ the vocabulary list twice this week, but still mixes up some words.",
+          "options": [
+            "has reviewed",
+            "reviewed",
+            "reviews",
+            "will review"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① this week 关联现在，结果延续到本周 → ② 现在完成时 has reviewed → ③ reviewed 纯过去、reviews 一般现在、will review 将来，不表已完成 → ④ 选 has reviewed。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en10i03",
+          "topic": "完成时定先后",
+          "q": "The players ______ up before the coach arrived at the field.",
+          "options": [
+            "have warmed",
+            "warm",
+            "had warmed",
+            "will warm"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① arrived 是过去点，热身在其之前 → ② 过去完成时 had warmed → ③ have warmed 现在完成、warm 现在、will warm 将来，先后关系错 → ④ 选 had warmed；代入原句通读复核，搭配对象与句意都吻合后再落笔。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en10i04",
+          "topic": "完成时定先后",
+          "q": "The old man ______ in this cottage since he was a boy.",
+          "options": [
+            "lived",
+            "lives",
+            "will live",
+            "has lived"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① since 从句表起点，居住延续到现在 → ② 现在完成时 has lived → ③ lived 过去、lives 现在不表完成、will live 将来，延续关系错 → ④ 选 has lived。",
+          "syllabusId": "en-08"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en10c01",
+          "topic": "完成时定先后",
+          "q": "By the time the opening speech ended, the audience ______ sitting in their seats for an hour.",
+          "options": [
+            "had been",
+            "has been",
+            "is",
+            "was"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① ended 是过去点，此前已坐了一小时 → ② 过去完成意义用 had been → ③ has been 现在完成、is 现在、was 一般过去，先后与延续都不符 → ④ 选 had been。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en10c02",
+          "topic": "完成时定先后",
+          "q": "The reporter noticed that nobody ______ the envelope left on the desk.",
+          "options": [
+            "touches",
+            "had touched",
+            "has touched",
+            "will touch"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① noticed 是过去，信封在注意之前未被碰 → ② 过去完成时 had touched → ③ touches 现在、has touched 现在完成、will touch 将来，先后关系错 → ④ 选 had touched。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en10c03",
+          "topic": "完成时定先后",
+          "q": "I ______ the same exercise three times before I got the answer right.",
+          "options": [
+            "have done",
+            "do",
+            "had done",
+            "will do"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① got 是过去点，做题在答对之前 → ② 过去完成时 had done → ③ have done 现在完成、do 现在、will do 将来，先后关系错 → ④ 选 had done。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en10c04",
+          "topic": "完成时定先后",
+          "q": "The team ______ every key chapter, so the review session felt short.",
+          "options": [
+            "covers",
+            "covered",
+            "will cover",
+            "has covered"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 已复习各章，结果影响现在的复习课感受 → ② 现在完成时 has covered → ③ covers 现在、covered 纯过去、will cover 将来，结果关联不符 → ④ 选 has covered。",
+          "syllabusId": "en-08"
+        }
+      ]
+    }
+  }
+]

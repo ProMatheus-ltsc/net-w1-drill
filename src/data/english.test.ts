@@ -50,20 +50,21 @@ describe('学位英语模拟卷（二）固定题库', () => {
     expect(new Set(reading.map((q) => q.topic)).size).toBeGreaterThanOrEqual(4);
   });
 
-  it('英语科目挂载：7 个知识点模块（三档）+ 整卷模考 50 题；allQuestions 同时包含三档题库与整卷客观题', () => {
+  it('英语科目挂载：60 个单点知识点（三档）+ 整卷模考 50 题；allQuestions 同时包含三档题库与整卷客观题', () => {
     const en = SUBJECTS.english;
     expect(en.kind).toBe('tiers');
-    expect(en.modules).toHaveLength(7);
+    expect(en.modules).toHaveLength(60);
     expect(en.mock.questions).toEqual(ENGLISH_QUESTIONS);
     expect(en.mock.minutes).toBe(120);
     expect(en.mock.pass).toBe(30);
     expect(en.paper?.questionIds).toEqual(ENGLISH_PAPER.questionIds);
-    expect(Object.keys(en.allQuestions)).toHaveLength(7 * 30 + 7 + 50);
-    // 三档题库与整卷客观题不共用题号：整卷题目保持 en2-xx，三档为 en{模块}{档}{序号} 与 en{模块}m
+    expect(Object.keys(en.allQuestions)).toHaveLength(60 * 13 + 50);
+    // 三档题库与整卷客观题不共用题号：整卷题目保持 en2-xx，节点题为 en{两位节点号}{b|i|c}{序号} 与 en{两位节点号}m
     expect(ENGLISH_QUESTIONS.every((q) => /^en2-\d{2}$/.test(q.id))).toBe(true);
     for (const mod of en.modules) {
+      expect(mod.no).toBe(String(mod.id).padStart(2, '0'));
       for (const tier of ['basic', 'improve', 'challenge'] as const) {
-        expect(mod.levels[tier].every((q) => q.id.startsWith(`en${mod.id}`) && !en.allQuestions[q.id].id.startsWith('en2-'))).toBe(true);
+        expect(mod.levels[tier].every((q) => q.id.startsWith(`en${mod.no}`) && q.id.length > `en${mod.no}`.length + 1)).toBe(true);
       }
     }
     expect(en.sourceNote).toContain('自编模拟卷');
@@ -73,7 +74,8 @@ describe('学位英语模拟卷（二）固定题库', () => {
 
   it('旧三科状态规范化时自动补齐空的 english 子状态，且保留已存的英语记录', () => {
     const migrated = normalizeRoot({ version: 4, activeSubject: 'network', subjects: { network: emptyState(), ds: emptyState(), db: emptyState() } });
-    expect(migrated.subjects.english).toEqual(emptyState());
+    // 旧状态（无 nodeSchema）会标记为 60 节点题库并重置节点进度；其余字段保持空态
+    expect(migrated.subjects.english).toEqual({ ...emptyState(), nodeSchema: 60 });
     const withEnglish = normalizeRoot({
       version: 4,
       activeSubject: 'english',

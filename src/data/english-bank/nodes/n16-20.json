@@ -1,0 +1,1092 @@
+[
+  {
+    "id": 16,
+    "no": "16",
+    "moduleId": 2,
+    "moduleNo": "02",
+    "moduleTitle": "语法基石：时态、语态与非谓语",
+    "syllabusId": "en-22",
+    "syllabusName": "常见语法错误",
+    "title": "改错②：连词不并用与平行结构",
+    "sub": "成对连词砍一边，并列项形式对齐",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-22 常见语法错误与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>看到 although/but、because/so 先砍一边；and/or 连接的并列项前后形式对齐，保持平行一致。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>Although it was cold, Lily kept running in the park.</em> although 引导从句，主句不再加 but；<em>The workshop teaches students to design posters and to write slogans.</em> 两个 to do 形式一致。</li><li><b>反例 ❌</b> <em>Although the lecture was long, but the audience stayed till the end.</em> although 与 but 同现，应删去 but；<em>He enjoys swimming and to read novels.</em> and 前后一边 doing 一边 to do，应改为 reading。</li></ul><h3>判据（做完自问三句）</h3><ol><li>句中是否同时出现 although/though 与 but？</li><li>是否同时出现 because 与 so？</li><li>and/or 连接的动词、名词、形容词形式是否一致？</li></ol><div class=\"note-box\"><b>常见错因：</b>受汉语「虽然……但是……」「因为……所以……」影响，把成对连词逐字译出；并列结构一边 doing、一边 to do，平行关系被破坏。</div><details><summary>想一想</summary><p><em>Because the bus was late, so Tom missed the opening ceremony.</em> 这句要删去哪个词？提示：因果连词一对只能留一个。</p></details><h3>下一步</h3><p>接着学第 17 个节点「定语从句①：关系代词定成分」，进入模块 03 的从句关系词判断。</p>",
+    "tip": "记住这一句：although 不配 but，because 不配 so，并列前后同形式。",
+    "mini": {
+      "id": "en16m",
+      "topic": "改错②：连词不并用与平行结构",
+      "q": "______ the hiking trail was muddy after the rain, the scouts still reached the campsite before dark.",
+      "options": [
+        "Although",
+        "But",
+        "Because",
+        "So"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 先读句意：小路泥泞，童子军仍按时到达营地，前后是让步转折；② 句首需要从属连词引导让步从句；③ but 是并列连词不能置于句首引导从句，because、so 表因果与句意不符；④ 选 Although（A）。",
+      "syllabusId": "en-22"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en16b01",
+          "topic": "改错②：连词不并用与平行结构",
+          "q": "The debate was canceled ______ the main speaker caught a cold.",
+          "options": [
+            "because",
+            "but",
+            "although",
+            "so"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先读句意：辩论取消与主讲人感冒是因果关系；② 空格在两个分句之间，需要引导原因状语从句的连词；③ but 表转折、although 表让步，so 是并列连词且不能与 because 同现，三者逻辑都不符；④ 选 because（A）。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en16b02",
+          "topic": "改错②：连词不并用与平行结构",
+          "q": "______ the film tickets were sold out, we chose to visit the city museum instead.",
+          "options": [
+            "So",
+            "Although",
+            "Because",
+            "But"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 句意：票已售完，我们改去市博物馆，前后是让步转折；② 句首需要从属连词引导让步从句；③ so 表结果、because 表原因，均与让步逻辑不符，but 是并列连词不能置于句首引导从句；④ 选 Although（B）。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en16b03",
+          "topic": "改错②：连词不并用与平行结构",
+          "q": "On the weekend Tom plans to tidy his dorm and ______ his resume.",
+          "options": [
+            "review",
+            "reviewing",
+            "to review",
+            "reviewed"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先找并列标记 and，两侧应形式一致；② 前一项 to tidy 是不定式，后一项也应保留不定式；③ review 是原形、reviewing 是动名词、reviewed 是过去式，都与 to tidy 不平行；④ 选 to review（C）。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en16b04",
+          "topic": "改错②：连词不并用与平行结构",
+          "q": "The club encourages members to share ideas and ______ each other's work politely.",
+          "options": [
+            "criticize",
+            "criticizing",
+            "to criticize",
+            "criticized"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 抓并列结构 to share … and …；② 两个不定式由 and 连接，形式应保持一致；③ criticize 原形、criticizing 动名词、criticized 过去式都不与 to share 平行；④ 选 to criticize（D）。",
+          "syllabusId": "en-22"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en16i01",
+          "topic": "改错②：连词不并用与平行结构",
+          "q": "The library stays open on weekends ______ most of its regular readers have exams in January.",
+          "options": [
+            "but",
+            "so",
+            "though",
+            "because"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 读句意：周末照常开放，尽管常客一月多有考试，属让步关系；② 空格处需要让步从属连词；③ but 是并列连词、so 表结果、because 表原因，均不契合让步；④ 选 though（C）。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en16i02",
+          "topic": "改错②：连词不并用与平行结构",
+          "q": "______ the experimental report was missing several charts, the tutor asked the student to revise it.",
+          "options": [
+            "Because",
+            "So",
+            "Although",
+            "But"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 前后两句是因果：缺图表，导师要求修改；② 句首需要原因连词；③ so 表结果不能引导从句，although、but 表转折，逻辑方向相反；④ 选 Because（A）。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en16i03",
+          "topic": "改错②：连词不并用与平行结构",
+          "q": "The training session helped staff in solving complaints and ______ new product information.",
+          "options": [
+            "memorize",
+            "memorizing",
+            "memorized",
+            "to memorize"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 并列标记 and 前是 in solving；② 介词 in 后两侧都应接动名词，构成平行结构；③ memorize 原形、memorized 过去式、to memorize 不定式都不能与 solving 并列；④ 选 memorizing（B）。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en16i04",
+          "topic": "改错②：连词不并用与平行结构",
+          "q": "The brochure lists opening hours, ticket prices, and ______ for first-time visitors.",
+          "options": [
+            "how visitors reach the site",
+            "reaching the site",
+            "the route's arriving",
+            "directions to the site"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先看并列三项：营业时间、票价、空格，都应是名词性信息；② 前两项是名词短语，空格也须是名词短语；③ how visitors reach the site 是从句、reaching the site 是动名词、the route's arriving 搭配生硬，均不平行；④ 选 directions to the site（D）。",
+          "syllabusId": "en-22"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en16c01",
+          "topic": "改错②：连词不并用与平行结构",
+          "q": "Which sentence is grammatically correct?",
+          "options": [
+            "Although the route was steep, but the tour group reached the summit before noon.",
+            "Because the battery was dead, so the camera could not record the wedding.",
+            "The coach told the players to warm up and to review the match rules before kick-off.",
+            "The volunteer's job is greeting guests and record their feedback forms."
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 逐句查连词并用与平行结构；② A 中 although 与 but 同现，B 中 because 与 so 同现，均违反不并用规则；③ D 中 greeting 与 record 形式不平行；④ C 中 to warm up 与 to review 平行一致，选 C。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en16c02",
+          "topic": "改错②：连词不并用与平行结构",
+          "q": "In the sentence \"Although the dormitory rules allow visitors after 8 p.m., but residents must sign the guest book\", which word should be removed?",
+          "options": [
+            "but",
+            "Although",
+            "after",
+            "residents"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先找让步从句的引导词 Although；② 主句前又出现并列连词 but，属 although/but 并用；③ after 是时间介词、residents 是主句主语，都不是错误词；④ 应删去 but（A）。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en16c03",
+          "topic": "改错②：连词不并用与平行结构",
+          "q": "The online course requires learners to watch lectures, take notes, and ______ one short essay per week.",
+          "options": [
+            "submitting",
+            "submit",
+            "to submit",
+            "submitted"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 三个并列不定式由逗号和 and 连接：to watch, take, and …；② 同一 to 后并列动词用原形；③ submitting 动名词、to submit 重复不定式、submitted 过去式都不与 take 平行；④ 选 submit（B）。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en16c04",
+          "topic": "改错②：连词不并用与平行结构",
+          "q": "______ the neighborhood café raised its prices last month, many regular customers switched to the bakery across the street.",
+          "options": [
+            "Although",
+            "But",
+            "So",
+            "Because"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 句意：咖啡馆涨价，常客转去对街面包店，前后为因果；② 句首需要原因从属连词；③ although、but 表转折，so 是并列连词表结果，均不引导原因从句；④ 选 Because（D）。",
+          "syllabusId": "en-22"
+        }
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "no": "17",
+    "moduleId": 3,
+    "moduleNo": "03",
+    "moduleTitle": "从句与特殊句式",
+    "syllabusId": "en-11",
+    "syllabusName": "定语从句",
+    "title": "定语从句①：关系代词定成分",
+    "sub": "先行词放回从句，缺主宾用代词",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-11 定语从句与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>把先行词放回从句，缺主语或宾语就用关系代词：指人用 who/that，指物用 which/that。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>The librarian who helped me find the engineering books is standing by the desk.</em> librarian 放回从句作主语，指人用 who；<em>The workshop which the teacher organized last Friday focused on interview skills.</em> workshop 作 organized 的宾语，指物用 which。</li><li><b>反例 ❌</b> <em>The student which won the scholarship comes from the IT class.</em> 先行词指人却用 which，应改为 who/that；从句动词及物且宾语未出现，不能省略代词。</li></ul><h3>判据（做完自问三句）</h3><ol><li>先行词是人还是物？</li><li>放回从句后缺主语还是宾语？</li><li>从句动词是否及物、宾语是否已经出现？</li></ol><div class=\"note-box\"><b>常见错因：</b>只看先行词远近、不分析从句成分；指人误用 which；把已经出现的宾语再当空缺填代词。</div><details><summary>想一想</summary><p><em>The cake ______ my grandmother baked for the birthday party was eaten in ten minutes.</em> 空里用 who 还是 which？提示：先看先行词指人还是指物。</p></details><h3>下一步</h3><p>接着学第 18 个节点「定语从句②：whose / 介词+which / 非限制性」，处理所属关系、介词提前与逗号从句。</p>",
+    "tip": "记住这一句：先还原从句，缺主宾再选代词，指人 who、指物 which。",
+    "mini": {
+      "id": "en17m",
+      "topic": "定语从句①：关系代词定成分",
+      "q": "The software engineer ______ repaired the campus computer system works in the IT office.",
+      "options": [
+        "which",
+        "who",
+        "whose",
+        "whom"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 先定位先行词 the software engineer，意思是软件工程师，指人；② 把先行词放回从句 ______ repaired the system，从句缺主语；③ which 只能指物，whose 表示所属关系，whom 只能作宾语，三者都不符合；④ 综合比较后选 who（B）。",
+      "syllabusId": "en-11"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en17b01",
+          "topic": "定语从句①：关系代词定成分",
+          "q": "The poster ______ the design team finished yesterday advertises the autumn book sale.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "what"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先行词 the poster 指物；② 放回从句作 finished 的宾语，缺宾语代词；③ who 指人、whose 表所属、what 不引导定语从句；④ 选 which（B）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en17b02",
+          "topic": "定语从句①：关系代词定成分",
+          "q": "The guest speaker ______ gave the keynote lecture majored in public policy at college.",
+          "options": [
+            "which",
+            "whom",
+            "who",
+            "whose"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先行词 the guest speaker 指人；② 从句缺主语，gave 的动作由先行词发出；③ which 指物、whom 只能作宾语、whose 表所属；④ 选 who（C）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en17b03",
+          "topic": "定语从句①：关系代词定成分",
+          "q": "The notebook ______ Lina left on the reading desk belongs to the poetry club.",
+          "options": [
+            "which",
+            "who",
+            "whom",
+            "whose"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先行词 the notebook 指物；② 放回从句作 left 的宾语，缺宾语；③ who、whom 指人，whose 表所属，都不能指物作宾语；④ 选 which（A）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en17b04",
+          "topic": "定语从句①：关系代词定成分",
+          "q": "The old fisherman ______ the tourists met at the pier told stories about the coastal storms.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "whom"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先行词 the old fisherman 指人；② 从句谓语 met 已带主语 the tourists，缺宾语；③ who 作主语、which 指物、whose 表所属，都不符宾语位置；④ 选 whom（D）。",
+          "syllabusId": "en-11"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en17i01",
+          "topic": "定语从句①：关系代词定成分",
+          "q": "The research paper ______ our professor wrote last semester compares online learning habits of two grade levels.",
+          "options": [
+            "who",
+            "which",
+            "whom",
+            "whose"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先行词 the research paper 是研究论文，指物；② 从句 wrote 后面缺宾语，把论文放回即 wrote the paper；③ who、whom 只能指人，whose 表示所属，都不能指物作宾语；④ 选 which（B）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en17i02",
+          "topic": "定语从句①：关系代词定成分",
+          "q": "The elderly neighbor ______ waters the community garden every morning keeps a small notebook of plant names.",
+          "options": [
+            "who",
+            "which",
+            "whom",
+            "whose"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先行词 the elderly neighbor 指人；② 从句缺主语，waters 浇水这个动作由邻居发出；③ which 指物，whom 只能作宾语，whose 表所属，均不符；④ 选 who（A）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en17i03",
+          "topic": "定语从句①：关系代词定成分",
+          "q": "The handwritten invitation ______ the bride sent to every relative arrived in a red envelope.",
+          "options": [
+            "who",
+            "whom",
+            "which",
+            "whose"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先行词 the handwritten invitation 是手写邀请函，指物；② 从句 sent 后面缺宾语；③ who、whom 只能指人，whose 表所属，不能指物；④ 选 which（C）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en17i04",
+          "topic": "定语从句①：关系代词定成分",
+          "q": "The international student ______ the tutor interviewed last week has chosen a major in data science.",
+          "options": [
+            "which",
+            "who",
+            "whose",
+            "whom"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先行词 the international student 指人；② 从句 interviewed 已有主语 the tutor，空格处缺宾语；③ which 指物，who 作主语，whose 表所属，均不符；④ 选 whom（D）。",
+          "syllabusId": "en-11"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en17c01",
+          "topic": "定语从句①：关系代词定成分",
+          "q": "Every applicant ______ passed the online screening will receive an email inviting them to the group interview.",
+          "options": [
+            "which",
+            "who",
+            "whose",
+            "whom"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先行词 every applicant 指人；② 从句缺主语，passed 的动作由申请人发出；③ which 指物、whose 表所属、whom 只作宾语；④ 选 who（B）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en17c02",
+          "topic": "定语从句①：关系代词定成分",
+          "q": "The vintage radio set ______ the repairman collected from the old flat now plays folk songs on weekends.",
+          "options": [
+            "who",
+            "whom",
+            "which",
+            "whose"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先行词 the vintage radio set 是老式收音机，指物；② 从句 collected 后面缺宾语；③ who、whom 指人，whose 表所属，都不能指物；④ 选 which（C）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en17c03",
+          "topic": "定语从句①：关系代词定成分",
+          "q": "The young pianist ______ the critics praised after the concert has been invited to tour the northern cities.",
+          "options": [
+            "whom",
+            "who",
+            "which",
+            "whose"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先行词 the young pianist 指人；② 从句 praised 已有主语 the critics，空格处缺宾语；③ who 作主语，which 指物，whose 表所属，均不符；④ 选 whom（A）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en17c04",
+          "topic": "定语从句①：关系代词定成分",
+          "q": "The training manual ______ the safety officer prepared for the new guards lists emergency exits and contact numbers.",
+          "options": [
+            "who",
+            "whose",
+            "whom",
+            "which"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先行词 the training manual 是培训手册，指物；② 从句 prepared 后面缺宾语；③ who、whom 指人，whose 表所属，都不能指物；④ 选 which（D）。",
+          "syllabusId": "en-11"
+        }
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "no": "18",
+    "moduleId": 3,
+    "moduleNo": "03",
+    "moduleTitle": "从句与特殊句式",
+    "syllabusId": "en-11",
+    "syllabusName": "定语从句",
+    "title": "定语从句②：whose / 介词+which / 非限制性",
+    "sub": "所属用 whose，介词提前用 which/whom",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-11 定语从句与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>先行词与从句名词是「谁的」关系用 whose；介词提前到关系词前只用 which/whom；逗号隔开的非限制性从句不能用 that。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>The reporter whose notebook was left in the press room is calling his editor.</em> whose 表所属；<em>This is the lecture hall in which the orientation speech was held.</em> 介词 in 后接 which；<em>The new library, which opened last semester, has a rooftop reading area.</em> 非限制性从句用 which。</li><li><b>反例 ❌</b> <em>The girl, that answered the phone, works at the help desk.</em> 逗号后是非限制性从句，不能用 that，改 who；<em>The house in that we rented stands near the station.</em> 介词后不能用 that，改 which。</li></ul><h3>判据（做完自问三句）</h3><ol><li>从句名词与先行词是否构成所属关系？</li><li>介词是否提前到关系词前面？</li><li>从句是否由逗号隔开、补充说明整句？</li></ol><div class=\"note-box\"><b>常见错因：</b>所属关系漏看，仍填 who/which；介词后误用 that；把非限制性从句当限制性填 that。</div><details><summary>想一想</summary><p><em>The café ______ owner used to be a chef draws customers with homemade cookies.</em> 空里填什么？提示：café 与 owner 是「谁的」关系。</p></details><h3>下一步</h3><p>接着学第 19 个节点「定语从句③：只用 that 与关系副词」，判断最高级后与状语位置的关系词。</p>",
+    "tip": "记住这一句：谁的用 whose，介词后用 which/whom，逗号后不用 that。",
+    "mini": {
+      "id": "en18m",
+      "topic": "定语从句②：whose / 介词+which / 非限制性",
+      "q": "The craftsman ______ wooden bowls are sold at the fair learned the trade from his grandfather.",
+      "options": [
+        "who",
+        "whose",
+        "which",
+        "whom"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 先行词 the craftsman 与从句 wooden bowls 是所属关系；② 需要表「谁的」的关系词；③ who、whom 作主宾，which 指物，都不表所属；④ 选 whose（B）。",
+      "syllabusId": "en-11"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en18b01",
+          "topic": "定语从句②：whose / 介词+which / 非限制性",
+          "q": "The small village, in ______ the hikers spent the night, lies at the foot of the green mountain.",
+          "options": [
+            "which",
+            "that",
+            "whose",
+            "who"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 介词 in 已提前到关系词前；② 介词后只能用 which（物）/whom（人），不能用 that；③ whose 表所属、who 指人，均不符；④ 选 which（A）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en18b02",
+          "topic": "定语从句②：whose / 介词+which / 非限制性",
+          "q": "That novelist, ______ latest novel won the city book prize, teaches a weekly writing workshop.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "whom"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先行词 novelist 与 latest novel 是「谁的小说」所属关系；② 需要表示所属的关系词；③ who、whom 作主宾，which 指物，都不表所属；④ 选 whose（C）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en18b03",
+          "topic": "定语从句②：whose / 介词+which / 非限制性",
+          "q": "The company, ______ moved to the new tower last spring, offers free language courses to staff.",
+          "options": [
+            "that",
+            "which",
+            "who",
+            "whose"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 从句由逗号隔开，是非限制性补充说明；② 非限制性从句指物不能用 that；③ who 指人、whose 表所属；④ 选 which（B）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en18b04",
+          "topic": "定语从句②：whose / 介词+which / 非限制性",
+          "q": "The elderly gentleman for ______ the volunteers bought groceries lives on the third floor.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "whom"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 介词 for 提前，先行词指人；② 介词后指人只能用 whom；③ who 不能用于介词后，which 指物，whose 表所属；④ 选 whom（D）。",
+          "syllabusId": "en-11"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en18i01",
+          "topic": "定语从句②：whose / 介词+which / 非限制性",
+          "q": "The language learner, ______ pronunciation the tutor praised in the last class, now reads aloud every morning.",
+          "options": [
+            "who",
+            "whose",
+            "which",
+            "whom"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先行词 learner 与 pronunciation 构成所属关系；② 从句 praised 的宾语是 pronunciation，不再缺主宾；③ who、whom 作主宾，which 指物，均不符；④ 选 whose（B）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en18i02",
+          "topic": "定语从句②：whose / 介词+which / 非限制性",
+          "q": "The research lab, in ______ the battery experiment has been carried out, keeps its doors locked after 6 p.m.",
+          "options": [
+            "that",
+            "who",
+            "which",
+            "whose"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 介词 in 已经提前，先行词 the research lab 指物；② 介词后只能用 which，不能用 that；③ who 指人，whose 表所属，均不符；④ 选 which（C）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en18i03",
+          "topic": "定语从句②：whose / 介词+which / 非限制性",
+          "q": "The journalist interviewed the local chef, ______ restaurant has been recommended in three travel guides.",
+          "options": [
+            "who",
+            "which",
+            "whom",
+            "whose"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先判断先行词 chef 与从句 restaurant 之间是「谁的餐厅」所属关系；② 因此需要表示所属的关系词；③ who、whom 在从句中作主宾，which 只能指物，三者都不表所属；④ 综合比较选 whose（D）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en18i04",
+          "topic": "定语从句②：whose / 介词+which / 非限制性",
+          "q": "The coastal town, ______ the ferry reaches in forty minutes, attracts many weekend visitors in summer.",
+          "options": [
+            "which",
+            "that",
+            "who",
+            "whose"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 逗号隔开为非限制性从句，先行词 the coastal town 指物；② 非限制性不能用 that；③ who 指人、whose 表所属；④ 选 which（A）。",
+          "syllabusId": "en-11"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en18c01",
+          "topic": "定语从句②：whose / 介词+which / 非限制性",
+          "q": "The retired engineer, ______ notes on bridge design filled three thick folders, now volunteers at the community museum.",
+          "options": [
+            "who",
+            "which",
+            "whose",
+            "whom"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先行词 engineer 与 notes 是所属关系；② 从句 filled 的主语是 notes，不缺主宾；③ who、whom 作主宾，which 指物，均不符；④ 选 whose（C）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en18c02",
+          "topic": "定语从句②：whose / 介词+which / 非限制性",
+          "q": "The conference hall, ______ the annual environmental forum was held last spring, seats about two hundred delegates.",
+          "options": [
+            "that",
+            "in which",
+            "who",
+            "whose"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 从句是逗号隔开的非限制性结构，先行词指地点；② 介词 in 提前后只能用 which；③ that 不能用于非限制性和介词后，who 指人，whose 表所属；④ 选 in which（B）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en18c03",
+          "topic": "定语从句②：whose / 介词+which / 非限制性",
+          "q": "The young baker, for ______ the regular customers often leave thank-you notes, opens the shop at six each morning.",
+          "options": [
+            "whom",
+            "who",
+            "which",
+            "whose"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 介词 for 提前，先行词 baker 指人；② 介词后指人只能用 whom；③ who 不能置于介词后，which 指物，whose 表所属；④ 选 whom（A）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en18c04",
+          "topic": "定语从句②：whose / 介词+which / 非限制性",
+          "q": "The old riverside warehouse, ______ has been converted into an art center, hosts free weekend exhibitions.",
+          "options": [
+            "who",
+            "that",
+            "whose",
+            "which"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 逗号隔开为非限制性从句，先行词 warehouse 指物；② 非限制性不用 that；③ who 指人，whose 表所属；④ 选 which（D）。",
+          "syllabusId": "en-11"
+        }
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "no": "19",
+    "moduleId": 3,
+    "moduleNo": "03",
+    "moduleTitle": "从句与特殊句式",
+    "syllabusId": "en-11",
+    "syllabusName": "定语从句",
+    "title": "定语从句③：只用 that 与关系副词",
+    "sub": "最高级后只用 that，完整从句用副词",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-11 定语从句与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>先行词被最高级、序数词、all/only/the first 修饰时只用 that；从句主谓宾完整、先行词作时间/地点/原因状语时用 when/where/why。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>This is the most useful dictionary that I have borrowed from the college library.</em> 最高级后用 that；<em>The café where we prepared for the final exam closes at ten.</em> 从句完整，where 作地点状语。</li><li><b>反例 ❌</b> <em>This is the best film which I have watched this year.</em> 最高级后应用 that；<em>The library where we visited last week is on the campus map.</em> visited 缺宾语，应用 that/which，不能用 where。</li></ul><h3>判据（做完自问三句）</h3><ol><li>先行词是否被最高级、序数词、all/only/the first 限定？</li><li>从句主谓宾是否完整？</li><li>先行词在从句里作状语还是主/宾语？</li></ol><div class=\"note-box\"><b>常见错因：</b>见地点名词就填 where，不检查从句缺不缺宾语；最高级、only 后仍用 which。</div><details><summary>想一想</summary><p><em>The first e-mail ______ the admissions office sent to applicants arrived on a Monday.</em> 关系词该用什么？提示：first 修饰先行词，且从句缺宾语。</p></details><h3>下一步</h3><p>接着学第 20 个节点「名词性从句①：that 与 whether/if」，转向主宾表同位语从句的引导词选择。</p>",
+    "tip": "记住这一句：最高级序数词 only 后用 that，从句完整才用 when/where/why。",
+    "mini": {
+      "id": "en19m",
+      "topic": "定语从句③：只用 that 与关系副词",
+      "q": "The most unforgettable interview ______ Lina attended was held in the old downtown office.",
+      "options": [
+        "who",
+        "which",
+        "that",
+        "where"
+      ],
+      "answer": 2,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 先行词被最高级 most unforgettable 修饰；② 此类先行词后只用 that；③ who 指人、which 不用于最高级后、where 是关系副词；④ 选 that（C）。",
+      "syllabusId": "en-11"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en19b01",
+          "topic": "定语从句③：只用 that 与关系副词",
+          "q": "This is the only bookstore ______ sells the collected essays of that local writer.",
+          "options": [
+            "that",
+            "which",
+            "who",
+            "where"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先看先行词前面的限定词 only；② 规则上 only 之后的限制性定语从句只能用 that；③ who 只能指人，which 不能用在 only 后，where 是地点关系副词；④ 选 that（A）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en19b02",
+          "topic": "定语从句③：只用 that 与关系副词",
+          "q": "The small town ______ my parents spent their childhood has a weekly open-air market.",
+          "options": [
+            "which",
+            "that",
+            "where",
+            "when"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先把从句 my parents spent their childhood 单独抄出，确认主谓宾完整；② 先行词 town 在从句里作地点状语，因此用 where；③ which、that 必须在从句作主宾，when 只表时间；④ 选 where（C）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en19b03",
+          "topic": "定语从句③：只用 that 与关系副词",
+          "q": "All the reports ______ the research team submitted yesterday are stored in the shared folder.",
+          "options": [
+            "who",
+            "that",
+            "where",
+            "when"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先行词 all the reports 被不定代词 all 限定；② 从句 submitted 后面缺宾语，all 之后只用 that；③ who 只能指人，where、when 都是关系副词，不能作宾语；④ 选 that（B）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en19b04",
+          "topic": "定语从句③：只用 that 与关系副词",
+          "q": "The afternoon ______ the scholarship results were announced felt quiet in the student lounge.",
+          "options": [
+            "which",
+            "that",
+            "where",
+            "when"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 从句 the results were announced 结构完整，不缺主宾；② 先行词 the afternoon 在从句里作时间状语，因此用 when；③ which、that 必须作主宾，where 只表地点；④ 选 when（D）。",
+          "syllabusId": "en-11"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en19i01",
+          "topic": "定语从句③：只用 that 与关系副词",
+          "q": "The second workshop ______ the career center organized this term focused on writing personal statements.",
+          "options": [
+            "which",
+            "who",
+            "that",
+            "where"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先行词被序数词 second 修饰；② 序数词后只用 that；③ who 指人，which 不用于序数词后，where 是副词；④ 选 that（C）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en19i02",
+          "topic": "定语从句③：只用 that 与关系副词",
+          "q": "The courtyard ______ the book club holds its summer readings is shaded by two old maple trees.",
+          "options": [
+            "which",
+            "that",
+            "when",
+            "where"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 从句 the book club holds its summer readings 主谓宾完整；② 先行词 courtyard 在从句里作地点状语，用 where；③ which、that 必须在从句作主宾，when 只表时间；④ 选 where（D）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en19i03",
+          "topic": "定语从句③：只用 that 与关系副词",
+          "q": "The reason ______ the exchange program was postponed was a sudden visa policy change.",
+          "options": [
+            "that",
+            "why",
+            "which",
+            "where"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先行词是 the reason，从句 was postponed 结构完整；② reason 在从句里作原因状语，用 why；③ that、which 必须作主宾，where 只表地点；④ 选 why（B）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en19i04",
+          "topic": "定语从句③：只用 that 与关系副词",
+          "q": "Everything ______ the tutor wrote in the feedback sheet was rewritten in plain language.",
+          "options": [
+            "that",
+            "who",
+            "where",
+            "when"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先行词是不定代词 everything；② 不定代词充当先行词时定语从句只用 that；③ who 只能指人，where、when 是关系副词；④ 选 that（A）。",
+          "syllabusId": "en-11"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en19c01",
+          "topic": "定语从句③：只用 that 与关系副词",
+          "q": "The most challenging course ______ the engineering students took in their second year combined design and laboratory work.",
+          "options": [
+            "which",
+            "who",
+            "that",
+            "where"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先行词被最高级 most challenging 修饰；② 最高级后只用 that；③ who 指人，which 不用于最高级后，where 是地点副词；④ 选 that（C）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en19c02",
+          "topic": "定语从句③：只用 that 与关系副词",
+          "q": "The renovated reading room ______ students borrow books after dinner keeps its windows open in summer.",
+          "options": [
+            "which",
+            "where",
+            "that",
+            "when"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 从句 students borrow books after dinner 主谓宾完整；② 先行词 reading room 在从句里作地点状语，用 where；③ which、that 必须作主宾，when 只表时间；④ 选 where（B）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en19c03",
+          "topic": "定语从句③：只用 that 与关系副词",
+          "q": "The first village ______ the volunteer team visited in the mountain area has only one small primary school.",
+          "options": [
+            "that",
+            "where",
+            "when",
+            "why"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先行词被序数词 first 修饰；② 从句 visited 缺宾语，序数词后只用 that；③ where、when、why 都是关系副词，不能作宾语；④ 选 that（A）。",
+          "syllabusId": "en-11"
+        },
+        {
+          "id": "en19c04",
+          "topic": "定语从句③：只用 that 与关系副词",
+          "q": "The reason ______ the online forum was shut down for a week remains unclear to most members.",
+          "options": [
+            "which",
+            "where",
+            "that",
+            "why"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先行词是 the reason，从句 was shut down 结构完整；② reason 在从句里作原因状语，用 why；③ which、that 必须作主宾，where 只表地点；④ 选 why（D）。",
+          "syllabusId": "en-11"
+        }
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "no": "20",
+    "moduleId": 3,
+    "moduleNo": "03",
+    "moduleTitle": "从句与特殊句式",
+    "syllabusId": "en-12",
+    "syllabusName": "名词性从句",
+    "title": "名词性从句①：that 与 whether/if",
+    "sub": "完整事实用 that，是否用 whether/if",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-12 名词性从句与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>先抄出从句看成分：完整且陈述事实用 that；意思是「是否」用 whether/if，句首、介词后、跟 or not 时只用 whether。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>The tutor believes that practice matters more than talent.</em> 从句完整，that 陈述事实；<em>Whether the exchange trip will take place depends on the final approval.</em> 句首主语从句用 whether；<em>We are discussing whether to hold the presentation online.</em> discuss 后用 whether。</li><li><b>反例 ❌</b> <em>We talked about if we should join the contest.</em> 介词 about 后应用 whether，不能用 if；<em>If the interview will be online or not has not been announced.</em> 句首且与 or not 连用，只能用 whether。</li></ul><h3>判据（做完自问三句）</h3><ol><li>从句主谓宾是否完整？</li><li>句意是陈述事实还是「是否」？</li><li>从句是否在句首、介词后或与 or not 连用？</li></ol><div class=\"note-box\"><b>常见错因：</b>见名词性从句就填 that，忽略「是否」含义；介词后误用 if；句首误用 if。</div><details><summary>想一想</summary><p><em>______ the scholarship interview will be held online has not been announced.</em> 空里用 if 还是 whether？提示：从句在句首作主语。</p></details><h3>下一步</h3><p>接着学第 21 个节点「名词性从句②：what 缺成分与陈述语序」，处理从句缺主宾与语序问题。</p>",
+    "tip": "记住这一句：完整事实用 that，是否用 whether，句首介词后 or not 不用 if。",
+    "mini": {
+      "id": "en20m",
+      "topic": "名词性从句①：that 与 whether/if",
+      "q": "The coach told us ______ the team had improved steadily since the spring practice.",
+      "options": [
+        "whether",
+        "that",
+        "if",
+        "what"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 抄出从句 the team had improved steadily，主谓完整；② 句意是陈述进步这一事实，不含「是否」；③ whether、if 表是否，what 需在从句作成分；④ 选 that（B）。",
+      "syllabusId": "en-12"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en20b01",
+          "topic": "名词性从句①：that 与 whether/if",
+          "q": "The survey suggests ______ most students check their phones during evening study hours.",
+          "options": [
+            "that",
+            "whether",
+            "if",
+            "what"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 从句 most students check their phones 主谓宾完整；② 调查结论是陈述事实，不含是否；③ whether、if 表是否，what 需作成分；④ 选 that（A）。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en20b02",
+          "topic": "名词性从句①：that 与 whether/if",
+          "q": "______ the autumn outing will be postponed depends on the weather forecast.",
+          "options": [
+            "If",
+            "Whether",
+            "That",
+            "What"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 从句在句首作主语，句意是「是否延期」；② 句首主语从句只能用 whether，不能用 if；③ that 不表是否，what 需在从句作成分；④ 选 Whether（B）。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en20b03",
+          "topic": "名词性从句①：that 与 whether/if",
+          "q": "The customers are asking ______ the new café will open on weekends.",
+          "options": [
+            "that",
+            "what",
+            "whether",
+            "whose"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 从句 the café will open 完整；② 顾客询问的是「是否周末营业」，含是否；③ that 陈述事实，what、whose 需在从句作成分；④ 选 whether（C）。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en20b04",
+          "topic": "名词性从句①：that 与 whether/if",
+          "q": "The committee argued about ______ to include the extra training session in the schedule.",
+          "options": [
+            "if",
+            "that",
+            "what",
+            "whether"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 空格在介词 about 之后；② 介词后只能用 whether，不能用 if；③ that 不表是否，what 需在从句作成分；④ 选 whether（D）。",
+          "syllabusId": "en-12"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en20i01",
+          "topic": "名词性从句①：that 与 whether/if",
+          "q": "The report makes clear ______ the campus recycling program has cut waste by a noticeable amount.",
+          "options": [
+            "whether",
+            "that",
+            "if",
+            "what"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 从句 the program has cut waste 主谓宾完整，不缺成分；② 报告点明的是既成事实，句意不含是否；③ whether、if 都表是否，what 必须在从句作成分；④ 选 that（B）。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en20i02",
+          "topic": "名词性从句①：that 与 whether/if",
+          "q": "______ the guest lecturer can attend the opening ceremony has yet to be confirmed by the department.",
+          "options": [
+            "That",
+            "If",
+            "Whether",
+            "What"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 从句位于句首作主语，句意是「能否出席」；② 句首主语从句只用 whether；③ that 不表是否，if 不能用于句首，what 需作成分；④ 选 Whether（C）。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en20i03",
+          "topic": "名词性从句①：that 与 whether/if",
+          "q": "The researchers are discussing ______ they should publish the preliminary findings before peer review.",
+          "options": [
+            "whether",
+            "that",
+            "what",
+            "which"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 从句 they should publish the findings 完整；② discuss 后讨论的是「是否先发」，含是否；③ that 陈述事实，what、which 需在从句作成分；④ 选 whether（A）。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en20i04",
+          "topic": "名词性从句①：that 与 whether/if",
+          "q": "The workshop flyer did not state ______ participants should bring their own notebooks or not.",
+          "options": [
+            "that",
+            "what",
+            "if",
+            "whether"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 从句末尾紧跟 or not；② 规则上与 or not 连用时只能用 whether；③ that 不表是否，what 需作成分，if 不能这样搭配；④ 选 whether（D）。",
+          "syllabusId": "en-12"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en20c01",
+          "topic": "名词性从句①：that 与 whether/if",
+          "q": "The professor emphasized in his reply ______ every experiment must be recorded before it is repeated.",
+          "options": [
+            "whether",
+            "that",
+            "if",
+            "what"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 从句 every experiment must be recorded 主谓完整；② 教授强调的是一条事实要求，不含是否；③ whether、if 表是否，what 需作成分；④ 选 that（B）。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en20c02",
+          "topic": "名词性从句①：that 与 whether/if",
+          "q": "______ the oral defense will be held in the main hall or in the online meeting room is still under discussion.",
+          "options": [
+            "If",
+            "That",
+            "Whether",
+            "What"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 从句在句首作主语，且句中给出二选一；② 句首主语从句只能用 whether；③ that 不表是否，if 不能置于句首，what 需作成分；④ 选 Whether（C）。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en20c03",
+          "topic": "名词性从句①：that 与 whether/if",
+          "q": "After the meeting, the group talked about ______ to choose an online or offline topic for the presentation.",
+          "options": [
+            "if",
+            "that",
+            "what",
+            "whether"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 空格位于介词 about 之后；② 介词后面只能接 whether to do 结构，不能用 if；③ that 不表是否，what 需在从句作成分；④ 选 whether（D）。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en20c04",
+          "topic": "名词性从句①：that 与 whether/if",
+          "q": "The notice on the bulletin board confirms ______ the library will extend its opening hours during the exam week.",
+          "options": [
+            "that",
+            "what",
+            "whether",
+            "if"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 从句 the library will extend its hours 主谓宾完整；② 通知确认的是既成事实，句意不含是否；③ what 必须作成分，whether、if 都表是否；④ 选 that（A）。",
+          "syllabusId": "en-12"
+        }
+      ]
+    }
+  }
+]

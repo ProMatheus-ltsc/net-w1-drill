@@ -1,0 +1,1092 @@
+[
+  {
+    "id": 21,
+    "no": "21",
+    "moduleId": 3,
+    "moduleNo": "03",
+    "moduleTitle": "从句与特殊句式",
+    "syllabusId": "en-12",
+    "syllabusName": "名词性从句",
+    "title": "名词性从句②：what 缺成分与陈述语序",
+    "sub": "从句缺成分用 what/who，从句一律陈述语序",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-12 名词性从句与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3>\n<p>抽出名词性从句，先看从句缺不缺主语或宾语；缺成分用 what/who，再核对从句是否为陈述语序。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n  <li><b>正例 ✅</b> What he mentioned at the seminar surprised the tutor. → mentioned 缺宾语，what 作宾语，从句 what he mentioned 已是陈述语序。</li>\n  <li><b>反例 ❌</b> That he needs is a new laptop. → needs 缺宾语，that 不作成分，应改 what；I wonder where is he. → 疑问语序错误，应为 where he is。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>从句单独抄出，及物动词后有没有缺宾语？</li><li>从句缺主语还是宾语，缺成分才用 what/who？</li><li>从句主语和谓语是否已按陈述语序排好？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① 把只起连接作用的 that 填进缺成分的从句；② 宾语从句沿用疑问语序，助动词提前到主语前。</div>\n<details><summary>想一想</summary><p>\"The report shows what the trainees have prepared.\" 里 what 能否换成 that？提示：看 prepared 后是否还缺宾语。</p></details>\n<h3>下一步</h3><p>接着学第 22 个节点「状语从句①：时间与条件」，把名词性从句的成分判断转到两分句之间的连词选择。</p>",
+    "tip": "先抽从句查成分：缺主/宾用 what/who，that 只连接不作成分；从句主语在前谓语在后，不用疑问语序。",
+    "mini": {
+      "id": "en21m",
+      "topic": "名词性从句②：what 缺成分与陈述语序",
+      "q": "______ the team handed in at the review meeting impressed the whole workshop.",
+      "options": [
+        "What",
+        "That",
+        "Whether",
+        "Which"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 抽出从句 the team handed in at the review meeting；② handed in 后缺宾语，需要连接代词 what 作宾语；③ that 只连接不作成分，whether 表是否、which 表选择，均不能补宾语；④ 选 What。",
+      "syllabusId": "en-12"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en21b01",
+          "topic": "名词性从句②：what 缺成分与陈述语序",
+          "q": "On the forum, nobody knows ______ with the broken printer in the corner.",
+          "options": [
+            "how the repairman dealt with it",
+            "how did the repairman deal with it",
+            "how the repairman deal with it",
+            "how the repairman dealing with it"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 宾语从句必须用陈述语序，主语 the repairman 在前；② 排除助动词 did 提前的疑问式；③ 排除缺谓语原形、只有分词的残缺项；④ 选 how the repairman dealt with it。干扰项 B 是疑问语序，C 谓语形式不符，D 缺谓语。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en21b02",
+          "topic": "名词性从句②：what 缺成分与陈述语序",
+          "q": "The chef wrote down ______ he needed for the weekend brunch.",
+          "options": [
+            "that",
+            "what",
+            "whether",
+            "who"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 从句 he needed 后缺宾语；② 需要连接代词 what 指所需之物；③ that 不作成分，whether 表是否，who 指人，与 brunch 所需物品不符；④ 选 what。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en21b03",
+          "topic": "名词性从句②：what 缺成分与陈述语序",
+          "q": "______ was sold at the flea market turned out to be an old photo album.",
+          "options": [
+            "Which",
+            "Who",
+            "What",
+            "That"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主语从句缺主语，指被卖掉的物品；② 用 what 引导并在从句中作主语；③ which 表选择范围、who 指人、that 不作成分，都不能补主语；④ 选 What。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en21b04",
+          "topic": "名词性从句②：what 缺成分与陈述语序",
+          "q": "The guide explained to the tourists when ______ in the old town.",
+          "options": [
+            "does the museum open",
+            "opens the museum",
+            "the museum does open",
+            "the museum opens"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 宾语从句用陈述语序，the museum 作主语置于谓语前；② 排除助动词 does 提前的疑问式和谓语提前的倒装式；③ 一般现在时谓语用 opens；④ 选 the museum opens。",
+          "syllabusId": "en-12"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en21i01",
+          "topic": "名词性从句②：what 缺成分与陈述语序",
+          "q": "______ will take charge of the night lab has not been decided by the tutor.",
+          "options": [
+            "Who",
+            "Whom",
+            "What",
+            "That"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主语从句缺主语，指人负责值班；② 指人作主语用主格 Who；③ whom 只能作宾语，what 指物，that 不作成分；④ 选 Who。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en21i02",
+          "topic": "名词性从句②：what 缺成分与陈述语序",
+          "q": "The remaining question is ______ the audience liked most in the short film.",
+          "options": [
+            "that",
+            "whether",
+            "what",
+            "where"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 表语从句 liked 后缺宾语；② 用 what 指观众最喜欢的部分；③ that 不作成分，whether 表是否，where 作地点状语，均不能补宾语；④ 选 what。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en21i03",
+          "topic": "名词性从句②：what 缺成分与陈述语序",
+          "q": "The assistant told us ______ for the overdue library book.",
+          "options": [
+            "how much should we pay",
+            "how much we should paid",
+            "how much paying",
+            "how much we should pay"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 宾语从句用陈述语序 we 在前；② 排除助动词 should 提前的疑问式；③ should 后接动词原形 pay，排除过去分词 paid 和动名词 paying；④ 选 how much we should pay。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en21i04",
+          "topic": "名词性从句②：what 缺成分与陈述语序",
+          "q": "I'm curious about ______ the speaker emphasized during the opening lecture.",
+          "options": [
+            "that",
+            "which",
+            "what",
+            "whether"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 介词 about 后的从句 emphasized 缺宾语；② what 引导从句并作 emphasized 的宾语，指代演讲者强调的要点；③ that 只连接不作成分，which 表选择范围，whether 表是否，都不能补出宾语；④ 选 what。",
+          "syllabusId": "en-12"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en21c01",
+          "topic": "名词性从句②：what 缺成分与陈述语序",
+          "q": "______ the volunteers collected from the campus stalls will be sent to the community kitchen.",
+          "options": [
+            "What",
+            "That",
+            "Which",
+            "Whether"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 抽出主语从句，collected 后缺宾语；② what 引导从句并指代收集到的物品；③ that 不作成分，which 表选择，whether 表是否；④ 选 What。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en21c02",
+          "topic": "名词性从句②：what 缺成分与陈述语序",
+          "q": "Nobody in the office could tell the manager ______ the supply order had arrived.",
+          "options": [
+            "when had the supply order arrived",
+            "when the supply order had arrived",
+            "when the supply order arrive",
+            "when arriving the supply order"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 宾语从句用陈述语序，order 作主语在前；② 排除 had 提前的疑问式；③ 过去完成时用 had arrived，排除现在时 arrive 和分词结构；④ 选 when the supply order had arrived。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en21c03",
+          "topic": "名词性从句②：what 缺成分与陈述语序",
+          "q": "The reviewer judged the draft only by ______ the author had argued in the first chapter.",
+          "options": [
+            "that",
+            "whether",
+            "what",
+            "who"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 介词 by 后从句 argued 缺宾语；② what 指代作者论证的内容并作宾语；③ that 不作成分，whether 表是否，who 指人；④ 选 what。",
+          "syllabusId": "en-12"
+        },
+        {
+          "id": "en21c04",
+          "topic": "名词性从句②：what 缺成分与陈述语序",
+          "q": "______ in the locked drawer was never mentioned again at the review meeting.",
+          "options": [
+            "Who",
+            "That",
+            "Which",
+            "What"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主语从句缺主语，指抽屉里的物品；② what 作从句主语；③ who 指人，that 不作成分，which 表特定选择；④ 选 What。",
+          "syllabusId": "en-12"
+        }
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "no": "22",
+    "moduleId": 3,
+    "moduleNo": "03",
+    "moduleTitle": "从句与特殊句式",
+    "syllabusId": "en-13",
+    "syllabusName": "状语从句",
+    "title": "状语从句①：时间与条件",
+    "sub": "时间条件连词选逻辑，主将从现、unless=if not",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-13 状语从句与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3>\n<p>先拆出主从句译出逻辑，再选时间或条件连词；时间、条件从句遵循主将从现，unless 等于 if not。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n  <li><b>正例 ✅</b> You will miss the drill unless you hurry. = If you don't hurry, you will miss the drill；As soon as the bell rings, we start the review.</li>\n  <li><b>反例 ❌</b> If it will rain tomorrow, we stay home. → 条件从句误用将来时，应改 rains；unless 句中再叠 not，双重否定语义反而乱。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>两分句是时间先后还是条件关系？</li><li>从句动作发生在主句之后，从句用一般现在还是将来时？</li><li>unless 是否可以改写成 if not，语义是否一致？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① 条件从句误用一般将来时；② 见到否定就用 unless，忽略 unless 本身已含否定，不再叠 not。</div>\n<details><summary>想一想</summary><p>\"I will call you when the parcel arrives.\" 里 arrives 能否换成 will arrive？提示：时间从句用现在时表将来。</p></details>\n<h3>下一步</h3><p>接着学第 23 个节点「状语从句②：让步/原因/结果」，继续处理另外三类状语连词。</p>",
+    "tip": "先译主从句定时间或条件；时间条件从句用现在时表将来；unless 本身含否定，等于 if not，不再叠 not。",
+    "mini": {
+      "id": "en22m",
+      "topic": "状语从句①：时间与条件",
+      "q": "You can keep the bike for the weekend ______ you return it by Sunday evening.",
+      "options": [
+        "if",
+        "unless",
+        "though",
+        "because"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 前后两句是条件关系：归还车辆是借车的前提；② if 引导肯定条件；③ unless 等于 if not，代入后语义相反，though 让步、because 原因均不符；④ 选 if。",
+      "syllabusId": "en-13"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en22b01",
+          "topic": "状语从句①：时间与条件",
+          "q": "As soon as the bus ______, we will carry the workshop materials onto the platform.",
+          "options": [
+            "arrives",
+            "will arrive",
+            "arrived",
+            "has arrived"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① as soon as 引导时间从句，遵循主将从现；② 从句用一般现在时 arrives；③ 排除将来时 will arrive、过去时 arrived 和完成时 has arrived；④ 选 arrives。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en22b02",
+          "topic": "状语从句①：时间与条件",
+          "q": "The playground stays empty ______ the last bell rings at the afternoon session.",
+          "options": [
+            "if",
+            "unless",
+            "because",
+            "while"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 句意为「直到最后铃响操场才不空」，条件关系用 unless；② unless 等于 if not；③ if 代入语义反了，because 原因、while 同时均不符；④ 选 unless。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en22b03",
+          "topic": "状语从句①：时间与条件",
+          "q": "Lily practiced the dialogue ______ the voice coach told her to stop the take.",
+          "options": [
+            "while",
+            "if",
+            "unless",
+            "until"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 后句是动作持续到的时间点，用 until；② while 表同时，if、unless 表条件，均不接停止时点；③ 主句延续动作到 until 从句结束；④ 选 until。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en22b04",
+          "topic": "状语从句①：时间与条件",
+          "q": "Please check the door again ______ you leave the reading room.",
+          "options": [
+            "unless",
+            "because",
+            "when",
+            "although"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 前句动作发生在后句离开的时间点，用 when 引导时间从句；② unless 条件、because 原因、although 让步均不符；③ 从句用一般现在时表将来；④ 选 when。",
+          "syllabusId": "en-13"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en22i01",
+          "topic": "状语从句①：时间与条件",
+          "q": "If it ______ tomorrow, the outdoor drill will be moved indoors.",
+          "options": [
+            "will rain",
+            "rains",
+            "rained",
+            "rain"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① if 条件从句遵循主将从现，从句用一般现在时；② 主语 it 第三人称单数，谓语用 rains；③ 排除将来时、过去时和原形；④ 选 rains。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en22i02",
+          "topic": "状语从句①：时间与条件",
+          "q": "______ the rain stops, the rescue team can set out along the trail.",
+          "options": [
+            "Unless",
+            "Until",
+            "As soon as",
+            "Because"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 后句是条件满足后立即发生的时间关系；② as soon as 表一……就；③ unless 表除非、until 表持续到、because 原因，均不符；④ 选 As soon as。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en22i03",
+          "topic": "状语从句①：时间与条件",
+          "q": "You won't finish the review ______ you stop chatting with your deskmate.",
+          "options": [
+            "if",
+            "while",
+            "after",
+            "unless"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 句意为「不停止聊天就完不成复习」，unless 等于 if not；② if 代入语义相反；③ while 同时、after 时间先后均不符；④ 选 unless。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en22i04",
+          "topic": "状语从句①：时间与条件",
+          "q": "The trainees kept taking notes ______ the tutor was demonstrating the experiment.",
+          "options": [
+            "while",
+            "unless",
+            "because",
+            "until"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 两个动作同时进行，用 while 引导时间从句；② unless 条件、because 原因、until 持续到均不符；③ while 后接进行态 demonstrates；④ 选 while。",
+          "syllabusId": "en-13"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en22c01",
+          "topic": "状语从句①：时间与条件",
+          "q": "The delivery rider will wait at the back gate ______ the customer confirms the order through the app.",
+          "options": [
+            "until",
+            "unless",
+            "though",
+            "because"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 等待动作持续到顾客确认订单为止，用 until；② unless 条件、though 让步、because 原因均不符；③ 从句用一般现在时 confirms 表将来；④ 选 until。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en22c02",
+          "topic": "状语从句①：时间与条件",
+          "q": "______ the workstation is freed up, the next guest cannot check in at the front desk.",
+          "options": [
+            "If",
+            "Unless",
+            "While",
+            "After"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 句意为「工位不腾出就不能办理入住」，unless = if not；② if 代入语义相反；③ while 同时、after 时间先后均不符；④ 选 Unless。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en22c03",
+          "topic": "状语从句①：时间与条件",
+          "q": "I will send you the revised worksheet ______ I finish marking the essays tonight.",
+          "options": [
+            "unless",
+            "though",
+            "as soon as",
+            "until"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 批改完成后立即发送，用 as soon as 表一……就；② unless 条件、though 让步、until 持续到均不符；③ 从句 finish 用一般现在时；④ 选 as soon as。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en22c04",
+          "topic": "状语从句①：时间与条件",
+          "q": "Do not touch the cables ______ the technician has switched off the power.",
+          "options": [
+            "if",
+            "when",
+            "because",
+            "until"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 禁止触碰持续到断电为止，用 until；② if 条件、when 时间点、because 原因均不符；③ 从句现在完成时 has switched off 表先于主句；④ 选 until。",
+          "syllabusId": "en-13"
+        }
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "no": "23",
+    "moduleId": 3,
+    "moduleNo": "03",
+    "moduleTitle": "从句与特殊句式",
+    "syllabusId": "en-13",
+    "syllabusName": "状语从句",
+    "title": "状语从句②：让步/原因/结果",
+    "sub": "让步原因结果连词，形用 so、名用 such",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-13 状语从句与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3>\n<p>译主从句定让步、原因或结果关系；结果状语按名词用 such、形容词用 so 配 that。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n  <li><b>正例 ✅</b> Although the rehearsal ran late, the performers stayed calm；It was such a crowded bus that Lily stood near the door；The notes were so detailed that the senior borrowed them.</li>\n  <li><b>反例 ❌</b> Although it was raining, but we went out. → although 与 but 不并用；It was so a crowded bus that… → 名词短语前应用 such，不用 so。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>两句之间是转折让步、因果原因还是结果补充？</li><li>空格后是名词短语还是形容词，决定 such 还是 so？</li><li>句中是否已有 but 或 so，避免连词并用？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① although 后又加 but，because 后又加 so；② 名词短语前误用 so，形容词前误用 such。</div>\n<details><summary>想一想</summary><p>\"It was such an inspiring lecture that several students signed up.\" 中 such 能否换成 so？提示：an inspiring lecture 是名词短语。</p></details>\n<h3>下一步</h3><p>接着学第 24 个节点「虚拟语气①：if 三时公式」，从陈述状语转入与事实相反的假设句。</p>",
+    "tip": "先判让步、原因、结果；so 后接形容词，such 后接名词短语；although 不搭 but，because 不搭 so。",
+    "mini": {
+      "id": "en23m",
+      "topic": "状语从句②：让步/原因/结果",
+      "q": "The soup was ______ hot that nobody could take the first sip.",
+      "options": [
+        "so",
+        "such",
+        "very",
+        "too"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 空格后是形容词 hot，结果状语用 so…that；② such 后接名词短语，very、too 不能配 that 构成结果句；③ so + adj. + that 表如此……以至于；④ 选 so。",
+      "syllabusId": "en-13"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en23b01",
+          "topic": "状语从句②：让步/原因/结果",
+          "q": "______ the rehearsal ran late, the performers kept smiling on stage.",
+          "options": [
+            "Although",
+            "Because",
+            "If",
+            "Unless"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 前后两句是转折让步关系，用 Although；② because 原因、if 与 unless 条件均不符；③ although 引导让步从句，主句不再加 but；④ 选 Although。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en23b02",
+          "topic": "状语从句②：让步/原因/结果",
+          "q": "It was ______ a crowded bus that Lily had to stand near the door.",
+          "options": [
+            "so",
+            "such",
+            "very",
+            "too"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 空格后是名词短语 a crowded bus，结果状语用 such…that；② so 后必须接形容词，very、too 不能与 that 构成结果句；③ such 搭配名词短语，修饰 crowded bus；④ 选 such。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en23b03",
+          "topic": "状语从句②：让步/原因/结果",
+          "q": "______ you have finished the quiz, you may take a short break outside.",
+          "options": [
+            "Unless",
+            "Although",
+            "While",
+            "Since"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 前句是既成原因：既然测验已完成，用 Since 引导原因从句；② unless 条件、although 让步、while 同时均不符；③ since 表既然；④ 选 Since。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en23b04",
+          "topic": "状语从句②：让步/原因/结果",
+          "q": "The notebook was ______ full that no new stickers could fit on the pages.",
+          "options": [
+            "such",
+            "very",
+            "so",
+            "too"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 空格后是形容词 full，结果状语用 so…that 结构；② such 后接名词短语，very、too 不与 that 搭配；③ so 修饰形容词 full，表如此满以至于；④ 选 so。",
+          "syllabusId": "en-13"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en23i01",
+          "topic": "状语从句②：让步/原因/结果",
+          "q": "______ the coffee was bitter, it helped Tom finish the evening report.",
+          "options": [
+            "Although",
+            "But",
+            "Because",
+            "If"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 前后是让步转折：咖啡虽苦却有帮助；② Although 引导让步从句，主句不再加 But；③ because 原因、if 条件不符；④ 选 Although。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en23i02",
+          "topic": "状语从句②：让步/原因/结果",
+          "q": "It was ______ an inspiring lecture that several students signed up later.",
+          "options": [
+            "so",
+            "such",
+            "too",
+            "very"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 空格后是名词短语 an inspiring lecture，结果句用 such…that；② so 后接形容词，too、very 不能配 that；③ such 搭配名词短语，修饰 inspiring lecture；④ 选 such。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en23i03",
+          "topic": "状语从句②：让步/原因/结果",
+          "q": "The team cancelled the morning hike ______ the path was covered in ice.",
+          "options": [
+            "although",
+            "since",
+            "because",
+            "while"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 后句是取消行程的直接原因，用 because；② although 让步、while 同时不符；③ since 多表既然的已知理由，此处直接原因用 because 更准；④ 选 because。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en23i04",
+          "topic": "状语从句②：让步/原因/结果",
+          "q": "The puzzle looked ______ simple that nobody checked the second step.",
+          "options": [
+            "such",
+            "such a",
+            "very",
+            "so"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 空格后是形容词 simple，结果状语用 so…that；② such、such a 后接名词短语，very 不能配 that；③ so 修饰形容词 simple，表如此简单以至于；④ 选 so。",
+          "syllabusId": "en-13"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en23c01",
+          "topic": "状语从句②：让步/原因/结果",
+          "q": "______ the old textbook is full of handwritten notes, it is still kept on the reference shelf.",
+          "options": [
+            "Although",
+            "Because",
+            "Since",
+            "Unless"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 笔记虽多却仍保留，前后是让步关系；② Although 引导让步从句；③ because、since 原因，unless 条件均不符；④ 选 Although。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en23c02",
+          "topic": "状语从句②：让步/原因/结果",
+          "q": "The notes the junior collected were ______ detailed that the senior borrowed them before the mock test.",
+          "options": [
+            "such",
+            "so",
+            "very",
+            "too"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 空格后是形容词 detailed，结果状语用 so…that；② such 后接名词短语，very、too 不与 that 搭配；③ so 修饰 detailed，表笔记如此详细以至于；④ 选 so。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en23c03",
+          "topic": "状语从句②：让步/原因/结果",
+          "q": "It was ______ a tight schedule that the group could not spare time for lunch.",
+          "options": [
+            "so",
+            "too",
+            "such",
+            "very"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 空格后是名词短语 a tight schedule，结果句用 such…that；② so 后接形容词，too、very 不配 that；③ such 搭配名词短语，修饰 tight schedule；④ 选 such。",
+          "syllabusId": "en-13"
+        },
+        {
+          "id": "en23c04",
+          "topic": "状语从句②：让步/原因/结果",
+          "q": "______ the assignment is due on Friday, let's start the outline tonight.",
+          "options": [
+            "Although",
+            "Unless",
+            "Though",
+            "Since"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 前句是已知理由：既然作业周五截止，用 Since 引导原因从句；② although、though 表让步，unless 表条件，均不符；③ since 表既然，接既成事实；④ 选 Since。",
+          "syllabusId": "en-13"
+        }
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "no": "24",
+    "moduleId": 3,
+    "moduleNo": "03",
+    "moduleTitle": "从句与特殊句式",
+    "syllabusId": "en-14",
+    "syllabusName": "虚拟语气",
+    "title": "虚拟语气①：if 三时公式",
+    "sub": "if 三时公式：现在/过去/将来各套对应形式",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-14 虚拟语气与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3>\n<p>先判断假设与现在、过去还是将来相反，再按三时公式套从句与主句形式。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n  <li><b>正例 ✅</b> If I were you, I would accept the offer.（现在）；If she had left earlier, she would have caught the ferry.（过去）；If it were to rain, the event would be put off.（将来）</li>\n  <li><b>反例 ❌</b> If I were you, I will accept. → 现在虚拟主句应为 would do；If she had left, she would catch it. → 过去虚拟主句漏 have done。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>句中假设是与现在、过去还是将来事实相反？</li><li>if 从句和主句各自对应的动词形式选对没有？</li><li>be 动词在现在虚拟中是否统一用 were？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① 现在虚拟主句误用 will do；② 过去虚拟主句漏掉 have done，只写 would do。</div>\n<details><summary>想一想</summary><p>\"If the letter had been delivered yesterday, the reply would have arrived.\" 属于哪一类虚拟？提示：yesterday 指向过去。</p></details>\n<h3>下一步</h3><p>接着学第 25 个节点「虚拟语气②：should 型与含蓄条件」，处理建议命令类动词和无 if 的含蓄假设。</p>",
+    "tip": "先标相反时间：现在 did/were→would do；过去 had done→would have done；将来 were to/should do→would do。",
+    "mini": {
+      "id": "en24m",
+      "topic": "虚拟语气①：if 三时公式",
+      "q": "If I ______ the route, I would have turned left at the crossing.",
+      "options": [
+        "noticed",
+        "had noticed",
+        "notice",
+        "would notice"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 主句 would have turned 指向与过去相反；② 过去虚拟从句用 had done；③ 从句应为 had noticed；④ 选 had noticed。干扰项 A 是过去式、C 是现在式、D 是 would 形式，均不符过去虚拟。",
+      "syllabusId": "en-14"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en24b01",
+          "topic": "虚拟语气①：if 三时公式",
+          "q": "If the desk ______ nearer the window, the drafts would look brighter in the morning.",
+          "options": [
+            "is",
+            "were",
+            "will be",
+            "was"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主句 would look 指向与现在相反；② 现在虚拟从句 be 动词统一用 were；③ 排除陈述式 is、was 和将来时 will be；④ 选 were。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en24b02",
+          "topic": "虚拟语气①：if 三时公式",
+          "q": "If she ______ earlier, she would have caught the last ferry to the island.",
+          "options": [
+            "left",
+            "leaves",
+            "had left",
+            "has left"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主句 would have caught 是与过去相反的虚拟；② 从句按过去虚拟用 had done 形式；③ 排除过去式 left、现在式 leaves 和现在完成式 has left；④ 选 had left。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en24b03",
+          "topic": "虚拟语气①：if 三时公式",
+          "q": "If I were you, I ______ the part-time offer right away.",
+          "options": [
+            "accept",
+            "accepted",
+            "will accept",
+            "would accept"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 与现在相反，主句用 would + 动词原形；② 排除原形 accept、过去式 accepted 和陈述将来 will accept；③ would accept 符合现在虚拟主句；④ 选 would accept。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en24b04",
+          "topic": "虚拟语气①：if 三时公式",
+          "q": "If it ______ to rain tomorrow, the field event would be put off until next week.",
+          "options": [
+            "were",
+            "was",
+            "will be",
+            "has been"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 时间 tomorrow 指向与将来事实相反；② 将来虚拟从句用 were to do，be 动词用 were；③ 排除 was、will be、has been 等陈述形式；④ 选 were。",
+          "syllabusId": "en-14"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en24i01",
+          "topic": "虚拟语气①：if 三时公式",
+          "q": "The trainees ______ better if they had reviewed the notes before the drill.",
+          "options": [
+            "would perform",
+            "performed",
+            "would have performed",
+            "had performed"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 从句 had reviewed 是过去虚拟标记；② 对照过去虚拟主句公式，相应配 would have done 形式；③ 排除 would perform、过去式 performed 和 had performed 等非对应形式；④ 选 would have performed。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en24i02",
+          "topic": "虚拟语气①：if 三时公式",
+          "q": "If the vendor knew the shelf price, he ______ the goods right now.",
+          "options": [
+            "would offer",
+            "offered",
+            "will offer",
+            "offers"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 从句 knew 是过去式形式，指向与现在相反；② 主句用 would do；③ 排除过去式、will offer 和第三人称单数 offers；④ 选 would offer。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en24i03",
+          "topic": "虚拟语气①：if 三时公式",
+          "q": "If the letter ______ delivered yesterday, the reply would have arrived this morning.",
+          "options": [
+            "was",
+            "had been",
+            "is",
+            "would be"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① yesterday 与 would have arrived 共同指向过去虚拟；② 邮件被送达，从句被动结构用 had been done；③ 排除 was、is、would be 等非对应形式；④ 选 had been。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en24i04",
+          "topic": "虚拟语气①：if 三时公式",
+          "q": "If the equipment ______ to fail during the show, the rehearsal would be recorded as backup.",
+          "options": [
+            "fails",
+            "will fail",
+            "had failed",
+            "were"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① during the show 指向将来假设；② 将来虚拟从句用 were to do，be 动词用 were；③ 排除一般现在、将来和过去完成形式；④ 选 were。",
+          "syllabusId": "en-14"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en24c01",
+          "topic": "虚拟语气①：if 三时公式",
+          "q": "If the chef ______ the salt by mistake, the sauce would not have been served to guests.",
+          "options": [
+            "didn't add",
+            "hadn't added",
+            "doesn't add",
+            "wouldn't add"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主句 would not have been served 是过去虚拟标记；② 对照过去虚拟从句公式，用 had done 的否定形式 hadn't added；③ 排除现在式、过去陈述式和 wouldn't add 等干扰项；④ 选 hadn't added。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en24c02",
+          "topic": "虚拟语气①：if 三时公式",
+          "q": "The garden ______ greener if someone watered the plants each morning.",
+          "options": [
+            "is",
+            "will be",
+            "was",
+            "would be"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 从句 watered 是过去式形式，指向与现在相反；② 主句用 would be 结构；③ 排除陈述式 is、was 和将来 will be；④ 选 would be。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en24c03",
+          "topic": "虚拟语气①：if 三时公式",
+          "q": "They would have booked the studio earlier if they ______ the real deadline.",
+          "options": [
+            "knew",
+            "know",
+            "had known",
+            "would know"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主句 would have booked 是过去虚拟标记；② 对照过去虚拟从句公式，按规则用 had known；③ 排除过去式 knew、现在式 know 和 would know 等干扰项；④ 选 had known。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en24c04",
+          "topic": "虚拟语气①：if 三时公式",
+          "q": "If the coach ______ change his mind, the substitute would join the team tonight.",
+          "options": [
+            "should",
+            "will",
+            "would",
+            "has"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① tonight 指向与将来相反的假设；② 将来虚拟从句可用 should + 动词原形；③ 排除 will、would、has 等陈述形式；④ 选 should。",
+          "syllabusId": "en-14"
+        }
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "no": "25",
+    "moduleId": 3,
+    "moduleNo": "03",
+    "moduleTitle": "从句与特殊句式",
+    "syllabusId": "en-14",
+    "syllabusName": "虚拟语气",
+    "title": "虚拟语气②：should 型与含蓄条件",
+    "sub": "should 型从句与 without/but for/otherwise 含蓄条件",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-14 虚拟语气与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3>\n<p>见到建议、命令、要求类动词，从句用 (should) + 动词原形；没有 if 时靠 without、but for、otherwise 识别含蓄条件。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n  <li><b>正例 ✅</b> The tutor suggested that the draft (should) be read twice；But for the warning sign, the walkers would have taken the wrong path；Lily hurried off; otherwise she would have missed the bus.</li>\n  <li><b>反例 ❌</b> The boss demanded that the report is submitted. → 应用 (should) be submitted；Without the map, she gets lost. → 含蓄条件主句应用 would do，不用陈述时态。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>主句动词是否属于建议、命令、要求、坚持一类？</li><li>从句动词用原形还是 should + 原形，被动形式是否齐备？</li><li>句中有无 without、but for、otherwise 暗示假设，主句是否配 would/could 形式？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① suggest 类动词后从句按陈述时态用了 reads/is submitted；② 含蓄条件句主句仍按事实时态写，漏掉 would have done。</div>\n<details><summary>想一想</summary><p>\"Without the spare battery, the recorder would not last through the lecture.\" 中 without 起到什么作用？提示：它相当于哪个条件从句。</p></details>\n<h3>下一步</h3><p>接着学第 26 个节点「倒装与强调」，把虚拟句式转入特殊语序和强调结构。</p>",
+    "tip": "建议命令要求类动词后从句用 (should) 原形；without、but for、otherwise 引出含蓄条件，主句配 would/could (have) do。",
+    "mini": {
+      "id": "en25m",
+      "topic": "虚拟语气②：should 型与含蓄条件",
+      "q": "The monitor proposed that the break ______ to ten minutes before the peer review.",
+      "options": [
+        "be extended",
+        "is extended",
+        "extends",
+        "will extend"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① propose 是建议类动词，从句用 (should) + 原形；② 从句是被动，应为 be extended；③ 排除陈述式 is extended、第三人称 extends 和将来 will extend；④ 选 be extended。",
+      "syllabusId": "en-14"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en25b01",
+          "topic": "虚拟语气②：should 型与含蓄条件",
+          "q": "The tutor suggested that every student ______ the draft before the peer review.",
+          "options": [
+            "reads",
+            "read",
+            "has read",
+            "reading"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① suggest 是建议类动词，从句用 (should) + 动词原形；② 主动原形 read；③ 排除第三人称 reads、完成式 has read 和分词 reading；④ 选 read。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en25b02",
+          "topic": "虚拟语气②：should 型与含蓄条件",
+          "q": "The department insisted that the weekly report ______ before Friday.",
+          "options": [
+            "submitted",
+            "is submitted",
+            "will submit",
+            "be submitted"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① insist 是要求类动词，从句用 (should) + 原形；② 报告被提交，被动形式 be submitted；③ 排除过去分词、陈述被动和将来主动；④ 选 be submitted。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en25b03",
+          "topic": "虚拟语气②：should 型与含蓄条件",
+          "q": "______ the warning sign, the walkers would have taken the wrong mountain path.",
+          "options": [
+            "With",
+            "Because of",
+            "But for",
+            "Besides"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主句 would have taken 是含蓄条件虚拟；② but for 引出要不是的隐含条件；③ with、because of、besides 都不构成含蓄条件；④ 选 But for。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en25b04",
+          "topic": "虚拟语气②：should 型与含蓄条件",
+          "q": "Lily hurried to the station; ______, she would have missed the last bus.",
+          "options": [
+            "otherwise",
+            "however",
+            "therefore",
+            "besides"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 后句是与事实相反的假设：否则就赶不上车；② otherwise 引出含蓄条件；③ however 转折、therefore 因果、besides 递进均不符；④ 选 otherwise。",
+          "syllabusId": "en-14"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en25i01",
+          "topic": "虚拟语气②：should 型与含蓄条件",
+          "q": "The boss demanded that the invoice ______ by the end of the working day.",
+          "options": [
+            "be issued",
+            "is issued",
+            "issues",
+            "issued"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① demand 是要求类动词，从句用 (should) + 原形；② 发票被开具，被动 be issued；③ 排除陈述被动、主动三单和过去分词；④ 选 be issued。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en25i02",
+          "topic": "虚拟语气②：should 型与含蓄条件",
+          "q": "The coach ordered that the newcomers ______ to the starting line.",
+          "options": [
+            "returned",
+            "return",
+            "returns",
+            "returning"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① order 是命令类动词，从句用动词原形；② 主动式 return；③ 排除过去式、第三人称 returns 和分词 returning；④ 选 return。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en25i03",
+          "topic": "虚拟语气②：should 型与含蓄条件",
+          "q": "Without the spare battery, the recorder ______ through the whole lecture.",
+          "options": [
+            "did not last",
+            "will not last",
+            "would not last",
+            "hasn't lasted"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① without 引出含蓄条件，指向与现在相反；② 主句用 would not + 原形；③ 排除过去、将来和现在完成陈述式；④ 选 would not last。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en25i04",
+          "topic": "虚拟语气②：should 型与含蓄条件",
+          "q": "The rehearsal ran two hours behind; ______, the performers would have left before the evening show.",
+          "options": [
+            "therefore",
+            "instead",
+            "moreover",
+            "otherwise"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 后句是相反假设：否则演员早已离场；② otherwise 引出含蓄条件；③ therefore 因果、instead 替代、moreover 递进均不符；④ 选 otherwise。",
+          "syllabusId": "en-14"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en25c01",
+          "topic": "虚拟语气②：should 型与含蓄条件",
+          "q": "The review panel proposed that the revised chapter ______ once more before submission.",
+          "options": [
+            "be checked",
+            "is checked",
+            "checks",
+            "checked"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① propose 后从句用 (should) + 原形；② 章节被复核，被动 be checked；③ 排除陈述被动、主动三单和过去分词；④ 选 be checked。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en25c02",
+          "topic": "虚拟语气②：should 型与含蓄条件",
+          "q": "The librarian insisted that the borrowed maps ______ back before the holiday.",
+          "options": [
+            "are returned",
+            "be returned",
+            "return",
+            "returned"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① insist 后从句用 (should) + 原形；② 地图被归还，被动 be returned；③ 排除陈述被动、主动原形和过去分词；④ 选 be returned。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en25c03",
+          "topic": "虚拟语气②：should 型与含蓄条件",
+          "q": "But for the raincoat, the hiker ______ soaked through on the muddy trail.",
+          "options": [
+            "got",
+            "had got",
+            "would have got",
+            "will get"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① but for 引出与过去相反的含蓄条件；② 主句用 would have done；③ 排除过去式、过去完成和将来陈述式；④ 选 would have got。",
+          "syllabusId": "en-14"
+        },
+        {
+          "id": "en25c04",
+          "topic": "虚拟语气②：should 型与含蓄条件",
+          "q": "Without the glossary at the back, the new reader ______ the old poem.",
+          "options": [
+            "didn't understand",
+            "doesn't understand",
+            "won't understand",
+            "would not understand"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① without 引出含蓄条件，指向与现在相反；② 主句用 would not understand；③ 排除过去、现在和将来陈述式；④ 选 would not understand。",
+          "syllabusId": "en-14"
+        }
+      ]
+    }
+  }
+]

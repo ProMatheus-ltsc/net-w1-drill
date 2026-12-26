@@ -1,0 +1,1116 @@
+[
+  {
+    "id": 26,
+    "no": "26",
+    "moduleId": 3,
+    "moduleNo": "03",
+    "moduleTitle": "从句与特殊句式",
+    "syllabusId": "en-15",
+    "syllabusName": "倒装与强调",
+    "title": "倒装与强调",
+    "sub": "否定词/only 句首触发倒装，强调句去框架还原",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-15 倒装与强调与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>看到否定词或 only+状语位于句首，先触发部分倒装：把助动词或 be 动词提到主语前；看到 It is/was…that 框架，先去掉框架还原句子。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> Never <em>had he received</em> such a warm welcome before the ceremony. → Never 置句首，助动词 had 提前到主语 he 前。</li><li><b>反例 ❌</b> Never he had received such a warm welcome. → 否定词置句首却没倒装，助动词仍留在主语后，结构错误。</li></ul><h3>判据（做完自问三句）</h3><ol><li>句首是否为否定词、only+状语或 so/such 引发的倒装触发语？</li><li>触发后是否把助动词/be/情态动词提到了主语前面？</li><li>强调句去掉 It is/was 和 that 后，句子是否仍成分完整？</li></ol><div class=\"note-box\"><b>常见错因：</b>把部分倒装写成全倒装；only 修饰主语时误倒装；强调句误选 which/where。</div><details><summary>想一想</summary><p>Only after the rehearsal ___ how difficult the solo was. 提示：先找 only 修饰的是状语还是主语。</p></details><h3>下一步</h3><p>接着学第 27 个节点「主谓一致」，练习先划插入语、再看齐主语单复数。</p>",
+    "tip": "否定词句首助动词提前；强调句去框架后句子仍完整。",
+    "mini": {
+      "id": "en26m",
+      "topic": "倒装与强调",
+      "q": "Never ___ such a lively class discussion before the English workshop.",
+      "options": [
+        "he had joined",
+        "had he joined",
+        "he joined",
+        "joined he"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 句首 Never 是否定词，属于部分倒装触发语；② 部分倒装把助动词 had 提到主语 he 前；③ A、C 仍是陈述语序，D 把动词直接提前属于全倒装，均不符合规则；④ 选 had he joined（B）。",
+      "syllabusId": "en-15"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en26b01",
+          "topic": "倒装与强调",
+          "q": "Seldom ___ the club win a home game in the past three seasons.",
+          "options": [
+            "does the club win",
+            "the club wins",
+            "the club does win",
+            "wins the club"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① Seldom 是否定频率副词，置句首触发部分倒装；② 一般现在时借用助动词 does 并提到主语 the club 前；③ B 为陈述语序，C 多保留了陈述结构，D 把动词直接前置属于全倒装；④ 选 does the club win（A）。",
+          "syllabusId": "en-15"
+        },
+        {
+          "id": "en26b02",
+          "topic": "倒装与强调",
+          "q": "Only by practicing speeches in the mirror ___ Tom overcome his stage fear.",
+          "options": [
+            "Tom overcame",
+            "did Tom overcome",
+            "Tom overcomes",
+            "overcame Tom"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① Only 后接方式状语 by practicing…，置句首触发部分倒装；② 过去时借用助动词 did 提前到主语 Tom 前；③ A、C 是陈述语序，D 把实义动词前置属于全倒装，均不对；④ 选 did Tom overcome（B）。",
+          "syllabusId": "en-15"
+        },
+        {
+          "id": "en26b03",
+          "topic": "倒装与强调",
+          "q": "It was the handwritten note ___ made the old photo feel special.",
+          "options": [
+            "who",
+            "what",
+            "that",
+            "which"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 本句为 It is/was…that 强调句框架，被强调部分是物 the handwritten note；② 去掉框架后 the handwritten note made the old photo feel special 成分完整；③ who 只指人，what 不能作强调连词，which 不用于强调句；④ 选 that（C）。",
+          "syllabusId": "en-15"
+        },
+        {
+          "id": "en26b04",
+          "topic": "倒装与强调",
+          "q": "Never ___ such a warm welcome before the opening ceremony.",
+          "options": [
+            "he had received",
+            "he did receive",
+            "received he",
+            "had he received"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① Never 置句首触发部分倒装；② 过去完成时把助动词 had 提到主语 he 前；③ A、B 仍是陈述语序，C 把实义动词直接前置属于全倒装；④ 选 had he received（D）。",
+          "syllabusId": "en-15"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en26i01",
+          "topic": "倒装与强调",
+          "q": "Not until the lights had gone out ___ how late the night had become.",
+          "options": [
+            "Lily noticed",
+            "did Lily notice",
+            "Lily did notice",
+            "noticed Lily"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① Not until 位于句首触发部分倒装；② 一般过去时借用助动词 did 提前到主语 Lily 前；③ A、C 为陈述语序，D 把实义动词前置属于全倒装，结构不符；④ 选 did Lily notice（B）。",
+          "syllabusId": "en-15"
+        },
+        {
+          "id": "en26i02",
+          "topic": "倒装与强调",
+          "q": "So loudly ___ the rehearsal pianist play that the neighbors knocked on the wall.",
+          "options": [
+            "the pianist played",
+            "the pianist did play",
+            "did the pianist play",
+            "played the pianist"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① So+副词 loudly 位于句首触发部分倒装；② 过去时借用助动词 did 提前到主语 the pianist 前；③ A、B 是陈述语序，D 把实义动词前置属于全倒装；④ 选 did the pianist play（C）。",
+          "syllabusId": "en-15"
+        },
+        {
+          "id": "en26i03",
+          "topic": "倒装与强调",
+          "q": "It was in the small reading room ___ the two classmates first met last autumn.",
+          "options": [
+            "that",
+            "which",
+            "where",
+            "when"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 被强调部分是地点状语 in the small reading room，框架为 It was…that；② 去掉框架后 the two classmates first met in the small reading room last autumn 完整；③ where 是关系副词不用于强调句，which 指物不作强调连词，when 表时间，均不符；④ 选 that（A）。",
+          "syllabusId": "en-15"
+        },
+        {
+          "id": "en26i04",
+          "topic": "倒装与强调",
+          "q": "Rarely ___ a workshop instructor stay after class to answer every last question.",
+          "options": [
+            "an instructor stays",
+            "the instructor does stay",
+            "stays an instructor",
+            "does an instructor stay"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① Rarely 是否定频率副词，置句首触发部分倒装；② 一般现在时借用助动词 does 提前到主语 an instructor 前；③ A、B 为陈述语序，C 把动词直接前置属于全倒装；④ 选 does an instructor stay（D）。",
+          "syllabusId": "en-15"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en26c01",
+          "topic": "倒装与强调",
+          "q": "Not a single page of the draft ___ back to the editor before the deadline.",
+          "options": [
+            "the author sent",
+            "the author did send",
+            "did the author send",
+            "sent the author"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 否定名词短语 Not a single page 位于句首触发部分倒装；② 过去时借用助动词 did 提前到主语 the author 前；③ A、B 是陈述语序，D 把实义动词前置属于全倒装；④ 选 did the author send（C）。",
+          "syllabusId": "en-15"
+        },
+        {
+          "id": "en26c02",
+          "topic": "倒装与强调",
+          "q": "It was the repeated feedback from his tutor ___ helped him restructure the whole paper.",
+          "options": [
+            "who",
+            "that",
+            "which",
+            "what"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 被强调部分是事物 the repeated feedback，框架为 It was…that；② 去掉框架后 the repeated feedback helped him restructure the whole paper 完整；③ who 只指人，which 不作强调连词，what 不能引导强调句；④ 选 that（B）。",
+          "syllabusId": "en-15"
+        },
+        {
+          "id": "en26c03",
+          "topic": "倒装与强调",
+          "q": "Only when the last applause died away ___ the singer breathe a sigh of relief.",
+          "options": [
+            "did the singer breathe",
+            "the singer breathed",
+            "the singer did breathe",
+            "breathed the singer"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① Only+时间状语从句位于句首触发部分倒装；② 过去时借用助动词 did 提前到主语 the singer 前；③ B、C 为陈述语序，D 把实义动词前置属于全倒装；④ 选 did the singer breathe（A）。",
+          "syllabusId": "en-15"
+        },
+        {
+          "id": "en26c04",
+          "topic": "倒装与强调",
+          "q": "Hardly ___ the community center when volunteers began to hand out refreshments.",
+          "options": [
+            "the visitors arrived",
+            "arrived the visitors",
+            "the visitors did arrive",
+            "had the visitors arrived"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① Hardly…when 结构中 Hardly 置句首触发部分倒装；② 先于 began 完成的动作用过去完成时，助动词 had 提前到主语 the visitors 前；③ A、C 是陈述语序且时态不当，B 为全倒装；④ 选 had the visitors arrived（D）。",
+          "syllabusId": "en-15"
+        }
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "no": "27",
+    "moduleId": 3,
+    "moduleNo": "03",
+    "moduleTitle": "从句与特殊句式",
+    "syllabusId": "en-16",
+    "syllabusName": "主谓一致",
+    "title": "主谓一致",
+    "sub": "划掉插入语，并列连词就近看齐主语",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-16 主谓一致与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>先划掉 with/as well as/together with 等插入短语找真主语；并列连词就近时看齐紧邻主语；记住 the number of 用单数、a number of 用复数。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> Tom, as well as his roommates, <em>gets</em> up early on Saturday. → 划掉 as well as 短语，真主语 Tom 单数，谓语用 gets。</li><li><b>反例 ❌</b> Tom, as well as his roommates, <em>get</em> up early. → 被插入短语里的复数名词带偏，谓语没有跟真主语一致。</li></ul><h3>判据（做完自问三句）</h3><ol><li>主语后有没有 with/as well as/together with 插入短语，是否已划掉？</li><li>neither…nor / either…or 下是否按就近原则看齐紧邻主语？</li><li>the number of 与 a number of 是否分别用单数、复数？</li></ol><div class=\"note-box\"><b>常见错因：</b>被插入短语中的复数名词带偏；就近原则看成就远；把 a number of 误当单数。</div><details><summary>想一想</summary><p>Neither the coach nor the players ___ allowed to leave early. 提示：空格前最近的主语是哪一个？</p></details><h3>下一步</h3><p>接着学第 28 个节点「首句定主题抓基调」，进入完形填空：先读首句定话题与褒贬方向。</p>",
+    "tip": "插入语先划掉；并列连词就近；the number of 单、a number of 复。",
+    "mini": {
+      "id": "en27m",
+      "topic": "主谓一致",
+      "q": "The box together with two notebooks ___ on the desk by the window.",
+      "options": [
+        "are",
+        "were",
+        "is",
+        "have been"
+      ],
+      "answer": 2,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 划掉 together with two notebooks 这一插入短语；② 真主语 the box 为单数，谓语用单数；③ A、B、D 都是复数形式，被插入短语里的 notebooks 带偏；④ 选 is（C）。",
+      "syllabusId": "en-16"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en27b01",
+          "topic": "主谓一致",
+          "q": "Neither the coach nor the players ___ allowed to leave the field early.",
+          "options": [
+            "are",
+            "is",
+            "was",
+            "has been"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① neither…nor 结构按就近原则，看齐紧邻主语 the players；② players 为复数，谓语用复数 are；③ B、C、D 都是单数形式，错按就近之前的 the coach 判定；④ 选 are（A）。",
+          "syllabusId": "en-16"
+        },
+        {
+          "id": "en27b02",
+          "topic": "主谓一致",
+          "q": "A number of students ___ waiting outside the language lab.",
+          "options": [
+            "is",
+            "are",
+            "was",
+            "has been"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① a number of 表示「许多」，后接复数名词，谓语用复数；② 主语 a number of students 为复数；③ A、C、D 均为单数形式，把 a number of 误当成 the number of；④ 选 are（B）。",
+          "syllabusId": "en-16"
+        },
+        {
+          "id": "en27b03",
+          "topic": "主谓一致",
+          "q": "The number of registered applicants ___ beyond the organizers' expectation.",
+          "options": [
+            "are",
+            "were",
+            "is",
+            "have been"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① the number of 表示「……的数量」，作整体看待，谓语用单数；② 主语 the number 为单数；③ A、B、D 都是复数形式，错按复数名词 applicants 判定；④ 选 is（C）。",
+          "syllabusId": "en-16"
+        },
+        {
+          "id": "en27b04",
+          "topic": "主谓一致",
+          "q": "Tom, as well as his two roommates, ___ up early on Saturday to practice the oral test.",
+          "options": [
+            "get",
+            "are getting",
+            "have got",
+            "gets"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先划掉 as well as his two roommates 这一插入短语，不把它算进主语；② 真主语 Tom 为单数，谓语要用单数 gets；③ A、B、C 都是复数形式，被插入短语里的 roommates 带偏；④ 选 gets（D）。",
+          "syllabusId": "en-16"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en27i01",
+          "topic": "主谓一致",
+          "q": "Either the manager or the clerks ___ to sign the delivery list before noon.",
+          "options": [
+            "needs",
+            "need",
+            "is needing",
+            "has needed"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① either…or 按就近原则看齐紧邻主语 the clerks；② clerks 为复数，谓语用复数 need；③ A、C、D 均为单数形式，错按 the manager 判定；④ 选 need（B）。",
+          "syllabusId": "en-16"
+        },
+        {
+          "id": "en27i02",
+          "topic": "主谓一致",
+          "q": "The professor, together with his research assistants, ___ attending the online seminar tonight.",
+          "options": [
+            "is",
+            "are",
+            "were",
+            "have been"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先划掉 together with his research assistants 插入短语，只看主语本身；② 真主语 the professor 为单数，谓语用单数 is；③ B、C、D 都是复数形式，被 assistants 带偏；④ 选 is（A）。",
+          "syllabusId": "en-16"
+        },
+        {
+          "id": "en27i03",
+          "topic": "主谓一致",
+          "q": "Neither the teacher nor the textbooks ___ mention that irregular verb form.",
+          "options": [
+            "does",
+            "do",
+            "has",
+            "was"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① neither…nor 就近看齐紧邻主语 the textbooks；② textbooks 为复数，助动词用复数 do；③ A、C、D 都是单数形式，错按 the teacher 判定；④ 选 do（D）。",
+          "syllabusId": "en-16"
+        },
+        {
+          "id": "en27i04",
+          "topic": "主谓一致",
+          "q": "A number of old magazines in the reading corner ___ been donated by retired teachers.",
+          "options": [
+            "has",
+            "is",
+            "have",
+            "was"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① a number of 后接复数名词，谓语用复数；② 与 been 搭配的复数助动词为 have；③ A、D 为单数，B 不能与 been 构成完成式；④ 选 have（C）。",
+          "syllabusId": "en-16"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en27c01",
+          "topic": "主谓一致",
+          "q": "Each of the handwritten notes ___ a different piece of advice for the new students.",
+          "options": [
+            "carry",
+            "carries",
+            "are carrying",
+            "have carried"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① each 作主语中心词时表单数，谓语用单数；② 主语 each of the notes 视为单数，选 carries；③ A、C、D 都是复数形式，被后面的 notes 带偏；④ 选 carries（B）。",
+          "syllabusId": "en-16"
+        },
+        {
+          "id": "en27c02",
+          "topic": "主谓一致",
+          "q": "The list of exam topics and reference books ___ posted on the bulletin board yesterday.",
+          "options": [
+            "were",
+            "are",
+            "have been",
+            "was"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 划掉 of exam topics and reference books 介词短语，真主语 the list 为单数；② yesterday 表过去，单数过去式用 was；③ A、B、C 均为复数形式，被短语里的 books 带偏；④ 选 was（D）。",
+          "syllabusId": "en-16"
+        },
+        {
+          "id": "en27c03",
+          "topic": "主谓一致",
+          "q": "Neither the essays nor the recorded interview ___ included in the course pack.",
+          "options": [
+            "is",
+            "are",
+            "were",
+            "have been"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① neither…nor 结构按就近原则，看齐紧邻主语 the recorded interview；② interview 为单数，谓语用单数 is；③ B、C、D 都是复数形式，错按前面的 essays 判定；④ 选 is（A）。",
+          "syllabusId": "en-16"
+        },
+        {
+          "id": "en27c04",
+          "topic": "主谓一致",
+          "q": "Mary, together with her classmates from the debate club, ___ preparing for the final match this weekend.",
+          "options": [
+            "are",
+            "were",
+            "is",
+            "have been"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先划掉 together with her classmates 插入短语，真主语只看 Mary；② Mary 为单数，谓语用单数 is；③ A、B、D 都是复数形式，被 classmates 带偏；④ 选 is（C）。",
+          "syllabusId": "en-16"
+        }
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "no": "28",
+    "moduleId": 4,
+    "moduleNo": "04",
+    "moduleTitle": "完形填空：语境与搭配",
+    "syllabusId": "en-26",
+    "syllabusName": "完形填空语境理解",
+    "title": "首句定主题抓基调",
+    "sub": "读首句定话题、时态与褒贬基调",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-26 完形填空语境理解与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>完形首句一般不设空：先精读首句，圈出主角、场景、核心事件和情感词，定下话题与褒贬基调，再拿这个方向去筛选项。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> 首句「Lily joined a pottery workshop」，后文选 nervous、appreciated 等贴合课堂尝试的基调；与场景无关的商场、机场类选项先排除。</li><li><b>反例 ❌</b> 不读首句直接看选项，按单句通顺选词，选了与主线场景无关的词，导致后文语境接不上。</li></ul><h3>判据（做完自问三句）</h3><ol><li>首句的主角、场景、核心事件分别是什么？</li><li>首句带正面还是负面情感，后文选项是否与这个方向一致？</li><li>话题不符的选项是否已先排除？</li></ol><div class=\"note-box\"><b>常见错因：</b>只看空格所在句子的通顺度，忽略首句定下的话题和基调；把中性叙述误读成强烈褒贬。</div><details><summary>想一想</summary><p>首句「After three failed attempts, Mei signed up again.」后文最可能褒扬哪种品质？提示：抓住 again 与 failed 的对比。</p></details><h3>下一步</h3><p>接着学第 29 个节点「逻辑关系词判定」，按转折、因果、递进、举例四类句间关系选连接词。</p>",
+    "tip": "首句定主角、场景与褒贬；方向相反的选项先排除。",
+    "mini": {
+      "id": "en28m",
+      "topic": "首句定主题抓基调",
+      "q": "The first sentence of a cloze reads: \"Lily had saved pocket money for months to buy her first violin.\" The main tone of the passage is likely ___.",
+      "options": [
+        "indifferent",
+        "hopeful and earnest",
+        "dismissive",
+        "frightened"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 首句主角 Lily 攒钱数月买第一把小提琴，事件带期待感；② 基调应为正面、认真的；③ indifferent 与 dismissive 是冷淡，frightened 是害怕，均与首句方向不符；④ 选 hopeful and earnest（B）。",
+      "syllabusId": "en-26"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en28b01",
+          "topic": "首句定主题抓基调",
+          "q": "A cloze opens with \"Tom had spent every winter holiday in his grandfather's mountain village.\" The passage tone is most likely ___.",
+          "options": [
+            "warm and familiar",
+            "cold and formal",
+            "angry and disappointed",
+            "frightened and silent"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 首句讲 Tom 每年寒假都在祖父山村，场景是家庭旧居；② 基调偏亲切熟悉；③ cold and formal 冷淡正式，angry 与 frightened 情感方向相反，均与首句不符；④ 选 warm and familiar（A）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en28b02",
+          "topic": "首句定主题抓基调",
+          "q": "A cloze opens with \"Ms. Wang's first year as head librarian was full of small problems.\" The narrator's overall attitude is likely ___.",
+          "options": [
+            "admiring",
+            "matter-of-fact",
+            "joyful",
+            "indifferent"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 首句客观陈述第一年遇到小问题，没有强烈褒贬；② 叙述口径偏平实；③ admiring 与 joyful 是拔高的正面态度，indifferent 是漠不关心，都超出首句语气；④ 选 matter-of-fact（B）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en28b03",
+          "topic": "首句定主题抓基调",
+          "q": "The opening line: \"After three failed attempts, Mei still signed up for the speech contest again.\" The story most likely emphasizes ___.",
+          "options": [
+            "luck and chance",
+            "family pressure",
+            "perseverance",
+            "quiet boredom"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 首句对比三次失败与再次报名，突出不放弃；② 落点是坚持与勇气；③ luck and chance 讲运气，family pressure 讲外力，quiet boredom 讲厌倦，均与 again 传达的方向不符；④ 选 perseverance（C）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en28b04",
+          "topic": "首句定主题抓基调",
+          "q": "The first sentence: \"The old wooden bridge had stood over the river for nearly a hundred years.\" The topic is most likely ___.",
+          "options": [
+            "a modern shopping mall",
+            "a worn-out local landmark",
+            "an international airport",
+            "a sports stadium"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 首句主角是百年老木桥，场景为地方旧物；② 话题应为老旧地标；③ modern mall、airport、stadium 与老桥场景完全不符；④ 选 a worn-out local landmark（D）。",
+          "syllabusId": "en-26"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en28i01",
+          "topic": "首句定主题抓基调",
+          "q": "A cloze opens: \"On the first day of the computer class, the sixty-year-old learner wrote every step in a small notebook.\" Which word best fits the overall mood?",
+          "options": [
+            "careful and earnest",
+            "careless and rushed",
+            "nervous and hostile",
+            "proud and dismissive"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 首句细节：把每一步记进小本子，体现认真；② 基调是踏实恳切；③ careless 与 hostile 方向负面，proud and dismissive 是傲慢，均与记笔记的细节不符；④ 选 careful and earnest（C）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en28i02",
+          "topic": "首句定主题抓基调",
+          "q": "Opening: \"The newcomers found the workshop quiet, and the other participants hardly looked up.\" The atmosphere is likely ___.",
+          "options": [
+            "cold and distant",
+            "warm and welcoming",
+            "noisy and cheerful",
+            "lively and casual"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 首句细节：安静、旁人不抬头，互动很少；② 氛围偏疏远；③ warm、cheerful、lively 都是热闹热情，与 hardly looked up 的细节相反；④ 选 cold and distant（A）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en28i03",
+          "topic": "首句定主题抓基调",
+          "q": "The opening sentence tells us the hero is repairing an old bicycle he rescued from a junkyard. His later workshop will most likely be described ___.",
+          "options": [
+            "purely comic",
+            "coldly scientific",
+            "totally imaginary",
+            "affectionately and in detail"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 首句讲从废车场救回旧自行车，带有爱惜之意；② 后文描写会细致而有感情；③ purely comic 只讲滑稽，coldly scientific 讲冷硬分析，totally imaginary 讲虚构，都与爱惜旧物不符；④ 选 affectionately and in detail（D）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en28i04",
+          "topic": "首句定主题抓基调",
+          "q": "The cloze begins \"Although the recipe looked simple, every step of the baking test surprised the class.\" The narrator's tone toward the task is likely ___.",
+          "options": [
+            "bored",
+            "surprised and curious",
+            "angry and tired",
+            "completely indifferent"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 首句转折：看似简单却步步出人意料；② 叙述带意外与好奇；③ bored、angry、indifferent 都是负面冷漠，与 surprised 的线索不符；④ 选 surprised and curious（B）。",
+          "syllabusId": "en-26"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en28c01",
+          "topic": "首句定主题抓基调",
+          "q": "Choose the best word for blank 1.",
+          "options": [
+            "confident",
+            "nervous",
+            "proud",
+            "bored"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 首句定下 Lily 初次参加陶艺工坊的场景；② 空后说她以前从没碰过陶土，初次上手应偏紧张；③ confident 与 proud 是自信自豪，bored 是厌倦，都与第一次尝试的处境不符；④ 选 nervous（B）。",
+          "syllabusId": "en-26",
+          "passage": "Last Saturday morning, Lily joined a small pottery workshop held in the community center. The room smelled of wet clay, and each table was piled with clay, wooden tools and damp cloths. At first, Lily felt ____1____ because she had never touched clay before, but the teacher moved slowly and encouraged every learner to try again.\n\nBy noon, her uneven bowl had finally taken shape. She held it up carefully, and the other learners around the table ____2____ and praised her first work. She realized that clumsy hands could still produce something ____3____ when given enough time and patient guidance.\n\nOn the way home, Lily did not feel tired at all. She already looked forward to the next ____4____, planning to make a mug for her grandmother.",
+          "passageLabel": "Cloze · 节点 28"
+        },
+        {
+          "id": "en28c02",
+          "topic": "首句定主题抓基调",
+          "q": "Choose the best word for blank 2.",
+          "options": [
+            "smiled",
+            "ignored",
+            "doubted",
+            "forgot"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 段首基调是学员互相鼓励、完成第一件作品；② 并列动词后是 praised，前面应同为正面反应；③ ignored、doubted 是负面反应，forgot 与表扬并列不通；④ 选 smiled（A）。",
+          "syllabusId": "en-26",
+          "passage": "Last Saturday morning, Lily joined a small pottery workshop held in the community center. The room smelled of wet clay, and each table was piled with clay, wooden tools and damp cloths. At first, Lily felt ____1____ because she had never touched clay before, but the teacher moved slowly and encouraged every learner to try again.\n\nBy noon, her uneven bowl had finally taken shape. She held it up carefully, and the other learners around the table ____2____ and praised her first work. She realized that clumsy hands could still produce something ____3____ when given enough time and patient guidance.\n\nOn the way home, Lily did not feel tired at all. She already looked forward to the next ____4____, planning to make a mug for her grandmother.",
+          "passageLabel": "Cloze · 节点 28"
+        },
+        {
+          "id": "en28c03",
+          "topic": "首句定主题抓基调",
+          "q": "Choose the best word for blank 3.",
+          "options": [
+            "terrible",
+            "broken",
+            "useful",
+            "heavy"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 全文基调正向：笨拙的手在耐心指导下也能做出成品；② something 后应为正面评价；③ terrible、broken 是负面，heavy 与评价语境无关；④ 选 useful（C）。",
+          "syllabusId": "en-26",
+          "passage": "Last Saturday morning, Lily joined a small pottery workshop held in the community center. The room smelled of wet clay, and each table was piled with clay, wooden tools and damp cloths. At first, Lily felt ____1____ because she had never touched clay before, but the teacher moved slowly and encouraged every learner to try again.\n\nBy noon, her uneven bowl had finally taken shape. She held it up carefully, and the other learners around the table ____2____ and praised her first work. She realized that clumsy hands could still produce something ____3____ when given enough time and patient guidance.\n\nOn the way home, Lily did not feel tired at all. She already looked forward to the next ____4____, planning to make a mug for her grandmother.",
+          "passageLabel": "Cloze · 节点 28"
+        },
+        {
+          "id": "en28c04",
+          "topic": "首句定主题抓基调",
+          "q": "Choose the best word for blank 4.",
+          "options": [
+            "meal",
+            "holiday",
+            "lecture",
+            "session"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 首句话题是陶艺工坊活动，结尾期待下一次同类安排；② next 后应指下一次工坊时段；③ meal、holiday、lecture 都偏离陶艺活动话题；④ 选 session（D）。",
+          "syllabusId": "en-26",
+          "passage": "Last Saturday morning, Lily joined a small pottery workshop held in the community center. The room smelled of wet clay, and each table was piled with clay, wooden tools and damp cloths. At first, Lily felt ____1____ because she had never touched clay before, but the teacher moved slowly and encouraged every learner to try again.\n\nBy noon, her uneven bowl had finally taken shape. She held it up carefully, and the other learners around the table ____2____ and praised her first work. She realized that clumsy hands could still produce something ____3____ when given enough time and patient guidance.\n\nOn the way home, Lily did not feel tired at all. She already looked forward to the next ____4____, planning to make a mug for her grandmother.",
+          "passageLabel": "Cloze · 节点 28"
+        }
+      ]
+    }
+  },
+  {
+    "id": 29,
+    "no": "29",
+    "moduleId": 4,
+    "moduleNo": "04",
+    "moduleTitle": "完形填空：语境与搭配",
+    "syllabusId": "en-26",
+    "syllabusName": "完形填空语境理解",
+    "title": "逻辑关系词判定",
+    "sub": "按转折、因果、递进、举例判定连接词",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-26 完形填空语境理解与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>先读空格前后两句，判断语义方向：相反用 but/however/although，相承因果用 because/so/therefore，同向补充用 also/besides，具体展开用 for example。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> 前句「练习又累又长」，后句「大家开始期待」，方向相反，选 <em>but</em> 表转折。</li><li><b>反例 ❌</b> 前后方向相反却选 therefore，把转折误判成因果，句间逻辑与连接词冲突。</li></ul><h3>判据（做完自问三句）</h3><ol><li>前后两句是同向延续还是反向转折？</li><li>是原因结果、补充递进还是举例展开？</li><li>所选连接词是否与前后语义方向一致？</li></ol><div class=\"note-box\"><b>常见错因：</b>把 however 与 therefore 混用；although 与 but 并用；只看连接词本身意思，不核对前后语义方向。</div><details><summary>想一想</summary><p>「The shop is narrow and dusty, ___ regular customers keep coming back.」该填转折还是因果？提示：比较两句的情感方向。</p></details><h3>下一步</h3><p>接着学第 30 个节点「上下文复现线索」，用原词、近义反义和代词指代锁定同指对象。</p>",
+    "tip": "先判前后同向还是反向，再选转折、因果、递进或举例。",
+    "mini": {
+      "id": "en29m",
+      "topic": "逻辑关系词判定",
+      "q": "The rehearsal ran late, ___ the students kept practicing the last chorus.",
+      "options": [
+        "so",
+        "but",
+        "because",
+        "therefore"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 前句「排练拖到很晚」，后句「学生仍在练最后一段合唱」；② 晚了仍坚持，方向相反，为转折；③ so、therefore 表结果，because 表原因，都不能连接相反方向；④ 选 but（B）。",
+      "syllabusId": "en-26"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en29b01",
+          "topic": "逻辑关系词判定",
+          "q": "The morning schedule was crowded, ___ Mei still finished all the drills before lunch.",
+          "options": [
+            "but",
+            "so",
+            "because",
+            "besides"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 前句日程拥挤，后句仍完成全部练习，方向相反；② 判定为转折；③ so 表结果，because 表原因，besides 表递进补充，均不能连接相反方向；④ 选 but（A）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en29b02",
+          "topic": "逻辑关系词判定",
+          "q": "Tom missed the last bus; ___, he had to walk home in the rain.",
+          "options": [
+            "however",
+            "therefore",
+            "although",
+            "for example"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 前句错过末班车，后句冒雨步行回家，前后为因果结果；② 判定用结果连接词；③ however 表转折，although 引导让步，for example 表举例，均不符因果；④ 选 therefore（B）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en29b03",
+          "topic": "逻辑关系词判定",
+          "q": "___ the lesson was difficult at first, the learners gradually caught up after extra practice.",
+          "options": [
+            "Because",
+            "So",
+            "Although",
+            "Besides"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 前句课程起初难，后句额外练习后跟上，前后让步转折；② 句首用 Although；③ Because 表原因，So 表结果，Besides 表递进，均不引导让步；④ 选 Although（C）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en29b04",
+          "topic": "逻辑关系词判定",
+          "q": "The reading room is quiet and well lit; ___, it offers free reference books to every visitor.",
+          "options": [
+            "but",
+            "however",
+            "because",
+            "besides"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 前句讲安静明亮，后句又提供免费参考书，同向补充；② 判定为递进；③ but、however 表转折，because 表原因，均不符同向补充；④ 选 besides（D）。",
+          "syllabusId": "en-26"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en29i01",
+          "topic": "逻辑关系词判定",
+          "q": "The villagers had no regular bus service for years; ___, young people still chose to stay and open small shops.",
+          "options": [
+            "therefore",
+            "besides",
+            "however",
+            "for example"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 前句多年不通公交，后句年轻人仍留下开店，方向相反；② 判定为转折；③ therefore 表结果，besides 表递进，for example 表举例，均不符转折；④ 选 however（C）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en29i02",
+          "topic": "逻辑关系词判定",
+          "q": "___ the deadline was only three days away, the team divided the tasks and finished on time.",
+          "options": [
+            "Although",
+            "Because",
+            "So",
+            "For example"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 前句期限只剩三天，后句分工后按时完成，前后让步转折；② 句首用 Although；③ Because 表原因，So 表结果，For example 表举例，均不引导让步；④ 选 Although（A）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en29i03",
+          "topic": "逻辑关系词判定",
+          "q": "The writing course covers paragraph structure; ___, it teaches how to choose a clear topic.",
+          "options": [
+            "however",
+            "but",
+            "therefore",
+            "besides"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 前句讲段落结构，后句补充讲选题，同向叠加；② 判定为递进；③ however、but 表转折，therefore 表结果，均不符补充；④ 选 besides（D）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en29i04",
+          "topic": "逻辑关系词判定",
+          "q": "The old machine broke down again; ___, the repairman had to order a rare spare part.",
+          "options": [
+            "however",
+            "so",
+            "although",
+            "besides"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 前句机器再次故障，后句必须订购稀有零件，前后为因果结果；② 判定用结果连接词；③ however 表转折，although 表让步，besides 表递进，均不符因果；④ 选 so（B）。",
+          "syllabusId": "en-26"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en29c01",
+          "topic": "逻辑关系词判定",
+          "q": "Choose the best word for blank 1.",
+          "options": [
+            "and",
+            "but",
+            "so",
+            "because"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 前句店面狭小积灰，后句老顾客仍常回来，方向相反；② 判定为转折；③ and 表并列，so 表结果，because 表原因，均不能连接相反方向；④ 选 but（B）。",
+          "syllabusId": "en-26",
+          "passage": "Mr. Li runs a small second-hand bookshop near the college. The shop is narrow and dusty, ____1____ regular customers keep coming back for its quiet corner and cheap paperbacks.\n\nMany visitors first walk in by chance. ____2____ a student may stop to borrow a dictionary and end up staying for an hour, enjoying the old shelves and soft music.\n\nThe shop does not sell expensive gifts or fancy stationery. ____3____, its income comes mostly from worn paperbacks and old magazines. Mr. Li knows most regular readers by name, ____4____ the shop feels less like a business and more like a shared reading room.",
+          "passageLabel": "Cloze · 节点 29"
+        },
+        {
+          "id": "en29c02",
+          "topic": "逻辑关系词判定",
+          "q": "Choose the best word for blank 2.",
+          "options": [
+            "For example",
+            "However",
+            "Besides",
+            "Therefore"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 前句说很多访客偶然进店，空后用一个学生的具体情形展开；② 判定为举例；③ However 表转折，Besides 表递进，Therefore 表结果，均不用于举例；④ 选 For example（A）。",
+          "syllabusId": "en-26",
+          "passage": "Mr. Li runs a small second-hand bookshop near the college. The shop is narrow and dusty, ____1____ regular customers keep coming back for its quiet corner and cheap paperbacks.\n\nMany visitors first walk in by chance. ____2____ a student may stop to borrow a dictionary and end up staying for an hour, enjoying the old shelves and soft music.\n\nThe shop does not sell expensive gifts or fancy stationery. ____3____, its income comes mostly from worn paperbacks and old magazines. Mr. Li knows most regular readers by name, ____4____ the shop feels less like a business and more like a shared reading room.",
+          "passageLabel": "Cloze · 节点 29"
+        },
+        {
+          "id": "en29c03",
+          "topic": "逻辑关系词判定",
+          "q": "Choose the best word for blank 3.",
+          "options": [
+            "Besides",
+            "However",
+            "Therefore",
+            "Although"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 前句不卖昂贵礼品和花哨文具，后句收入主要靠旧平装书和旧杂志，前后相承说明经营内容；② 判定为结果承接；③ Besides 表递进，However 表转折，Although 表让步，均不符承接；④ 选 Therefore（C）。",
+          "syllabusId": "en-26",
+          "passage": "Mr. Li runs a small second-hand bookshop near the college. The shop is narrow and dusty, ____1____ regular customers keep coming back for its quiet corner and cheap paperbacks.\n\nMany visitors first walk in by chance. ____2____ a student may stop to borrow a dictionary and end up staying for an hour, enjoying the old shelves and soft music.\n\nThe shop does not sell expensive gifts or fancy stationery. ____3____, its income comes mostly from worn paperbacks and old magazines. Mr. Li knows most regular readers by name, ____4____ the shop feels less like a business and more like a shared reading room.",
+          "passageLabel": "Cloze · 节点 29"
+        },
+        {
+          "id": "en29c04",
+          "topic": "逻辑关系词判定",
+          "q": "Choose the best word for blank 4.",
+          "options": [
+            "but",
+            "because",
+            "although",
+            "so"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 前句店主能叫出常客名字，后句书店更像共享阅览室，前后为因果结果；② 判定用结果连接词；③ but 表转折，because 表原因，although 表让步，均不符结果；④ 选 so（D）。",
+          "syllabusId": "en-26",
+          "passage": "Mr. Li runs a small second-hand bookshop near the college. The shop is narrow and dusty, ____1____ regular customers keep coming back for its quiet corner and cheap paperbacks.\n\nMany visitors first walk in by chance. ____2____ a student may stop to borrow a dictionary and end up staying for an hour, enjoying the old shelves and soft music.\n\nThe shop does not sell expensive gifts or fancy stationery. ____3____, its income comes mostly from worn paperbacks and old magazines. Mr. Li knows most regular readers by name, ____4____ the shop feels less like a business and more like a shared reading room.",
+          "passageLabel": "Cloze · 节点 29"
+        }
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "no": "30",
+    "moduleId": 4,
+    "moduleNo": "04",
+    "moduleTitle": "完形填空：语境与搭配",
+    "syllabusId": "en-26",
+    "syllabusName": "完形填空语境理解",
+    "title": "上下文复现线索",
+    "sub": "原词、近义反义与代词指代锁定对象",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-26 完形填空语境理解与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>找空格时由近及远检索：原词复现、同义/反义复现、代词 it/they/this/that 锁定与前文同指的对象，再代回原句验证。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> 前文「a regular visitor brought a jar of jam」，后文空格用 <em>it</em> 指代这罐果酱，指代对象明确。</li><li><b>反例 ❌</b> 见复数名词就用 it、见单数名词就用 they，代词与所指单复数或概念不一致，指代落空。</li></ul><h3>判据（做完自问三句）</h3><ol><li>空格对应的名词在前文哪里出现过，是原词还是同义/反义？</li><li>代词指代的对象是单数还是复数，是人、物还是抽象概念？</li><li>代回原句后，指代是否清楚、语义是否连贯？</li></ol><div class=\"note-box\"><b>常见错因：</b>只盯本句找指代，忽略前文复现的概念；代词与先行词单复数不一致；把近义复现当成同根词误选。</div><details><summary>想一想</summary><p>「The kitchen serves warm meals to elderly residents, and ___ always look forward to the lunch.」提示：空格后动词 look 是复数形式。</p></details><h3>下一步</h3><p>接着学第 31 个节点「固定搭配与短语动词锁定」，按空格前后的介词和宾语框架锁定词块。</p>",
+    "tip": "由近及远找复现；代词单复数与人称必须与先行词一致。",
+    "mini": {
+      "id": "en30m",
+      "topic": "上下文复现线索",
+      "q": "The old lamp flickered on the desk; ___ had been left on all night.",
+      "options": [
+        "it",
+        "they",
+        "she",
+        "one"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 前文先行词 the old lamp 是单数事物；② 空格处用单数代词 it 指代；③ they 表复数，she 指人，one 表泛指同类，均与 lamp 不符；④ 选 it（A）。",
+      "syllabusId": "en-26"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en30b01",
+          "topic": "上下文复现线索",
+          "q": "The children carried their tents to the campsite; ___ were pitched near the stream.",
+          "options": [
+            "it",
+            "they",
+            "he",
+            "this"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先行词 their tents 为复数事物；② 空格处用复数代词 they 指代；③ it、this 表单数，he 指人，均与 tents 单复数或概念不符；④ 选 they（B）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en30b02",
+          "topic": "上下文复现线索",
+          "q": "Mei bought a vintage notebook, and ___ was filled with handwritten class notes.",
+          "options": [
+            "they",
+            "those",
+            "it",
+            "one"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先行词 a vintage notebook 为单数事物；② 用单数代词 it 指代这本笔记本；③ they、those 表复数，one 泛指同类，均不符；④ 选 it（C）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en30b03",
+          "topic": "上下文复现线索",
+          "q": "The workshop was full of wooden tools and damp cloths; ___ helped each learner shape a small clay bowl.",
+          "options": [
+            "These tools",
+            "This cloth",
+            "That lamp",
+            "Those books"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 前文复现概念是 wooden tools and damp cloths；② 帮助塑形的是这些工具；③ This cloth 只指一块布，That lamp、Those books 在前文未出现，概念不符；④ 选 These tools（A）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en30b04",
+          "topic": "上下文复现线索",
+          "q": "The coach's patient encouragement mattered most; ___ kept Tom calm on stage.",
+          "options": [
+            "they",
+            "those",
+            "this",
+            "it"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先行词 the coach's patient encouragement 为单数抽象概念；② 用单数代词 it 指代这份鼓励；③ they、those 表复数，this 作指示词不能直接承接抽象主语，均不符；④ 选 it（D）。",
+          "syllabusId": "en-26"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en30i01",
+          "topic": "上下文复现线索",
+          "q": "The reading corner offered worn paperbacks and old magazines; most regular readers enjoyed ___ for their quiet stories.",
+          "options": [
+            "them",
+            "it",
+            "him",
+            "one"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先行词 worn paperbacks and old magazines 为复数事物；② 用复数代词 them 指代这些读物；③ it 表单数，him 指人，one 泛指同类，均不符；④ 选 them（A）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en30i02",
+          "topic": "上下文复现线索",
+          "q": "The new syllabus listed twenty-five knowledge points; each of ___ would be reviewed before the exam.",
+          "options": [
+            "it",
+            "its",
+            "them",
+            "that"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先行词 twenty-five knowledge points 为复数；② each of 后要接复数宾格 them；③ it、that 表单数，its 是物主代词不能作宾语，均不符；④ 选 them（C）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en30i03",
+          "topic": "上下文复现线索",
+          "q": "The villagers preserved an old wooden bridge; ___ had stood over the river for nearly a hundred years.",
+          "options": [
+            "they",
+            "this",
+            "these",
+            "it"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先行词 an old wooden bridge 为单数事物；② 用单数代词 it 指代这座桥；③ they、these 表复数，this 作指示词不直接承接先行词，均不符；④ 选 it（D）。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en30i04",
+          "topic": "上下文复现线索",
+          "q": "The pottery workshop encouraged clumsy hands; a first uneven bowl could still become a ___ piece after patient guidance.",
+          "options": [
+            "useless",
+            "useful",
+            "broken",
+            "heavy"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 前文复现线索：学习者完成第一件作品并被表扬，基调正面；② 空格应为正面评价词，与 useless 构成反义复现；③ broken、heavy 与评价语境无关，useless 方向相反；④ 选 useful（B）。",
+          "syllabusId": "en-26"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en30c01",
+          "topic": "上下文复现线索",
+          "q": "Choose the best word for blank 1.",
+          "options": [
+            "she",
+            "they",
+            "it",
+            "one"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 前文复现对象是 elderly residents（复数人）；② 空格后 look 为复数动词，代词用 they；③ she 指单数女性，it 指物，one 泛指，均与 residents 不符；④ 选 they（B）。",
+          "syllabusId": "en-26",
+          "passage": "Anna volunteers at a community kitchen every Saturday. The kitchen serves warm meals to elderly residents who live alone, and ____1____ always look forward to the weekly lunch.\n\nLast winter, a regular visitor brought in a jar of homemade jam. The kitchen volunteers accepted ____2____ gratefully and shared it with the other guests.\n\nMany elderly residents feel lonely after their children move away. Small acts like a hot meal or a friendly chat make ____3____ feel welcome in the neighborhood.\n\nAnna enjoys this work not because of praise, but because she can see real changes. Every smiling face at the table reminds her why ____4____ matters.",
+          "passageLabel": "Cloze · 节点 30"
+        },
+        {
+          "id": "en30c02",
+          "topic": "上下文复现线索",
+          "q": "Choose the best word for blank 2.",
+          "options": [
+            "them",
+            "him",
+            "it",
+            "her"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 前文复现对象是 a jar of homemade jam（单数事物）；② 志愿者感激地收下它，用单数代词 it；③ them 表复数，him、her 指人，均与果酱不符；④ 选 it（C）。",
+          "syllabusId": "en-26",
+          "passage": "Anna volunteers at a community kitchen every Saturday. The kitchen serves warm meals to elderly residents who live alone, and ____1____ always look forward to the weekly lunch.\n\nLast winter, a regular visitor brought in a jar of homemade jam. The kitchen volunteers accepted ____2____ gratefully and shared it with the other guests.\n\nMany elderly residents feel lonely after their children move away. Small acts like a hot meal or a friendly chat make ____3____ feel welcome in the neighborhood.\n\nAnna enjoys this work not because of praise, but because she can see real changes. Every smiling face at the table reminds her why ____4____ matters.",
+          "passageLabel": "Cloze · 节点 30"
+        },
+        {
+          "id": "en30c03",
+          "topic": "上下文复现线索",
+          "q": "Choose the best word for blank 3.",
+          "options": [
+            "him",
+            "it",
+            "her",
+            "them"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 前文复现对象是 Many elderly residents（复数人）；② make 后面接复数宾格 them；③ him、her 是单数人称代词，it 指物，都与 residents 不符；④ 选 them（D）。",
+          "syllabusId": "en-26",
+          "passage": "Anna volunteers at a community kitchen every Saturday. The kitchen serves warm meals to elderly residents who live alone, and ____1____ always look forward to the weekly lunch.\n\nLast winter, a regular visitor brought in a jar of homemade jam. The kitchen volunteers accepted ____2____ gratefully and shared it with the other guests.\n\nMany elderly residents feel lonely after their children move away. Small acts like a hot meal or a friendly chat make ____3____ feel welcome in the neighborhood.\n\nAnna enjoys this work not because of praise, but because she can see real changes. Every smiling face at the table reminds her why ____4____ matters.",
+          "passageLabel": "Cloze · 节点 30"
+        },
+        {
+          "id": "en30c04",
+          "topic": "上下文复现线索",
+          "q": "Choose the best word for blank 4.",
+          "options": [
+            "this work",
+            "this meal",
+            "this chair",
+            "this street"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 前文复现概念是 Anna 在社区厨房做的志愿工作；② why 后应指这份工作；③ this meal、this chair、this street 都是局部事物，与「real changes」和上文工作话题不符；④ 选 this work（A）。",
+          "syllabusId": "en-26",
+          "passage": "Anna volunteers at a community kitchen every Saturday. The kitchen serves warm meals to elderly residents who live alone, and ____1____ always look forward to the weekly lunch.\n\nLast winter, a regular visitor brought in a jar of homemade jam. The kitchen volunteers accepted ____2____ gratefully and shared it with the other guests.\n\nMany elderly residents feel lonely after their children move away. Small acts like a hot meal or a friendly chat make ____3____ feel welcome in the neighborhood.\n\nAnna enjoys this work not because of praise, but because she can see real changes. Every smiling face at the table reminds her why ____4____ matters.",
+          "passageLabel": "Cloze · 节点 30"
+        }
+      ]
+    }
+  }
+]

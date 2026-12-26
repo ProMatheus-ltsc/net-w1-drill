@@ -1,0 +1,1212 @@
+[
+  {
+    "id": 36,
+    "no": "36",
+    "moduleId": 5,
+    "moduleNo": "05",
+    "moduleTitle": "阅读理解：定位、主旨、推断与词义",
+    "syllabusId": "en-03",
+    "syllabusName": "阅读理解细节题",
+    "title": "细节题：干扰项四套路",
+    "sub": "认出偷换对象、绝对化、无中生有、答非所问四类干扰项",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-03 阅读理解细节题与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>看到细节题选项，先回定位句核对对象、范围和依据，再按四种干扰套路逐项排除。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> 原文说 <em>most</em> students ride to school，选项写成 <em>all</em> students 时，立刻识别为范围扩大，排除。</li><li><b>反例 ❌</b> 只看选项里出现了原文原词就选，没核对动作发出者与范围词，结果被偷换对象或绝对化选项带走。</li></ul><h3>判据（做完自问三句）</h3><ol><li>选项说的动作发出者和承受者，与定位句是不是同一个对象？</li><li>范围词 some、most、often 与 all、always、never 是否被改宽或改绝对？</li><li>选项内容在定位句前后一两句内有没有依据？它答的是不是题干问的问题？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 把原词复现当成正确信号，忽略限定条件被删；② 用常识补出原文没说的环节，落入无中生有；③ 选项本身在文中出现，但回答的是别的问题，属于答非所问。</div><details><summary>想一想</summary><p>选项说「所有居民都参加了清理」，而原文只有「一些居民」，这是四套路里的哪一种？提示：先圈数量范围词再比对。</p></details><h3>下一步</h3><p>接着学第 37 个节点「主旨题①：首尾段＋段首句」，从找细节转向概括全篇主干。</p>",
+    "tip": "回定位句核对对象、范围词与依据；偷换对象、扩大绝对、无中生有、答非所问四类干扰逐项排除。",
+    "mini": {
+      "id": "en36m",
+      "topic": "细节题：干扰项四套路",
+      "q": "Last month, Riverside High School put up a covered bike shed beside the main gate. Most students who ride to school park there now, and two bicycle clubs hold their weekly meetings inside the shed on Friday afternoons. The school says only a few students have lost keys to the shed lock so far. According to the passage, where do the two bicycle clubs hold their weekly meetings?",
+      "options": [
+        "In the classroom on the second floor",
+        "Inside the new covered bike shed",
+        "In the park behind the school",
+        "At the members' homes"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 定位词 bicycle clubs、weekly meetings → ② 回原文定位第二句，地点是 inside the shed；③ A 二楼教室、C 校后公园、D 成员家中在窗口内均无依据，属无中生有；④ 选 B。",
+      "syllabusId": "en-03"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en36b01",
+          "topic": "细节题：干扰项四套路",
+          "q": "According to the passage, what do volunteers sort every Wednesday morning?",
+          "options": [
+            "Paper, glass and metal",
+            "Old clothes and shoes",
+            "Broken furniture and toys",
+            "Food waste and garden leaves"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 定位词 volunteers、sort、Wednesday morning → ② 原文第一句“sort paper, glass and metal”直接对应；③ B 衣物鞋履、D 厨余落叶窗口内无依据，属无中生有；C 家具末句说 rarely receive，对象被偷换；④ 选 A。",
+          "syllabusId": "en-03",
+          "passage": "Every Wednesday morning, volunteers at the riverside recycling station sort paper, glass and metal collected by local residents. Most of the collected paper is pressed into bundles and sent to a nearby factory. Last year, the station began accepting old batteries in a separate locked box; a small number of residents still leave batteries in the general waste. The volunteers say the station serves about forty households each week, and they rarely receive broken furniture.",
+          "passageLabel": "Passage · 节点 36（一）"
+        },
+        {
+          "id": "en36b02",
+          "topic": "细节题：干扰项四套路",
+          "q": "The passage says old batteries are accepted ______.",
+          "options": [
+            "In the general waste bin",
+            "In a separate locked box",
+            "At the nearby factory",
+            "In the residents' homes"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 定位词 batteries → ② 第三句“accepting old batteries in a separate locked box”；③ A 说居民把电池丢入一般垃圾，是少数居民的错误做法，偷换了处理渠道；C 工厂收的是打包纸类，D 家中与原文无关；④ 选 B。",
+          "syllabusId": "en-03",
+          "passage": "Every Wednesday morning, volunteers at the riverside recycling station sort paper, glass and metal collected by local residents. Most of the collected paper is pressed into bundles and sent to a nearby factory. Last year, the station began accepting old batteries in a separate locked box; a small number of residents still leave batteries in the general waste. The volunteers say the station serves about forty households each week, and they rarely receive broken furniture.",
+          "passageLabel": "Passage · 节点 36（一）"
+        },
+        {
+          "id": "en36b03",
+          "topic": "细节题：干扰项四套路",
+          "q": "What can we learn about the number of households the station serves?",
+          "options": [
+            "It serves all households in the town every week",
+            "It receives over a hundred households each week",
+            "It serves about forty households each week",
+            "It stops serving households in winter"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 定位词 households → ② 末句“about forty households each week”；③ A 用 all 把范围扩大成全镇，是绝对化套路；B 数字改成一百多，属偷换数字；D 冬季停运原文未提，无中生有；④ 选 C。",
+          "syllabusId": "en-03",
+          "passage": "Every Wednesday morning, volunteers at the riverside recycling station sort paper, glass and metal collected by local residents. Most of the collected paper is pressed into bundles and sent to a nearby factory. Last year, the station began accepting old batteries in a separate locked box; a small number of residents still leave batteries in the general waste. The volunteers say the station serves about forty households each week, and they rarely receive broken furniture.",
+          "passageLabel": "Passage · 节点 36（一）"
+        },
+        {
+          "id": "en36b04",
+          "topic": "细节题：干扰项四套路",
+          "q": "What does the passage say students must bring themselves?",
+          "options": [
+            "Clay",
+            "Tools",
+            "A finished mug",
+            "Their own aprons"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 定位词 bring → ② 第二句“students must bring their own aprons”；③ A 黏土、B 工具是工作室提供的，选项把提供方偷换；C 成品杯子原文未提，无中生有；④ 选 D。",
+          "syllabusId": "en-03",
+          "passage": "At the Maple Pottery Workshop, Lila teaches hand-building classes to beginners every Saturday. She supplies clay and tools, but students must bring their own aprons. Most pieces fired in the workshop are left to dry for a week before glazing. Only a few students have asked to take their unfinished work home mid-course, and the workshop keeps a small shelf for those pieces.",
+          "passageLabel": "Passage · 节点 36（二）"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en36i01",
+          "topic": "细节题：干扰项四套路",
+          "q": "According to the passage, on which days does the lab open after class?",
+          "options": [
+            "Mondays and Fridays",
+            "Tuesdays and Thursdays",
+            "Wednesdays and Saturdays",
+            "Every day after school"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定位词 open after class → ② 首句“on Tuesdays and Thursdays”；③ A、C 把两天换成别的星期，属偷换对象；D 用 every day 把范围扩大，是绝对化套路；④ 选 B。 ⑤ 回原文核对，答案只认窗口内原句，不凭常识补。",
+          "syllabusId": "en-03",
+          "passage": "Since last autumn, the school science lab has opened its doors after class on Tuesdays and Thursdays. Students who join the lab build small electric circuits and grow bean plants in clear jars. Most experiments are designed by the science teacher, though a few groups have added their own questions about seed growth. Last term, nearly sixty students took part in at least one session, and about half of them returned regularly. The lab does not provide microscopes, and it has never run a chemistry experiment with real chemicals; some students have asked about computer programming, but that topic is not yet included.",
+          "passageLabel": "Passage · 节点 36 提升"
+        },
+        {
+          "id": "en36i02",
+          "topic": "细节题：干扰项四套路",
+          "q": "What do most experiment designs in the lab come from?",
+          "options": [
+            "The science teacher",
+            "The students' own questions",
+            "Published chemistry textbooks",
+            "Outside expert visitors"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定位词 experiment designs → ② 第二句“Most experiments are designed by the science teacher”；③ B 是少数小组补充的问题，把少数当成多数，范围被改；C 教材、D 外聘专家窗口内无依据，无中生有；④ 选 A。 ⑤ 回原文核对，答案只认窗口内原句，不凭常识补。",
+          "syllabusId": "en-03",
+          "passage": "Since last autumn, the school science lab has opened its doors after class on Tuesdays and Thursdays. Students who join the lab build small electric circuits and grow bean plants in clear jars. Most experiments are designed by the science teacher, though a few groups have added their own questions about seed growth. Last term, nearly sixty students took part in at least one session, and about half of them returned regularly. The lab does not provide microscopes, and it has never run a chemistry experiment with real chemicals; some students have asked about computer programming, but that topic is not yet included.",
+          "passageLabel": "Passage · 节点 36 提升"
+        },
+        {
+          "id": "en36i03",
+          "topic": "细节题：干扰项四套路",
+          "q": "The passage suggests that the lab ______.",
+          "options": [
+            "Has run several real chemistry experiments",
+            "Provides microscopes for each group",
+            "Has not yet included computer programming",
+            "Belongs to the town's public museum"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 逐项回窗口核对 → ② 末句“that topic is not yet included”对应 C；③ A 与原文“never run a chemistry experiment”相反，B 与“does not provide microscopes”相反，D 归属场所被偷换；④ 选 C。 ⑤ 回原文核对，答案只认窗口内原句，不凭常识补。",
+          "syllabusId": "en-03",
+          "passage": "Since last autumn, the school science lab has opened its doors after class on Tuesdays and Thursdays. Students who join the lab build small electric circuits and grow bean plants in clear jars. Most experiments are designed by the science teacher, though a few groups have added their own questions about seed growth. Last term, nearly sixty students took part in at least one session, and about half of them returned regularly. The lab does not provide microscopes, and it has never run a chemistry experiment with real chemicals; some students have asked about computer programming, but that topic is not yet included.",
+          "passageLabel": "Passage · 节点 36 提升"
+        },
+        {
+          "id": "en36i04",
+          "topic": "细节题：干扰项四套路",
+          "q": "Which statement about the participants last term is correct?",
+          "options": [
+            "All sixty students returned every week",
+            "Only a few students joined the sessions",
+            "More than a hundred students took part",
+            "About half of the participants returned regularly"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定位词 last term、participants → ② 第三句“nearly sixty…about half returned regularly”；③ A 用 all 绝对化，且把定期参加说成每周；B 人数说成很少，与近六十相反；C 数字扩到一百多，范围夸大；④ 选 D。 ⑤ 回原文核对，答案只认窗口内原句，不凭常识补。",
+          "syllabusId": "en-03",
+          "passage": "Since last autumn, the school science lab has opened its doors after class on Tuesdays and Thursdays. Students who join the lab build small electric circuits and grow bean plants in clear jars. Most experiments are designed by the science teacher, though a few groups have added their own questions about seed growth. Last term, nearly sixty students took part in at least one session, and about half of them returned regularly. The lab does not provide microscopes, and it has never run a chemistry experiment with real chemicals; some students have asked about computer programming, but that topic is not yet included.",
+          "passageLabel": "Passage · 节点 36 提升"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en36c01",
+          "topic": "细节题：干扰项四套路",
+          "q": "What kind of notices may residents pin on the boards?",
+          "options": [
+            "Commercial posters from large shops",
+            "Official announcements of town festivals",
+            "Signed notices with a phone number",
+            "Long advertisements lasting half a year"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位词 notices may pin → ② 第一段“each notice must be signed with a phone number”；③ A 被 council refused，B 原文说 never used 发布节日通知，D 与两周内取下相反，均属对象或条件被偷换；④ 选 C。",
+          "syllabusId": "en-03",
+          "passage": "Over the past year, the town council has put up eight wooden notice boards along the main shopping street. Local residents may pin up small advertisements for second-hand bicycles, piano lessons and lost pets, but each notice must be signed with a phone number and taken down within two weeks. Most notices are taken down on time, though a few remain pinned for over a month. The boards were painted three times last spring, after rain left the first layer pale. A survey carried out among shopkeepers suggested that most visitors read the notices while waiting outside the bakery. The council has refused to allow commercial posters from large shops, and it has never used the boards to announce town festivals. Some residents have asked whether notices for job offers should be added, but the council says this kind of notice will be considered next year.",
+          "passageLabel": "Passage · 节点 36 挑战"
+        },
+        {
+          "id": "en36c02",
+          "topic": "细节题：干扰项四套路",
+          "q": "What happened after the first layer of paint turned pale?",
+          "options": [
+            "The boards were painted three times last spring",
+            "All eight boards were replaced with metal ones",
+            "Rain washed every notice off the boards",
+            "Shopkeepers moved the boards indoors"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位词 pale、paint → ② 第二段首句“painted three times last spring”；③ B 换成金属板无依据，C 把雨水留漆色淡说成冲掉通知，对象偷换；D 移到室内原文未提，无中生有；④ 选 A。",
+          "syllabusId": "en-03",
+          "passage": "Over the past year, the town council has put up eight wooden notice boards along the main shopping street. Local residents may pin up small advertisements for second-hand bicycles, piano lessons and lost pets, but each notice must be signed with a phone number and taken down within two weeks. Most notices are taken down on time, though a few remain pinned for over a month. The boards were painted three times last spring, after rain left the first layer pale. A survey carried out among shopkeepers suggested that most visitors read the notices while waiting outside the bakery. The council has refused to allow commercial posters from large shops, and it has never used the boards to announce town festivals. Some residents have asked whether notices for job offers should be added, but the council says this kind of notice will be considered next year.",
+          "passageLabel": "Passage · 节点 36 挑战"
+        },
+        {
+          "id": "en36c03",
+          "topic": "细节题：干扰项四套路",
+          "q": "What does the survey among shopkeepers suggest?",
+          "options": [
+            "Visitors usually notice festivals on the boards",
+            "Most visitors avoid waiting outside the bakery",
+            "Large shops prefer posting inside the bakery",
+            "Most visitors read the notices while waiting at the bakery"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位词 survey、shopkeepers → ② 第二段“most visitors read the notices while waiting outside the bakery”；③ A 节日通知不在板上，B 与原文相反，C 大店偏好无依据，属无中生有；④ 选 D。",
+          "syllabusId": "en-03",
+          "passage": "Over the past year, the town council has put up eight wooden notice boards along the main shopping street. Local residents may pin up small advertisements for second-hand bicycles, piano lessons and lost pets, but each notice must be signed with a phone number and taken down within two weeks. Most notices are taken down on time, though a few remain pinned for over a month. The boards were painted three times last spring, after rain left the first layer pale. A survey carried out among shopkeepers suggested that most visitors read the notices while waiting outside the bakery. The council has refused to allow commercial posters from large shops, and it has never used the boards to announce town festivals. Some residents have asked whether notices for job offers should be added, but the council says this kind of notice will be considered next year.",
+          "passageLabel": "Passage · 节点 36 挑战"
+        },
+        {
+          "id": "en36c04",
+          "topic": "细节题：干扰项四套路",
+          "q": "What will the council consider next year?",
+          "options": [
+            "Allowing commercial posters from large shops",
+            "Adding notices for job offers",
+            "Painting the boards more often",
+            "Replacing the bakery's waiting area"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位词 next year → ② 末句“notices for job offers…considered next year”；③ A 商业海报已被拒绝，C 刷漆频次未提，D 面包店等候区无依据，均属无中生有或答非所问；④ 选 B。",
+          "syllabusId": "en-03",
+          "passage": "Over the past year, the town council has put up eight wooden notice boards along the main shopping street. Local residents may pin up small advertisements for second-hand bicycles, piano lessons and lost pets, but each notice must be signed with a phone number and taken down within two weeks. Most notices are taken down on time, though a few remain pinned for over a month. The boards were painted three times last spring, after rain left the first layer pale. A survey carried out among shopkeepers suggested that most visitors read the notices while waiting outside the bakery. The council has refused to allow commercial posters from large shops, and it has never used the boards to announce town festivals. Some residents have asked whether notices for job offers should be added, but the council says this kind of notice will be considered next year.",
+          "passageLabel": "Passage · 节点 36 挑战"
+        }
+      ]
+    }
+  },
+  {
+    "id": 37,
+    "no": "37",
+    "moduleId": 5,
+    "moduleNo": "05",
+    "moduleTitle": "阅读理解：定位、主旨、推断与词义",
+    "syllabusId": "en-02",
+    "syllabusName": "阅读理解主旨题",
+    "title": "主旨题①：首尾段＋段首句",
+    "sub": "略读首尾段与段首句，各写一句话笔记串起主干",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-02 阅读理解主旨题与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>做主旨题先略读首段、末段和每段首句，每段写一句话笔记，串起全篇主干再选。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> 首段引出旧线停运，中间段讲清淤改造，末段收束为绿道；把三句笔记串起来，主旨即「旧线改造成绿道」。</li><li><b>反例 ❌</b> 被某段例子或细节吸引，选了只讲一个物件、一个问题的选项，没能覆盖全篇。</li></ul><h3>判据（做完自问三句）</h3><ol><li>首段和末段分别在引入话题还是收束结论？</li><li>每段首句串起来能不能连成一条完整主线？</li><li>候选主旨是否覆盖了各段笔记，而不是只落在某一段的细节上？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 读细节读到一半就定主旨，忽略段落之间的推进；② 把段首句里的人名、地名当成全篇中心；③ 时间紧张时直接选带高频原词的大项，没回头核对首尾段。</div><details><summary>想一想</summary><p>一篇讲港口修缮的文章，末段还留着「捕鱼与游览如何平衡」的疑问，主旨能不能只写「港口修复一新」？提示：看末段态度是收束还是转折。</p></details><h3>下一步</h3><p>接着学第 38 个节点「主旨题②：高频词与范围」，用高频词和选项范围再筛一遍主旨。</p>",
+    "tip": "略读首尾段与段首句，逐段写一句话笔记；主旨要覆盖全篇主干，不被某段细节带走。",
+    "mini": {
+      "id": "en37m",
+      "topic": "主旨题①：首尾段＋段首句",
+      "q": "The old railway line beside the hill stopped carrying trains ten years ago. Last spring, a group of local runners cleared the weeds along the track, and last summer the path was opened to walkers and cyclists. Now the route connects the two parks at the edge of town, and weekly cleanup walks keep it tidy. A few residents still worry about broken fences, but most agree the old line has become a useful green route. What is this passage mainly about?",
+      "options": [
+        "Why trains stopped using the old railway line",
+        "How the old railway line turned into a green route",
+        "The history of the two town parks",
+        "Problems of broken fences along the hill"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 题干 mainly about 走主旨题流程；② 首段引出旧线停运，中间段讲清淤开放，末段收束为绿道；③ A 只讲停运原因、C 只讲公园历史、D 只讲局部问题，都是以偏概全；④ 选 B。",
+      "syllabusId": "en-02"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en37b01",
+          "topic": "主旨题①：首尾段＋段首句",
+          "q": "What is this passage mainly about?",
+          "options": [
+            "How the museum's local-history display was rearranged",
+            "Why old maps were sold to another town",
+            "The history of household tools a century ago",
+            "Problems in the museum's reading corner"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 略读首句即话题「museum rearranged its local-history display」；② 后两句讲陈列调整与参观者反馈；③ B 地图外售、C 工具史、D 阅读角问题在窗口内无依据，属局部或无中生有；④ 选 A。",
+          "syllabusId": "en-02",
+          "passage": "Last winter, the town museum rearranged its local-history display. Old maps, household tools and school photos were moved onto lighter wooden shelves, and short notes were added beside each item. The first visitors after the reopening said the notes helped them understand how families lived here a century ago. The curator plans to add a children's reading corner next year.",
+          "passageLabel": "Passage · 节点 37（一）"
+        },
+        {
+          "id": "en37b02",
+          "topic": "主旨题①：首尾段＋段首句",
+          "q": "What is the main idea of this passage?",
+          "options": [
+            "A new tea house opened near the small bridge",
+            "The old town's signposts were renewed and now guide visitors",
+            "Shopkeepers complain about narrow lanes",
+            "Green paint has become a fashionable color"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 首句讲旧镇更换褪色路标，第二句讲新路标指引茶馆与小桥；② 末句讲店主反馈与来年复查；③ A 新茶馆、C 抱怨窄巷、D 油漆潮流均属局部细节或无中生有；④ 选 B。",
+          "syllabusId": "en-02",
+          "passage": "Over the past two months, the old town has replaced faded wooden signposts along its narrow lanes. The new posts carry clearer arrows to the tea houses and the small bridge, and they were painted in a soft green to match the lane walls. Most shopkeepers say visitors now find their way without asking for directions. The council will inspect the posts again next spring.",
+          "passageLabel": "Passage · 节点 37（二）"
+        },
+        {
+          "id": "en37b03",
+          "topic": "主旨题①：首尾段＋段首句",
+          "q": "What does the passage mainly discuss?",
+          "options": [
+            "A fee-charging fitness club by the lake",
+            "The history of the park pavilion",
+            "An evening walking group in Pine Park",
+            "Why jackets are needed after sunset"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 首句即话题「evening walking group met at the east gate of Pine Park」；② 后两句讲活动路线与入队提醒；③ A 收费俱乐部与原文不收费用相反，B 凉亭史、D 外套原因只是局部细节；④ 选 C。",
+          "syllabusId": "en-02",
+          "passage": "For three years, an evening walking group has met at the east gate of Pine Park. Members walk slowly around the lake twice, then stretch near the pavilion before going home. New members are welcome, though older members suggest bringing a light jacket after sunset. The group does not charge any fee, and it keeps no membership list; anyone can join on any evening.",
+          "passageLabel": "Passage · 节点 37（三）"
+        },
+        {
+          "id": "en37b04",
+          "topic": "主旨题①：首尾段＋段首句",
+          "q": "The passage is mainly about ______.",
+          "options": [
+            "How to train a children's choir",
+            "The history of the school hall",
+            "Poems written by younger students",
+            "The school choir's spring concert and its plans"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 首句讲合唱团春季演出，第二句讲演唱与朗诵安排；② 末句讲下月到社区中心重演；③ A 训练方法、B 礼堂史原文未提，C 学生诗歌只是节目细节，以偏概全；④ 选 D。",
+          "syllabusId": "en-02",
+          "passage": "Last Friday, the school choir held its spring concert in the school hall. Twenty members sang six short songs, and two younger students read poems between the songs. Parents and teachers filled the front rows, and several guests recorded parts of the performance. The choir will repeat the program at the community center next month, and the director invites new members to try out this term.",
+          "passageLabel": "Passage · 节点 37（四）"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en37i01",
+          "topic": "主旨题①：首尾段＋段首句",
+          "q": "What is the passage mainly about?",
+          "options": [
+            "The history of fishing boats in Greenstone Bay",
+            "The repair of Greenstone Bay harbor and its unresolved balance",
+            "Why residents dislike walkers on the pier",
+            "Plans for a new seaside promenade"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 三段首句分别讲港口冷清、码头修缮、计划未完；② 末段收束为捕鱼与游览的平衡仍待观察；③ A 渔船史、C 反对步行者、D 新建海滨步道都只覆盖局部或超出原文；④ 选 B。",
+          "syllabusId": "en-02",
+          "passage": "Two years ago, the fishing harbor at Greenstone Bay was mostly quiet: sheds along the pier had fallen into disrepair, and few boats returned after winter. Residents were divided: some wanted a pleasure walkway, while others hoped fishing families could keep working there. Last spring, the council repaired the pier deck and added a roof over the fish stalls. A few walkers began to use the outer path at weekends. Most visitors now come for the fresh fish and the bay view, not for a formal promenade. The plan is unfinished: the council hopes to add fishing-history boards, and the families ask for better cold storage. Whether the harbor can balance fishing work and visitor walks will be watched over the next two seasons.",
+          "passageLabel": "Passage · 节点 37 提升"
+        },
+        {
+          "id": "en37i02",
+          "topic": "主旨题①：首尾段＋段首句",
+          "q": "According to the first paragraph, what were some residents divided over?",
+          "options": [
+            "Whether to repair the wooden roofs",
+            "Whether to sell the fish stalls online",
+            "Whether to invite more visitors in winter",
+            "Whether the pier should serve fishing families or walkers"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定位 first paragraph、divided → ② 第一段末句两种意见：改步行道还是保留捕鱼；③ A 修屋顶、B 线上卖鱼、C 冬季邀客在首段均无依据，属无中生有；④ 选 D。",
+          "syllabusId": "en-02",
+          "passage": "Two years ago, the fishing harbor at Greenstone Bay was mostly quiet: sheds along the pier had fallen into disrepair, and few boats returned after winter. Residents were divided: some wanted a pleasure walkway, while others hoped fishing families could keep working there. Last spring, the council repaired the pier deck and added a roof over the fish stalls. A few walkers began to use the outer path at weekends. Most visitors now come for the fresh fish and the bay view, not for a formal promenade. The plan is unfinished: the council hopes to add fishing-history boards, and the families ask for better cold storage. Whether the harbor can balance fishing work and visitor walks will be watched over the next two seasons.",
+          "passageLabel": "Passage · 节点 37 提升"
+        },
+        {
+          "id": "en37i03",
+          "topic": "主旨题①：首尾段＋段首句",
+          "q": "What do most visitors come to the harbor for now?",
+          "options": [
+            "Fresh fish and the bay view",
+            "The formal seaside promenade",
+            "Information boards on fishing history",
+            "Cold storage facilities"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定位 visitors come for → ② 第二段末句“fresh fish and the view of the bay”；③ B 与原文“not for a formal promenade”相反，C 信息板是明年计划，D 冷库是渔民诉求，均答非所问；④ 选 A。",
+          "syllabusId": "en-02",
+          "passage": "Two years ago, the fishing harbor at Greenstone Bay was mostly quiet: sheds along the pier had fallen into disrepair, and few boats returned after winter. Residents were divided: some wanted a pleasure walkway, while others hoped fishing families could keep working there. Last spring, the council repaired the pier deck and added a roof over the fish stalls. A few walkers began to use the outer path at weekends. Most visitors now come for the fresh fish and the bay view, not for a formal promenade. The plan is unfinished: the council hopes to add fishing-history boards, and the families ask for better cold storage. Whether the harbor can balance fishing work and visitor walks will be watched over the next two seasons.",
+          "passageLabel": "Passage · 节点 37 提升"
+        },
+        {
+          "id": "en37i04",
+          "topic": "主旨题①：首尾段＋段首句",
+          "q": "What does the last paragraph suggest about the plan?",
+          "options": [
+            "It has already been fully completed",
+            "The cold storage problem was solved last spring",
+            "It still leaves open questions for the next two seasons",
+            "Visitors will no longer use the outer path"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定位 last paragraph → ② 末段首句“still not finished”，末句讲接下来两季继续观察；③ A 与未完成相反，B 冷库仍是诉求未解决，D 步行路径原文未提；④ 选 C。",
+          "syllabusId": "en-02",
+          "passage": "Two years ago, the fishing harbor at Greenstone Bay was mostly quiet: sheds along the pier had fallen into disrepair, and few boats returned after winter. Residents were divided: some wanted a pleasure walkway, while others hoped fishing families could keep working there. Last spring, the council repaired the pier deck and added a roof over the fish stalls. A few walkers began to use the outer path at weekends. Most visitors now come for the fresh fish and the bay view, not for a formal promenade. The plan is unfinished: the council hopes to add fishing-history boards, and the families ask for better cold storage. Whether the harbor can balance fishing work and visitor walks will be watched over the next two seasons.",
+          "passageLabel": "Passage · 节点 37 提升"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en37c01",
+          "topic": "主旨题①：首尾段＋段首句",
+          "q": "What is the main idea of the whole passage?",
+          "options": [
+            "Why the town needs a new old people's home",
+            "The history of clock makers in the country",
+            "The repair of the town clock tower and questions still open",
+            "Problems between local writers and school children"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 三段首句：钟楼报时、停摆失修、修缮后重启；末段讲未来仍未定；② 主干即钟楼修缮与未决问题；③ A 养老院、B 全国钟表史、D 作家与儿童矛盾均超出文章范围；④ 选 C。",
+          "syllabusId": "en-02",
+          "passage": "For nearly a century, the stone clock tower at Market Square has marked the hours for the town. Five years ago, the clock stopped: its wooden frame had warped, and the bell could no longer swing freely. Many residents worried the tower would be hidden behind new shop signs, and some argued the money should go to the old people's home instead. After two winters of discussion, the town repaired the frame and cleaned the bell. The clock struck again last spring, and the square below was repaved with pale stones. Local writers now use the tower as a meeting mark, and school children are shown its gears on history visits. Still, the future is unsettled: the town has not decided whether to light the face at night, and a few residents say the chime disturbs early-morning sleep. The council will collect opinions before deciding on lighting and chime hours.",
+          "passageLabel": "Passage · 节点 37 挑战"
+        },
+        {
+          "id": "en37c02",
+          "topic": "主旨题①：首尾段＋段首句",
+          "q": "What did the first paragraph say was wrong with the clock?",
+          "options": [
+            "Its wooden frame warped and the bell could not swing",
+            "Its face was covered by shop signs already",
+            "Its gears were stolen by visitors",
+            "Its bell had been sold to another town"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位 first paragraph、wrong → ② 第一段“wooden frame had warped, bell could no longer swing freely”；③ B 招牌遮挡只是居民担忧，C 齿轮被盗、D 钟声他售均无依据；④ 选 A。",
+          "syllabusId": "en-02",
+          "passage": "For nearly a century, the stone clock tower at Market Square has marked the hours for the town. Five years ago, the clock stopped: its wooden frame had warped, and the bell could no longer swing freely. Many residents worried the tower would be hidden behind new shop signs, and some argued the money should go to the old people's home instead. After two winters of discussion, the town repaired the frame and cleaned the bell. The clock struck again last spring, and the square below was repaved with pale stones. Local writers now use the tower as a meeting mark, and school children are shown its gears on history visits. Still, the future is unsettled: the town has not decided whether to light the face at night, and a few residents say the chime disturbs early-morning sleep. The council will collect opinions before deciding on lighting and chime hours.",
+          "passageLabel": "Passage · 节点 37 挑战"
+        },
+        {
+          "id": "en37c03",
+          "topic": "主旨题①：首尾段＋段首句",
+          "q": "How do local people now use the tower?",
+          "options": [
+            "They hold history exams beside it",
+            "They store school records in it",
+            "They sell pale stones below it",
+            "They take it as a meeting mark in the square"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位 use the tower → ② 第二段“use the tower as a meeting mark”；③ A 历史考试、B 存档案、C 卖石板在原文均无依据，属无中生有；④ 选 D。",
+          "syllabusId": "en-02",
+          "passage": "For nearly a century, the stone clock tower at Market Square has marked the hours for the town. Five years ago, the clock stopped: its wooden frame had warped, and the bell could no longer swing freely. Many residents worried the tower would be hidden behind new shop signs, and some argued the money should go to the old people's home instead. After two winters of discussion, the town repaired the frame and cleaned the bell. The clock struck again last spring, and the square below was repaved with pale stones. Local writers now use the tower as a meeting mark, and school children are shown its gears on history visits. Still, the future is unsettled: the town has not decided whether to light the face at night, and a few residents say the chime disturbs early-morning sleep. The council will collect opinions before deciding on lighting and chime hours.",
+          "passageLabel": "Passage · 节点 37 挑战"
+        },
+        {
+          "id": "en37c04",
+          "topic": "主旨题①：首尾段＋段首句",
+          "q": "What has the council not yet decided?",
+          "options": [
+            "Whether to repair the wooden frame",
+            "Whether to light the clock face at night",
+            "Whether to repave the square stones",
+            "Whether to show the gears to children"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位 not yet decided → ② 末段“not yet decided whether to light the face at night”；③ A 木架已修好，C 石板已重铺，D 齿轮已带儿童参观，均与原文相反；④ 选 B。",
+          "syllabusId": "en-02",
+          "passage": "For nearly a century, the stone clock tower at Market Square has marked the hours for the town. Five years ago, the clock stopped: its wooden frame had warped, and the bell could no longer swing freely. Many residents worried the tower would be hidden behind new shop signs, and some argued the money should go to the old people's home instead. After two winters of discussion, the town repaired the frame and cleaned the bell. The clock struck again last spring, and the square below was repaved with pale stones. Local writers now use the tower as a meeting mark, and school children are shown its gears on history visits. Still, the future is unsettled: the town has not decided whether to light the face at night, and a few residents say the chime disturbs early-morning sleep. The council will collect opinions before deciding on lighting and chime hours.",
+          "passageLabel": "Passage · 节点 37 挑战"
+        }
+      ]
+    }
+  },
+  {
+    "id": 38,
+    "no": "38",
+    "moduleId": 5,
+    "moduleNo": "05",
+    "moduleTitle": "阅读理解：定位、主旨、推断与词义",
+    "syllabusId": "en-02",
+    "syllabusName": "阅读理解主旨题",
+    "title": "主旨题②：高频词与范围",
+    "sub": "圈高频核心词，排除以偏概全与超出文章范围的选项",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-02 阅读理解主旨题与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>主旨题先圈反复出现的核心高频词，再排除只讲局部细节的以偏概全项和大到超出文章范围的过宽项。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> 全文反复出现 club、members、paper，候选标题「成长中的学生报社社团」既含高频词，又覆盖各段，保留。</li><li><b>反例 ❌</b> 选了「学校报纸发展史」这类大到全国全校历史的标题，超出本文只讲一个社团的范围；或选只讲印刷预算的局部细节项。</li></ul><h3>判据（做完自问三句）</h3><ol><li>反复出现的核心概念有哪些？候选标题里有没有这些高频词？</li><li>选项是不是只摘了某一段的例子或问题？</li><li>选项是否大到把文章没谈的背景、全国情况也包了进来？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 把段落细节当成全篇主旨，以偏概全；② 偏好大而全的标题，忽略范围超出文章；③ 只靠单词出现次数判断，没核对高频词之间的关系。</div><details><summary>想一想</summary><p>文章只写本校一个报社，标题却用「中国校园报纸史」，问题出在哪一端？提示：对照文章实际讨论范围。</p></details><h3>下一步</h3><p>接着学第 39 个节点「推断题①：只推一步」，从概括主干转到基于证据的合理延伸。</p>",
+    "tip": "圈高频核心词对齐选项；细节项以偏概全、大标题超出范围，两类都排除。",
+    "mini": {
+      "id": "en38m",
+      "topic": "主旨题②：高频词与范围",
+      "q": "Recycling habits have changed quickly on this campus. Students now separate paper from plastic, and most dorm bins carry two labels. The collection trucks arrive twice a week, and dorm leaders check labels during evening rounds. A small corner of the recycling corner still holds mixed waste, but the clear aim is to cut the amount sent to landfill. What is the best title for this passage?",
+      "options": [
+        "Changing recycling habits on campus",
+        "How to label a dorm bin",
+        "The work of collection trucks",
+        "Problems with mixed waste in dormitories"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 高频词 recycling、habits、campus 反复出现；② 首句即主旨「校园回收习惯正在改变」；③ B 标签方法、C 卡车工作、D 混放问题都只覆盖局部细节，属以偏概全；④ 选 A。",
+      "syllabusId": "en-02"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en38b01",
+          "topic": "主旨题②：高频词与范围",
+          "q": "Which is the best title for this passage?",
+          "options": [
+            "Why students dislike steamed vegetables",
+            "The cafeteria's lighter menu changes",
+            "The history of the school salad bar",
+            "Recipes for fruit cups on Mondays"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 高频词 cafeteria、menu、lighter 反复出现；② 首句讲食堂菜单调整，后两句讲菜品与反馈；③ A 只讲蔬菜抱怨、C 沙拉吧史、D 果杯菜谱都是局部细节；④ 选 B。",
+          "syllabusId": "en-02",
+          "passage": "Over the term, the school cafeteria has changed its menu several times. Fruit cups replaced sweet desserts on Mondays, and steamed vegetables now appear beside rice on Wednesdays. Most students say they prefer the lighter lunch, though a few still miss the fried snacks. The kitchen will keep the new salad bar open through the spring term, and it posts the weekly menu outside the canteen door.",
+          "passageLabel": "Passage · 节点 38（一）"
+        },
+        {
+          "id": "en38b02",
+          "topic": "主旨题②：高频词与范围",
+          "q": "The main idea of the passage is ______.",
+          "options": [
+            "Travel plans for a coastal holiday",
+            "Host families' daily routines at home",
+            "A coming student exchange program and its arrangements",
+            "Why the spring holiday is important"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 高频词 exchange program、school、arrangements 串起主线；② 首句点明秋季交换项目，后两句讲安排与待定名单；③ A 海边度假、B 寄宿家庭日常、D 春假意义都超出本文范围；④ 选 C。",
+          "syllabusId": "en-02",
+          "passage": "The student exchange program between our school and a coastal school starts next autumn. Six students from each side will spend two weeks living with host families and attending classes. The first meeting covered travel plans and daily routines, and teachers will hold another session next month. No student has been chosen yet; the list will be posted after the spring holiday.",
+          "passageLabel": "Passage · 节点 38（二）"
+        },
+        {
+          "id": "en38b03",
+          "topic": "主旨题②：高频词与范围",
+          "q": "What does the passage mainly talk about?",
+          "options": [
+            "Complaints about crowded buses on weekends",
+            "The history of the city bus company",
+            "Why riders prefer morning trips",
+            "A revision of the riverside bus timetable"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 高频词 timetable、riverside route、revision 对应主线；② 首句讲公司修订河边线路时刻；③ A 周末拥挤抱怨、B 公司史、C 偏好早班车都只覆盖局部或无依据；④ 选 D。",
+          "syllabusId": "en-02",
+          "passage": "Last month, the city bus company revised the timetable for the riverside route. Three morning trips were added, while one late evening trip was removed. The new timetable aims to match the rush hours, and notices have been posted at every stop. Most regular riders agree the buses are less crowded on weekday mornings, though some complain about the cut evening trip.",
+          "passageLabel": "Passage · 节点 38（三）"
+        },
+        {
+          "id": "en38b04",
+          "topic": "主旨题②：高频词与范围",
+          "q": "Which title best fits the passage?",
+          "options": [
+            "A popular outdoor chess corner at the community center",
+            "Rules of local chess matches",
+            "Why younger residents prefer indoor games",
+            "The history of the old community center"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 高频词 chess boards、community center、popular 串起主线；② 首句讲屋檐下两块棋盘，后两句讲使用与维修；③ B 比赛规则、C 室内游戏偏好、D 中心史都超出范围；④ 选 A。",
+          "syllabusId": "en-02",
+          "passage": "Under the eave of the old community center, two outdoor chess boards have been in use since last spring. Most afternoons, older players gather there, and younger residents stop to watch the matches. The center has printed short rule cards in both languages used locally, and it repairs cracked boards whenever the weather turns dry. Everyone agrees the boards are the most popular corner of the center.",
+          "passageLabel": "Passage · 节点 38（四）"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en38i01",
+          "topic": "主旨题②：高频词与范围",
+          "q": "What is the best title for the passage?",
+          "options": [
+            "A history of school newspapers in the country",
+            "How to interview teachers and classmates",
+            "A growing student newspaper club at school",
+            "Problems with the printing budget"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 高频词 club、members、newspaper 反复出现；② 三段讲社团起步、成长与未决问题；③ A 全国校报史范围过大，B 采访方法是局部动作，D 预算问题只是末段细节；④ 选 C。",
+          "syllabusId": "en-02",
+          "passage": "Six months ago, seventh-graders started the school newspaper club. They meet every Thursday to choose stories, interview teachers and classmates, and lay out the paper. Each issue carries a report on a school event, a short interview with a staff member, and a page of students' jokes and drawings. The club has grown steadily: the first issue had four pages and five members, now it has twelve regular members, and some classes ask in advance which event will be covered. The adviser says the biggest change is that students notice their own opinions deserve printing. The members still argue about whether to include sports results, and the printing budget limits copies. Even so, the paper has become a regular part of school life.",
+          "passageLabel": "Passage · 节点 38 提升"
+        },
+        {
+          "id": "en38i02",
+          "topic": "主旨题②：高频词与范围",
+          "q": "Which of the following appears in every issue?",
+          "options": [
+            "A report on a school event",
+            "Full sports match results",
+            "Twelve student jokes and drawings",
+            "An interview with a local writer"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定位 every issue → ② 第一段末句“a report on a school event”每期都有；③ B 体育成绩仍在争论，C 十二是成员数而非笑话数，D 本地作家采访无依据；④ 选 A。",
+          "syllabusId": "en-02",
+          "passage": "Six months ago, seventh-graders started the school newspaper club. They meet every Thursday to choose stories, interview teachers and classmates, and lay out the paper. Each issue carries a report on a school event, a short interview with a staff member, and a page of students' jokes and drawings. The club has grown steadily: the first issue had four pages and five members, now it has twelve regular members, and some classes ask in advance which event will be covered. The adviser says the biggest change is that students notice their own opinions deserve printing. The members still argue about whether to include sports results, and the printing budget limits copies. Even so, the paper has become a regular part of school life.",
+          "passageLabel": "Passage · 节点 38 提升"
+        },
+        {
+          "id": "en38i03",
+          "topic": "主旨题②：高频词与范围",
+          "q": "According to the adviser, what is the biggest change?",
+          "options": [
+            "The paper now has eight pages",
+            "The club has twelve teacher members",
+            "Classes stop asking about upcoming events",
+            "Students feel their own opinions deserve printing"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定位 adviser、biggest change → ② 第二段末句“students now notice their own opinions deserve to be printed”；③ A 八页是版面而非变化，B 十二是学生成员不是教师，C 与原文相反；④ 选 D。",
+          "syllabusId": "en-02",
+          "passage": "Six months ago, seventh-graders started the school newspaper club. They meet every Thursday to choose stories, interview teachers and classmates, and lay out the paper. Each issue carries a report on a school event, a short interview with a staff member, and a page of students' jokes and drawings. The club has grown steadily: the first issue had four pages and five members, now it has twelve regular members, and some classes ask in advance which event will be covered. The adviser says the biggest change is that students notice their own opinions deserve printing. The members still argue about whether to include sports results, and the printing budget limits copies. Even so, the paper has become a regular part of school life.",
+          "passageLabel": "Passage · 节点 38 提升"
+        },
+        {
+          "id": "en38i04",
+          "topic": "主旨题②：高频词与范围",
+          "q": "What point does the passage still leave open?",
+          "options": [
+            "Whether the club meets on Thursdays",
+            "Whether to cover sports results in the paper",
+            "Whether the paper prints students' drawings",
+            "Whether five members wrote the first issue"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定位 leave open → ② 末段“argue about whether to include sports results”；③ A 周四聚会已定，C 学生画稿每期都有，D 首期五人是明写事实，均非未决；④ 选 B。",
+          "syllabusId": "en-02",
+          "passage": "Six months ago, seventh-graders started the school newspaper club. They meet every Thursday to choose stories, interview teachers and classmates, and lay out the paper. Each issue carries a report on a school event, a short interview with a staff member, and a page of students' jokes and drawings. The club has grown steadily: the first issue had four pages and five members, now it has twelve regular members, and some classes ask in advance which event will be covered. The adviser says the biggest change is that students notice their own opinions deserve printing. The members still argue about whether to include sports results, and the printing budget limits copies. Even so, the paper has become a regular part of school life.",
+          "passageLabel": "Passage · 节点 38 提升"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en38c01",
+          "topic": "主旨题②：高频词与范围",
+          "q": "What is the main topic of the passage?",
+          "options": [
+            "The fishing boats that sail past Cape Elm",
+            "The history of summer houses below the cliff",
+            "A public meeting about local holidaymakers",
+            "The reopened lighthouse and its uncertain future"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 高频词 lighthouse、reopen、future 串起主线；② 三段讲灯塔失修、重开参观、未来用途有分歧；③ A 渔船、B 夏季屋史、C 度假者会议都只覆盖局部；④ 选 D。 ⑤ 回原文核对，答案只认窗口内原句，不凭常识补。",
+          "syllabusId": "en-02",
+          "passage": "For most of the last century, the grey lighthouse on Cape Elm guided fishing boats home along the reef. It was closed to visitors for nearly twenty years, and the spiral stairs grew dusty while families built summer houses below the cliff. Three years ago, a small local association asked to reopen the lighthouse. They cleaned the lamp room, repaired the stairs and printed leaflets about its history. Last summer, guided tours began on weekends, and visitors climbed to the lamp room to watch the sunset over the sea. The association reports that most visitors come from the town itself, with a few holidaymakers staying nearby. The lighthouse is now one of the few landmarks the town still keeps. Some members want to open the ground floor as a small café, while others argue it should stay a quiet memorial to the fishing past. Before any change, the association plans to hold a public meeting to hear both sides.",
+          "passageLabel": "Passage · 节点 38 挑战"
+        },
+        {
+          "id": "en38c02",
+          "topic": "主旨题②：高频词与范围",
+          "q": "Why was the lighthouse closed for nearly twenty years?",
+          "options": [
+            "The lamp room had been sold to visitors",
+            "The passage does not give a single clear reason; it only says stairs grew dusty",
+            "The association needed the spiral stairs as storage",
+            "Fishing families moved away from the town"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位 closed twenty years → ② 第一段只说楼梯积灰、关闭状态，未给出单一明确原因；③ A 灯室出售、C 楼梯做仓库、D 渔家搬走均无依据，属无中生有；④ 选 B。 ⑤ 回原文核对，答案只认窗口内原句，不凭常识补。",
+          "syllabusId": "en-02",
+          "passage": "For most of the last century, the grey lighthouse on Cape Elm guided fishing boats home along the reef. It was closed to visitors for nearly twenty years, and the spiral stairs grew dusty while families built summer houses below the cliff. Three years ago, a small local association asked to reopen the lighthouse. They cleaned the lamp room, repaired the stairs and printed leaflets about its history. Last summer, guided tours began on weekends, and visitors climbed to the lamp room to watch the sunset over the sea. The association reports that most visitors come from the town itself, with a few holidaymakers staying nearby. The lighthouse is now one of the few landmarks the town still keeps. Some members want to open the ground floor as a small café, while others argue it should stay a quiet memorial to the fishing past. Before any change, the association plans to hold a public meeting to hear both sides.",
+          "passageLabel": "Passage · 节点 38 挑战"
+        },
+        {
+          "id": "en38c03",
+          "topic": "主旨题②：高频词与范围",
+          "q": "What do most visitors to the lighthouse come from?",
+          "options": [
+            "The town itself",
+            "Other seaside towns",
+            "Foreign countries",
+            "The nearby summer-house factories"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位 most visitors come from → ② 第二段“most visitors come from the town itself”；③ B 其他海滨镇、C 外国、D 夏季屋工厂在原文均无依据，属无中生有；④ 选 A。 ⑤ 回原文核对，答案只认窗口内原句，不凭常识补。",
+          "syllabusId": "en-02",
+          "passage": "For most of the last century, the grey lighthouse on Cape Elm guided fishing boats home along the reef. It was closed to visitors for nearly twenty years, and the spiral stairs grew dusty while families built summer houses below the cliff. Three years ago, a small local association asked to reopen the lighthouse. They cleaned the lamp room, repaired the stairs and printed leaflets about its history. Last summer, guided tours began on weekends, and visitors climbed to the lamp room to watch the sunset over the sea. The association reports that most visitors come from the town itself, with a few holidaymakers staying nearby. The lighthouse is now one of the few landmarks the town still keeps. Some members want to open the ground floor as a small café, while others argue it should stay a quiet memorial to the fishing past. Before any change, the association plans to hold a public meeting to hear both sides.",
+          "passageLabel": "Passage · 节点 38 挑战"
+        },
+        {
+          "id": "en38c04",
+          "topic": "主旨题②：高频词与范围",
+          "q": "What disagreement remains among association members?",
+          "options": [
+            "Whether to repair the spiral stairs",
+            "Whether to print history leaflets",
+            "Whether to turn the ground floor into a café",
+            "Whether to keep the lamp room cleaned"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位 disagreement、members → ② 末段“some want…a small café, while others argue…memorial”；③ A 楼梯已修好，B 传单已印，D 灯室已清洁，均为已完成事项；④ 选 C。 ⑤ 回原文核对，答案只认窗口内原句，不凭常识补。",
+          "syllabusId": "en-02",
+          "passage": "For most of the last century, the grey lighthouse on Cape Elm guided fishing boats home along the reef. It was closed to visitors for nearly twenty years, and the spiral stairs grew dusty while families built summer houses below the cliff. Three years ago, a small local association asked to reopen the lighthouse. They cleaned the lamp room, repaired the stairs and printed leaflets about its history. Last summer, guided tours began on weekends, and visitors climbed to the lamp room to watch the sunset over the sea. The association reports that most visitors come from the town itself, with a few holidaymakers staying nearby. The lighthouse is now one of the few landmarks the town still keeps. Some members want to open the ground floor as a small café, while others argue it should stay a quiet memorial to the fishing past. Before any change, the association plans to hold a public meeting to hear both sides.",
+          "passageLabel": "Passage · 节点 38 挑战"
+        }
+      ]
+    }
+  },
+  {
+    "id": 39,
+    "no": "39",
+    "moduleId": 5,
+    "moduleNo": "05",
+    "moduleTitle": "阅读理解：定位、主旨、推断与词义",
+    "syllabusId": "en-04",
+    "syllabusName": "阅读理解推断题",
+    "title": "推断题①：只推一步",
+    "sub": "找证据句后只做一步合理延伸，排除多步假设项",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-04 阅读理解推断题与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>推断题先找到证据句，把明写事实圈出来，再只做一步合乎逻辑的延伸，需要额外假设或跨多步的选项排除。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> 证据句说「晴天里脱了外套点头」，一步推出「屋里暖和到可以脱外套」，不追加「他打算承包车站」之类假设。</li><li><b>反例 ❌</b> 由「商品新鲜」推出「店主一定赚了大钱」，中间缺了销量、定价等环节，跨了多步，排除。</li></ul><h3>判据（做完自问三句）</h3><ol><li>证据句明写了哪些事实和倾向？推断是不是紧贴这些事实？</li><li>从证据到选项只跨了一步，还是需要再补一个常识或假设？</li><li>选项与原文倾向是否相反，或把可能说成了必然？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 把关联当因果、把可能当必然，推得太远；② 用自己的经历补原文没说的环节；③ 选了原文直接明写的句子，那不是推断题要的延伸。</div><details><summary>想一想</summary><p>「周末交通还没观察到，会员人数取决于后续客流」，能否直接推出「周日一定开门」？提示：看证据是确定结论还是待定条件。</p></details><h3>下一步</h3><p>接着学第 40 个节点「推断题②：态度与写作目的」，练从褒贬词和转折句判断作者立场。</p>",
+    "tip": "先找证据句圈明写事实，只推一步；要额外假设、跨多步、与原文相反的选项一律排除。",
+    "mini": {
+      "id": "en39m",
+      "topic": "推断题①：只推一步",
+      "q": "The library's reading room was almost empty on Tuesday morning. Most desks stood unoccupied, and the few readers wore quiet jackets. A notice on the door said the new study tables would arrive next week. Lila glanced at the empty desks and pulled out her notebook. What can be inferred about Tuesday morning?",
+      "options": [
+        "The reading room was usually full every morning",
+        "Few readers were using the reading room then",
+        "The study tables had already arrived",
+        "Lila came to borrow novels"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 证据句「almost empty」「most desks unoccupied」；② 一步推出当时读者很少；③ A 平时全满无依据，C 与下周才到相反，D 借小说原文未提；④ 选 B。",
+      "syllabusId": "en-04"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en39b01",
+          "topic": "推断题①：只推一步",
+          "q": "What can be inferred about this Monday night?",
+          "options": [
+            "The laundromat was less crowded than usual",
+            "All machines broke down after seven",
+            "The power check had already started",
+            "Customers prefer dryers on weekends"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 证据句：平日晚七点后通常很忙，本周一晚只有两台烘干机在转；② 一步推出比平时冷清；③ B 机器全坏、C 断电检查已开始、D 周末偏好均无依据；④ 选 A。",
+          "syllabusId": "en-04",
+          "passage": "At the corner laundromat, the machines are usually busy after seven on weekday evenings, with customers waiting for a free dryer. Most customers come alone, and few chat while waiting. On this Monday night, however, only two dryers were running, and the attendants had little to fold. A sign near the door announced a power check next Wednesday morning, when the machines will be briefly switched off.",
+          "passageLabel": "Passage · 节点 39（一）"
+        },
+        {
+          "id": "en39b02",
+          "topic": "推断题①：只推一步",
+          "q": "What does the old traveler's action suggest?",
+          "options": [
+            "He disliked the repainted walls",
+            "He felt the room was warm enough to take off his coat",
+            "He wanted to buy the station building",
+            "He was waiting for a heater delivery"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 证据句：新装两台暖气，老者看后点头并脱下外套；② 一步推出屋里已暖和到可脱外套；③ A 与点头相反，C 购楼、D 等暖气到货无依据；④ 选 B。",
+          "syllabusId": "en-04",
+          "passage": "The waiting room of the old station had cracked walls and no heating last winter, and visitors often sat with their coats on. The old station had stood quiet since the last train stopped two years before. This spring, painters repainted the walls and workers installed two new heaters. On Friday, an old traveler looked around, nodded slowly, and took off his coat before finding a seat.",
+          "passageLabel": "Passage · 节点 39（二）"
+        },
+        {
+          "id": "en39b03",
+          "topic": "推断题①：只推一步",
+          "q": "What can be inferred about the donated books?",
+          "options": [
+            "They were brought by relatives responding to requests",
+            "They had been missing from the clinic for years",
+            "They were placed on the shelf over the weekend",
+            "Most of them were expensive reference books"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 证据句：周五架子半空，周日晚又被图画书和短篇故事填满；② 一步推出周末期间补放上了架子；③ A 应请求送人、B 失踪多年、D 昂贵参考书均无依据；④ 选 C。",
+          "syllabusId": "en-04",
+          "passage": "A small shelf outside the village clinic holds donated books for waiting patients. The shelf was half empty on Friday, but by Sunday evening it was filled again with picture books and short stories. The nurse said the new titles had been left by a family that had visited the clinic last month, and the shelf is checked once each week.",
+          "passageLabel": "Passage · 节点 39（三）"
+        },
+        {
+          "id": "en39b04",
+          "topic": "推断题①：只推一步",
+          "q": "What can be inferred from the walkers' behavior?",
+          "options": [
+            "The rain had stopped for a whole month",
+            "Walkers preferred to wear boots indoors",
+            "The volunteers removed the muddy section entirely",
+            "The gravel had made the wet section passable"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 证据句：志愿者在最湿路段铺了新碎石，周日下午路人不用抬靴即可走过；② 一步推出碎石让湿路段可通行；③ A 一月无雨、B 室内穿靴、C 整段泥路被移除均无依据；④ 选 D。",
+          "syllabusId": "en-04",
+          "passage": "The footpath through the pine wood was muddy after last week's rain, and walkers had lifted their boots to cross the wettest section. On Saturday, volunteers laid fresh gravel along that section, and by Sunday afternoon walkers were stepping across it without lifting their boots. Volunteers spent two hours spreading the stones before the path reopened. The path leads to the small wooden bridge at the far end of the wood.",
+          "passageLabel": "Passage · 节点 39（四）"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en39i01",
+          "topic": "推断题①：只推一步",
+          "q": "What can be inferred about the shop last autumn?",
+          "options": [
+            "It was already crowded with weekend shoppers",
+            "Most clothes had been advertised online",
+            "The owner bought stock from a distant factory",
+            "Supply and display were still not steady"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 证据句：起初多是送旧衣的居民，货架常半空；② 一步推出货源与陈列尚不稳定；③ A 周末拥挤与半空相反，B 线上广告、C 远厂进货无依据；④ 选 D。",
+          "syllabusId": "en-04",
+          "passage": "Last autumn, a second-hand clothing shop opened on a side street near the market. At first, most customers were residents dropping off old coats and trousers, and the shelves were often partly empty. The owner priced each item with a handwritten tag and kept a basket of clean socks by the door. By spring, the window was fuller, and a few shoppers stayed to compare jackets and sweaters. She said she had not advertised, yet she recognized most faces from the neighborhood. A regular customer noted the tags were easy to read and the clothes smelled fresh after washing. She now asks donors to bring only clean, undamaged items. She hopes to open on Sunday mornings next year, but the decision depends on weekend traffic.",
+          "passageLabel": "Passage · 节点 39 提升"
+        },
+        {
+          "id": "en39i02",
+          "topic": "推断题①：只推一步",
+          "q": "What does the owner recognizing most faces suggest?",
+          "options": [
+            "Most customers came from the neighborhood",
+            "The owner remembered every donor's name",
+            "Shoppers arrived from faraway towns",
+            "Advertising had reached many strangers"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 证据句：未做广告，店主仍认得多数面孔，来自附近街区；② 一步推出顾客多为街坊；③ B 记得姓名无依据，C 远镇来客与原文相反，D 广告触达陌生人与未广告相反；④ 选 A。",
+          "syllabusId": "en-04",
+          "passage": "Last autumn, a second-hand clothing shop opened on a side street near the market. At first, most customers were residents dropping off old coats and trousers, and the shelves were often partly empty. The owner priced each item with a handwritten tag and kept a basket of clean socks by the door. By spring, the window was fuller, and a few shoppers stayed to compare jackets and sweaters. She said she had not advertised, yet she recognized most faces from the neighborhood. A regular customer noted the tags were easy to read and the clothes smelled fresh after washing. She now asks donors to bring only clean, undamaged items. She hopes to open on Sunday mornings next year, but the decision depends on weekend traffic.",
+          "passageLabel": "Passage · 节点 39 提升"
+        },
+        {
+          "id": "en39i03",
+          "topic": "推断题①：只推一步",
+          "q": "Why did the regular customer mention the tags and smell?",
+          "options": [
+            "To complain about the shop's prices",
+            "To suggest the owner wash more clothes",
+            "To give reasons the clothes were acceptable",
+            "To ask for a separate sock basket"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 证据句：老顾客说标签易读、洗后气味清新；② 一步推出他在说明衣物可取的理由；③ A 抱怨价格、B 建议多洗、D 要单独袜篮均无依据；④ 选 C。",
+          "syllabusId": "en-04",
+          "passage": "Last autumn, a second-hand clothing shop opened on a side street near the market. At first, most customers were residents dropping off old coats and trousers, and the shelves were often partly empty. The owner priced each item with a handwritten tag and kept a basket of clean socks by the door. By spring, the window was fuller, and a few shoppers stayed to compare jackets and sweaters. She said she had not advertised, yet she recognized most faces from the neighborhood. A regular customer noted the tags were easy to read and the clothes smelled fresh after washing. She now asks donors to bring only clean, undamaged items. She hopes to open on Sunday mornings next year, but the decision depends on weekend traffic.",
+          "passageLabel": "Passage · 节点 39 提升"
+        },
+        {
+          "id": "en39i04",
+          "topic": "推断题①：只推一步",
+          "q": "What can be inferred about Sunday opening next year?",
+          "options": [
+            "It has already been confirmed by the council",
+            "It is uncertain and tied to weekend traffic",
+            "It will replace the Saturday morning hours",
+            "It depends on donations from regular customers"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 证据句：周日开门是希望，决定取决于周末客流是否稳定；② 一步推出尚未确定、与客流挂钩；③ A 已确认与原文相反，C 替代周六、D 取决于常客捐赠无依据；④ 选 B。",
+          "syllabusId": "en-04",
+          "passage": "Last autumn, a second-hand clothing shop opened on a side street near the market. At first, most customers were residents dropping off old coats and trousers, and the shelves were often partly empty. The owner priced each item with a handwritten tag and kept a basket of clean socks by the door. By spring, the window was fuller, and a few shoppers stayed to compare jackets and sweaters. She said she had not advertised, yet she recognized most faces from the neighborhood. A regular customer noted the tags were easy to read and the clothes smelled fresh after washing. She now asks donors to bring only clean, undamaged items. She hopes to open on Sunday mornings next year, but the decision depends on weekend traffic.",
+          "passageLabel": "Passage · 节点 39 提升"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en39c01",
+          "topic": "推断题①：只推一步",
+          "q": "What can be inferred about the first reopening evening?",
+          "options": [
+            "It failed to attract any local audience",
+            "It was held only for outside film clubs",
+            "The hall drew a sizeable local crowd",
+            "Most viewers had come from distant towns"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 证据句：首场重开近百人坐满礼堂；② 一步推出本地到场人数可观；③ A 无人到场与百人相反，B 只对外电影俱乐部无依据，D 远镇来客未提；④ 选 C。",
+          "syllabusId": "en-04",
+          "passage": "The Rialto, the town's only cinema, had been closed for five years; its screen had faded, and the red seats were cracked at the edges. When local residents proposed reopening it, some townsfolk doubted the plan: younger viewers, they said, watched films on their phones at home, and no one would pay to sit in an old hall. Last winter, the group repaired the screen and replaced ten worn seats. The first reopening evening showed two old local films, and nearly a hundred people filled the hall. After the show, older viewers described scenes to their grandchildren, while younger visitors checked the old film posters by the entrance. The hall now runs two shows a month, and tickets sell out before the weekend. Organizers have not decided whether to invite outside film clubs, and they still need money to repair the remaining seats. Even so, the doubters' main worry, that audiences would stay home, has not appeared so far.",
+          "passageLabel": "Passage · 节点 39 挑战"
+        },
+        {
+          "id": "en39c02",
+          "topic": "推断题①：只推一步",
+          "q": "What did the younger visitors do at the display?",
+          "options": [
+            "They looked at old film posters near the entrance",
+            "They described old scenes to their grandchildren",
+            "They bought new phones at the entrance",
+            "They repaired cracked seats in the hall"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 证据句：年轻参观者在入口旁翻看旧电影海报展；② 一步推出他们看了入口海报；③ B 是老年观众的行为，对象被偷换；C 买手机、D 修座椅无依据；④ 选 A。",
+          "syllabusId": "en-04",
+          "passage": "The Rialto, the town's only cinema, had been closed for five years; its screen had faded, and the red seats were cracked at the edges. When local residents proposed reopening it, some townsfolk doubted the plan: younger viewers, they said, watched films on their phones at home, and no one would pay to sit in an old hall. Last winter, the group repaired the screen and replaced ten worn seats. The first reopening evening showed two old local films, and nearly a hundred people filled the hall. After the show, older viewers described scenes to their grandchildren, while younger visitors checked the old film posters by the entrance. The hall now runs two shows a month, and tickets sell out before the weekend. Organizers have not decided whether to invite outside film clubs, and they still need money to repair the remaining seats. Even so, the doubters' main worry, that audiences would stay home, has not appeared so far.",
+          "passageLabel": "Passage · 节点 39 挑战"
+        },
+        {
+          "id": "en39c03",
+          "topic": "推断题①：只推一步",
+          "q": "What can be inferred about tickets these months?",
+          "options": [
+            "They remain unsold before weekends",
+            "The organizers must invite outside clubs",
+            "The hall has enough money for all seats",
+            "Demand is stronger than the doubters expected"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 证据句：每月两场，票在周末前售罄；② 一步推出需求比质疑者预想的强；③ A 售罄与未售相反，B 邀请俱乐部尚未决定，C 座椅资金仍缺；④ 选 D。",
+          "syllabusId": "en-04",
+          "passage": "The Rialto, the town's only cinema, had been closed for five years; its screen had faded, and the red seats were cracked at the edges. When local residents proposed reopening it, some townsfolk doubted the plan: younger viewers, they said, watched films on their phones at home, and no one would pay to sit in an old hall. Last winter, the group repaired the screen and replaced ten worn seats. The first reopening evening showed two old local films, and nearly a hundred people filled the hall. After the show, older viewers described scenes to their grandchildren, while younger visitors checked the old film posters by the entrance. The hall now runs two shows a month, and tickets sell out before the weekend. Organizers have not decided whether to invite outside film clubs, and they still need money to repair the remaining seats. Even so, the doubters' main worry, that audiences would stay home, has not appeared so far.",
+          "passageLabel": "Passage · 节点 39 挑战"
+        },
+        {
+          "id": "en39c04",
+          "topic": "推断题①：只推一步",
+          "q": "Which worry of the doubters has not come true so far?",
+          "options": [
+            "That the seats would remain cracked",
+            "That audiences would prefer staying home",
+            "That old films would fade away",
+            "That outside clubs would refuse to visit"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 证据句：质疑者担心观众待在家里，而目前这种情况尚未出现；② 一步推出该担忧未应验；③ A 座椅仍待修、C 旧片褪色、D 外俱乐部拒绝均非质疑者的原话；④ 选 B。",
+          "syllabusId": "en-04",
+          "passage": "The Rialto, the town's only cinema, had been closed for five years; its screen had faded, and the red seats were cracked at the edges. When local residents proposed reopening it, some townsfolk doubted the plan: younger viewers, they said, watched films on their phones at home, and no one would pay to sit in an old hall. Last winter, the group repaired the screen and replaced ten worn seats. The first reopening evening showed two old local films, and nearly a hundred people filled the hall. After the show, older viewers described scenes to their grandchildren, while younger visitors checked the old film posters by the entrance. The hall now runs two shows a month, and tickets sell out before the weekend. Organizers have not decided whether to invite outside film clubs, and they still need money to repair the remaining seats. Even so, the doubters' main worry, that audiences would stay home, has not appeared so far.",
+          "passageLabel": "Passage · 节点 39 挑战"
+        }
+      ]
+    }
+  },
+  {
+    "id": 40,
+    "no": "40",
+    "moduleId": 5,
+    "moduleNo": "05",
+    "moduleTitle": "阅读理解：定位、主旨、推断与词义",
+    "syllabusId": "en-04",
+    "syllabusName": "阅读理解推断题",
+    "title": "推断题②：态度与写作目的",
+    "sub": "抓转折后褒贬词，分清作者立场与他人观点",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-04 阅读理解推断题与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>态度题盯 but、however 后的褒贬形容词和副词，分清是作者立场还是文中他人观点，再判断写作目的。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> 前文承认小路安全，however 后指出窄桥、湿滑等问题，作者态度是「有保留的肯定」，而非全盘否定。</li><li><b>反例 ❌</b> 把文中家长、顾客或老评论者的抱怨当成作者本人的态度，或忽略转折后评价，只按首段褒贬词下结论。</li></ul><h3>判据（做完自问三句）</h3><ol><li>褒贬形容词、副词出现在哪一句？but、however 之后作者真正倾向什么？</li><li>这句话是作者在评价，还是在转述老师、家长、顾客等人的看法？</li><li>作者目的是赞扬、批评、提建议，还是中立陈述双方观点？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 混淆作者立场与文中他人观点；② 只看首段基调，漏看转折后的真实态度；③ 把中立陈述误判为强烈支持或反对。</div><details><summary>想一想</summary><p>段落里「一位家长抱怨颜色显汗渍」，作者接着说自己暂不下结论，作者态度是否等于这位家长？提示：分清转述与表态。</p></details><h3>下一步</h3><p>接着学第 41 个节点「词义猜测：上下文线索」，把阅读推断能力用到生词释义上。</p>",
+    "tip": "盯转折后褒贬词，区分作者与他人观点；再判断作者是赞扬、批评、建议还是中立陈述。",
+    "mini": {
+      "id": "en40m",
+      "topic": "推断题②：态度与写作目的",
+      "q": "The new timetable makes morning buses less crowded, and most riders welcome the change. However, the cut evening trip has left several residents who work late without a direct ride. The city should reconsider that last change while keeping the morning improvement. What is the author's attitude toward the evening trip cut?",
+      "options": [
+        "Fully supportive",
+        "Mildly approving",
+        "Dissatisfied and suggesting a rethink",
+        "Completely indifferent"
+      ],
+      "answer": 2,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 证据句：however 后指出晚班削减给晚归居民造成不便，末句建议重新考虑；② 一步推出作者不满并希望调整；③ A 全力支持、B 轻度赞同、D 完全冷淡均与建议语气相反；④ 选 C。",
+      "syllabusId": "en-04"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en40b01",
+          "topic": "推断题②：态度与写作目的",
+          "q": "What is the author's attitude to the online lecture option?",
+          "options": [
+            "It should be banned at once",
+            "It has useful sides but carries a real weakness",
+            "It works perfectly for every student",
+            "It attracts only commuters"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 前文承认线上选项帮到通勤学生，yet 后指出被滥用、错过讨论；② 作者态度是有可取处也有真问题；③ A 立即取缔无依据，C 完美适用与缺点相反，D 只吸引通勤者范围被缩窄；④ 选 B。",
+          "syllabusId": "en-04",
+          "passage": "The college now allows students to watch some lectures online from home. Most lectures still require in-class attendance, and the online option has helped a few students with long commutes. Yet the policy, the writer notes, is often abused: some students log in and never take notes, and the discussion they miss cannot be filmed again. The college has not yet decided whether to limit this option.",
+          "passageLabel": "Passage · 节点 40（一）"
+        },
+        {
+          "id": "en40b02",
+          "topic": "推断题②：态度与写作目的",
+          "q": "What is the writer's attitude toward the dance piece?",
+          "options": [
+            "Dismissive",
+            "Coldly reserved",
+            "Enthusiastic",
+            "Uncertain whether it ran too long"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 证据句：作者称短舞蹈片段是 highlight；② 褒义词 highlight 推出作者赞赏；③ A 轻蔑、B 冷淡与褒义相反，D 时长犹豫原文未提；注意末句老年评论者只赞话剧是他人观点，不混同；④ 选 C。",
+          "syllabusId": "en-04",
+          "passage": "Last weekend's open-air theater festival gave most pieces a warm welcome. The acting in the street comedy was lively, though the sound balance was uneven in the second half. The writer found the short dance piece the highlight, while a couple of elderly reviewers praised only the spoken plays. The festival ran across two evenings on the square near the town hall.",
+          "passageLabel": "Passage · 节点 40（二）"
+        },
+        {
+          "id": "en40b03",
+          "topic": "推断题②：态度与写作目的",
+          "q": "What is the author's tone in this paragraph?",
+          "options": [
+            "Strongly against the vendors",
+            "Strongly against the school",
+            "Praising the new rules warmly",
+            "Objectively presenting both sides"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 证据句：先报学校说法，再报摊贩意见，末句明说作者未选边；② 语气为中立呈现双方；③ A 反摊贩、B 反学校、C 热情赞扬都与中立相反；④ 选 D。",
+          "syllabusId": "en-04",
+          "passage": "New rules limit where snack vendors may set up near the school gate. The school says the rules keep the entrance clear and safer for arriving children. Some vendors, however, argue that the marked spots are too small and too far from the gate; the writer reports both views without choosing a side in this paragraph. A second round of talks is planned for next month.",
+          "passageLabel": "Passage · 节点 40（三）"
+        },
+        {
+          "id": "en40b04",
+          "topic": "推断题②：态度与写作目的",
+          "q": "What is the author's purpose in this paragraph?",
+          "options": [
+            "To point out a problem and a needed condition",
+            "To describe the subway station's design",
+            "To explain the rules of bike parking",
+            "To praise the cheap price of shared bikes"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 证据句：先说起初被赞便宜，but 后指出乱停问题，末句提出需划清停车点；② 写作目的是指出问题并提出所需条件；③ B 车站设计、C 停车规则、D 赞扬低价都只是局部或让步内容；④ 选 A。",
+          "syllabusId": "en-04",
+          "passage": "Three months ago, the town put up shared bikes near the subway station. The scheme was praised at first for its cheap price, but users soon found many bikes parked badly on the pavement. Unless the city adds clear parking spots, the service will hardly win back regular riders. The station manager has asked for extra racks along the street.",
+          "passageLabel": "Passage · 节点 40（四）"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en40i01",
+          "topic": "推断题②：态度与写作目的",
+          "q": "What is the author's overall attitude toward the cycle path?",
+          "options": [
+            "Wholly negative and demanding its closure",
+            "Fully satisfied with every section",
+            "Cautiously positive, noting remaining problems",
+            "Indifferent to users' safety"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 前文认可路宽安全，however 后列窄桥、湿滑等问题；末段明确不主张关闭；② 整体态度是谨慎肯定并指出遗留问题；③ A 全盘否定、B 完全满意、D 漠不关心均与转折和建议不符；④ 选 C。",
+          "syllabusId": "en-04",
+          "passage": "When the riverside cycle path opened last spring, it was praised for giving riders a safe route away from the main road; parents said children could ride there without crossing traffic. However, several issues have appeared. The path narrows at two old bridges, where riders and walkers slow down to pass carefully. Parts of the surface stay wet after rain, and a few users have slipped on loose gravel near the turns. The town's own survey shows most riders still prefer the path to the busy road. The writer does not argue for closing it; rather, he suggests widening the bridge sections and adding shared-use signs. A scheme quickly welcomed, he notes, still needs steady small repairs before it can be called fully successful.",
+          "passageLabel": "Passage · 节点 40 提升"
+        },
+        {
+          "id": "en40i02",
+          "topic": "推断题②：态度与写作目的",
+          "q": "Which problem do riders meet at the old bridges?",
+          "options": [
+            "The path narrows and slows two kinds of users",
+            "The surface dries too quickly after rain",
+            "Walkers are banned from the bridge deck",
+            "The bridges are closed to cyclists"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定位 old bridges → ② 第二段“path narrows at two old bridges, riders and walkers slow down”；③ B 干得太快与湿滑相反，C 禁止行人、D 关闭自行车道均无依据；④ 选 A。",
+          "syllabusId": "en-04",
+          "passage": "When the riverside cycle path opened last spring, it was praised for giving riders a safe route away from the main road; parents said children could ride there without crossing traffic. However, several issues have appeared. The path narrows at two old bridges, where riders and walkers slow down to pass carefully. Parts of the surface stay wet after rain, and a few users have slipped on loose gravel near the turns. The town's own survey shows most riders still prefer the path to the busy road. The writer does not argue for closing it; rather, he suggests widening the bridge sections and adding shared-use signs. A scheme quickly welcomed, he notes, still needs steady small repairs before it can be called fully successful.",
+          "passageLabel": "Passage · 节点 40 提升"
+        },
+        {
+          "id": "en40i03",
+          "topic": "推断题②：态度与写作目的",
+          "q": "What does the town's own survey show?",
+          "options": [
+            "Most users prefer the busy road",
+            "The path has no wet sections at all",
+            "Riders ask for a new riverside scheme",
+            "Most riders still prefer the path to the road"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定位 survey → ② 第二段末句“most riders still prefer the path to the busy road”；③ A 偏好大路与原文相反，B 全无湿段与雨天湿滑相反，C 要求新方案无依据；④ 选 D。",
+          "syllabusId": "en-04",
+          "passage": "When the riverside cycle path opened last spring, it was praised for giving riders a safe route away from the main road; parents said children could ride there without crossing traffic. However, several issues have appeared. The path narrows at two old bridges, where riders and walkers slow down to pass carefully. Parts of the surface stay wet after rain, and a few users have slipped on loose gravel near the turns. The town's own survey shows most riders still prefer the path to the busy road. The writer does not argue for closing it; rather, he suggests widening the bridge sections and adding shared-use signs. A scheme quickly welcomed, he notes, still needs steady small repairs before it can be called fully successful.",
+          "passageLabel": "Passage · 节点 40 提升"
+        },
+        {
+          "id": "en40i04",
+          "topic": "推断题②：态度与写作目的",
+          "q": "What is the author's main purpose?",
+          "options": [
+            "To praise the wide surface and cheap rental",
+            "To suggest improvements rather than closing the path",
+            "To report complaints from busy-road drivers",
+            "To describe the history of the old bridges"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 证据句：作者不主张关闭，而是建议加宽桥段、增设共用标识；② 写作目的是提改进而非停运；③ A 赞扬表面与租金、C 司机抱怨、D 桥梁史均非目的；④ 选 B。",
+          "syllabusId": "en-04",
+          "passage": "When the riverside cycle path opened last spring, it was praised for giving riders a safe route away from the main road; parents said children could ride there without crossing traffic. However, several issues have appeared. The path narrows at two old bridges, where riders and walkers slow down to pass carefully. Parts of the surface stay wet after rain, and a few users have slipped on loose gravel near the turns. The town's own survey shows most riders still prefer the path to the busy road. The writer does not argue for closing it; rather, he suggests widening the bridge sections and adding shared-use signs. A scheme quickly welcomed, he notes, still needs steady small repairs before it can be called fully successful.",
+          "passageLabel": "Passage · 节点 40 提升"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en40c01",
+          "topic": "推断题②：态度与写作目的",
+          "q": "What is the author's attitude toward the uniform change?",
+          "options": [
+            "He strongly supports the new grey color",
+            "He strongly rejects the change as a mistake",
+            "He believes the school must reverse the decision",
+            "He holds a reserved, non-committal view so far"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 证据句：作者既不辩护为完美成功，也不称之为错误，认为还需时间判断；② 态度是保留、暂不表态；③ A 强支持、B 强否定、C 要求回退均与原文相反；④ 选 D。",
+          "syllabusId": "en-04",
+          "passage": "Last autumn, the school changed its uniform jacket from dark blue to light grey. The change came after parents complained for years that dark jackets showed every mark, and the school promised the new color would wash more easily. Reactions have been mixed. Several teachers say the grey jackets look neat in the morning line, and some students admit the color feels lighter in summer. On the other hand, some parents complain grey shows sweat stains more clearly, and a few students find the jackets dull beside their old dark coats. The school's notice says only that fabric and price have not changed. The writer has followed the debate: he does not defend the change as a perfect success, nor call it a mistake. A uniform color, he notes, is minor; the real questions are whether the jackets hold up through winter and whether poorer families can afford them. More time will be needed before a fair judgment.",
+          "passageLabel": "Passage · 节点 40 挑战"
+        },
+        {
+          "id": "en40c02",
+          "topic": "推断题②：态度与写作目的",
+          "q": "What complaint do some parents raise about the grey jackets?",
+          "options": [
+            "The color washes too slowly",
+            "Sweat stains show more clearly",
+            "The fabric has grown thicker",
+            "The price has risen sharply"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位 parents complain → ② 第二段“grey shows sweat stains more clearly”；③ A 洗得慢、C 布料变厚、D 涨价均与原文相反或无依据；注意这是家长观点，不代表作者；④ 选 B。",
+          "syllabusId": "en-04",
+          "passage": "Last autumn, the school changed its uniform jacket from dark blue to light grey. The change came after parents complained for years that dark jackets showed every mark, and the school promised the new color would wash more easily. Reactions have been mixed. Several teachers say the grey jackets look neat in the morning line, and some students admit the color feels lighter in summer. On the other hand, some parents complain grey shows sweat stains more clearly, and a few students find the jackets dull beside their old dark coats. The school's notice says only that fabric and price have not changed. The writer has followed the debate: he does not defend the change as a perfect success, nor call it a mistake. A uniform color, he notes, is minor; the real questions are whether the jackets hold up through winter and whether poorer families can afford them. More time will be needed before a fair judgment.",
+          "passageLabel": "Passage · 节点 40 挑战"
+        },
+        {
+          "id": "en40c03",
+          "topic": "推断题②：态度与写作目的",
+          "q": "What does the school's own notice say?",
+          "options": [
+            "The fabric and price have not changed",
+            "The new color is a perfect success",
+            "The old dark blue will return next year",
+            "Parents' complaints are unfounded"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位 school's own notice → ② 第二段末句“fabric and price have not changed”；③ B 完美成功是作者不认同的说法，C 恢复深蓝、D 抱怨无据均无依据；④ 选 A。",
+          "syllabusId": "en-04",
+          "passage": "Last autumn, the school changed its uniform jacket from dark blue to light grey. The change came after parents complained for years that dark jackets showed every mark, and the school promised the new color would wash more easily. Reactions have been mixed. Several teachers say the grey jackets look neat in the morning line, and some students admit the color feels lighter in summer. On the other hand, some parents complain grey shows sweat stains more clearly, and a few students find the jackets dull beside their old dark coats. The school's notice says only that fabric and price have not changed. The writer has followed the debate: he does not defend the change as a perfect success, nor call it a mistake. A uniform color, he notes, is minor; the real questions are whether the jackets hold up through winter and whether poorer families can afford them. More time will be needed before a fair judgment.",
+          "passageLabel": "Passage · 节点 40 挑战"
+        },
+        {
+          "id": "en40c04",
+          "topic": "推断题②：态度与写作目的",
+          "q": "What does the author think should be judged later?",
+          "options": [
+            "Whether teachers prefer dark blue coats",
+            "Whether grey looks dull beside other colors",
+            "Whether jackets last through winter and remain affordable",
+            "Whether students join the morning line on time"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位 judge later → ② 末段“whether the jackets hold up through the winter and whether poorer families can still afford them”；③ A 教师偏好、B 灰色显暗是学生看法、D 准时列队均非作者待判问题；④ 选 C。",
+          "syllabusId": "en-04",
+          "passage": "Last autumn, the school changed its uniform jacket from dark blue to light grey. The change came after parents complained for years that dark jackets showed every mark, and the school promised the new color would wash more easily. Reactions have been mixed. Several teachers say the grey jackets look neat in the morning line, and some students admit the color feels lighter in summer. On the other hand, some parents complain grey shows sweat stains more clearly, and a few students find the jackets dull beside their old dark coats. The school's notice says only that fabric and price have not changed. The writer has followed the debate: he does not defend the change as a perfect success, nor call it a mistake. A uniform color, he notes, is minor; the real questions are whether the jackets hold up through winter and whether poorer families can afford them. More time will be needed before a fair judgment.",
+          "passageLabel": "Passage · 节点 40 挑战"
+        }
+      ]
+    }
+  }
+]

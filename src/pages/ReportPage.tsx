@@ -172,14 +172,14 @@ function EnglishReport() {
       ) : (
         <>
           <div className="report-grid">
-            <div className="stat"><span>知识卡</span><strong>{learnedCount(state)}<small>/ {modules.length}</small></strong></div>
-            <div className="stat"><span>关卡通过</span><strong>{passedCount(state, modules)}<small>/ {totalTiers(modules)} 档</small></strong></div>
+            <div className="stat"><span>已学节点</span><strong>{learnedCount(state)}<small>/ {modules.length} 个</small></strong></div>
+            <div className="stat"><span>过关档位</span><strong>{passedCount(state, modules)}<small>/ {totalTiers(modules)} 档</small></strong></div>
             <div className="stat"><span>综合正确率</span><strong>{answered ? percent(correct / Math.max(1, answered), 1) : 0}<small>%</small></strong></div>
             <div className="stat"><span>模考最佳</span><strong>{state.mockBest}<small>/ {MOCK.questions.length}</small></strong></div>
           </div>
 
           <div className="report-card card">
-            <h3>分知识点 / 题型正确率（待复习错题 {wrongCount(state)} 道）</h3>
+            <h3>分知识点正确率（待复习错题 {wrongCount(state)} 道）</h3>
             {topics.length === 0 ? (
               <p className="muted" style={{ fontSize: 12.5, margin: 0 }}>还没有按题型统计的作答；先做一轮练习。</p>
             ) : (
@@ -261,7 +261,7 @@ function EnglishReport() {
       )}
 
       <div className="source-note">
-        <b>计分说明：</b>{modules.length} 个知识点各含基础关、提升关、挑战关，每档按题量 80% 过关（10 题需答对 8 题），同知识点逐档解锁；整卷限时模考为自编模拟卷（二），非官方真题：{MOCK.questions.length} 道客观题按正确题数计、每题附解析，主观题 60 分由 AI 老师在整卷模考提交后批改并在「限时模考」页回显，三档与整卷两者不混算。报告仅反映本站已完成练习，不代表正式考试成绩。
+        <b>计分说明：</b>{modules.length} 个单点知识点（由 7 大方法模块拆出，按 1→{modules.length} 阶梯排列）各含基础关、提升关、挑战关三档，每档固定 4 题四选一、答对 3 题过关，同节点逐档解锁、前一节点三档全过解锁下一节点，当日节点三档全过自动记入「今日打卡」；整卷限时模考为自编模拟卷（二），非官方真题：{MOCK.questions.length} 道客观题按正确题数计、每题附解析，主观题 60 分由 AI 老师在整卷模考提交后批改并在「限时模考」页回显，三档与整卷两者不混算。报告仅反映本站已完成练习，不代表正式考试成绩。
       </div>
     </div>
   );

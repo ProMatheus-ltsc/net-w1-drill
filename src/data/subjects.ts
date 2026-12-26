@@ -3,11 +3,12 @@ import { DS_ALL_QUESTIONS, DS_MOCK, DS_MODULES } from './ds-course';
 import { DB_ALL_QUESTIONS, DB_MOCK, DB_MODULES } from './db-course';
 import { W2_ALL_QUESTIONS, W2_MODULES } from './network-w2';
 import { ENGLISH_ALL_QUESTIONS, ENGLISH_PAPER, ENGLISH_QUESTIONS, type EnglishPaper } from './english';
-import { EN_ALL_QUESTIONS, EN_MODULES } from './english-modules';
+import { EN_ALL_QUESTIONS, EN_METHOD_CARDS, EN_NODES } from './english-modules';
 import type { Question, TierId } from './types';
 
 export { LEVELS, TIER_ORDER, passLine };
 export type { Module, PreviewMode, Question, TierId };
+export { EN_METHOD_CARDS, EN_NODES };
 
 export type SubjectId = 'network' | 'ds' | 'db' | 'english';
 export type SubjectKind = 'tiers' | 'paper';
@@ -91,9 +92,9 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     short: '学位英语',
     name: '学位英语',
     english: 'Degree English',
-    desc: '按最近发展区编排 7 个知识点模块（词汇与搭配 → 语法基石 → 从句与句式 → 完形 → 阅读 → 翻译 → 写作与策略），每模块三档四选一练习；另保留模拟卷（二）整卷限时模考 100 分 / 120 分钟（50 客观 + 7 主观，主观题 AI 批改）',
+    desc: '7 大方法模块（词汇与搭配 → 语法基石 → 从句与句式 → 完形 → 阅读 → 翻译 → 写作与策略）拆成 60 个单点知识点，按最近发展区 1→60 阶梯排列，每日 1 点打卡：每节点 1 张精炼单点卡 + 基础/提升/挑战三档固定小练（每档 4 题，答对 3 题过关，逐档解锁）；另保留模拟卷（二）整卷限时模考 100 分 / 120 分钟（50 客观 + 7 主观，主观题 AI 批改）',
     textbook: '《成人高等教育本科生学士学位英语水平考试大纲（非英语专业）第二版》',
-    modules: EN_MODULES,
+    modules: EN_NODES,
     allQuestions: { ...EN_ALL_QUESTIONS, ...ENGLISH_ALL_QUESTIONS },
     mock: {
       id: 'mock',
@@ -104,7 +105,7 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     },
     paper: ENGLISH_PAPER,
     sourceNote:
-      '《学位英语全真模拟卷（二）》为自编模拟卷（非西北大学官方真题），题型按学位办确认结构（2026-11-08 用户提供）整理，难度参考 CET-4；整卷 100 分、标准考试时间 120 分钟：50 道客观题（满分 40 分）每题附解析并如实标注来源；Part IV 汉译英、Part V 英译汉、Part VI 短文写作共 7 道主观题（60 分）只在整卷限时模考中在线作答，交卷后由 AI 老师按答案与解析的给分点批改，得分与点评在「限时模考」页回显。知识点与三档练习（7 个模块 × 基础/提升/挑战 × 10 题 = 210 题，另每模块 1 道读后小练）依据学位英语考纲 28 个考点（en-02…en-29）按最近发展区编排，全部为自编模拟题（非官方真题），每题标注考点与来源；翻译、写作考点也以四选一客观题形式练习；三档练习不重复使用、不复用模拟卷（二）的题目。',
+      '《学位英语全真模拟卷（二）》为自编模拟卷（非西北大学官方真题），题型按学位办确认结构（2026-11-08 用户提供）整理，难度参考 CET-4；整卷 100 分、标准考试时间 120 分钟：50 道客观题（满分 40 分）每题附解析并如实标注来源；Part IV 汉译英、Part V 英译汉、Part VI 短文写作共 7 道主观题（60 分）只在整卷限时模考中在线作答，交卷后由 AI 老师按答案与解析的给分点批改，得分与点评在「限时模考」页回显。单点知识点与三档小练：把 7 大方法模块（EN_METHOD_CARDS，方法总览）拆成 60 个只讲一个可操作小方法的节点（1→60 按最近发展区阶梯排列，前一节点三档全过才解锁下一节点），每节点 1 张精炼单点知识卡 + 1 道读后小练 + 基础/提升/挑战三档固定小练（每档 4 题，答对 3 题过关，逐档解锁）= 60×13 = 780 题；考纲 28 个考点（en-02…en-29）全部唯一归属到节点，全部为自编模拟题（非官方真题），每题标注考点与来源；翻译、写作考点也以四选一客观题形式练习；小练不重复使用、不复用模拟卷（二）的题目。每日打卡：每天 1 个新节点（按 1→60 推进），当日节点三档全过即自动记为当日已打卡，另设 1 个可选的「回看昨天 / 错题重练」。',
   },
 };
 

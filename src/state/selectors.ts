@@ -16,6 +16,22 @@ export function tierUnlocked(state: StudyState, moduleId: number, tier: TierId) 
   if (tier === 'improve') return mp.basic.passed;
   return mp.improve.passed;
 }
+/**
+ * 阶梯解锁（学位英语 60 个单点节点）：标了 gatePrev 的节点，需前一节点三档全部过关才解锁；
+ * 其它科目 / 无 gatePrev 的模块始终解锁。逐级依赖保证 1→60 顺序学、不跳坑。
+ */
+export function nodeUnlocked(state: StudyState, modules: Module[], moduleId: number) {
+  const idx = modules.findIndex((m) => m.id === moduleId);
+  if (idx <= 0) return idx === 0;
+  const mod = modules[idx];
+  if (!mod.gatePrev) return true;
+  const prev = modules[idx - 1];
+  return modulePassedCount(state, prev.id) === TIER_ORDER.length;
+}
+/** 节点是否三档全部过关（= 该单点知识点学完 / 当日打卡条件） */
+export function nodeCompleted(state: StudyState, moduleId: number) {
+  return modulePassedCount(state, moduleId) === TIER_ORDER.length;
+}
 export function nextTierForModule(state: StudyState, moduleId: number): TierId | null {
   const mp = getModuleProgress(state, moduleId);
   for (const tier of TIER_ORDER) if (!mp[tier].passed) return tier;
@@ -48,6 +64,8 @@ export function moduleDoneCount(state: StudyState, modules: Module[]) {
 }
 export function nextTask(state: StudyState, modules: Module[]): { moduleId: number; moduleTitle: string; tier: TierId; to: string } | null {
   for (const mod of modules) {
+    // 阶梯节点未解锁（前一节点未三档全过）时跳过，等前一节点完成后再进入
+    if (mod.gatePrev && !nodeUnlocked(state, modules, mod.id)) continue;
     const tier = nextTierForModule(state, mod.id);
     if (tier) {
       return {

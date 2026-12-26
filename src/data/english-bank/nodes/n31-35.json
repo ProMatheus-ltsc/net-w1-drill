@@ -1,0 +1,1164 @@
+[
+  {
+    "id": 31,
+    "no": "31",
+    "moduleId": 4,
+    "moduleNo": "04",
+    "moduleTitle": "完形填空：语境与搭配",
+    "syllabusId": "en-27",
+    "syllabusName": "完形填空词汇与搭配",
+    "title": "固定搭配与短语动词锁定",
+    "sub": "先看介词与宾语框架，锁定固定搭配",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-27 完形填空词汇与搭配与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>看到空格先盯前后介词、宾语和句型，按固定搭配框架锁定词，再看语义是否通顺。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> look forward to ______：to 是介词，后接动名词 attending，框架成立再读语义。</li><li><b>反例 ❌</b> 只看中文意思选动词原形，忽略介词 to 的词性，留下搭配硬伤。</li></ul><h3>判据（做完自问三句）</h3><ol><li>空格前后有没有固定介词或宾语框架？</li><li>所选词能否放进 take part in / be proud of 这类词块？</li><li>代入后语义与语境是否一致？</li></ol><div class=\"note-box\"><b>常见错因：</b>把短语动词里的介词当普通介词随意替换；或只按词义选词，忽略搭配对象。</div><details><summary>想一想</summary><p>“take ______ place” 该填什么？提示：先回忆表示“举行”的固定短语，而不是单独想 place 的意思。</p></details><h3>下一步</h3><p>接着学第 32 个节点「完形近义词按语境定」，在搭配成立后再按语境区分近义选项。</p>",
+    "tip": "搭配是硬约束：框架不成立，语义再好也排除。",
+    "mini": {
+      "id": "en31m",
+      "topic": "固定搭配与短语动词锁定",
+      "q": "Lily's sister is looking forward to ______ the concert next weekend.",
+      "options": [
+        "attend",
+        "attending",
+        "attended",
+        "attends"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 先看空格前框架 look forward to，其中 to 是介词，后面不能接动词原形；② 介词后要求接动名词 doing 形式；③ attend 是动词原形、attended 是过去式、attends 是第三人称单数，都不能跟在介词 to 后面；④ 因此选 attending。",
+      "syllabusId": "en-27"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en31b01",
+          "topic": "固定搭配与短语动词锁定",
+          "q": "The children took an active part ______ the summer camp held by the library.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "with"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先看动词框架 take part，表示参与活动时固定搭配介词 in；② 空格后是图书馆举办的夏令营这一活动；③ on/at/with 都不与 take part 构成参与活动的搭配，属于介词搭配错误；④ 因此选 in。",
+          "syllabusId": "en-27"
+        },
+        {
+          "id": "en31b02",
+          "topic": "固定搭配与短语动词锁定",
+          "q": "Mr. Wang is proud ______ his students' progress in the final review.",
+          "options": [
+            "with",
+            "of",
+            "for",
+            "about"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 形容词框架 be proud 后面固定接介词 of，表示为……感到骄傲；② 空格后是学生在复习中取得的进步这一对象；③ with/for/about 都不构成 be proud 的固定词块，属于介词错配；④ 因此选 of。",
+          "syllabusId": "en-27"
+        },
+        {
+          "id": "en31b03",
+          "topic": "固定搭配与短语动词锁定",
+          "q": "Please put ______ your coat before you walk out into the cold morning air.",
+          "options": [
+            "up",
+            "off",
+            "on",
+            "out"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 动词短语 put on 表示穿上，与 coat 这一衣物搭配；② 语境是清晨冷风出门，需要穿上外套；③ put up 张贴、put off 推迟、put out 扑灭，语义都与穿衣不符；④ 因此选 on。",
+          "syllabusId": "en-27"
+        },
+        {
+          "id": "en31b04",
+          "topic": "固定搭配与短语动词锁定",
+          "q": "The workshop will ______ place next Friday in the teaching building.",
+          "options": [
+            "hold",
+            "make",
+            "get",
+            "take"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 固定短语 take place 表示举行、发生，主语通常是活动；② 句子主语 workshop 与 take place 搭配使用；③ hold 表示举办时常用被动形式，make/get 不与 place 构成短语，属于短语动词错配；④ 因此选 take。",
+          "syllabusId": "en-27"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en31i01",
+          "topic": "固定搭配与短语动词锁定",
+          "q": "After the long climb, everyone stopped to ______ breath at the top of the hill.",
+          "options": [
+            "catch",
+            "lose",
+            "hold",
+            "save"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 固定搭配 catch one's breath 表示停下歇口气；② 语境是长时间爬山后在山顶停下休息；③ lose breath 搭配不当，hold breath 是憋气，save breath 指省力气，均不符合停下休息的语境；④ 因此选 catch。",
+          "syllabusId": "en-27"
+        },
+        {
+          "id": "en31i02",
+          "topic": "固定搭配与短语动词锁定",
+          "q": "The two teams ______ turns to clean up the community garden last month.",
+          "options": [
+            "made",
+            "took",
+            "gave",
+            "put"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 固定短语 take turns 表示轮流做某事；② 空格后是 turns，动作是两队轮流打扫社区花园；③ made/gave/put 都不与 turns 构成轮流的短语，属于动词搭配错误；④ 因此选 took。",
+          "syllabusId": "en-27"
+        },
+        {
+          "id": "en31i03",
+          "topic": "固定搭配与短语动词锁定",
+          "q": "Don't ______ up hope even if the first draft receives a harsh comment.",
+          "options": [
+            "put",
+            "turn",
+            "give",
+            "look"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 短语 give up 表示放弃，后面可接名词或动名词；② 语境是初稿被严厉批评也不要放弃希望；③ put up 张贴、turn up 调高或出现、look up 查阅，都不接 hope 表示放弃；④ 因此选 give。",
+          "syllabusId": "en-27"
+        },
+        {
+          "id": "en31i04",
+          "topic": "固定搭配与短语动词锁定",
+          "q": "The librarian reminded us to pay ______ attention to the printed timetable on the wall.",
+          "options": [
+            "many",
+            "much",
+            "little",
+            "close"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 固定搭配 pay close attention to 表示密切关注；② 空格后是墙上打印的课程时间表；③ many/little 不能修饰 attention，much 虽可说但不与 pay…attention 形成该固定词块，属于搭配对象不符；④ 因此选 close。",
+          "syllabusId": "en-27"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en31c01",
+          "topic": "固定搭配与短语动词锁定",
+          "q": "Choose the best word for blank 1.",
+          "options": [
+            "joined",
+            "joins",
+            "joining",
+            "join"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位空格所在句 look forward to ______ in the weekly discussion；② 这里 to 是介词，搭配框架要求接动名词 doing；③ joined 是过去式、joins 是第三人称单数、join 是动词原形，都不能跟在介词 to 后面；④ 因此选 joining。",
+          "syllabusId": "en-27",
+          "passage": "Lily joined the reading club at the community library last spring, and she quickly made several new friends. On Saturday afternoons, members take turns to prepare tea and look after the books on the wooden shelves. Most of them look forward to ____1____ in the weekly discussion, because each session brings a new story. Last month, the club decided to take part ____2____ a city reading fair. They put ____3____ a small notice on the wall, inviting every reader to share a favorite poem. The activity turned out a great success, and everyone was proud ____4____ their warm welcome.",
+          "passageLabel": "Cloze · 节点 31"
+        },
+        {
+          "id": "en31c02",
+          "topic": "固定搭配与短语动词锁定",
+          "q": "Choose the best word for blank 2.",
+          "options": [
+            "in",
+            "on",
+            "at",
+            "with"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位搭配框架 take part ______ a city reading fair；② 表示参与活动时固定搭配 take part in，介词必须是 in；③ on/at/with 都不与 take part 搭配，属于介词框架错误；④ 因此选 in。",
+          "syllabusId": "en-27",
+          "passage": "Lily joined the reading club at the community library last spring, and she quickly made several new friends. On Saturday afternoons, members take turns to prepare tea and look after the books on the wooden shelves. Most of them look forward to ____1____ in the weekly discussion, because each session brings a new story. Last month, the club decided to take part ____2____ a city reading fair. They put ____3____ a small notice on the wall, inviting every reader to share a favorite poem. The activity turned out a great success, and everyone was proud ____4____ their warm welcome.",
+          "passageLabel": "Cloze · 节点 31"
+        },
+        {
+          "id": "en31c03",
+          "topic": "固定搭配与短语动词锁定",
+          "q": "Choose the best word for blank 3.",
+          "options": [
+            "off",
+            "on",
+            "out",
+            "up"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位动词短语 put ______ a small notice on the wall；② put up 表示张贴，与通知这一对象搭配；③ put off 推迟、put on 穿上、put out 扑灭，都不接通知表示张贴；④ 因此选 up。",
+          "syllabusId": "en-27",
+          "passage": "Lily joined the reading club at the community library last spring, and she quickly made several new friends. On Saturday afternoons, members take turns to prepare tea and look after the books on the wooden shelves. Most of them look forward to ____1____ in the weekly discussion, because each session brings a new story. Last month, the club decided to take part ____2____ a city reading fair. They put ____3____ a small notice on the wall, inviting every reader to share a favorite poem. The activity turned out a great success, and everyone was proud ____4____ their warm welcome.",
+          "passageLabel": "Cloze · 节点 31"
+        },
+        {
+          "id": "en31c04",
+          "topic": "固定搭配与短语动词锁定",
+          "q": "Choose the best word for blank 4.",
+          "options": [
+            "with",
+            "of",
+            "for",
+            "about"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位形容词框架 be proud ______ their warm welcome；② proud 后面固定接介词 of，表示为……感到骄傲；③ with/for/about 都不构成 be proud 的固定词块，属于介词错配；④ 因此选 of。",
+          "syllabusId": "en-27",
+          "passage": "Lily joined the reading club at the community library last spring, and she quickly made several new friends. On Saturday afternoons, members take turns to prepare tea and look after the books on the wooden shelves. Most of them look forward to ____1____ in the weekly discussion, because each session brings a new story. Last month, the club decided to take part ____2____ a city reading fair. They put ____3____ a small notice on the wall, inviting every reader to share a favorite poem. The activity turned out a great success, and everyone was proud ____4____ their warm welcome.",
+          "passageLabel": "Cloze · 节点 31"
+        }
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "no": "32",
+    "moduleId": 4,
+    "moduleNo": "04",
+    "moduleTitle": "完形填空：语境与搭配",
+    "syllabusId": "en-27",
+    "syllabusName": "完形填空词汇与搭配",
+    "title": "完形近义词按语境定",
+    "sub": "近义选项按轻重、色彩、对象逐项排除",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-27 完形填空词汇与搭配与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>四个近义选项先比语义轻重、感情色彩、搭配对象和词义范围，逐项排除再定答案。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> 照片 remind the students of their trip：remind sb of sth 搭配锁定，语义也贴合。</li><li><b>反例 ❌</b> 只看中文都像“记得”，不辨主语与宾语，错选 remember。</li></ul><h3>判据（做完自问三句）</h3><ol><li>选项褒贬是否与 but/though 标示的方向一致？</li><li>搭配对象是人还是物，及物不及物分清了吗？</li><li>词义范围与轻重程度是否匹配语境？</li></ol><div class=\"note-box\"><b>常见错因：</b>被共同汉语释义带偏，不查搭配；把 -ed/-ing 形容词修饰对象用反。</div><details><summary>想一想</summary><p>rise 与 raise 谁接宾语？提示：先想及物与不及物，再看主语是水位还是人。</p></details><h3>下一步</h3><p>接着学第 33 个节点「先易后难＋代入复核」，把选好的词放回通篇检查连贯。</p>",
+    "tip": "先查搭配对象，再比褒贬轻重，最后看范围。",
+    "mini": {
+      "id": "en32m",
+      "topic": "完形近义词按语境定",
+      "q": "The old photograph ______ the students of their first school trip to the botanical garden.",
+      "options": [
+        "reminded",
+        "remembered",
+        "recalled",
+        "repeated"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 四个选项都与记忆有关，先看搭配对象：空格后是 the students of their trip；② remind sb of sth 是固定结构，语义是照片提醒学生想起往事；③ remember 主语通常是人，recall 后直接接事物，repeat 表示重复，搭配与语义均不符；④ 因此选 reminded。",
+      "syllabusId": "en-27"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en32b01",
+          "topic": "完形近义词按语境定",
+          "q": "The community center ______ the tired visitors with a map of the old town.",
+          "options": [
+            "provided",
+            "offered",
+            "supplied",
+            "afforded"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 看搭配框架：空格后是 visitors with a map；② provide sb with sth 是标准搭配，语义是活动中心给游客提供地图；③ offer 后接双宾语不接 with，supply 多用于供货，afford 表示负担得起，搭配对象不符；④ 因此选 provided。",
+          "syllabusId": "en-27"
+        },
+        {
+          "id": "en32b02",
+          "topic": "完形近义词按语境定",
+          "q": "Tom ______ his seat to the elderly lady carrying a basket of vegetables.",
+          "options": [
+            "lent",
+            "offered",
+            "borrowed",
+            "handed"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 语境是让座给老人，先看搭配：offer one's seat to sb 表示主动让出座位；② 空格后是 his seat to the lady；③ lend/borrow 涉及借出借入，hand 侧重亲手递东西，都不用于让座这一搭配；④ 因此选 offered。",
+          "syllabusId": "en-27"
+        },
+        {
+          "id": "en32b03",
+          "topic": "完形近义词按语境定",
+          "q": "The lecture was so ______ that several listeners closed their notebooks early.",
+          "options": [
+            "bored",
+            "interested",
+            "boring",
+            "exciting"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先辨感情色彩：空格修饰 lecture（事物），要用 -ing 形容词；② 后文提前合上笔记本，说明讲座令人乏味；③ bored 修饰人感到无聊，interested 与后文相反，exciting 色彩相反，搭配对象或色彩不符；④ 因此选 boring。",
+          "syllabusId": "en-27"
+        },
+        {
+          "id": "en32b04",
+          "topic": "完形近义词按语境定",
+          "q": "After the rain, the river ______ quickly and covered the stone path near the bridge.",
+          "options": [
+            "raised",
+            "arose",
+            "lifted",
+            "rose"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先辨及物与不及物：河水上涨用不及物动词 rise；② 语境是雨后水位快速上涨淹没河边小路；③ raise 是及物动词需要接宾语，arise 多指问题出现，lift 指举起，搭配对象与语义不符；④ 因此选 rose。",
+          "syllabusId": "en-27"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en32i01",
+          "topic": "完形近义词按语境定",
+          "q": "The teacher ______ Tom's careless handwriting but praised his careful reasoning.",
+          "options": [
+            "criticized",
+            "praised",
+            "appreciated",
+            "ignored"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 句中 but 与 praised 形成转折，前半句感情色彩应为负面；② 空格后是粗心的笔迹；③ praised/appreciated 色彩正面与 but 冲突，ignored 表示忽略不构成转折，语义方向不符；④ 因此选 criticized。",
+          "syllabusId": "en-27"
+        },
+        {
+          "id": "en32i02",
+          "topic": "完形近义词按语境定",
+          "q": "The medicine is ______ for a mild headache, but it cannot replace a doctor's advice.",
+          "options": [
+            "ready",
+            "suitable",
+            "eager",
+            "fond"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 看搭配对象：空格后是 for a mild headache，be suitable for 表示适合；② 语义是这种药适合轻度头痛；③ ready for 是准备好，eager/fond 主语多为人，搭配对象不符；④ 因此选 suitable。",
+          "syllabusId": "en-27"
+        },
+        {
+          "id": "en32i03",
+          "topic": "完形近义词按语境定",
+          "q": "A small noise outside the window ______ the baby, who woke up and began to cry.",
+          "options": [
+            "pleased",
+            "amused",
+            "annoyed",
+            "interested"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 后文醒来哭闹，说明噪音让宝宝不悦，感情色彩负面；② 搭配对象是婴儿；③ pleased/amused/interested 色彩正面，与哭闹结果矛盾；④ 因此选 annoyed。",
+          "syllabusId": "en-27"
+        },
+        {
+          "id": "en32i04",
+          "topic": "完形近义词按语境定",
+          "q": "The two sisters ______ in the same school for nearly ten years before moving abroad.",
+          "options": [
+            "learned",
+            "knew",
+            "taught",
+            "studied"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 词义范围：study 侧重在学校学习，可接地点与时间；② 语境是姐妹在同一所学校近十年；③ learn 侧重学会知识，know 表示认识，teach 表示教书，搭配学校这一场景不符；④ 因此选 studied。",
+          "syllabusId": "en-27"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en32c01",
+          "topic": "完形近义词按语境定",
+          "q": "Choose the best word for blank 1.",
+          "options": [
+            "guided",
+            "led",
+            "showed",
+            "directed"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位空格：guide ______ them around the weaving rooms；② show sb around 是固定搭配，表示带某人参观各处；③ guide/lead 不与 around 构成参观框架，direct 侧重指路，搭配对象不符；④ 因此选 showed。",
+          "syllabusId": "en-27",
+          "passage": "Last summer, a group of twelve students visited an old textile museum in the town center. The guide ____1__ them around the weaving rooms and explained how cotton cloth was spun, dyed and woven into shirts and scarves. Most visitors felt ____2__ by the quiet displays, although a few children grew restless after the first hour and asked to leave earlier. At the exit, the museum shop ____3__ a free bookmark to every guest as a small souvenir. The students said the trip was ____4__ for anyone who wants to know how everyday clothes are made.",
+          "passageLabel": "Cloze · 节点 32"
+        },
+        {
+          "id": "en32c02",
+          "topic": "完形近义词按语境定",
+          "q": "Choose the best word for blank 2.",
+          "options": [
+            "impressed",
+            "bored",
+            "tired",
+            "worried"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位 although 后的转折：少数孩子坐不住，前半句多数人应是正面感受；② be impressed by 表示对……印象深刻；③ bored/tired 与 although 后的负面同向，worried 在窗口内无依据，色彩不符；④ 因此选 impressed。",
+          "syllabusId": "en-27",
+          "passage": "Last summer, a group of twelve students visited an old textile museum in the town center. The guide ____1__ them around the weaving rooms and explained how cotton cloth was spun, dyed and woven into shirts and scarves. Most visitors felt ____2__ by the quiet displays, although a few children grew restless after the first hour and asked to leave earlier. At the exit, the museum shop ____3__ a free bookmark to every guest as a small souvenir. The students said the trip was ____4__ for anyone who wants to know how everyday clothes are made.",
+          "passageLabel": "Cloze · 节点 32"
+        },
+        {
+          "id": "en32c03",
+          "topic": "完形近义词按语境定",
+          "q": "Choose the best word for blank 3.",
+          "options": [
+            "supplied",
+            "offered",
+            "presented",
+            "provided"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位框架：shop ______ a bookmark to every guest；② offer sth to sb 表示主动向某人提供某物；③ supply/provide 多用于供货且搭配 with/for，present 侧重颁发正式礼物，搭配对象与语境不符；④ 因此选 offered。",
+          "syllabusId": "en-27",
+          "passage": "Last summer, a group of twelve students visited an old textile museum in the town center. The guide ____1__ them around the weaving rooms and explained how cotton cloth was spun, dyed and woven into shirts and scarves. Most visitors felt ____2__ by the quiet displays, although a few children grew restless after the first hour and asked to leave earlier. At the exit, the museum shop ____3__ a free bookmark to every guest as a small souvenir. The students said the trip was ____4__ for anyone who wants to know how everyday clothes are made.",
+          "passageLabel": "Cloze · 节点 32"
+        },
+        {
+          "id": "en32c04",
+          "topic": "完形近义词按语境定",
+          "q": "Choose the best word for blank 4.",
+          "options": [
+            "ready",
+            "eager",
+            "fond",
+            "suitable"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位框架：trip was ______ for anyone who…；② be suitable for 表示适合某类人；③ ready for 是准备好，eager/fond 主语多为人，搭配对象不符；④ 因此选 suitable。",
+          "syllabusId": "en-27",
+          "passage": "Last summer, a group of twelve students visited an old textile museum in the town center. The guide ____1__ them around the weaving rooms and explained how cotton cloth was spun, dyed and woven into shirts and scarves. Most visitors felt ____2__ by the quiet displays, although a few children grew restless after the first hour and asked to leave earlier. At the exit, the museum shop ____3__ a free bookmark to every guest as a small souvenir. The students said the trip was ____4__ for anyone who wants to know how everyday clothes are made.",
+          "passageLabel": "Cloze · 节点 32"
+        }
+      ]
+    }
+  },
+  {
+    "id": 33,
+    "no": "33",
+    "moduleId": 4,
+    "moduleNo": "04",
+    "moduleTitle": "完形填空：语境与搭配",
+    "syllabusId": "en-26",
+    "syllabusName": "完形填空语境理解",
+    "title": "先易后难＋代入复核",
+    "sub": "难题标记回填，通读复核主谓时态指代",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-26 完形填空语境理解与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>第一遍只填有把握的空，难题标记回填；选完全文通读，查主谓、时态与指代连贯。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> 复数主语配复数谓语，代词回指明确的女性人物，通篇时态一致。</li><li><b>反例 ❌</b> 卡住就凭感觉选最长项，交卷前不复核，导致时态和指代打架。</li></ul><h3>判据（做完自问三句）</h3><ol><li>主语单复数与谓语一致吗？</li><li>全段时态是否统一，过去式混进现在故事了吗？</li><li>it/she/they 指得清吗，有没有两可指代？</li></ol><div class=\"note-box\"><b>常见错因：</b>跳过难题直接定稿；回填时只看空格句，不看前后文线索。</div><details><summary>想一想</summary><p>句中 he 可指两个人时怎么办？提示：回填时换成明确名字，或把句子拆开改写。</p></details><h3>下一步</h3><p>接着学第 34 个节点「细节题：先题后文圈定位词」，进入阅读理解的定位练习。</p>",
+    "tip": "填完全文通读一遍：主谓、时态、指代各查一次。",
+    "mini": {
+      "id": "en33m",
+      "topic": "先易后难＋代入复核",
+      "q": "If a cloze blank is hard on the first reading, what should you do first?",
+      "options": [
+        "Mark it and return after easier blanks",
+        "Choose the longest option at once",
+        "Skip the whole paragraph",
+        "Copy the word from the previous sentence"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 先易后难：第一遍只填有把握的空，难题暂时跳过；② 拿不准的空格做上标记，靠后文线索再回填；③ 凭选项长短或随意抄写都不是复核流程，跳过段落会丢掉上下文；④ 因此选 Mark it and return after easier blanks。",
+      "syllabusId": "en-26"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en33b01",
+          "topic": "先易后难＋代入复核",
+          "q": "After filling the easy blanks, which check should you run before handing in?",
+          "options": [
+            "Read the whole passage again for agreement and reference",
+            "Change every answer to the longest word",
+            "Check only the spelling of each option",
+            "Remove all pronouns from the sentences"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 回填后通读通篇，复核主谓一致、时态一致与指代连贯；② 这三项是交卷前的固定检查；③ 按长短换词、只查拼写、删除代词都不是复核要求，反而会破坏句子；④ 因此选 Read the whole passage again for agreement and reference。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en33b02",
+          "topic": "先易后难＋代入复核",
+          "q": "The club members ______ at the gate every Saturday and bring their own notebooks.",
+          "options": [
+            "meets",
+            "meet",
+            "meeting",
+            "met"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 代入复核先看主语：members 是复数；② 时间状语 every Saturday 表示一般现在时；③ meets 是第三人称单数，meeting 是非谓语，met 时态与一般现在不符；④ 因此选 meet。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en33b03",
+          "topic": "先易后难＋代入复核",
+          "q": "When 'she' appears later in the paragraph, what must you check first?",
+          "options": [
+            "That the word sounds polite",
+            "That the letter is capitalized",
+            "That it refers to one clear female person",
+            "That it follows a long sentence"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 复核指代：代词必须能回指到前文明确的对象；② she 应指代一个明确的女性人物；③ 礼貌与否、大小写、句子长短都不是指代连贯的判据，指代不清属于硬错；④ 因此选 That it refers to one clear female person。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en33b04",
+          "topic": "先易后难＋代入复核",
+          "q": "A blank you marked on the first round should be filled mainly by ______.",
+          "options": [
+            "the option you first liked",
+            "the longest available option",
+            "the word repeated in the title only",
+            "clues from nearby sentences after other blanks are done"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 回填时回到上下文，读空格前后句子寻找线索；② 其他空填好后语篇更完整，线索更清楚；③ 凭第一印象或选项长短没有依据，标题孤词不能锁定答案，属于脱离语境；④ 因此选 clues from nearby sentences after other blanks are done。",
+          "syllabusId": "en-26"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en33i01",
+          "topic": "先易后难＋代入复核",
+          "q": "The old piano in the hall still ______ a clear tune although its keys are dusty.",
+          "options": [
+            "produces",
+            "produce",
+            "produced",
+            "producing"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 通读复核：主语 piano 是单数，后半句 are dusty 是一般现在时；② 前半句也用一般现在时的第三人称单数；③ produce 是复数形式、produced 时态不一致、producing 是非谓语，主谓与时态不符；④ 因此选 produces。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en33i02",
+          "topic": "先易后难＋代入复核",
+          "q": "After the visitors left, the guide checked that ______ had returned the borrowed keys.",
+          "options": [
+            "them",
+            "they",
+            "their",
+            "theirs"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 复核句子成分：空格在宾语从句中作主语；② 指代前文 visitors 用主格 they；③ them 是宾格、their/theirs 是物主代词，不能作主语，成分不符；④ 因此选 they。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en33i03",
+          "topic": "先易后难＋代入复核",
+          "q": "Which sentence needs a second-round check because its reference is unclear?",
+          "options": [
+            "Tom gave his brother a book, and he read it on the bus.",
+            "Lily bought a red scarf and wore it every winter.",
+            "The dog chased the cat into the garden.",
+            "The students finished their tasks before noon."
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 指代复核：he 在 Tom 与 brother 之间可指两人，对象不明；② 其余选项代词 it/their 都回指单一对象；③ 指代不清必须在回填时换名字或改句式，不能沿用模糊代词；④ 因此选 Tom gave his brother a book, and he read it on the bus。",
+          "syllabusId": "en-26"
+        },
+        {
+          "id": "en33i04",
+          "topic": "先易后难＋代入复核",
+          "q": "When re-reading the finished cloze, which mismatch signals a likely error?",
+          "options": [
+            "A pronoun that refers to a clear noun",
+            "A verb agreeing with a plural subject",
+            "A past-tense verb in a present-tense story",
+            "A repeated topic word in the first sentence"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 复核三条：主谓一致、时态一致、指代连贯；② 全文讲现在的故事却出现过去式动词，时态冲突；③ 代词回指明确、主谓一致、首句主题词复现都是正常项，不是错误信号；④ 因此选 A past-tense verb in a present-tense story。",
+          "syllabusId": "en-26"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en33c01",
+          "topic": "先易后难＋代入复核",
+          "q": "Choose the best word for blank 1.",
+          "options": [
+            "arrives",
+            "arrive",
+            "arrived",
+            "arriving"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 通读定位主语 members，是复数；② 全段 every Friday 表一般现在时，谓语用复数原形；③ arrives 是三单、arrived 时态冲突、arriving 是非谓语，主谓不符；④ 因此选 arrive。",
+          "syllabusId": "en-26",
+          "passage": "Every Friday afternoon, a small book club meets in the warm community reading room after lunch, and the door opens at half past four. The members ____1__ at the door ten minutes early and choose a quiet seat near the window. Last month, they discussed a novel about a young painter, and ____2__ voted to read the last chapter together once more. Each member brings a paper notebook, and ____3__ writes down three questions before the next meeting. The club welcomes every new reader; if you visit, you will soon feel that ____4__ are already part of the friendly team.",
+          "passageLabel": "Cloze · 节点 33"
+        },
+        {
+          "id": "en33c02",
+          "topic": "先易后难＋代入复核",
+          "q": "Choose the best word for blank 2.",
+          "options": [
+            "them",
+            "their",
+            "they",
+            "theirs"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位从句并列谓语 voted，空格作主语；② 回指前文 they discussed 的主语，用主格；③ them 是宾格、their/theirs 是物主代词，不能作主语，成分不符；④ 因此选 they。",
+          "syllabusId": "en-26",
+          "passage": "Every Friday afternoon, a small book club meets in the warm community reading room after lunch, and the door opens at half past four. The members ____1__ at the door ten minutes early and choose a quiet seat near the window. Last month, they discussed a novel about a young painter, and ____2__ voted to read the last chapter together once more. Each member brings a paper notebook, and ____3__ writes down three questions before the next meeting. The club welcomes every new reader; if you visit, you will soon feel that ____4__ are already part of the friendly team.",
+          "passageLabel": "Cloze · 节点 33"
+        },
+        {
+          "id": "en33c03",
+          "topic": "先易后难＋代入复核",
+          "q": "Choose the best word for blank 3.",
+          "options": [
+            "he",
+            "they",
+            "him",
+            "their"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位主语 Each member，是单数；② 单数主语搭配单数代词；③ they/their 表复数，him 是宾格不能作主语，数与成分不符；④ 因此选 he。",
+          "syllabusId": "en-26",
+          "passage": "Every Friday afternoon, a small book club meets in the warm community reading room after lunch, and the door opens at half past four. The members ____1__ at the door ten minutes early and choose a quiet seat near the window. Last month, they discussed a novel about a young painter, and ____2__ voted to read the last chapter together once more. Each member brings a paper notebook, and ____3__ writes down three questions before the next meeting. The club welcomes every new reader; if you visit, you will soon feel that ____4__ are already part of the friendly team.",
+          "passageLabel": "Cloze · 节点 33"
+        },
+        {
+          "id": "en33c04",
+          "topic": "先易后难＋代入复核",
+          "q": "Choose the best word for blank 4.",
+          "options": [
+            "I",
+            "he",
+            "it",
+            "you"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位条件句 if you visit，前后人称应保持一致；② 后半句 feel that ______ are part of the team 承接 you；③ I/he 与人称链条不符，it 不能指人，指代连贯被破坏；④ 因此选 you。",
+          "syllabusId": "en-26",
+          "passage": "Every Friday afternoon, a small book club meets in the warm community reading room after lunch, and the door opens at half past four. The members ____1__ at the door ten minutes early and choose a quiet seat near the window. Last month, they discussed a novel about a young painter, and ____2__ voted to read the last chapter together once more. Each member brings a paper notebook, and ____3__ writes down three questions before the next meeting. The club welcomes every new reader; if you visit, you will soon feel that ____4__ are already part of the friendly team.",
+          "passageLabel": "Cloze · 节点 33"
+        }
+      ]
+    }
+  },
+  {
+    "id": 34,
+    "no": "34",
+    "moduleId": 5,
+    "moduleNo": "05",
+    "moduleTitle": "阅读理解：定位、主旨、推断与词义",
+    "syllabusId": "en-03",
+    "syllabusName": "阅读理解细节题",
+    "title": "细节题：先题后文圈定位词",
+    "sub": "圈专名数字大写词，按题文同序定位",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-03 阅读理解细节题与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>先读题干，圈出专名、数字、年份、大写词作定位词，按题文同序回原文找句。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> 题干问 Ms. Liu 的发言，用 Ms. Liu 回原文定位到首段附近那句。</li><li><b>反例 ❌</b> 不圈定位词通读全文找答案，时间不够还容易被干扰项带走。</li></ul><h3>判据（做完自问三句）</h3><ol><li>题干里哪个词最唯一、只出现一次？</li><li>定位句落在第几段，与题目顺序一致吗？</li><li>找到的句子能否直接回答题干疑问？</li></ol><div class=\"note-box\"><b>常见错因：</b>把普通动词或代词当定位词；定位后跳读太远，找到错误段落。</div><details><summary>想一想</summary><p>数字 1920 和普通名词 clock，谁更好定位？提示：看哪个词在原文只出现一次。</p></details><h3>下一步</h3><p>接着学第 35 个节点「细节题：三行窗口比对同义替换」，在定位句附近核对选项。</p>",
+    "tip": "定位词越唯一越好：专名、数字、大写词优先。",
+    "mini": {
+      "id": "en34m",
+      "topic": "细节题：先题后文圈定位词",
+      "q": "Which word in a question is the best locator for a detail question?",
+      "options": [
+        "A proper noun, number or capitalized word",
+        "The most common verb in the passage",
+        "The title of the whole section",
+        "A pronoun such as it or they"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 细节题先读题干，圈出专名、数字、年份、大写词作定位词；② 再按题文同序回原文找对应句子；③ 常见动词、章节标题、代词都缺少唯一指向，无法快速定位；④ 因此选 A proper noun, number or capitalized word。",
+      "syllabusId": "en-03"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en34b01",
+          "topic": "细节题：先题后文圈定位词",
+          "q": "On which floor does the book sale open?",
+          "options": [
+            "On the first floor",
+            "On the second floor",
+            "On the third floor",
+            "On the fourth floor"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 题干定位词是 floor；② 回原文首句定位到 third floor；③ first/second/fourth 在窗口内均无依据，属于楼层被偷换；④ 因此选 On the third floor。",
+          "syllabusId": "en-03",
+          "passage": "The school book sale opens on the third floor of the library. It runs from nine in the morning until four in the afternoon this Saturday.",
+          "passageLabel": "Micro 1 · 节点 34"
+        },
+        {
+          "id": "en34b02",
+          "topic": "细节题：先题后文圈定位词",
+          "q": "How long does Ms. Chen spend reviewing last week's notes?",
+          "options": [
+            "Ten minutes",
+            "Twenty minutes",
+            "Thirty minutes",
+            "Forty minutes"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 题干定位词是 Ms. Chen 与 reviewing notes；② 回原文定位到 twenty minutes；③ ten/thirty/forty 分钟在窗口内均无依据，属于数字被偷换；④ 因此选 Twenty minutes。",
+          "syllabusId": "en-03",
+          "passage": "Ms. Chen starts her morning class at 8:30 and reviews last week's notes for twenty minutes.",
+          "passageLabel": "Micro 2 · 节点 34"
+        },
+        {
+          "id": "en34b03",
+          "topic": "细节题：先题后文圈定位词",
+          "q": "When will the nature club plant trees?",
+          "options": [
+            "On April 18",
+            "On March 8",
+            "On April 8",
+            "On May 18"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 题干定位词是 plant trees 与日期；② 回原文定位到 April 18；③ March 8、April 8、May 18 月份或日期被改动，窗口内无依据；④ 因此选 On April 18。",
+          "syllabusId": "en-03",
+          "passage": "The nature club will plant trees along the riverbank on April 18. Members should meet at the main gate at eight o'clock.",
+          "passageLabel": "Micro 3 · 节点 34"
+        },
+        {
+          "id": "en34b04",
+          "topic": "细节题：先题后文圈定位词",
+          "q": "Where does Tom return the borrowed dictionary?",
+          "options": [
+            "In the reading corner",
+            "In the classroom hall",
+            "On the top shelf",
+            "To the front desk"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 题干定位词是 Tom 与 dictionary；② 回原文定位到 front desk；③ reading corner、classroom hall、top shelf 在窗口内均未出现，属于地点无中生有；④ 因此选 To the front desk。",
+          "syllabusId": "en-03",
+          "passage": "Tom returns the borrowed dictionary to the front desk after he finishes the translation exercise.",
+          "passageLabel": "Micro 4 · 节点 34"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en34i01",
+          "topic": "细节题：先题后文圈定位词",
+          "q": "In which year was the town hall clock made?",
+          "options": [
+            "In 1920",
+            "In 1930",
+            "In 1940",
+            "In 1950"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 题干定位词是 year 与 clock；② 回原文首句定位到 1920；③ 1930/1940/1950 与窗口年份不符，属于数字改头换面；④ 因此选 In 1920。",
+          "syllabusId": "en-03",
+          "passage": "The old clock in the town hall was made in 1920. It stopped working during a heavy snowstorm in winter, and the repairman fixed it two weeks later.",
+          "passageLabel": "Micro 5 · 节点 34"
+        },
+        {
+          "id": "en34i02",
+          "topic": "细节题：先题后文圈定位词",
+          "q": "What prize did Lily win in the speech contest?",
+          "options": [
+            "First prize",
+            "Second prize",
+            "Third prize",
+            "No prize"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 题干定位词是 Lily 与 prize；② 回原文定位到 second prize；③ first/third prize 与原文名次不符，no prize 否定了获奖事实，属于对象偷换；④ 因此选 Second prize。",
+          "syllabusId": "en-03",
+          "passage": "Three students from Grade Two joined the city speech contest, and Lily won second prize with a talk about city parks.",
+          "passageLabel": "Micro 6 · 节点 34"
+        },
+        {
+          "id": "en34i03",
+          "topic": "细节题：先题后文圈定位词",
+          "q": "Who prepared this week's mushroom soup?",
+          "options": [
+            "The elderly residents",
+            "The shop owners",
+            "Volunteers from the nearby college",
+            "The community nurses"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 题干定位词是 mushroom soup 与 prepared；② 回原文定位到 volunteers from the nearby college；③ residents、shop owners、nurses 在窗口内均不是制作者，属于对象偷换；④ 因此选 Volunteers from the nearby college。",
+          "syllabusId": "en-03",
+          "passage": "The community kitchen serves warm soup to elderly residents every Wednesday. This week, mushroom soup was prepared by volunteers from the nearby college.",
+          "passageLabel": "Micro 7 · 节点 34"
+        },
+        {
+          "id": "en34i04",
+          "topic": "细节题：先题后文圈定位词",
+          "q": "Why is the editing workshop held in Room 207?",
+          "options": [
+            "Because Room 207 is bigger than the hall",
+            "Because the main hall has no seats",
+            "Because fewer students signed up",
+            "Because the main hall is being painted"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 题干定位词是 Room 207 与 why；② 回原文定位原因从句 the main hall is being painted；③ 面积更大、没有座位、报名更少在窗口内均无依据，属于原因无中生有；④ 因此选 Because the main hall is being painted。",
+          "syllabusId": "en-03",
+          "passage": "The workshop on photo editing will be held in Room 207, because the main hall is being painted for the new term.",
+          "passageLabel": "Micro 8 · 节点 34"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en34c01",
+          "topic": "细节题：先题后文圈定位词",
+          "q": "When will this year's reading fair take place?",
+          "options": [
+            "On May 12",
+            "On May 20",
+            "On April 12",
+            "On May 2"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 题干定位词是 this year's fair 与 when；② 回原文第二段定位到 May 12；③ May 20、April 12、May 2 月份或日期被改动，窗口内无依据；④ 因此选 On May 12。",
+          "syllabusId": "en-03",
+          "passage": "Maple Street Community Library holds a reading fair every spring. This year, the fair will take place on May 12 in the library garden, behind the main building. Visitors can choose books from four long tables: picture books for children, novels for adults, history books, and travel guides. Ms. Liu, the head librarian, will give a short talk at ten o'clock on how to borrow books through the new app. Last year, more than two hundred readers joined the fair, and about sixty volunteers helped carry books and guide visitors. This year, the club expects a larger crowd, so three extra tables will be set up near the gate. Readers who come before nine thirty will receive a free bookmark, while supplies last. The fair ends at five in the afternoon, and all leftover books will be donated to a nearby primary school.",
+          "passageLabel": "Passage · 节点 34"
+        },
+        {
+          "id": "en34c02",
+          "topic": "细节题：先题后文圈定位词",
+          "q": "Who will give a short talk at ten o'clock?",
+          "options": [
+            "A primary school teacher",
+            "Ms. Liu, the head librarian",
+            "A volunteer from the college",
+            "A travel guide writer"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 题干定位词是 ten o'clock 与 short talk；② 回原文定位到 Ms. Liu, the head librarian；③ 小学老师、高校志愿者、游记作家在窗口内均无依据，属于人物偷换；④ 因此选 Ms. Liu, the head librarian。",
+          "syllabusId": "en-03",
+          "passage": "Maple Street Community Library holds a reading fair every spring. This year, the fair will take place on May 12 in the library garden, behind the main building. Visitors can choose books from four long tables: picture books for children, novels for adults, history books, and travel guides. Ms. Liu, the head librarian, will give a short talk at ten o'clock on how to borrow books through the new app. Last year, more than two hundred readers joined the fair, and about sixty volunteers helped carry books and guide visitors. This year, the club expects a larger crowd, so three extra tables will be set up near the gate. Readers who come before nine thirty will receive a free bookmark, while supplies last. The fair ends at five in the afternoon, and all leftover books will be donated to a nearby primary school.",
+          "passageLabel": "Passage · 节点 34"
+        },
+        {
+          "id": "en34c03",
+          "topic": "细节题：先题后文圈定位词",
+          "q": "How many volunteers helped at last year's fair?",
+          "options": [
+            "About twenty",
+            "About forty",
+            "About sixty",
+            "About two hundred"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 题干定位词是 last year 与 volunteers；② 回原文定位到 about sixty volunteers；③ twenty/forty 数字不符，two hundred 是读者人数而非志愿者，属于对象与数字混淆；④ 因此选 About sixty。",
+          "syllabusId": "en-03",
+          "passage": "Maple Street Community Library holds a reading fair every spring. This year, the fair will take place on May 12 in the library garden, behind the main building. Visitors can choose books from four long tables: picture books for children, novels for adults, history books, and travel guides. Ms. Liu, the head librarian, will give a short talk at ten o'clock on how to borrow books through the new app. Last year, more than two hundred readers joined the fair, and about sixty volunteers helped carry books and guide visitors. This year, the club expects a larger crowd, so three extra tables will be set up near the gate. Readers who come before nine thirty will receive a free bookmark, while supplies last. The fair ends at five in the afternoon, and all leftover books will be donated to a nearby primary school.",
+          "passageLabel": "Passage · 节点 34"
+        },
+        {
+          "id": "en34c04",
+          "topic": "细节题：先题后文圈定位词",
+          "q": "What will happen to the leftover books after the fair?",
+          "options": [
+            "They will be sold at the gate",
+            "They will be kept in the app",
+            "They will be returned to publishers",
+            "They will be donated to a nearby primary school"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 题干定位词是 leftover books；② 回原文末句定位到 donated to a nearby primary school；③ 门口出售、存入应用、退回出版社在窗口内均无依据，属于去向偷换；④ 因此选 They will be donated to a nearby primary school。",
+          "syllabusId": "en-03",
+          "passage": "Maple Street Community Library holds a reading fair every spring. This year, the fair will take place on May 12 in the library garden, behind the main building. Visitors can choose books from four long tables: picture books for children, novels for adults, history books, and travel guides. Ms. Liu, the head librarian, will give a short talk at ten o'clock on how to borrow books through the new app. Last year, more than two hundred readers joined the fair, and about sixty volunteers helped carry books and guide visitors. This year, the club expects a larger crowd, so three extra tables will be set up near the gate. Readers who come before nine thirty will receive a free bookmark, while supplies last. The fair ends at five in the afternoon, and all leftover books will be donated to a nearby primary school.",
+          "passageLabel": "Passage · 节点 34"
+        }
+      ]
+    }
+  },
+  {
+    "id": 35,
+    "no": "35",
+    "moduleId": 5,
+    "moduleNo": "05",
+    "moduleTitle": "阅读理解：定位、主旨、推断与词义",
+    "syllabusId": "en-03",
+    "syllabusName": "阅读理解细节题",
+    "title": "细节题：三行窗口比对同义替换",
+    "sub": "三行窗口内做同义替换，核对范围词",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-03 阅读理解细节题与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>定位后只读前后一两句的三行窗口，把原文说法与选项逐项做同义替换比对。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> most…finish…before dinner 对应 most…complete…before the evening meal，范围词不变。</li><li><b>反例 ❌</b> 把范围词换掉（most 变 all、often 变 always）还误判为同义。</li></ul><h3>判据（做完自问三句）</h3><ol><li>选项关键词是否与原文构成同义替换？</li><li>范围、频率词有没有被扩大或绝对化？</li><li>答案是否落在定位句前后一两句的窗口内？</li></ol><div class=\"note-box\"><b>常见错因：</b>凭印象选读起来最顺的项；跨段找依据，被范围绝对化干扰项带偏。</div><details><summary>想一想</summary><p>usually 可以换成 always 吗？提示：先比两者的频率范围，再看窗口原句。</p></details><h3>下一步</h3><p>接着学第 36 个节点「细节题：干扰项四套路」，系统识别常见错项。</p>",
+    "tip": "只在三行窗口内比对，范围词不许扩大或绝对化。",
+    "mini": {
+      "id": "en35m",
+      "topic": "细节题：三行窗口比对同义替换",
+      "q": "After locating the sentence, what should you do in the two surrounding lines?",
+      "options": [
+        "Compare the original wording with each option's synonyms",
+        "Read every other paragraph first",
+        "Memorize every word in the window",
+        "Choose the option that looks longest"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 定位后只读定位句前后一两句的三行窗口；② 把原文说法与选项逐项做同义替换比对；③ 跨段寻找、逐词背诵、按长短选择都不在窗口比对范围内；④ 因此选 Compare the original wording with each option's synonyms。",
+      "syllabusId": "en-03"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en35b01",
+          "topic": "细节题：三行窗口比对同义替换",
+          "q": "Which option matches the sentence?",
+          "options": [
+            "All members finish homework after dinner",
+            "Most members complete their homework before the evening meal",
+            "Few members do homework before dinner",
+            "The members never finish homework early"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 窗口句是 Most…finish…before dinner；② most 对应 most，finish 对应 complete，before dinner 对应 before the evening meal，同义替换成立；③ All/Few/Never 把范围词换掉，与原文不符；④ 因此选 Most members complete their homework before the evening meal。",
+          "syllabusId": "en-03",
+          "passage": "Most of the club members finish their homework before dinner.",
+          "passageLabel": "Micro 1 · 节点 35"
+        },
+        {
+          "id": "en35b02",
+          "topic": "细节题：三行窗口比对同义替换",
+          "q": "What does the workshop usually start with?",
+          "options": [
+            "A long final exam",
+            "A discussion of next week's plan",
+            "A brief review of the previous lesson",
+            "A free talk about hobbies"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 窗口句是 often begins with a short review；② often 对应 usually，begins with 对应 start with，short 对应 brief，last lesson 对应 previous lesson；③ 长考试、下周计划、爱好闲谈均无同义依据；④ 因此选 A brief review of the previous lesson。",
+          "syllabusId": "en-03",
+          "passage": "The workshop often begins with a short review of the last lesson.",
+          "passageLabel": "Micro 2 · 节点 35"
+        },
+        {
+          "id": "en35b03",
+          "topic": "细节题：三行窗口比对同义替换",
+          "q": "Which statement matches the passage?",
+          "options": [
+            "The café always serves cold drinks",
+            "The café only sells hot drinks in summer",
+            "The café serves cold drinks every morning",
+            "The café seldom offers cold drinks in winter"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先定位窗口句 rarely serves cold drinks in winter；② rarely 对应 seldom，serve 对应 offer，季节 winter 保留不变；③ always/every morning 把频率绝对化，only sells hot drinks in summer 把季节与对象都调换了；④ 因此选 The café seldom offers cold drinks in winter。",
+          "syllabusId": "en-03",
+          "passage": "The café rarely serves cold drinks in winter.",
+          "passageLabel": "Micro 3 · 节点 35"
+        },
+        {
+          "id": "en35b04",
+          "topic": "细节题：三行窗口比对同义替换",
+          "q": "What did several visitors say about the exhibition?",
+          "options": [
+            "They found it simple to understand",
+            "They thought it too difficult to follow",
+            "They complained about the ticket price",
+            "They praised the long introduction"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 窗口句是 easy to follow；② easy 对应 simple，follow 对应 understand，同义替换成立；③ too difficult 与原意相反，票价投诉、长篇介绍在窗口内无依据；④ 因此选 They found it simple to understand。",
+          "syllabusId": "en-03",
+          "passage": "Several visitors commented that the exhibition was easy to follow.",
+          "passageLabel": "Micro 4 · 节点 35"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en35i01",
+          "topic": "细节题：三行窗口比对同义替换",
+          "q": "How many students passed the first quiz independently?",
+          "options": [
+            "All students",
+            "About half of the class",
+            "Only a few students",
+            "None of the students"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先定位窗口句 Nearly half of the students passed without any help；② nearly half 对应 about half，without any help 对应 independently 独立完成；③ All/Only a few/None 把范围扩大或缩小，与原句的近半数不符；④ 因此选 About half of the class。",
+          "syllabusId": "en-03",
+          "passage": "Nearly half of the students in the class passed the first quiz without any help.",
+          "passageLabel": "Micro 5 · 节点 35"
+        },
+        {
+          "id": "en35i02",
+          "topic": "细节题：三行窗口比对同义替换",
+          "q": "What effect did the reporter say the new bridge would have?",
+          "options": [
+            "It would block the old road",
+            "It would increase traffic on the old road",
+            "It would cut down traffic on the old road",
+            "It would replace all old roads"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先定位窗口句 reduce traffic along the old road；② reduce 对应 cut down 削减，along 对应 on，old road 保留；③ block/increase 与 reduce 的方向相反，replace all old roads 把道路范围过度扩大；④ 因此选 It would cut down traffic on the old road。",
+          "syllabusId": "en-03",
+          "passage": "The reporter pointed out that the new bridge would reduce traffic along the old road.",
+          "passageLabel": "Micro 6 · 节点 35"
+        },
+        {
+          "id": "en35i03",
+          "topic": "细节题：三行窗口比对同义替换",
+          "q": "When does the museum sometimes stay open longer?",
+          "options": [
+            "When it rains on weekends",
+            "When new paintings arrive",
+            "When the ticket office is closed",
+            "When school groups reserve ahead of time"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 窗口句是 extends its opening hours when school groups book in advance；② extend hours 对应 stay open longer，book 对应 reserve，in advance 对应 ahead of time；③ 下雨、新画到、售票处关门在窗口内无依据；④ 因此选 When school groups reserve ahead of time。",
+          "syllabusId": "en-03",
+          "passage": "The museum occasionally extends its opening hours when school groups book in advance.",
+          "passageLabel": "Micro 7 · 节点 35"
+        },
+        {
+          "id": "en35i04",
+          "topic": "细节题：三行窗口比对同义替换",
+          "q": "What did the lecturer emphasize about good notes?",
+          "options": [
+            "They make review more efficient",
+            "They are required for every exam",
+            "They should be copied from the board",
+            "They matter less than the textbook"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 窗口句是 careful notes help students review the course more efficiently；② help review 对应 make review，efficiently 对应 efficient；③ 每场考试必备、照抄板书、不如课本重要在窗口内无依据，属于无中生有；④ 因此选 They make review more efficient。",
+          "syllabusId": "en-03",
+          "passage": "The lecturer stressed that careful notes help students review the course more efficiently.",
+          "passageLabel": "Micro 8 · 节点 35"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en35c01",
+          "topic": "细节题：三行窗口比对同义替换",
+          "q": "How do most classrooms store recyclable waste?",
+          "options": [
+            "They use one big box for everything",
+            "They keep two boxes, one for paper and one for bottles",
+            "They put all waste in plastic bags",
+            "They leave the waste near the window"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位句 Most classrooms keep two boxes near the door；② two boxes 对应选项 two boxes，one for paper/one for plastic bottles 同义替换；③ 一个大箱全装、塑料袋装、放窗边在窗口内无依据，属于方式偷换；④ 因此选 They keep two boxes, one for paper and one for bottles。",
+          "syllabusId": "en-03",
+          "passage": "Greenfield Primary School runs a recycling project every term. Most classrooms keep two boxes near the door: one for paper and one for plastic bottles. Students usually sort the waste before Friday, and a small group of volunteers checks the boxes every Wednesday morning. The project began three years ago, and since then the school has sent away nearly four bags of waste each month. Teachers often say that the project helps students form a careful habit in daily life. Last semester, about eighty students joined a weekend cleanup in the nearby park. A few pupils occasionally forget their labels, so their boxes are checked again after lunch. The school occasionally invites parents to visit and see how the sorting works, and nearly every parent who comes praises the students' work.",
+          "passageLabel": "Passage · 节点 35"
+        },
+        {
+          "id": "en35c02",
+          "topic": "细节题：三行窗口比对同义替换",
+          "q": "What do the volunteers do every Wednesday morning?",
+          "options": [
+            "They collect plastic bottles from home",
+            "They teach students to write labels",
+            "They check the two boxes in each classroom",
+            "They hold a cleanup in the park"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位句 volunteers checks the boxes every Wednesday morning；② check 对应 check，boxes 对应 two boxes，时间保留；③ 从家收瓶、教写标签、公园清扫在窗口内无依据，属于动作偷换；④ 因此选 They check the two boxes in each classroom。",
+          "syllabusId": "en-03",
+          "passage": "Greenfield Primary School runs a recycling project every term. Most classrooms keep two boxes near the door: one for paper and one for plastic bottles. Students usually sort the waste before Friday, and a small group of volunteers checks the boxes every Wednesday morning. The project began three years ago, and since then the school has sent away nearly four bags of waste each month. Teachers often say that the project helps students form a careful habit in daily life. Last semester, about eighty students joined a weekend cleanup in the nearby park. A few pupils occasionally forget their labels, so their boxes are checked again after lunch. The school occasionally invites parents to visit and see how the sorting works, and nearly every parent who comes praises the students' work.",
+          "passageLabel": "Passage · 节点 35"
+        },
+        {
+          "id": "en35c03",
+          "topic": "细节题：三行窗口比对同义替换",
+          "q": "What do teachers often say about the project?",
+          "options": [
+            "It teaches students to buy recycled products",
+            "It replaces the school science lessons",
+            "It helps parents sort waste at home",
+            "It helps students build a careful daily habit"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位句 project helps students form a careful habit in daily life；② form 对应 build，careful habit 保留，daily life 对应 daily；③ 购买再生产品、替代科学课、在家帮父母分类在窗口内无依据，属于对象偷换；④ 因此选 It helps students build a careful daily habit。",
+          "syllabusId": "en-03",
+          "passage": "Greenfield Primary School runs a recycling project every term. Most classrooms keep two boxes near the door: one for paper and one for plastic bottles. Students usually sort the waste before Friday, and a small group of volunteers checks the boxes every Wednesday morning. The project began three years ago, and since then the school has sent away nearly four bags of waste each month. Teachers often say that the project helps students form a careful habit in daily life. Last semester, about eighty students joined a weekend cleanup in the nearby park. A few pupils occasionally forget their labels, so their boxes are checked again after lunch. The school occasionally invites parents to visit and see how the sorting works, and nearly every parent who comes praises the students' work.",
+          "passageLabel": "Passage · 节点 35"
+        },
+        {
+          "id": "en35c04",
+          "topic": "细节题：三行窗口比对同义替换",
+          "q": "Which statement about the project matches the passage?",
+          "options": [
+            "A few pupils sometimes forget their labels",
+            "All pupils remember their labels every time",
+            "Most parents refuse to visit the school",
+            "The project started only last semester"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位句 A few pupils occasionally forget their labels；② a few 对应 a few，occasionally 对应 sometimes，forget labels 保留；③ All/every time 把范围绝对化，parents refuse 与原文相反，started last semester 与三年前开始不符；④ 因此选 A few pupils sometimes forget their labels。",
+          "syllabusId": "en-03",
+          "passage": "Greenfield Primary School runs a recycling project every term. Most classrooms keep two boxes near the door: one for paper and one for plastic bottles. Students usually sort the waste before Friday, and a small group of volunteers checks the boxes every Wednesday morning. The project began three years ago, and since then the school has sent away nearly four bags of waste each month. Teachers often say that the project helps students form a careful habit in daily life. Last semester, about eighty students joined a weekend cleanup in the nearby park. A few pupils occasionally forget their labels, so their boxes are checked again after lunch. The school occasionally invites parents to visit and see how the sorting works, and nearly every parent who comes praises the students' work.",
+          "passageLabel": "Passage · 节点 35"
+        }
+      ]
+    }
+  }
+]

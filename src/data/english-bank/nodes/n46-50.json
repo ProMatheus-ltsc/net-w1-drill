@@ -1,0 +1,1092 @@
+[
+  {
+    "id": 46,
+    "no": "46",
+    "moduleId": 6,
+    "moduleNo": "06",
+    "moduleTitle": "翻译：英译汉与汉译英",
+    "syllabusId": "en-18",
+    "syllabusName": "英译汉句法转换",
+    "title": "英译汉④：被动转主动与长定语拆分",
+    "sub": "被动句找施动者转主动，长定语后置拆短句按汉语重组",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-18 英译汉句法转换与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>看到 be 加过去分词先找施动者，能转主动就不堆“被”字；长定语先判断长短，太长就拆成短句按汉语语序重组。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> The goods were delivered to the warehouse by the courier who joined the team last spring. → 去年春天入职的快递员把货物送到了仓库。被动转主动，较短的 who 从句前置作定语。</li><li><b>反例 ❌</b> 货物被去年春天加入团队的快递员被送到了仓库。两个“被”字堆叠，定语过长，读起来拗口。</li></ul><h3>判据（做完自问三句）</h3><ol><li>句中有没有 be 加过去分词，施动者到底是谁？</li><li>定语从句短到可以前置作“……的”，还是太长需要拆开？</li><li>译文是否少用“被”字，语序符合汉语习惯？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 逢被动必译“被”，汉语被动腔过重；② 长定语全部前置成一串“……的……的”，句子读不通。</div><details><summary>想一想</summary><p>The report written by the new trainee will be sent to the manager. 中 written by... 该前置还是拆分？提示：先看它修饰谁、有多长。</p></details><h3>下一步</h3><p>接着学第 47 个节点「英译汉⑤：代词指代与省略补充」，落实代词所指并补出汉语省略成分。</p>",
+    "tip": "被动找施动者转主动，长定语拆开按汉语语序排，少用“被”字。",
+    "mini": {
+      "id": "en46m",
+      "topic": "英译汉④：被动转主动与长定语拆分",
+      "q": "下列译文最恰当的一项是（ ）：The broken water heater in the dormitory has been repaired by the maintenance worker this morning.",
+      "options": [
+        "宿舍里坏掉的热水器今天早上被维修工人修好了。",
+        "维修工人今天早上修好了宿舍里那台坏掉的热水器。",
+        "宿舍被坏掉的热水器被维修工人修好，今天早上。",
+        "坏掉的热水器在宿舍被维修工人修，今天早上修好的工人。"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 先找被动结构 has been repaired，by 后 maintenance worker 是施动者 → ② 把施动者提为汉语主语“维修工人”，被动转主动 → ③ 地点定语 in the dormitory 前置为“宿舍里”，this morning 译为“今天早上” → ④ 选 1。干扰项 0 保留“被”字被动腔重；2 双被动堆叠且主被动颠倒；3 把工人误当被修饰对象，指代错位。",
+      "syllabusId": "en-18"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en46b01",
+          "topic": "英译汉④：被动转主动与长定语拆分",
+          "q": "下列译文最恰当的一项是（ ）：The packages were collected by the volunteer before the rain started.",
+          "options": [
+            "志愿者在下雨前把包裹收好了。",
+            "包裹被志愿者收集在雨开始前。",
+            "志愿者收集包裹，雨开始被收好。",
+            "包裹在雨前被志愿者被收，收集者是志愿者。"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 被动 were collected 的施动者是 the volunteer → ② 转主动，以志愿者作汉语主语；before the rain started 译为“下雨前” → ③ 地点时间状语按汉语习惯前置 → ④ 选 0。干扰项 1 保留“被”字且语序生硬；2 把雨误作被收集对象，主被动颠倒；3 双被动堆叠并重复施动者。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en46b02",
+          "topic": "英译汉④：被动转主动与长定语拆分",
+          "q": "下列译文最恰当的一项是（ ）：The old clock which was made in France a century ago has been kept by the museum.",
+          "options": [
+            "博物馆保存着那台百年前法国制造的老钟。",
+            "老钟被博物馆被保存，它一百年前在法国做。",
+            "法国制造的老钟一百年前被博物馆做出来了。",
+            "博物馆被老钟保存，它是法国一百年前的。"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主干 the old clock has been kept，by the museum 是施动者 → ② which 从句较短，前置为“百年前法国制造的”；被动转主动以博物馆作主语 → ③ kept 译为“保存”，不能误作制造 → ④ 选 1。干扰项 0 双被动堆叠；2 把 kept 误作 made，语义错；3 主被动颠倒，博物馆被老钟保存。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en46b03",
+          "topic": "英译汉④：被动转主动与长定语拆分",
+          "q": "下列译文最恰当的一项是（ ）：The materials for the workshop will be prepared by the teaching group tomorrow.",
+          "options": [
+            "教学小组明天会准备好工作坊的材料。",
+            "工作坊的材料明天被教学小组准备，准备者是教学组。",
+            "教学组将被工作坊材料准备好，在明天。",
+            "明天材料被准备好，教学小组准备工作坊。"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 被动 will be prepared，施动者是 the teaching group → ② 转主动，以教学小组作主语；for the workshop 译为“工作坊的” → ③ tomorrow 译为“明天”，prepare 译为“准备好” → ④ 选 2。干扰项 0 被动腔重并重复施动者；1 主被动颠倒，教学组被材料准备；3 信息残缺，丢了材料与准备关系。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en46b04",
+          "topic": "英译汉④：被动转主动与长定语拆分",
+          "q": "下列译文最恰当的一项是（ ）：The notice posted on the bulletin board was read by every student in the hall.",
+          "options": [
+            "大厅里每个学生都读了公告栏上张贴的通知。",
+            "公告栏上的通知被大厅里每个学生被读了一遍。",
+            "每个学生被通知读，贴在公告栏上。",
+            "通知张贴在公告板，学生在大厅被读通知。"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 被动 was read，施动者是 every student in the hall → ② posted on the bulletin board 是后置定语，前置为“公告栏上张贴的通知”；被动转主动 → ③ 地点 in the hall 译为“大厅里” → ④ 选 3。干扰项 0 双被动堆叠；1 主被动颠倒，学生被通知读；2 语序割裂，读通知的关系错位。",
+          "syllabusId": "en-18"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en46i01",
+          "topic": "英译汉④：被动转主动与长定语拆分",
+          "q": "下列译文最恰当的一项是（ ）：The survey carried out among evening-class trainees shows that the new schedule has been welcomed by most participants.",
+          "options": [
+            "在夜校学员中开展的调查显示，新日程受到了大多数学员的欢迎。",
+            "夜校学员被调查显示，新计划被大多数学员欢迎，欢迎者是学员。",
+            "调查被夜校学员执行，新日程欢迎了大多数参与者。",
+            "大多数学员被调查开展，新日程被学员欢迎，在晚上班级。"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主干 The survey shows that...，carried out among... 是后置定语修饰 survey → ② 定语前置为“在夜校学员中开展的调查”；has been welcomed by 译为“受到……欢迎”，保留自然表达 → ③ most participants 译为“大多数学员” → ④ 选 0。干扰项 1 被动腔重并重复施动者；2 主被动颠倒，调查被学员执行；3 定语错位，学员被调查开展。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en46i02",
+          "topic": "英译汉④：被动转主动与长定语拆分",
+          "q": "下列译文最恰当的一项是（ ）：The proposal, which had been drafted by the young engineer after three rounds of discussion, was approved at yesterday's meeting.",
+          "options": [
+            "昨天会议上批准了那份由年轻工程师经过三轮讨论起草的提案。",
+            "提案被年轻工程师起草了三轮讨论，昨天会议被批准。",
+            "年轻工程师被提案批准，经过三轮讨论，在昨天会上。",
+            "三轮讨论后的提案被工程师批准，会议昨天起草了它。"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主干 the proposal was approved，which 从句是较长定语 → ② 从句按汉语拆成“由年轻工程师经过三轮讨论起草的”，先定语后主句；at yesterday's meeting 译为“昨天会议上” → ③ approved 译为“批准”，drafted 译为“起草” → ④ 选 2。干扰项 0 被动堆砌；1 主被动颠倒，工程师被提案批准；3 起草与批准的对象错位。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en46i03",
+          "topic": "英译汉④：被动转主动与长定语拆分",
+          "q": "下列译文最恰当的一项是（ ）：The letters sent to the applicants last Friday will be answered by the office early next week.",
+          "options": [
+            "办公室将在下周初答复上周五寄给申请者的那些信件。",
+            "上周五被寄给申请者的信被办公室回答，在下周初。",
+            "申请者被信件寄到上周五，办公室回答了申请者。",
+            "办公室寄信给申请者，下周初被答复的是信件。"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 被动 will be answered，施动者是 the office → ② sent to the applicants last Friday 是后置定语，前置为“上周五寄给申请者的那些信件”；转主动以办公室作主语 → ③ early next week 译为“下周初”，answered 译为“答复” → ④ 选 3。干扰项 0 双被动堆叠；1 主被动颠倒，申请者被信件寄到；2 把寄出与答复的对象搞反。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en46i04",
+          "topic": "英译汉④：被动转主动与长定语拆分",
+          "q": "下列译文最恰当的一项是（ ）：The program designed for new trainees is now being watched by learners in twelve city centers.",
+          "options": [
+            "为新学员设计的项目目前正在十二家城市中心供学员观看。",
+            "新学员被设计了项目，十二家中心的学习者正被观看。",
+            "项目被设计给新学员，观看者是十二家中心的学习者。",
+            "十二家城市中心被项目观看，学习者设计新项目。"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 被动 is now being watched，施动者是 learners in twelve city centers → ② designed for new trainees 前置为“为新学员设计的项目”；现在进行被动按汉语译为“正在……供观看” → ③ twelve city centers 译为“十二家城市中心” → ④ 选 1。干扰项 0 主被动颠倒，新学员被设计项目；2 被动腔重、观看者重复；3 中心被项目观看，语义全反。",
+          "syllabusId": "en-18"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en46c01",
+          "topic": "英译汉④：被动转主动与长定语拆分",
+          "q": "下列译文最恰当的一项是（ ）：The textbooks collected by the volunteer team before the semester began will be distributed to children in the mountain village, where they have been lacking suitable reading materials for years.",
+          "options": [
+            "志愿团队在开学前收集的教材将分发给山村儿童；多年来那里一直缺少合适的读物。",
+            "教材被志愿团队收集在学期开始前，将被分发给山村孩子，他们被缺少读物多年。",
+            "山村儿童被教材收集，多年来缺少合适读物，志愿团队分发教材。",
+            "学期前收集的教材将分发，儿童在山里缺少读物，团队被分发教材。"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主干 the textbooks will be distributed to children；collected by... 是后置定语 → ② 定语前置为“志愿团队在开学前收集的教材”；where 从句拆开另起一句“多年来那里一直缺少合适的读物” → ③ in the mountain village 译为“山村”，distributed 译为“分发” → ④ 选 0。干扰项 1 双被动堆叠；2 主被动颠倒，儿童被教材收集；3 信息残缺，分发关系错位。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en46c02",
+          "topic": "英译汉④：被动转主动与长定语拆分",
+          "q": "下列译文最恰当的一项是（ ）：The system developed by the IT department after a month of trial has been adopted by three branches, and its user manual will be printed next month.",
+          "options": [
+            "信息技术部门试运行一个月后开发的系统已被三家分公司采用，使用手册将于下月印制。",
+            "信息技术部门试运行一个月后开发的系统已被三家分公司采用，下月还将印制使用手册。",
+            "三家分公司被系统开发，试运行一个月后采用了手册，下月印制。",
+            "系统被部门开发一个月，三家分公司采用它，手册被部门打印下个月。"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主干 the system has been adopted by three branches；developed by... 是后置定语 → ② 定语前置为“信息技术部门试运行一个月后开发的系统”；后半句 its user manual 转主动表述“下月还将印制使用手册” → ③ printed 译为“印制”，next month 译为“下月” → ④ 选 1。干扰项 0 后半句保留被动腔；2 主被动颠倒，分公司被系统开发；3 双被动堆叠且语序混乱。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en46c03",
+          "topic": "英译汉④：被动转主动与长定语拆分",
+          "q": "下列译文最恰当的一项是（ ）：The workers who were trained at the local center last winter are now responsible for the machines that will be moved to the new workshop next month.",
+          "options": [
+            "去年冬天在本地培训中心受训的工人，现在负责那些下月将搬到新车间的机器。",
+            "工人们被去年冬天中心培训，机器将被搬到新车间，工人被机器负责。",
+            "本地中心培训了工人，新车间下月被搬走机器，机器负责工人。",
+            "工人去年冬天被培训，机器将搬到新车间，工人负责被移动的车间。"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① who 从句修饰 workers，that 从句修饰 machines，分别判断长短 → ② 两个从句都较短，前置为“去年冬天在本地培训中心受训的工人”“下月将搬到新车间的机器” → ③ are responsible for 译为“负责”，new workshop 译为“新车间” → ④ 选 2。干扰项 0 被动腔重且工人被机器负责；1 主被动颠倒，车间被搬走机器；3 把车间误作被移动对象，指代错位。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en46c04",
+          "topic": "英译汉④：被动转主动与长定语拆分",
+          "q": "下列译文最恰当的一项是（ ）：When the reading corner was set up in the dormitory last term, books donated by graduates were placed on the shelves, and rules about borrowing were posted on the wall by the student union.",
+          "options": [
+            "上学期宿舍阅读角设立时，毕业生捐赠的图书摆上了书架，借阅规则由学生会贴在了墙上。",
+            "阅读角被设立在宿舍，毕业生被捐书，书架被放上书，学生会被规则张贴。",
+            "上学期学生会设立阅读角，毕业生捐赠书架，图书贴在墙上。",
+            "宿舍阅读角被上学期设立，规则被学生借出，毕业生捐书上墙。"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 三个被动结构分别找施动者：set up 无明确施动用无主句，placed 的施动者泛指，posted by the student union 转主动 → ② donated by graduates 前置为“毕业生捐赠的图书”；last term 译为“上学期” → ③ rules about borrowing 译为“借阅规则”，student union 译为“学生会” → ④ 选 3。干扰项 0 全句被动堆砌；1 信息错位，学生会与规则关系颠倒；2 把 books 误作书架、posted 误作借出。",
+          "syllabusId": "en-18"
+        }
+      ]
+    }
+  },
+  {
+    "id": 47,
+    "no": "47",
+    "moduleId": 6,
+    "moduleNo": "06",
+    "moduleTitle": "翻译：英译汉与汉译英",
+    "syllabusId": "en-18",
+    "syllabusName": "英译汉句法转换",
+    "title": "英译汉⑤：代词指代与省略补充",
+    "sub": "代词回读落实所指，英语省略的主语宾语按汉语补出",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-18 英译汉句法转换与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>译前先回读上文，把 it/they/this/those 落实到具体所指；英语省略的主语、宾语、动词按汉语习惯补出，不照搬英文省略。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> Lily finished the report and handed it to her tutor before the seminar. → 莉莉写完报告，就在研讨课前交给了辅导老师。it 落实为“报告”，后半句补出主语。</li><li><b>反例 ❌</b> 莉莉写完它，在研讨课前交给他。it 未落实、指代模糊，him 也未对应到具体人。</li></ul><h3>判据（做完自问三句）</h3><ol><li>句中代词能否在上文找到明确所指？</li><li>英文省略的成分，汉语是否需要补出才通顺？</li><li>译文指代是否前后一致、不悬空？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 代词直接照译“它/他/这”，所指不清；② 沿用英语省略习惯丢主语，中文句子缺头少尾。</div><details><summary>想一想</summary><p>This is why the evening classes were cancelled. 中 This 指代什么？提示：回到上一句找原因。</p></details><h3>下一步</h3><p>接着学第 48 个节点「汉译英①：四步成句」，从英译汉转入汉译英的句子搭建。</p>",
+    "tip": "代词先回读落实是谁/什么，汉语缺的主语宾语按习惯补出。",
+    "mini": {
+      "id": "en47m",
+      "topic": "英译汉⑤：代词指代与省略补充",
+      "q": "下列译文最恰当的一项是（ ）：Tom opened the drawer and found a set of old coins; he kept them in a small wooden box.",
+      "options": [
+        "汤姆打开抽屉，找到一套旧硬币，把它们放在一个小木盒里。",
+        "汤姆打开它，找到一套旧硬币，他把它放在小木盒里。",
+        "抽屉被汤姆打开，硬币被他保存，盒子是木制的。",
+        "汤姆打开抽屉找到旧硬币，他把硬币留在抽屉里。"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 先回读上文：the drawer 是“抽屉”，a set of old coins 是“一套旧硬币” → ② them 指代硬币，译为“它们”，kept in a small wooden box 译为“放在一个小木盒里” → ③ 后半句省略的主语“他”按汉语补出 → ④ 选 0。干扰项 1 把 drawer 误代成 it、coins 误代成 it；2 被动堆砌，本句无需转被；3 把 kept in box 误作留在抽屉，语义错。",
+      "syllabusId": "en-18"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en47b01",
+          "topic": "英译汉⑤：代词指代与省略补充",
+          "q": "下列译文最恰当的一项是（ ）：The café on the corner serves homemade cakes; many students visit it after class.",
+          "options": [
+            "街角那家咖啡馆供应自制蛋糕，下课后很多学生都去那里。",
+            "街角咖啡馆供应蛋糕，许多学生下课后访问它。",
+            "蛋糕被咖啡馆自制，学生们课后去买它。",
+            "街角的店供应蛋糕，很多学生课后参观它们。"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① it 回读上文指代 the café，是“街角那家咖啡馆” → ② visit it 译为“去那里”，不生硬直译“访问它” → ③ homemade cakes 译为“自制蛋糕”，after class 译为“下课后” → ④ 选 0。干扰项 1 it 照译、visit 直译“访问”；2 主被动颠倒，蛋糕被咖啡馆自制；3 it 误作复数“它们”，指代对象错。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en47b02",
+          "topic": "英译汉⑤：代词指代与省略补充",
+          "q": "下列译文最恰当的一项是（ ）：Maria finished her chemistry homework and left it on the desk before going out.",
+          "options": [
+            "玛丽亚做完化学作业，出门前把它放在了书桌上。",
+            "玛丽亚做完作业，把化学留在桌上，然后出去了。",
+            "化学作业被玛丽亚做完，它被放在桌子上出门前。",
+            "玛丽亚离开作业，把桌子留在出门前。"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① it 回读指代 her chemistry homework，是“化学作业” → ② left it on the desk 译为“把它放在书桌上”，before going out 译为“出门前” → ③ 后半句省略主语按汉语补出 → ④ 选 1。干扰项 0 把 it 误代成“化学”，作业被丢掉；2 被动堆砌；3 leave 误作“离开”，桌子被留下，语义全反。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en47b03",
+          "topic": "英译汉⑤：代词指代与省略补充",
+          "q": "下列译文最恰当的一项是（ ）：This is the reason why the workshop was moved to the larger room.",
+          "options": [
+            "这就是工作坊搬到更大房间的原因。",
+            "这是工作坊被搬到大房间，理由是这。",
+            "工作坊被大房间搬走，这是理由。",
+            "更大房间移动了工作坊，这就是原因。"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① This 在句首指上文提到的情况，译“这”即可，不悬空 → ② the reason why... 译为“……的原因”；was moved to 译为“搬到” → ③ the larger room 译为“更大房间”，workshop 译为“工作坊” → ④ 选 2。干扰项 0 This 重复成“理由是这”，指代拖沓；1 主被动颠倒，工作坊被房间搬走；3 move 误作“移动了”，主宾关系错。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en47b04",
+          "topic": "英译汉⑤：代词指代与省略补充",
+          "q": "下列译文最恰当的一项是（ ）：The old photo reminded Lily of her childhood; she kept it for over twenty years.",
+          "options": [
+            "那张旧照片让莉莉想起童年，她已经保存了它二十多年。",
+            "旧照片提醒莉莉童年，它被她保存了二十年以上。",
+            "莉莉想起照片，童年被保存了二十多年。",
+            "童年让莉莉记起旧照片，她保留了二十多年。"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① it 回读指代 the old photo，是“那张旧照片” → ② remind sb. of sth. 译为“让某人想起某事”，不直译“提醒”；kept 译为“保存” → ③ over twenty years 译为“二十多年” → ④ 选 3。干扰项 0 remind 误译且被动堆砌；1 it 误代成童年；2 主宾颠倒，童年被照片记起。",
+          "syllabusId": "en-18"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en47i01",
+          "topic": "英译汉⑤：代词指代与省略补充",
+          "q": "下列译文最恰当的一项是（ ）：The company updated its training materials, and this helped new employees pick up the rules faster.",
+          "options": [
+            "公司更新了培训材料，这有助于新员工更快掌握规则。",
+            "公司更新了它的材料，这帮助新员工捡起规则更快。",
+            "材料被公司更新，这帮助员工捡起培训，更快。",
+            "新员工被材料更新，这帮助公司掌握规则。"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① this 回读上文指“公司更新培训材料”这件事，译为“这” → ② its 指代 company，译为“公司的”；pick up 在此是“掌握”，不是“捡起” → ③ new employees 译为“新员工”，faster 译为“更快” → ④ 选 0。干扰项 1 pick up 误作“捡起”；2 被动堆砌且培训被捡起；3 主被动颠倒，员工被材料更新。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en47i02",
+          "topic": "英译汉⑤：代词指代与省略补充",
+          "q": "下列译文最恰当的一项是（ ）：Between the two reading rooms, the smaller one is often used for group discussion; it has four round tables.",
+          "options": [
+            "两间阅览室中，较小的那间常用来小组讨论，里面有四张圆桌。",
+            "两间阅览室中，小的那个常被讨论，它有四张圆桌。",
+            "圆桌被较小阅览室使用，讨论有四张桌子。",
+            "小阅览室用于小组讨论，它们有四张圆桌。"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① one 指代 the reading room，it 同样回读这间较小的阅览室 → ② is often used for 译为“常用来”；group discussion 译为“小组讨论” → ③ four round tables 译为“四张圆桌”，it 转译为“里面”更自然 → ④ 选 2。干扰项 0 used for 误作“被讨论”；1 主被动颠倒，圆桌被阅览室使用；2 it 误作复数“它们”。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en47i03",
+          "topic": "英译汉⑤：代词指代与省略补充",
+          "q": "下列译文最恰当的一项是（ ）：Tom missed the morning lecture, so the tutor lent him the notes taken in class.",
+          "options": [
+            "汤姆错过了上午的课，于是辅导老师把课堂笔记借给了他。",
+            "汤姆错过讲座，辅导老师把笔记借给了课堂。",
+            "上午讲座被汤姆错过，他把笔记借给老师。",
+            "笔记被辅导老师借出，汤姆错过了课堂，他借了老师。"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① him 回读指代 Tom，是“汤姆”；the notes taken in class 是“课堂笔记” → ② lent him 译为“借给他”，so 译为“于是” → ③ missed the morning lecture 译为“错过了上午的课” → ④ 选 3。干扰项 0 him 误代成课堂；1 主被动颠倒，汤姆把笔记借给老师；2 笔记被借出且他借了老师，指代全乱。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en47i04",
+          "topic": "英译汉⑤：代词指代与省略补充",
+          "q": "下列译文最恰当的一项是（ ）：The two dictionaries on the shelf are both useful; this one covers everyday words, and that one focuses on technical terms.",
+          "options": [
+            "架子上两本词典都有用：这本收录日常词汇，那本侧重专业术语。",
+            "架子上两本词典都有用，这个覆盖日常词，那个集中技术条款。",
+            "词典被放在架子上，它们有用，这本是技术词。",
+            "日常词汇被这本词典收录，技术术语被那本覆盖，两本有用。"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① this one / that one 分别回读两本词典，近指“这本”、远指“那本” → ② covers 译为“收录”，focuses on 译为“侧重”；everyday words 译为“日常词汇” → ③ technical terms 译为“专业术语”，不直译“技术条款” → ④ 选 1。干扰项 0 that one 误作“那个”、terms 误作条款；1 被动堆砌；2 后半句被动腔且术语被覆盖。",
+          "syllabusId": "en-18"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en47c01",
+          "topic": "英译汉⑤：代词指代与省略补充",
+          "q": "下列译文最恰当的一项是（ ）：When the new trainees arrived, the supervisor handed each of them a timetable; it showed both the morning classes and the evening practice rooms.",
+          "options": [
+            "新学员到达后，主管每人发了一张时间表，上面列着上午课程和晚间练习室。",
+            "新学员到达时，主管递给他们一张时间表，它展示早上班级和晚上练习房间。",
+            "时间表被主管发给学员，他们展示课程和练习室，在早上晚上。",
+            "主管到达新学员，每人一张表，它被学员展示课程。"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① them 指代 new trainees，it 回读 a timetable → ② handed each of them 译为“每人发了一张”；it showed 转译为“上面列着”，不直译“它展示” → ③ morning classes 译为“上午课程”，evening practice rooms 译为“晚间练习室” → ④ 选 0。干扰项 1 it 照译、show 直译；2 被动堆砌且 they 指代错位；3 主宾颠倒，主管到达学员。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en47c02",
+          "topic": "英译汉⑤：代词指代与省略补充",
+          "q": "下列译文最恰当的一项是（ ）：The garden behind the office looks neat because volunteers take care of it; they water the flowers and pull the weeds every weekend.",
+          "options": [
+            "办公室后面的花园很整洁，是志愿者在打理：他们每个周末浇水、拔草。",
+            "办公室后花园被志愿者照顾，它整齐；他们浇花拔草每个周末。",
+            "志愿者被花园照顾，花被他们浇水，周末拔草的是办公室。",
+            "花园在办公室后面，它被浇水拔草，志愿者周末打理它。"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① it 回读 the garden，they 指代 volunteers → ② take care of 译为“打理”，water the flowers 译为“浇水”，pull the weeds 译为“拔草” → ③ every weekend 译为“每个周末”，behind the office 译为“办公室后面” → ④ 选 3。干扰项 0 被动腔重；1 主被动颠倒，志愿者被花园照顾；2 it 误作花园被浇水拔草，语序被动堆砌。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en47c03",
+          "topic": "英译汉⑤：代词指代与省略补充",
+          "q": "下列译文最恰当的一项是（ ）：The agreement between the two sides was signed last Monday; it means that the workshop will open next spring.",
+          "options": [
+            "双方上周一签署了协议，这意味着工作坊将于明年春天开张。",
+            "协议被双方上周一签署，它意味着工作坊将打开明年春天。",
+            "双方被协议签署，工作坊明年春天被打开，它意味着协议。",
+            "上周一协议签署，工作坊被双方打开，这意味着春天。"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① it 回读 the agreement，指“协议”这件事，译为“这” → ② was signed 转主动“签署了”；means 译为“意味着” → ③ open 此处指工作坊开张，next spring 译为“明年春天” → ④ 选 2。干扰项 0 被动腔重且 open 直译“打开”；1 主被动颠倒，双方被协议签署；2 信息残缺，协议被春天取代。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en47c04",
+          "topic": "英译汉⑤：代词指代与省略补充",
+          "q": "下列译文最恰当的一项是（ ）：Lily borrowed a novel from the community library last week. She found it so engaging that she recommended it to her deskmate, who promised to return it by the end of the month.",
+          "options": [
+            "莉莉上周从社区图书馆借了一本小说，她觉得很精彩，就推荐给了同桌，同桌答应月底前归还。",
+            "莉莉从图书馆借了小说，她发现它迷人，推荐它给同桌，他承诺月底还它。",
+            "小说被莉莉借出，同桌被推荐，它被承诺月底归还。",
+            "社区图书馆借给莉莉小说，同桌归还了它，月底承诺推荐。"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 三个 it 都回读 a novel，who 指代 her deskmate → ② found it engaging 译为“觉得很精彩”，recommended it to 译为“推荐给”；return it 译为“归还” → ③ by the end of the month 译为“月底前”，community library 译为“社区图书馆” → ④ 选 1。干扰项 0 代词照译“它”且性别指代混淆；2 被动堆砌，同桌被推荐；3 主宾颠倒，图书馆借给莉莉、同桌归还小说。",
+          "syllabusId": "en-18"
+        }
+      ]
+    }
+  },
+  {
+    "id": 48,
+    "no": "48",
+    "moduleId": 6,
+    "moduleNo": "06",
+    "moduleTitle": "翻译：英译汉与汉译英",
+    "syllabusId": "en-28",
+    "syllabusName": "汉译英句子翻译",
+    "title": "汉译英①：四步成句",
+    "sub": "定主干→定时态语态→补修饰搭配→查清单逐项核对",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-28 汉译英句子翻译与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>先定主谓宾主干，再定时态语态，然后补定语状语和冠词介词，最后按清单查主谓一致、单复数与拼写。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> “这批旧教材下周将在阅览室免费发放。” → These used textbooks will be handed out for free in the reading room next week.</li><li><b>反例 ❌</b> These old textbook will hand out free in reading room next week. 漏了被动，教材不能自己发放；单复数、冠词、介词也都缺。</li></ul><h3>判据（做完自问三句）</h3><ol><li>主干“谁做什么”是否清楚，句型是否完整？</li><li>时间线索对应的时态、主被动是否正确？</li><li>冠词、介词、单复数、拼写是否逐项查过？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 拿到中文逐词对译，先写修饰词再凑主干；② 漏判被动，主语变成动作发出者。</div><details><summary>想一想</summary><p>“邮件已经由秘书发给全体同事了。”第一步先做什么？提示：先找主干，判断邮件是发出还是被发出。</p></details><h3>下一步</h3><p>接着学第 49 个节点「汉译英②：流水句合并与连词显化」，处理一串中文短句的合并。</p>",
+    "tip": "先搭主干再定时态语态，补冠词介词后按清单查一致、单复数与拼写。",
+    "mini": {
+      "id": "en48m",
+      "topic": "汉译英①：四步成句",
+      "q": "下列英文翻译最恰当的一项是（ ）：这本手册由教研组编写，供新入职的教师使用。",
+      "options": [
+        "This handbook was written by the teaching group for new teachers.",
+        "This handbook wrote by teaching group, use for new teacher.",
+        "New teachers write this handbook for teaching group.",
+        "This handbook is writing by teaching group to new teachers."
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 定主干：手册（主语）＋编写（谓语）＋教研组（施动者），手册是被编写，用被动 → ② “供……使用”用 for new teachers；“新入职的”译为 new → ③ 核对被动助动词 was written、名词复数 teachers 与介词 for → ④ 选 0。干扰项 1 缺被动助动词、结构残缺；2 主被动颠倒，教师编写手册；3 被动分词形式错、介词 to 误用。",
+      "syllabusId": "en-28"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en48b01",
+          "topic": "汉译英①：四步成句",
+          "q": "下列英文翻译最恰当的一项是（ ）：会议将在下周三下午三点召开。",
+          "options": [
+            "The meeting will be held at three p.m. next Wednesday.",
+            "The meeting will hold at three p.m. next Wednesday.",
+            "Next Wednesday three p.m. hold the meeting.",
+            "The meeting will be hold on three p.m. next Wednesday."
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 定主干：会议被召开，用被动 be held；时间“下周三下午三点”提示一般将来时 → ② 时刻前用介词 at，next Wednesday 译为 next Wednesday → ③ 核对被动结构 will be held、冠词与介词 → ④ 选 0。干扰项 1 缺被动，会议不能自己召开；2 语序颠倒且缺被动；3 过去分词应为 held、介词 on 误用。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en48b02",
+          "topic": "汉译英①：四步成句",
+          "q": "下列英文翻译最恰当的一项是（ ）：学生们正在阅览室里整理上周收集的练习册。",
+          "options": [
+            "The students are sorting the exercise books collected last week in the reading room.",
+            "The students sort exercise book collect last week in reading room.",
+            "Exercise books are sorted by students, collect last week in reading room.",
+            "The reading room sorts exercise books for students last week."
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 定主干：学生们（主语）＋整理（谓语）＋练习册（宾语），“正在”提示现在进行时 → ② “上周收集的”用过去分词 collected last week 作后置定语；exercise books 用复数 → ③ 地点 in the reading room，核对冠词与单复数 → ④ 选 1。干扰项 0 时态、单复数、冠词全缺；2 被动与原意偏且结构残缺；3 主宾颠倒，阅览室整理练习册。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en48b03",
+          "topic": "汉译英①：四步成句",
+          "q": "下列英文翻译最恰当的一项是（ ）：这家书店每天早上八点开门，周末顾客更多。",
+          "options": [
+            "The bookstore opens at eight every morning, and it has more customers on weekends.",
+            "The bookstore open at eight every morning, it have more customer on weekend.",
+            "Every morning eight opens the bookstore, customers more in weekend.",
+            "Bookstore is opened at eight daily, more customers on weekend."
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 定主干：书店（主语）＋开门（谓语），“每天”提示一般现在时，第三人称单数 opens → ② 两句用 and 连接，it 指代书店；customers 用复数，on weekends 为固定介词搭配 → ③ 核对主谓一致、单复数与冠词 → ④ 选 2。干扰项 0 主谓不一致、逗号粘连、customer 未复数；1 语序颠倒且缺冠词；3 误用被动 daily，书店主动开门。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en48b04",
+          "topic": "汉译英①：四步成句",
+          "q": "下列英文翻译最恰当的一项是（ ）：报告已经发给负责人了，他们明天会反馈意见。",
+          "options": [
+            "The report has been sent to the person in charge, who will give feedback tomorrow.",
+            "The report has sent to responsible person, they will feedback tomorrow.",
+            "The person in charge has sent the report, feedback will be given tomorrow.",
+            "Report already sent to charge, they feedback tomorrow."
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 定主干：报告被发出，用现在完成被动 has been sent → ② “负责人” the person in charge；后半句用 who 引导从句，give feedback 译为“反馈意见” → ③ 核对被动助动词、冠词与 tomorrow 对应将来时 → ④ 选 3。干扰项 0 缺被动、主谓一致错；1 主被动颠倒，负责人发报告；2 缺被动助动词、charge 用词错、结构残缺。",
+          "syllabusId": "en-28"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en48i01",
+          "topic": "汉译英①：四步成句",
+          "q": "下列英文翻译最恰当的一项是（ ）：随着练习量增加，这位学生的听写准确率稳步提高。",
+          "options": [
+            "As the amount of practice grows, the student's accuracy in dictation has improved steadily.",
+            "Along with practice increase, this student dictation accuracy steady improve.",
+            "The practice amount grows, student's dictation accuracy improved steady, as.",
+            "As practice increasing, the accuracy of this student dictate improve steady."
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定主干：准确率（主语）＋提高（谓语）；“随着……增加”用 As 引导从句 → ② “听写准确率” accuracy in dictation，“稳步” steadily 修饰 improved；练习量 the amount of practice → ③ 核对词性、所有格与时态 → ④ 选 0。干扰项 1 词性与结构全错，steady 误作副词；2 as 位置错、语序割裂；3 increasing 缺谓语、dictate 词性错。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en48i02",
+          "topic": "汉译英①：四步成句",
+          "q": "下列英文翻译最恰当的一项是（ ）：这套旧设备虽然外观陈旧，但仍可用于课堂演示。",
+          "options": [
+            "Although this old equipment looks worn, it can still be used for classroom demonstrations.",
+            "Although this old equipment looks old, but it still can use for class show.",
+            "This old equipment looks worn, however it can still use for demonstrate in class.",
+            "Although old equipment looks old, still it use for classroom demonstration."
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定主干：设备（主语）＋可用于（谓语），设备是被使用，用被动 be used for → ② “虽然”用 Although，不与 but 叠用；“课堂演示” classroom demonstrations 用复数 → ③ 核对被动结构、冠词与连词 → ④ 选 2。干扰项 0 Although 与 but 叠用且缺被动；1 however 结构错、缺被动；2 缺冠词、主谓一致错、被动缺失。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en48i03",
+          "topic": "汉译英①：四步成句",
+          "q": "下列英文翻译最恰当的一项是（ ）：通知贴在公告栏上之后，报名人数在一周内增加了一倍。",
+          "options": [
+            "After the notice was posted on the bulletin board, the number of sign-ups doubled within a week.",
+            "After notice posted on bulletin board, sign-up number increase double in one week.",
+            "The bulletin board posted notice, number of students doubled after a week.",
+            "After the notice posting on board, sign-ups doubled in a week time."
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定主干：通知被张贴，用被动 was posted；“报名人数” the number of sign-ups → ② “增加了一倍” doubled；“一周内” within a week，after 引导时间从句 → ③ 核对被动助动词、冠词与时态 → ④ 选 3。干扰项 0 缺被动助动词、时态与单复数错；1 主被动颠倒，公告栏贴通知；2 分词结构错、week 形式错。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en48i04",
+          "topic": "汉译英①：四步成句",
+          "q": "下列英文翻译最恰当的一项是（ ）：教练建议队员在比赛前保证睡眠，不要连续加练。",
+          "options": [
+            "The coach advises the players to get enough sleep before the match and not to keep training on end.",
+            "The coach suggest players sleep enough before match, don't train extra.",
+            "The coach advises players enough sleep before match, not training continuously.",
+            "The coach recommends players get sleep, don't keep train before match."
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 定主干：教练（主语）＋建议（谓语）＋队员（宾语）；advise sb. to do sth. 为固定搭配 → ② 否定并列用 and not to do；“比赛前” before the match，“连续加练” keep training on end → ③ 核对主谓一致、不定式结构与冠词 → ④ 选 1。干扰项 0 主谓一致错、结构残缺；2 advise 后缺不定式、搭配错；3 recommend 不接 sb. to do、train 形式错。",
+          "syllabusId": "en-28"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en48c01",
+          "topic": "汉译英①：四步成句",
+          "q": "下列英文翻译最恰当的一项是（ ）：新培训中心位于教学楼三层，每周一到周五晚上开放，目前只面向本校学员。",
+          "options": [
+            "The new training center is on the third floor of the teaching building. It opens on weekday evenings and is currently open only to students of this school.",
+            "New training center locates on third floor teaching building, open Monday to Friday night, now only face our school student.",
+            "The teaching building's third floor has new center, it open every weekday evening, only to school students now.",
+            "Training center is on three floor of teaching building, opens evening Monday to Friday, currently face only our students."
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定主干：中心位于（is on）＋开放（opens）＋面向（is open to），拆成两句各自完整 → ② “三层” the third floor；“周一到周五晚上” on weekday evenings；“本校学员” students of this school → ③ 核对冠词、序数词、主谓一致与介词 → ④ 选 0。干扰项 1 缺冠词、谓语结构错、student 未复数；2 主谓不一致、缺被动；3 序数词错、face 搭配与主谓错。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en48c02",
+          "topic": "汉译英①：四步成句",
+          "q": "下列英文翻译最恰当的一项是（ ）：这些练习题按基础、提升、挑战三档编排，每档四题，学员答对三题即可进入下一档。",
+          "options": [
+            "These exercises are arranged in three levels — basic, improvement, and challenge — with four questions in each; learners may move to the next level after answering three correctly.",
+            "These exercise arrange basic, improve, challenge three level, each four question, learner answer three can enter next.",
+            "Three levels arrange these exercises, each has four questions, students answer three right can next level.",
+            "Exercises are arranged three kinds: basic, improve, challenge, four per level, answer three then learner pass next."
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定主干：练习题被编排，用被动 are arranged；“三档” three levels → ② “每档四题” with four questions in each；“进入下一档” move to the next level，after answering three correctly 作状语 → ③ 核对被动、单复数与平行结构 → ④ 选 2。干扰项 0 缺被动、单复数与结构全错；1 主被动颠倒、结构残缺；2 连词缺失、平行结构错、answer 形式错。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en48c03",
+          "topic": "汉译英①：四步成句",
+          "q": "下列英文翻译最恰当的一项是（ ）：由于上周暴雨，体育馆的屋顶被损坏，维修队预计下周完成修缮。",
+          "options": [
+            "The gym roof was damaged by last week's heavy rain, and the repair team expects to finish the repairs next week.",
+            "Last week heavy rain damaged gym roof, repair team will finish repair next week expected.",
+            "The gym roof damaged by rainstorm last week, repair team will complete it next week, expected.",
+            "Heavy rain last week was damaged roof, repair team expect finish repair next week."
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定主干：屋顶被损坏，用被动 was damaged；维修队（主语）＋预计完成（谓语） → ② “上周暴雨” last week's heavy rain；“完成修缮” finish the repairs；next week 提示将来 → ③ 核对被动助动词、所有格与主谓一致 → ④ 选 3。干扰项 0 缺冠词、语序与 expected 位置错；1 缺被动助动词、结构残缺；2 主被动颠倒，雨被屋顶损坏、expect 结构错。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en48c04",
+          "topic": "汉译英①：四步成句",
+          "q": "下列英文翻译最恰当的一项是（ ）：图书馆规定：读者每次最多借五本书，借期两周；逾期未还的，需要按规定缴纳罚款。",
+          "options": [
+            "The library rule says: each reader may borrow at most five books for two weeks; those who keep them overdue must pay a fine according to the rules.",
+            "Library rule: reader borrow five books most, two weeks, overdue need pay fine by rule.",
+            "The library allows five books each reader borrow, two weeks keep; overdue readers pay fine rule.",
+            "Reader can borrow at most five book, keep two week, late return must fine according rules."
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定主干：读者（主语）＋借（borrow）；逾期者（those who...）＋缴纳（pay a fine） → ② “最多” at most；“借期两周” for two weeks；“按规定” according to the rules → ③ 核对单复数、定语从句与情态动词结构 → ④ 选 1。干扰项 0 缺结构、单复数与介词；1 搭配与结构错；2 book/week 未复数、fine 用作动词搭配错。",
+          "syllabusId": "en-28"
+        }
+      ]
+    }
+  },
+  {
+    "id": 49,
+    "no": "49",
+    "moduleId": 6,
+    "moduleNo": "06",
+    "moduleTitle": "翻译：英译汉与汉译英",
+    "syllabusId": "en-28",
+    "syllabusName": "汉译英句子翻译",
+    "title": "汉译英②：流水句合并与连词显化",
+    "sub": "一串短句只留一个主句谓语，次要信息转从句分词并补连词",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-28 汉译英句子翻译与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>中文一串短句并排时，只留一个主句谓语，其余信息用 and/which/while/分词短语连接，逻辑关系用连词显化，杜绝逗号粘连。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> “社区旁新开了一家便利店，方便居民就近购物。” → A new convenience store has opened near the community, making it easy for residents to shop nearby.</li><li><b>反例 ❌</b> The community opened a store, it helps residents buy things nearby. 双谓语加逗号粘连，主次不分，store 与社区关系也写错。</li></ul><h3>判据（做完自问三句）</h3><ol><li>一句是否只有一个限定谓语？</li><li>次要信息是否转成从句、分词或短语？</li><li>句间逻辑（并列、对比、伴随、结果）有没有连词显化？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 中文短句逐句搬，一句堆两个谓语；② 两句之间只用逗号相连，造成粘连。</div><details><summary>想一想</summary><p>“他把旧自行车修好，送给了楼下的邻居。”两个动作怎么合并？提示：判断主次，次要动作可用分词或 and 连接。</p></details><h3>下一步</h3><p>接着学第 50 个节点「汉译英③：避免中式英语」，排查逐字直译与生造搭配。</p>",
+    "tip": "只留一个主句谓语，次要信息转分词从句，并列对比伴随结果都补连词。",
+    "mini": {
+      "id": "en49m",
+      "topic": "汉译英②：流水句合并与连词显化",
+      "q": "下列英文翻译最恰当的一项是（ ）：他把旧自行车修好了，然后送给了楼下的邻居。",
+      "options": [
+        "He repaired the old bike and gave it to the neighbor downstairs.",
+        "He repaired the old bike, he gave it to downstairs neighbor.",
+        "Repairing the old bike, he gave neighbor downstairs it.",
+        "The old bike repaired, downstairs neighbor received him."
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 两个动作“修好”“送给”并列，用 and 连接，共用主语 he → ② “楼下的邻居” the neighbor downstairs；it 指代 bike，作 gave 宾语 → ③ 核对一句一谓语、并列结构与冠词 → ④ 选 0。干扰项 1 逗号粘连、双谓语；2 分词错位、宾语语序错；3 主被动颠倒，邻居收到他。",
+      "syllabusId": "en-28"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en49b01",
+          "topic": "汉译英②：流水句合并与连词显化",
+          "q": "下列英文翻译最恰当的一项是（ ）：雨下得很大，我们只好取消了户外训练。",
+          "options": [
+            "It was raining heavily, so we had to cancel the outdoor training.",
+            "It rained heavily, we had to cancel outdoor training.",
+            "Rain heavy, we cancelled training outdoor, had to.",
+            "It raining heavily, so cancel we outdoor training."
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 前句是原因，后句是结果，用 so 显化因果 → ② “雨下得大” it was raining heavily；“只好取消” had to cancel；“户外训练” outdoor training → ③ 核对两句各有谓语、连词与冠词 → ④ 选 0。干扰项 1 逗号粘连，两句只用逗号；2 结构残缺、语序乱；3 分词缺谓语、so 后语序错。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en49b02",
+          "topic": "汉译英②：流水句合并与连词显化",
+          "q": "下列英文翻译最恰当的一项是（ ）：她把笔记整理成清单，方便大家复习时查阅。",
+          "options": [
+            "She put the notes into a checklist so that everyone can refer to them while reviewing.",
+            "She organized notes list, everyone review can check them.",
+            "Putting notes into checklist, it is convenient everyone review consult.",
+            "The notes were organized list, everyone convenient to review them."
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主句“她整理笔记”，目的“方便查阅”用 so that 引导 → ② “清单” checklist；“复习时” while reviewing；“查阅” refer to them → ③ 核对目的连词、代词指代与冠词 → ④ 选 1。干扰项 0 逗号粘连、缺连词；2 分词悬垂、结构残缺；3 主被动颠倒、convenient 结构错。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en49b03",
+          "topic": "汉译英②：流水句合并与连词显化",
+          "q": "下列英文翻译最恰当的一项是（ ）：老校区建于二十年前，新校区是去年投入使用的。",
+          "options": [
+            "The old campus was built twenty years ago, while the new one was put into use last year.",
+            "Old campus built twenty years ago, new campus used last year.",
+            "Twenty years ago built old campus, last year new campus opened it.",
+            "The old campus building twenty years ago, new campus using last year."
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 两句形成对比，用 while 显化对照；两个校区均为被建造/被投入使用，用被动 → ② “二十年前” twenty years ago；“投入使用” put into use；last year 对应过去时 → ③ 核对被动结构、冠词与对比连词 → ④ 选 2。干扰项 0 缺被动、逗号粘连；1 语序颠倒、宾语多余；2 非谓语形式错，building/using 不能作谓语。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en49b04",
+          "topic": "汉译英②：流水句合并与连词显化",
+          "q": "下列英文翻译最恰当的一项是（ ）：这条路线绕过市中心，沿途可以看到几座老厂房。",
+          "options": [
+            "This route goes around the city center, where several old factory buildings can be seen along the way.",
+            "This route bypasses city center, along it see several old factories.",
+            "The city center is bypassed by route, old factories can along it see.",
+            "Going around center, several old factory buildings are seen by route."
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主句“路线绕过市中心”，后句修饰沿途，用 where 引导定语从句 → ② “市中心” the city center；“老厂房” old factory buildings；“沿途” along the way → ③ 核对关系副词、被动与冠词 → ④ 选 3。干扰项 0 逗号粘连、缺从句连词；1 被动腔重、语序乱；2 分词悬垂，厂房不能主动绕路。",
+          "syllabusId": "en-28"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en49i01",
+          "topic": "汉译英②：流水句合并与连词显化",
+          "q": "下列英文翻译最恰当的一项是（ ）：会议推迟了半小时，因为投影设备还在调试。",
+          "options": [
+            "The meeting was put off for half an hour, because the projector was still being adjusted.",
+            "Meeting delayed half hour, projector still调试ing, because.",
+            "The meeting postponed half an hour, projector was being调试, so.",
+            "Half an hour delayed the meeting, projector adjusting still, because."
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 前句结果，后句原因，用 because 显化；会议被推迟，用被动 was put off → ② “半小时” half an hour；“还在调试” was still being adjusted，现在进行被动 → ③ 核对被动结构、连词与冠词 → ④ 选 0。干扰项 1 缺被动、结构残缺；2 连词错用 so、被动形式错；3 主被动颠倒，半小时推迟会议。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en49i02",
+          "topic": "汉译英②：流水句合并与连词显化",
+          "q": "下列英文翻译最恰当的一项是（ ）：这位作家不仅出版了三部小说，还长期为教育杂志撰写专栏。",
+          "options": [
+            "The writer has not only published three novels but also written a long-running column for an education magazine.",
+            "This writer not only publish three novels, but also write column long for magazine.",
+            "The writer published three novels, and he long writes education magazine column.",
+            "Not only three novels the writer published, but also column he writes for magazine."
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 两个并列成果用 not only...but also... 连接，前后形式一致 → ② “三部小说” three novels；“长期撰写专栏” written a long-running column；“教育杂志” education magazine → ③ 核对并列结构、主谓一致与冠词 → ④ 选 2。干扰项 0 主谓不一致、结构错；1 逗号粘连、搭配直译；2 倒装结构错位、并列形式不一致。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en49i03",
+          "topic": "汉译英②：流水句合并与连词显化",
+          "q": "下列英文翻译最恰当的一项是（ ）：他把讲义提前发到班级群里，这样缺课的同学也能跟上进度。",
+          "options": [
+            "He shared the handout in the class group ahead of time, so that absent students could keep up with the progress.",
+            "He sent handout to class group early, absent students can keep progress, this way.",
+            "The handout was sent early in group, missing students follow progress by this.",
+            "Sending handout ahead, class group, absent students keep up progress."
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主句“他发讲义”，目的“跟上进度”用 so that 显化 → ② “提前” ahead of time；“班级群” the class group；“缺课的同学” absent students；“跟上进度” keep up with the progress → ③ 核对目的连词、被动与冠词 → ④ 选 3。干扰项 0 逗号粘连、缺连词；1 被动结构错、by this 搭配生硬；2 分词悬垂、结构残缺。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en49i04",
+          "topic": "汉译英②：流水句合并与连词显化",
+          "q": "下列英文翻译最恰当的一项是（ ）：前半段讲语法规则，后半段做配套练习，两者穿插进行。",
+          "options": [
+            "The first half covers grammar rules, while the second half offers related exercises, and the two parts run alternately.",
+            "First half talk grammar, second half do exercise, two parts alternate them.",
+            "Grammar rules in first half, exercises in second, both go alternate.",
+            "The first half covering rules, the second half practices, they alternate."
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 前后两段对比用 while 连接，末句总结用 and → ② “语法规则” grammar rules；“配套练习” related exercises；“穿插进行” run alternately → ③ 核对对比连词、主谓一致与单复数 → ④ 选 1。干扰项 0 逗号粘连、talk/do 主谓错；1 缺谓语、alternate 形式错；2 非谓语 covering 不能作谓语、逗号粘连。",
+          "syllabusId": "en-28"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en49c01",
+          "topic": "汉译英②：流水句合并与连词显化",
+          "q": "下列英文翻译最恰当的一项是（ ）：社区图书馆每周三下午开放阅览室，志愿者整理书架并登记新书，读者可以在里面安静自习。",
+          "options": [
+            "The community library opens its reading room every Wednesday afternoon. Volunteers sort the shelves and register new books, and readers can study quietly there.",
+            "Community library open reading room Wednesday afternoon, volunteers tidy shelves, register new books, readers study quiet inside.",
+            "Every Wednesday afternoon reading room opens, volunteers sort books, new books registered, readers study quietly.",
+            "Opening reading room Wednesday afternoon, volunteers tidy shelves, readers can study new books."
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 三句分别成句：图书馆开放、志愿者整理登记、读者自习；并列动作由 and 连接 → ② “每周三下午” every Wednesday afternoon；“整理书架” sort the shelves；“登记新书” register new books；“安静自习” study quietly → ③ 核对一句一谓语、冠词与代词 there → ④ 选 0。干扰项 1 多谓语粘连、缺冠词；2 缺被动助动词、逗号粘连；3 分词悬垂、自习与新书关系错位。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en49c02",
+          "topic": "汉译英②：流水句合并与连词显化",
+          "q": "下列英文翻译最恰当的一项是（ ）：这套教材针对基础薄弱的学员编写，先讲核心概念，再配例句和练习，确保每一步都能落地。",
+          "options": [
+            "Designed for learners with a weak foundation, the textbook first explains key concepts and then provides examples and exercises, ensuring that each step is practical.",
+            "This textbook aims weak foundation students, first explain concepts, then give examples exercises, ensure each step land.",
+            "Learners with weak foundation, textbook explains concepts, examples and exercises follow, each step ensuring.",
+            "The textbook targeting weak students, first concept teaching, then exercise matching, ensure step practical."
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 句首用过去分词 Designed for... 作状语，主句只留一个谓语 explains...provides... → ② “基础薄弱的学员” learners with a weak foundation；“核心概念” key concepts；“确保” ensuring that... 现在分词作结果状语 → ③ 核对分词逻辑主语、并列结构与从句 → ④ 选 2。干扰项 0 结构错、并列谓语残缺；1 悬垂、语序割裂；2 非谓语 targeting 缺谓语、名词短语并列错。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en49c03",
+          "topic": "汉译英②：流水句合并与连词显化",
+          "q": "下列英文翻译最恰当的一项是（ ）：雨停之后，队员们收拾好器材离开场地，教练把第二天的训练安排发到了群里。",
+          "options": [
+            "After the rain stopped, the team packed up the equipment and left the field, and the coach posted the next day's training plan in the group.",
+            "Rain stopped, team packed equipment left field, coach send training plan group next day.",
+            "After rain stopping, team packed up, left field, coach posted plan to group next day.",
+            "The rain was stopped, equipment packed by team, field left, coach posted group arrangement."
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① After 引导时间从句；主句两个并列动作 packed up and left，后句由 and 连接 → ② “器材” the equipment；“场地” the field；“第二天的训练安排” the next day's training plan → ③ 核对并列谓语、时态与所有格 → ④ 选 3。干扰项 0 逗号粘连、时态错；1 分词结构错、缺冠词；2 被动堆砌、语义残缺。",
+          "syllabusId": "en-28"
+        },
+        {
+          "id": "en49c04",
+          "topic": "汉译英②：流水句合并与连词显化",
+          "q": "下列英文翻译最恰当的一项是（ ）：讲座原定在大礼堂举行，后来因设备故障改到了教学楼二层，主讲人提前十分钟到场调试投影。",
+          "options": [
+            "The lecture was originally planned for the main hall, but it was later moved to the second floor of the teaching building because of an equipment failure; the speaker arrived ten minutes early to adjust the projector.",
+            "Lecture planned in hall, later changed teaching building two floor, equipment broken, speaker arrived ten minute early调试 projector.",
+            "The main hall held lecture, then moved to second floor, equipment failure, speaker arrived early adjust projection.",
+            "Originally lecture in hall, later changed to teaching building, equipment broke, speaker early arrived ten minutes调试 projector."
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 前后转折用 but 显化，原因用 because of；两句以分号隔开，各有谓语 → ② “大礼堂” the main hall；“设备故障” an equipment failure；“二层” the second floor；“调试投影” adjust the projector → ③ 核对被动、连词与不定式目的状语 → ④ 选 1。干扰项 0 粘连、缺被动与结构；1 主被动颠倒、不定式残缺；2 缺谓语、粘连、副词位置错。",
+          "syllabusId": "en-28"
+        }
+      ]
+    }
+  },
+  {
+    "id": 50,
+    "no": "50",
+    "moduleId": 6,
+    "moduleNo": "06",
+    "moduleTitle": "翻译：英译汉与汉译英",
+    "syllabusId": "en-29",
+    "syllabusName": "汉译英表达准确性",
+    "title": "汉译英③：避免中式英语",
+    "sub": "不逐字直译，套用固定搭配，拿不准就换简单正确说法",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-29 汉译英表达准确性与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>不按汉字逐字直译，优先套用英语固定搭配；拿不准就换成更简单正确的说法，不用生造搭配。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> “获取知识” acquire knowledge（✓）；“提高水平” improve one's skills，搭配自然成立。</li><li><b>反例 ❌</b> He learns knowledge from books every day. learn knowledge 是逐字直译，英语里不这样搭配。</li></ul><h3>判据（做完自问三句）</h3><ol><li>动宾、形名搭配在英语里是否成立，还是逐字对应？</li><li>用词是否简单正确，胜过硬凑复杂表达？</li><li>有没有中式语序、多余范畴词或直译痕迹？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 每个汉字找对应英语词硬拼；② 套用汉语搭配直译，如 learn knowledge、open a meeting。</div><details><summary>想一想</summary><p>“我们应该提高英语水平。”除了 improve our English，还能怎样简单表达？提示：用上位概念绕过去。</p></details><h3>下一步</h3><p>接着学第 51 个节点「审题三圈法」，把句子翻译能力扩展到整篇短文的审题与结构。</p>",
+    "tip": "先查搭配是否地道，不用逐字对译；不稳就换简单正确的词，不生造短语。",
+    "mini": {
+      "id": "en50m",
+      "topic": "汉译英③：避免中式英语",
+      "q": "下列英文翻译最恰当的一项是（ ）：我们应该在实践中获取知识，而不是死记硬背。",
+      "options": [
+        "We should acquire knowledge through practice rather than memorize it by rote.",
+        "We should learn knowledge from practice, not remember it in dead memory.",
+        "We should get knowledge in practice, instead of reciting dead.",
+        "Knowledge should be learned by us in practice, not by rote memory."
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① “获取知识”固定搭配 acquire knowledge，不说 learn/get knowledge → ② “在实践中” through practice；“死记硬背” memorize it by rote，不用 dead memory 直译 → ③ 核对 rather than 平行结构与搭配 → ④ 选 0。干扰项 1 learn knowledge 是中式搭配；2 reciting dead 搭配生硬；3 被动腔重且 learn 搭配不成立。",
+      "syllabusId": "en-29"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en50b01",
+          "topic": "汉译英③：避免中式英语",
+          "q": "下列英文翻译最恰当的一项是（ ）：孩子们对这个实验表现出浓厚的兴趣。",
+          "options": [
+            "The children showed great interest in this experiment.",
+            "The children expressed thick interest to this experiment.",
+            "The children gave deep interest on this experiment.",
+            "This experiment pulled children's strong interest."
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① “表现出兴趣”固定搭配 show interest in，不用 thick/deep 逐字形容 → ② “浓厚的” great；“实验” this experiment，介词用 in → ③ 核对动宾搭配与介词 → ④ 选 0。干扰项 1 thick interest 是中式形容、介词 to 错；2 give interest 搭配不成立；3 pull interest 为生造搭配。",
+          "syllabusId": "en-29"
+        },
+        {
+          "id": "en50b02",
+          "topic": "汉译英③：避免中式英语",
+          "q": "下列英文翻译最恰当的一项是（ ）：老师鼓励学生大胆提问，不要害怕犯错。",
+          "options": [
+            "The teacher encourages students to ask questions bravely and not to fear making mistakes.",
+            "Teacher encourages students dare ask questions, don't be afraid make wrong mistakes.",
+            "The teacher pushes students bold ask, no fear to make fault.",
+            "Students are encouraged bold question, afraid not of wrong."
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① “鼓励某人做某事” encourage sb. to do sth.；“提问” ask questions → ② “犯错” make mistakes，不用 wrong mistake 叠译；“大胆” bravely 修饰 ask → ③ 核对不定式结构与平行否定 → ④ 选 1。干扰项 0 缺不定式、dare 搭配错；1 push sb. 搭配与 bold 词性错；2 被动结构残缺、wrong 用词错。",
+          "syllabusId": "en-29"
+        },
+        {
+          "id": "en50b03",
+          "topic": "汉译英③：避免中式英语",
+          "q": "下列英文翻译最恰当的一项是（ ）：这家快餐店的价格实惠，吸引了附近不少上班族。",
+          "options": [
+            "This fast-food restaurant offers affordable prices, attracting many office workers nearby.",
+            "This fast-food shop price practical, attracts many near working people.",
+            "The cheap price of snack shop draws nearby go-to-work people.",
+            "Fast food shop's price is benefit, attracts office people near."
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① “价格实惠” affordable prices，不用 practical/benefit 直译；“吸引” attracting 现在分词作结果状语 → ② “上班族” office workers，不译 go-to-work people；“附近” nearby → ③ 核对搭配、分词结构与单复数 → ④ 选 2。干扰项 0 谓语残缺、working people 中式；1 go-to-work 逐字直译；2 benefit 误用、语序中式。",
+          "syllabusId": "en-29"
+        },
+        {
+          "id": "en50b04",
+          "topic": "汉译英③：避免中式英语",
+          "q": "下列英文翻译最恰当的一项是（ ）：会议开始时，经理首先汇报了上季度的销售情况。",
+          "options": [
+            "At the start of the meeting, the manager first reported the sales of the last quarter.",
+            "At meeting beginning, manager opened a meeting, first reported last season sell situation.",
+            "The meeting began, manager first talked last quarter sale condition.",
+            "When the meeting was open, manager firstly reported last quarter's sale situation."
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① “会议开始时” at the start of the meeting，不说 open a meeting（那是“主持开会”） → ② “销售情况” the sales，不用 sell situation 直译；“上季度” the last quarter → ③ 核对搭配、冠词与时态 → ④ 选 3。干扰项 0 open a meeting 误用、sell situation 中式；1 sale condition 直译、结构残缺；2 open 误用、sale situation 直译且 firstly 冗余。",
+          "syllabusId": "en-29"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en50i01",
+          "topic": "汉译英③：避免中式英语",
+          "q": "下列英文翻译最恰当的一项是（ ）：多读多写，英语水平自然会慢慢提高。",
+          "options": [
+            "Read and write more, and your English will improve gradually.",
+            "Read more write more, English level naturally will slowly raise.",
+            "More reading and writing, English water level will improve slowly.",
+            "You should read more, write more, English will be enhanced slow by itself."
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① “英语水平”直接说 your English，不译 English level/water level → ② “提高” improve，不用 raise 逐字搬；“慢慢” gradually 修饰 improve → ③ 核对祈使句加 and 加将来时结构 → ④ 选 0。干扰项 1 逗号粘连、level 直译、raise 搭配错；2 water level 中式直译；3 enhance 生硬、slow 词性错、by itself 多余。",
+          "syllabusId": "en-29"
+        },
+        {
+          "id": "en50i02",
+          "topic": "汉译英③：避免中式英语",
+          "q": "下列英文翻译最恰当的一项是（ ）：这部纪录片反映了山区儿童的学习现状。",
+          "options": [
+            "This documentary reflects the current learning situation of children in mountain areas.",
+            "This documentary mirrors mountain children's study present state, reflect.",
+            "The documentary shows out mountain area kids study current condition.",
+            "Mountain children's learning now is reflected by this documentary film."
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① “反映” reflect，不用 mirror 直译“照镜子” → ② “学习现状” current learning situation；“山区儿童” children in mountain areas → ③ 核对搭配、所有格与名词形式 → ④ 选 2。干扰项 0 mirror 误用、state 生硬；1 show out 搭配错、condition 中式；2 被动腔重、film 冗余、now 词性错。",
+          "syllabusId": "en-29"
+        },
+        {
+          "id": "en50i03",
+          "topic": "汉译英③：避免中式英语",
+          "q": "下列英文翻译最恰当的一项是（ ）：他花了很长时间才适应新学校的节奏。",
+          "options": [
+            "It took him a long time to get used to the pace of the new school.",
+            "He spent long time to adapt the new school's rhythm.",
+            "He took a long time to fit in new school rhythm pace.",
+            "Long time passed, he accustomed to new school step."
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① “适应” get used to，adapt 后需加 to；“节奏” pace，不直译 rhythm/step → ② “花了很长时间” It took him a long time to... 固定句式 → ③ 核对搭配、介词与形式主语 → ④ 选 3。干扰项 0 adapt 缺介词、rhythm 直译；1 fit in 搭配错、pace 重复；2 accustomed 形式错、step 直译。",
+          "syllabusId": "en-29"
+        },
+        {
+          "id": "en50i04",
+          "topic": "汉译英③：避免中式英语",
+          "q": "下列英文翻译最恰当的一项是（ ）：请大家在表格上留下联系方式，方便我们后续通知。",
+          "options": [
+            "Please leave your contact information on the form so that we can notify you later.",
+            "Please leave connection method on table, convenient us later notice.",
+            "You may leave contact way on the form, easy for us follow-up inform.",
+            "Please write your touch information in form, we will tell you later."
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① “联系方式” contact information，不译 connection method / touch information → ② “表格” the form，不是 table；“通知” notify you later → ③ 核对目的连词、搭配与介词 → ④ 选 1。干扰项 0 connection method 直译、table 误用；2 contact way 生硬、follow-up inform 搭配错；3 touch information 直译、in form 缺冠词。",
+          "syllabusId": "en-29"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en50c01",
+          "topic": "汉译英③：避免中式英语",
+          "q": "下列英文翻译最恰当的一项是（ ）：线上课程打破了地域限制，让住在偏远地区的学员也能听到名校老师的讲解。",
+          "options": [
+            "Online courses break geographical barriers, enabling learners in remote areas to listen to lectures by well-known school teachers.",
+            "Online class breaks area limit, let far place students also hear famous school teacher explain.",
+            "Internet courses open region restriction, remote learners can listen famous teacher's speak.",
+            "Long-distance courses break land limit, make far-area students hear famous teachers' lecture."
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① “打破限制” break barriers，不用 open restriction / land limit 直译；“偏远地区” remote areas → ② “讲解” lectures，不用 explain/speak 直译；enabling...to 作结果状语 → ③ 核对搭配、分词结构与单复数 → ④ 选 0。干扰项 1 let 搭配、explain 直译；2 open restriction 搭配错、speak 词性错；3 land limit 直译、make 结构错。",
+          "syllabusId": "en-29"
+        },
+        {
+          "id": "en50c02",
+          "topic": "汉译英③：避免中式英语",
+          "q": "下列英文翻译最恰当的一项是（ ）：学习语言不能只靠背单词，还要在真实交流中反复使用。",
+          "options": [
+            "Learning a language is not just memorizing words; you also need to use them repeatedly in real communication.",
+            "Learn language not only depends on recite words, also must use in real talk again.",
+            "Language study can't only back words, but use them in true communication many times.",
+            "You can't learn a language by word memory alone, need repeated use in real conversations."
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① “背单词” memorize words，不用 back words / word memory 直译 → ② “真实交流” real communication；“反复” repeatedly 修饰 use → ③ 核对动名词主语、平行结构与代词 → ④ 选 2。干扰项 0 动词开头作主语错、recite 形式错；1 back words 直译；2 结构残缺、repeated use 名词化搭配生硬。",
+          "syllabusId": "en-29"
+        },
+        {
+          "id": "en50c03",
+          "topic": "汉译英③：避免中式英语",
+          "q": "下列英文翻译最恰当的一项是（ ）：这家培训机构根据学员的基础分班，每个班都配有一位主讲老师和一名助教。",
+          "options": [
+            "The training institution divides learners into classes by their foundation, and each class has one lead teacher and one teaching assistant.",
+            "This training class divides students according foundation, each class match a main speaker and a helper.",
+            "The training institution splits trainees by base, every class prepares one main teacher and assistant.",
+            "Students are divided into levels by foundation, each class equipped a chief teacher and helper."
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① “助教” teaching assistant，不译 helper；“主讲老师” lead teacher，不译 main speaker → ② “根据基础” by their foundation；“分班” divides learners into classes → ③ 核对搭配、被动与并列结构 → ④ 选 3。干扰项 0 缺介词、match 搭配、helper 直译；1 base 误用、prepare 搭配错；2 被动结构残缺、helper 直译。",
+          "syllabusId": "en-29"
+        },
+        {
+          "id": "en50c04",
+          "topic": "汉译英③：避免中式英语",
+          "q": "下列英文翻译最恰当的一项是（ ）：掌握一门技能没有捷径可走；每天坚持练习，遇到难点及时请教，水平才会稳步上升。",
+          "options": [
+            "There is no shortcut to mastering a skill: keep practicing every day, ask for help in time when you meet difficulties, and your ability will improve steadily.",
+            "Master a skill has no shortcut; persist practice daily, ask when hard points, level will rise steady.",
+            "To grasp a skill, no easy road; keep on practicing, consult when difficulties, ability goes up step by step.",
+            "A skill master has no shortcut, stick to daily practice, ask questions timely, English level rise steady."
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① “捷径” shortcut，不用 easy road 直译；“掌握” mastering a skill，介词用 to → ② “坚持练习” keep practicing；“及时请教” ask for help in time；“稳步上升” improve steadily → ③ 核对固定句式、祈使句并列与副词 → ④ 选 1。干扰项 0 动词短语作主语错、level/steady 直译；1 easy road 直译、结构残缺；2 stick to 搭配错、level 直译、steady 词性错。",
+          "syllabusId": "en-29"
+        }
+      ]
+    }
+  }
+]

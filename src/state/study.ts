@@ -18,6 +18,8 @@ export type Attempt = {
 export type MockLast = { score: number; total: number; seconds: number; at: number; auto: boolean };
 export type TierState = { best: number; passed: boolean; attempts: number };
 export type ModuleProgress = Record<TierId, TierState>;
+/** 学位英语每日打卡：YYYY-MM-DD → 当日完成的节点（当日节点三档全部过关自动写）与可选的错题重练完成标记 */
+export type CheckinDay = { nodeId: number; at: number; review: boolean };
 
 export type StudyState = {
   version: 4;
@@ -30,6 +32,9 @@ export type StudyState = {
   daily: Record<string, number>;
   mockBest: number;
   mockLast: MockLast | null;
+  checkin: Record<string, CheckinDay>;
+  /** 学位英语节点题库结构版本：60 = 60 个单点节点（每档 4 题）；旧版 7 模块（每档 10 题）加载时只重置节点进度 */
+  nodeSchema?: number;
 };
 
 export type SubjectId = 'network' | 'ds' | 'db' | 'english';
@@ -58,6 +63,7 @@ export function emptyState(): StudyState {
     daily: {},
     mockBest: 0,
     mockLast: null,
+    checkin: {},
   };
 }
 
@@ -65,7 +71,12 @@ export function emptyRoot(): RootState {
   return {
     version: 4,
     activeSubject: 'network',
-    subjects: { network: emptyState(), ds: emptyState(), db: emptyState(), english: emptyState() },
+    subjects: {
+      network: emptyState(),
+      ds: emptyState(),
+      db: emptyState(),
+      english: { ...emptyState(), nodeSchema: 60 },
+    },
   };
 }
 
@@ -78,6 +89,20 @@ function normalizeModuleProgress(value: unknown): ModuleProgress {
   };
 }
 
+function normalizeCheckin(value: unknown): Record<string, CheckinDay> {
+  const out: Record<string, CheckinDay> = {};
+  if (!value || typeof value !== 'object') return out;
+  for (const [day, raw] of Object.entries(value as Record<string, unknown>)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+    if (!raw || typeof raw !== 'object') continue;
+    const item = raw as Partial<CheckinDay>;
+    const nodeId = Number(item.nodeId);
+    if (!Number.isInteger(nodeId) || nodeId < 1 || nodeId > 60) continue;
+    out[day] = { nodeId, at: Number(item.at) || 0, review: Boolean(item.review) };
+  }
+  return out;
+}
+
 export function normalizeState(value: unknown): StudyState {
   const base = emptyState();
   if (!value || typeof value !== 'object') return base;
@@ -85,19 +110,22 @@ export function normalizeState(value: unknown): StudyState {
   const learned = Array.isArray(d.learned) ? d.learned.filter((n) => typeof n === 'number') : [];
   const mini = d.mini && typeof d.mini === 'object' ? d.mini : {};
   const daily = d.daily && typeof d.daily === 'object' ? d.daily : {};
+  const checkin = normalizeCheckin(d.checkin);
+  const schema = d.nodeSchema === 60 ? { nodeSchema: 60 } : {};
   // v2 是全局三档状态，题库已按“知识点 × 三档”重组；只保留学习卡与每日记录，避免旧题号错配。
-  // v3 为单科（计网）状态，按旧科目并入 network；v4 为当前多科目结构中的单科状态（计网含模块 1—10，W2 并入 6—10）。
+  // v3 为单科（计网）状态，按旧科目并入 network；v4 为当前多科目结构中的单科状态（计网含模块 1—10，W2 并入 6—10；学位英语 1—60 单点节点）。
   if (d.version !== 3 && d.version !== 4) {
-    return { ...base, learned, mini, daily };
+    return { ...base, learned, mini, daily, checkin };
   }
   const progress: Record<string, ModuleProgress> = {};
   if (d.progress && typeof d.progress === 'object') {
     for (const [key, value] of Object.entries(d.progress)) {
-      if (/^(?:[1-9]|10)$/.test(key)) progress[key] = normalizeModuleProgress(value);
+      if (/^(?:[1-9]|[1-5][0-9]|60)$/.test(key)) progress[key] = normalizeModuleProgress(value);
     }
   }
   return {
     ...base,
+    ...schema,
     learned,
     mini,
     progress,
@@ -107,6 +135,7 @@ export function normalizeState(value: unknown): StudyState {
     daily,
     mockBest: Number(d.mockBest) || 0,
     mockLast: d.mockLast ?? null,
+    checkin,
   };
 }
 
@@ -186,6 +215,19 @@ export function mergeW2IntoNetwork(network: StudyState, w2: StudyState): StudySt
   };
 }
 
+/**
+ * 学位英语状态规范化：
+ * - nodeSchema === 60：当前 60 个单点节点题库（每档 4 题），原样规范化保留。
+ * - 旧版 7 模块题库（每档 10 题，无 nodeSchema）：节点编号与题号已全部换新，重置 learned / progress / mini（避免旧分数按新题量错算），
+ *   但保留整卷模考成绩、打卡记录、错题与作答统计（旧题号在错题本里会因找不到题目自动略过）。
+ */
+export function normalizeEnglishState(value: unknown): StudyState {
+  const raw = (value && typeof value === 'object' ? value : {}) as { nodeSchema?: unknown };
+  const base = normalizeState(value);
+  if (raw.nodeSchema === 60) return { ...base, nodeSchema: 60 };
+  return { ...base, nodeSchema: 60, learned: [], progress: {}, mini: {} };
+}
+
 export function normalizeRoot(value: unknown): RootState {
   const base = emptyRoot();
   if (!value || typeof value !== 'object') return base;
@@ -205,7 +247,7 @@ export function normalizeRoot(value: unknown): RootState {
         network,
         ds: normalizeState(subjects.ds ?? emptyState()),
         db: normalizeState(subjects.db ?? emptyState()),
-        english: normalizeState(subjects.english ?? emptyState()),
+        english: normalizeEnglishState(subjects.english),
       },
     };
   }

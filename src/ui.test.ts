@@ -7,6 +7,9 @@ import subjectGridSource from './components/SubjectGrid.tsx?raw';
 import englishHomeSource from './pages/EnglishHome.tsx?raw';
 import mockPageSource from './pages/MockPage.tsx?raw';
 import reportPageSource from './pages/ReportPage.tsx?raw';
+import checkinPageSource from './pages/CheckinPage.tsx?raw';
+import methodPageSource from './pages/MethodPage.tsx?raw';
+import englishStateSource from './state/english.ts?raw';
 import gradingPanelSource from './components/GradingPanel.tsx?raw';
 import englishHistorySource from './components/EnglishMockHistory.tsx?raw';
 import { SUBJECT_ORDER, TIER_SUBJECTS } from './data/subjects';
@@ -17,25 +20,25 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     expect(TIER_SUBJECTS).toEqual(['network', 'ds', 'db']);
   });
 
-  it('左侧导航：四科通用 6 项常驻 首页 / 知识点 / 专项练习 / 错题本 / 限时模考 / 学习报告，无「考纲覆盖」', () => {
+  it('左侧导航：四科通用 7 项常驻 首页 / 今日打卡 / 知识点 / 专项练习 / 错题本 / 限时模考 / 学习报告，无「考纲覆盖」', () => {
     expect(appSource).not.toContain('考纲覆盖');
     expect(appSource).not.toContain('/syllabus');
     expect(appSource).not.toContain('SyllabusPage');
     expect(appSource).not.toContain('BookMarked');
-    for (const label of ['首页', '知识点', '专项练习', '错题本', '限时模考', '学习报告']) {
+    for (const label of ['首页', '今日打卡', '知识点', '专项练习', '错题本', '限时模考', '学习报告']) {
       expect(appSource, `nav missing ${label}`).toContain(`label: '${label}'`);
     }
     const navBlock = appSource.slice(appSource.indexOf('const navItems = ['), appSource.indexOf('...(user ? [] :'));
     const navLines = navBlock.split('\n').filter((l) => l.includes("label: '"));
-    expect(navLines).toHaveLength(6);
+    expect(navLines).toHaveLength(7);
     expect(navBlock).not.toContain('isPaper');
     expect(navBlock).not.toContain('/subjective');
     expect(navBlock).not.toContain('模拟卷练习');
-    expect(navLines.join('\n').match(/to: '\/[a-z]*'/g)).toEqual(["to: '/'", "to: '/learn'", "to: '/practice'", "to: '/wrong'", "to: '/mock'", "to: '/report'"]);
+    expect(navLines.join('\n').match(/to: '\/[a-z]*'/g)).toEqual(["to: '/'", "to: '/checkin'", "to: '/learn'", "to: '/practice'", "to: '/wrong'", "to: '/mock'", "to: '/report'"]);
   });
 
   it('首页科目卡片由 SUBJECT_ORDER 渲染四张卡，三科专业课 + 学位英语，且不出现独立「计网W2」/「W2 专项」/ 考纲入口', () => {
-    expect(subjectGridSource).toContain('三科专业课各配知识点与三档题库；学位英语按最近发展区配 7 个知识点与三档练习，另保留模拟卷（二）整卷限时模考（含主观题在线作答与 AI 批改）；账号共用，切换科目不影响彼此进度。');
+    expect(subjectGridSource).toContain('三科专业课各配知识点与三档题库；学位英语把 7 大方法模块拆成 60 个单点知识点（按最近发展区 1→60 阶梯、每日 1 点打卡、每点三档小练），另保留模拟卷（二）整卷限时模考（含主观题在线作答与 AI 批改）；账号共用，切换科目不影响彼此进度。');
     expect(subjectGridSource).toContain('SUBJECT_ORDER.map');
     expect(subjectGridSource).not.toContain('计网W2');
     expect(subjectGridSource).not.toContain('W2 专项');
@@ -88,7 +91,7 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     expect(practiceSource).toContain('<PassageBlock label={q.passageLabel} text={q.passage} />');
     expect(practiceSource).toContain('最近发展区');
     expect(reportPageSource).toContain('EnglishReport');
-    expect(reportPageSource).toContain('分知识点 / 题型正确率');
+    expect(reportPageSource).toContain('分知识点正确率');
     expect(reportPageSource).toContain('三档专项');
   });
 
@@ -135,6 +138,53 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     expect(bar).not.toContain('<small>');
     expect(bar).not.toContain('档');
     expect(bar).toContain('aria-label={`切换到${s.name}`}');
+  });
+
+  it('学位英语 60 个单点知识点 + 每日打卡：首页/导航入口、打卡页与知识卡页、三档 4 题 3 过与逐档解锁文案', () => {
+    // 导航与路由：新增 /checkin 与 /method；移动端左侧抽屉仍复用同一套 nav（不另起一套抽屉逻辑）
+    expect(appSource).toContain("to: '/checkin'");
+    expect(appSource).toContain('<Route path="/checkin" element={<CheckinPage />} />');
+    expect(appSource).toContain('<Route path="/method" element={<MethodPage />} />');
+    expect(appSource).not.toContain('考纲覆盖');
+    // 首页给出清晰「今日打卡」入口 + 60 节点列表
+    expect(englishHomeSource).toContain('to="/checkin"');
+    expect(englishHomeSource).toContain('今日打卡');
+    expect(englishHomeSource).toContain('今天第 ${todayNode.id} / ${total} 个知识点');
+    expect(englishHomeSource).toContain('node-grid');
+    expect(englishHomeSource).toContain('60 个单点知识点');
+    // 打卡页：今日节点、三段/三档步骤、可选回看昨天/错题重练、连续 & 累计 & 已完成 x/60、28 天日历与记录
+    expect(checkinPageSource).toContain('今天第 ${todayNode.id} / ${total} 个知识点');
+    expect(checkinPageSource).toContain('连续打卡');
+    expect(checkinPageSource).toContain('累计打卡');
+    expect(checkinPageSource).toContain('已完成节点');
+    expect(checkinPageSource).toContain('回看昨天');
+    expect(checkinPageSource).toContain('错题重练');
+    expect(checkinPageSource).toContain('enRecentDays(28');
+    expect(checkinPageSource).toContain('enDaysToExam');
+    expect(checkinPageSource).toContain('距考试天数');
+    expect(checkinPageSource).toContain('EN_DAILY_MINUTES');
+    // 知识卡页：单点节点侧栏、未解锁提示、读后小练、本节点考纲点、去练本关
+    expect(learnSource).toContain('EnglishNodeLearn');
+    expect(learnSource).toContain('知识点 {node.no} / {String(nodes.length).padStart(2, \'0\')}');
+    expect(learnSource).toContain('还没解锁：');
+    expect(learnSource).toContain('本节点考纲知识点');
+    expect(learnSource).toContain('去练');
+    // 专项练习：60 节点总览、每档 4 题 3 过、逐档解锁、前一节点三档全过才解锁下一节点
+    expect(practiceSource).toContain('EnglishNodeOverview');
+    expect(practiceSource).toContain('每档固定 4 题四选一，答对 3 题过关');
+    expect(practiceSource).toContain('前一节点三档全部过关');
+    expect(practiceSource).toContain('nodeUnlocked');
+    expect(practiceSource).toContain('enRecordCheckin');
+    expect(practiceSource).toContain('enRecordReview');
+    expect(practiceSource).toContain('去今日打卡');
+    // 方法总览页：保留 7 张方法卡 + 每模块单点节点列表
+    expect(methodPageSource).toContain('EN_METHOD_CARDS');
+    expect(methodPageSource).toContain('7 大方法模块总览');
+    expect(methodPageSource).toContain('method-node-list');
+    // 打卡规则常量：起点 2026-12-27、60 节点、考试日未通知
+    expect(englishStateSource).toContain("EN_CHECKIN_START = '2026-12-27'");
+    expect(englishStateSource).toContain('EN_NODE_TOTAL = 60');
+    expect(englishStateSource).toContain('EN_EXAM_DATE: string | null = null');
   });
 
   it('学习页 / 练习页不再有「计网W2」独立入口或「考纲覆盖」链接', () => {

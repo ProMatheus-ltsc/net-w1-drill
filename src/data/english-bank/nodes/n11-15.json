@@ -1,0 +1,1132 @@
+[
+  {
+    "id": 11,
+    "no": "11",
+    "moduleId": 2,
+    "moduleNo": "02",
+    "moduleTitle": "语法基石：时态、语态与非谓语",
+    "syllabusId": "en-08",
+    "syllabusName": "时态",
+    "title": "时态呼应：主从一致",
+    "sub": "主句过去时，从句跟着退一档，真理例外",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-08 时态与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>看到主句是过去时态（said/told/asked），先把从句动词按时间退一档；只有客观真理、科学事实仍用一般现在时。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> The guide told us that the castle <em>had stood</em> on the hill for three hundred years. → 主句 told 为过去，从句先于主句用过去完成。</li><li><b>反例 ❌</b> The reporter wrote that the factory <em>will close</em> next month. → 主句 wrote 为过去，从句应呼应改为 would close；will 不与过去主句同框。</li></ul><h3>判据（做完自问三句）</h3><ol><li>主句谓语是过去时态吗？是的话从句要退一档。</li><li>从句动作先于主句、与主句同时、还是后于主句？对应过去完成、一般过去、过去将来。</li><li>从句是不是客观真理或科学规律？是的话保留一般现在时。</li></ol><div class=\"note-box\"><b>常见错因：</b>见到从句就按自己想表达的时间选时态，忽略主句已是过去；把真理类句子也跟着改成过去时。</div><details><summary>想一想</summary><p>The teacher said that the earth travels around the sun. 这里为什么不用 traveled？提示：看从句内容是不是客观事实。</p></details><h3>下一步</h3><p>接着学第 12 个节点「被动语态与时态承载」，学会先判主语施受，再让 be 动词承载时态。</p>",
+    "tip": "主句过去从句退一档，客观真理留一般现在。",
+    "mini": {
+      "id": "en11m",
+      "topic": "时态呼应：主从一致",
+      "q": "The tour guide told the group yesterday morning that the old castle ______ closed for repairs that winter.",
+      "options": [
+        "had been",
+        "has been",
+        "is being",
+        "will be"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 主句 told 是一般过去时，按时态呼应从句要退一档 → ② 从句动作先于 told，用过去完成 had been → ③ has been 是现在完成、is being 是现在进行、will be 是将来时，都没有与过去主句呼应 → ④ 选 A。",
+      "syllabusId": "en-08"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en11b01",
+          "topic": "时态呼应：主从一致",
+          "q": "When the interviewer asked the intern, she answered that she ______ the filing by Friday.",
+          "options": [
+            "finishes",
+            "finished",
+            "has finished",
+            "had finished"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主句 answered 为过去时，从句需呼应 → ② 整理档案先于回答，用过去完成 had finished → ③ finishes 一般现在、finished 一般过去、has finished 现在完成，均未体现先于过去动作 → ④ 选 D。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en11b02",
+          "topic": "时态呼应：主从一致",
+          "q": "The notice on the wall warned that the main gate ______ at 10:30 that night.",
+          "options": [
+            "will close",
+            "would close",
+            "closes",
+            "has closed"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主句 warned 为过去时 → ② 关门在警告之后，呼应过去将来 would close → ③ will close 不与过去主句同框，closes 是一般现在，has closed 是现在完成，时间轴都不符 → ④ 选 B。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en11b03",
+          "topic": "时态呼应：主从一致",
+          "q": "Last week our tutor mentioned that the library ______ more study rooms in autumn.",
+          "options": [
+            "would open",
+            "will open",
+            "has opened",
+            "opens"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主句 mentioned 是过去时 → ② 秋季开放在提及之后，用过去将来 would open → ③ will open 未退档，has opened 是现在完成，opens 是一般现在，都未呼应过去主句 → ④ 选 A。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en11b04",
+          "topic": "时态呼应：主从一致",
+          "q": "The physics teacher told the class that ice ______ at zero degrees Celsius.",
+          "options": [
+            "melted",
+            "has melted",
+            "melts",
+            "will melt"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主句 told 虽为过去时，但从句是客观科学规律 → ② 真理例外，保留一般现在 melts → ③ melted 一般过去、has melted 现在完成、will melt 将来时，都误用了过去呼应 → ④ 选 C。",
+          "syllabusId": "en-08"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en11i01",
+          "topic": "时态呼应：主从一致",
+          "q": "During the press conference, the mayor said the new recycling center ______ by the following spring.",
+          "options": [
+            "would open",
+            "will open",
+            "has opened",
+            "opens"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主句 said 为过去时 → ② 次年春季开放在发言之后，用过去将来 would open → ③ will open 未随主句退档，has opened 是现在完成，opens 是一般现在，时间呼应不对 → ④ 选 A。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en11i02",
+          "topic": "时态呼应：主从一致",
+          "q": "She admitted in her diary that she ______ the parcel three days before it was forwarded.",
+          "options": [
+            "has lost",
+            "had lost",
+            "loses",
+            "will lose"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主句 admitted 为过去时 → ② 丢包裹先于承认且有 three days before，用过去完成 had lost → ③ has lost 是现在完成，loses 一般现在，will lose 将来时，均未体现过去的过去 → ④ 选 B。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en11i03",
+          "topic": "时态呼应：主从一致",
+          "q": "The guide said that the Yangtze River ______ into the East China Sea.",
+          "options": [
+            "flowed",
+            "has flowed",
+            "flows",
+            "will flow"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主句 said 虽是过去时，从句讲自然地理事实 → ② 客观规律用一般现在 flows → ③ flowed 一般过去、has flowed 现在完成、will flow 将来时，都按过去呼应误改 → ④ 选 C。",
+          "syllabusId": "en-08"
+        },
+        {
+          "id": "en11i04",
+          "topic": "时态呼应：主从一致",
+          "q": "By last month, the reporter learned that the committee ______ the draft three times.",
+          "options": [
+            "revises",
+            "revised",
+            "has revised",
+            "had revised"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主句 learned 为过去时，从句修订先于得知 → ② 先于过去的完成动作用过去完成 had revised → ③ revises 一般现在、revised 一般过去、has revised 现在完成，均未排出先后 → ④ 选 D。",
+          "syllabusId": "en-08"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en11c01",
+          "topic": "时态呼应：主从一致",
+          "q": "She told the crowd that the rooftop garden ______ by the following spring.",
+          "options": [
+            "would be built",
+            "will be built",
+            "is built",
+            "has been built"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主句 told 为过去时，从句花园在来年春季建成 → ② 过去将来被动 would be built → ③ will be built 未退档，is built 一般现在被动，has been built 现在完成被动，呼应都不对 → ④ 选 A。",
+          "syllabusId": "en-08",
+          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that rainwater ______ down whenever it rained. A few students asked whether they could help, and she said they ______ the tools at the gate.",
+          "passageLabel": "Passage · 节点 11"
+        },
+        {
+          "id": "en11c02",
+          "topic": "时态呼应：主从一致",
+          "q": "she added that most residents ______ the first planting plan the previous month.",
+          "options": [
+            "approve",
+            "had approved",
+            "approve now",
+            "will approve"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主句 added 为过去时，批准计划在前一个月 → ② 过去的过去用过去完成 had approved → ③ approve 一般现在、approve now 仍是现在语境、will approve 将来时，都未呼应过去主句 → ④ 选 B。",
+          "syllabusId": "en-08",
+          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that rainwater ______ down whenever it rained. A few students asked whether they could help, and she said they ______ the tools at the gate.",
+          "passageLabel": "Passage · 节点 11"
+        },
+        {
+          "id": "en11c03",
+          "topic": "时态呼应：主从一致",
+          "q": "the director explained that rainwater ______ down whenever it rained.",
+          "options": [
+            "ran",
+            "has run",
+            "runs",
+            "will run"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 从句讲雨水流淌的自然规律，属客观事实 → ② 真理例外保留一般现在 runs → ③ ran 一般过去、has run 现在完成、will run 将来时，都误随过去主句改时态 → ④ 选 C。",
+          "syllabusId": "en-08",
+          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that rainwater ______ down whenever it rained. A few students asked whether they could help, and she said they ______ the tools at the gate.",
+          "passageLabel": "Passage · 节点 11"
+        },
+        {
+          "id": "en11c04",
+          "topic": "时态呼应：主从一致",
+          "q": "she said they ______ the tools at the gate.",
+          "options": [
+            "collect",
+            "collected",
+            "have collected",
+            "could collect"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主句 said 为过去时，从句表过去语境下的许可 → ② 过去呼应 could collect → ③ collect 一般现在、collected 一般过去未体现许可语气、have collected 现在完成，均不符 → ④ 选 D。",
+          "syllabusId": "en-08",
+          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that rainwater ______ down whenever it rained. A few students asked whether they could help, and she said they ______ the tools at the gate.",
+          "passageLabel": "Passage · 节点 11"
+        }
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "no": "12",
+    "moduleId": 2,
+    "moduleNo": "02",
+    "moduleTitle": "语法基石：时态、语态与非谓语",
+    "syllabusId": "en-09",
+    "syllabusName": "语态",
+    "title": "被动语态与时态承载",
+    "sub": "先看主语施受，be 随时态变形，不及物无被动",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-09 语态与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>先问主语是发出者还是承受者；承受者用 be（随时态变形）+ 过去分词，不及物动词不能变被动。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> All the application forms <em>were collected</em> before the deadline. → 主语 forms 是承受者，过去时由 were 承载，配过去分词 collected。</li><li><b>反例 ❌</b> The old accident <em>was happened</em> last night. → happen 是不及物动词，没有被动式，应直接说 happened。</li></ul><h3>判据（做完自问三句）</h3><ol><li>主语主动发出动作，还是被动承受动作？</li><li>被动结构里 be 动词是否按时态变形，分词是否用过去分词？</li><li>谓语动词是不是 happen/arrive/take place/disappear 这类不及物词？是的话不能用被动。</li></ol><div class=\"note-box\"><b>常见错因：</b>漏掉 be 动词只写过去分词；情态动词后误写情态加过去分词，正确应为情态加 be 加 done。</div><details><summary>想一想</summary><p>The letter must ______ before Friday. 填 post 的什么形式？提示：情态动词后先接 be，再变过去分词。</p></details><h3>下一步</h3><p>接着学第 13 个节点「非谓语三步判形式」，在已有谓语的句子里判断该用 doing、done 还是 to do。</p>",
+    "tip": "承受者用 be 加过去分词，不及物动词无被动。",
+    "mini": {
+      "id": "en12m",
+      "topic": "被动语态与时态承载",
+      "q": "All the workshop resumes ______ to the review committee before the interview week.",
+      "options": [
+        "will send",
+        "will be sent",
+        "are sending",
+        "send"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 主语 resumes 是提交动作的承受者 → ② 将来时被动为 will be sent，be 由 will 承载 → ③ will send 主动、are sending 现在进行主动、send 一般现在主动，都把简历当成了发出者 → ④ 选 B。",
+      "syllabusId": "en-09"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en12b01",
+          "topic": "被动语态与时态承载",
+          "q": "The vintage bus ______ to the open-air museum last spring.",
+          "options": [
+            "was donated",
+            "donated",
+            "has donated",
+            "is donating"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主语 bus 是捐赠的承受者 → ② 去年春天用一般过去被动 was donated → ③ donated 主动过去式、has donated 主动现在完成、is donating 主动现在进行，均未用被动结构 → ④ 选 A。",
+          "syllabusId": "en-09"
+        },
+        {
+          "id": "en12b02",
+          "topic": "被动语态与时态承载",
+          "q": "The missing manuscript ______ in the library basement this morning.",
+          "options": [
+            "found",
+            "was found",
+            "finds",
+            "has been finding"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主语 manuscript 是找到的承受者 → ② 今早用一般过去被动 was found → ③ found 主动过去式、finds 一般现在、has been finding 主动完成进行，都缺被动 be 成分 → ④ 选 B。",
+          "syllabusId": "en-09"
+        },
+        {
+          "id": "en12b03",
+          "topic": "被动语态与时态承载",
+          "q": "All applications for the scholarship ______ before the deadline next Friday.",
+          "options": [
+            "will receive",
+            "receive",
+            "will be received",
+            "are receiving"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主语 applications 是收到的承受者 → ② 下周五前用将来被动 will be received → ③ will receive、receive、are receiving 都是主动形式，把申请当成了发出动作的一方 → ④ 选 C。",
+          "syllabusId": "en-09"
+        },
+        {
+          "id": "en12b04",
+          "topic": "被动语态与时态承载",
+          "q": "The accident ______ on a rainy night in October, so nobody was hurt.",
+          "options": [
+            "was happened",
+            "has been happened",
+            "is happened",
+            "happened"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① happen 是不及物动词，没有被动式 → ② 直接用主动过去式 happened → ③ was happened、has been happened、is happened 都给不及物动词硬加被动，结构错误 → ④ 选 D。",
+          "syllabusId": "en-09"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en12i01",
+          "topic": "被动语态与时态承载",
+          "q": "The old machines ______ away by the factory crew two days after the audit.",
+          "options": [
+            "were taken",
+            "took",
+            "have taken",
+            "are taking"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主语 machines 是搬走的承受者，by 短语标出施事 → ② 两天后用一般过去被动 were taken → ③ took 主动过去、have taken 主动现在完成、are taking 主动进行，均非被动 → ④ 选 A。",
+          "syllabusId": "en-09"
+        },
+        {
+          "id": "en12i02",
+          "topic": "被动语态与时态承载",
+          "q": "Your room key ______ at the front desk whenever you leave the building.",
+          "options": [
+            "must return",
+            "must be returned",
+            "must returning",
+            "must returns"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主语 key 是归还的承受者 → ② 情态动词后被动结构为 must be returned → ③ must return 主动、must returning 双谓语错误、must returns 情态后加 -s 错误，搭配都不成立 → ④ 选 B。",
+          "syllabusId": "en-09"
+        },
+        {
+          "id": "en12i03",
+          "topic": "被动语态与时态承载",
+          "q": "The annual village fair ______ in the square every autumn, rain or shine.",
+          "options": [
+            "holds",
+            "is holding",
+            "is held",
+            "has held"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主语 fair 是举办的承受者 → ② 每年秋季用一般现在被动 is held → ③ holds、is holding、has held 都是主动形式，缺被动 be 与过去分词 → ④ 选 C。",
+          "syllabusId": "en-09"
+        },
+        {
+          "id": "en12i04",
+          "topic": "被动语态与时态承载",
+          "q": "The notice ______ to every household by mail last Monday.",
+          "options": [
+            "sent",
+            "sends",
+            "has sent",
+            "was sent"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主语 notice 是寄送的承受者 → ② 上周一用一般过去被动 was sent → ③ sent 主动过去、sends 一般现在、has sent 主动完成，均未构成被动 → ④ 选 D。",
+          "syllabusId": "en-09"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en12c01",
+          "topic": "被动语态与时态承载",
+          "q": "The small seaside hotel on the cliff was built in 1962 and ______ last winter.",
+          "options": [
+            "was renovated",
+            "renovated",
+            "has renovated",
+            "is renovating"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主语 hotel 是翻新的承受者 → ② 去年冬天用一般过去被动 was renovated → ③ renovated 主动过去、has renovated 主动完成、is renovating 主动进行，都缺被动结构 → ④ 选 A。",
+          "syllabusId": "en-09",
+          "passage": "The small seaside hotel on the cliff was built in 1962 and ______ last winter. The roof tiles ______ by local workers before the rainy season, and all guest rooms were furnished with new lamps. The old wooden stairs ______ during the same month, and no one was allowed to enter the west wing. A welcome board ______ at the entrance when the hotel reopened next spring.",
+          "passageLabel": "Passage · 节点 12"
+        },
+        {
+          "id": "en12c02",
+          "topic": "被动语态与时态承载",
+          "q": "The roof tiles ______ by local workers before the rainy season.",
+          "options": [
+            "replaced",
+            "were replaced",
+            "replace",
+            "have been replacing"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主语 tiles 是更换的承受者，by 标出施事 → ② 雨季前用过去被动 were replaced → ③ replaced 主动过去、replace 一般现在、have been replacing 主动完成进行，均非被动 → ④ 选 B。",
+          "syllabusId": "en-09",
+          "passage": "The small seaside hotel on the cliff was built in 1962 and ______ last winter. The roof tiles ______ by local workers before the rainy season, and all guest rooms were furnished with new lamps. The old wooden stairs ______ during the same month, and no one was allowed to enter the west wing. A welcome board ______ at the entrance when the hotel reopened next spring.",
+          "passageLabel": "Passage · 节点 12"
+        },
+        {
+          "id": "en12c03",
+          "topic": "被动语态与时态承载",
+          "q": "The old wooden stairs ______ during the same month, and no one was allowed to enter the west wing.",
+          "options": [
+            "removed",
+            "remove",
+            "were removed",
+            "have removed"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主语 stairs 是拆除的承受者 → ② 同月内用一般过去被动 were removed → ③ removed 主动过去、remove 一般现在、have removed 主动完成，都没有被动 be 成分 → ④ 选 C。",
+          "syllabusId": "en-09",
+          "passage": "The small seaside hotel on the cliff was built in 1962 and ______ last winter. The roof tiles ______ by local workers before the rainy season, and all guest rooms were furnished with new lamps. The old wooden stairs ______ during the same month, and no one was allowed to enter the west wing. A welcome board ______ at the entrance when the hotel reopened next spring.",
+          "passageLabel": "Passage · 节点 12"
+        },
+        {
+          "id": "en12c04",
+          "topic": "被动语态与时态承载",
+          "q": "A welcome board ______ at the entrance when the hotel reopened next spring.",
+          "options": [
+            "will place",
+            "places",
+            "has placed",
+            "will be placed"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主语 board 是放置的承受者 → ② 明年春天用将来被动 will be placed → ③ will place、places、has placed 都是主动形式，把牌子当成了发出者 → ④ 选 D。",
+          "syllabusId": "en-09",
+          "passage": "The small seaside hotel on the cliff was built in 1962 and ______ last winter. The roof tiles ______ by local workers before the rainy season, and all guest rooms were furnished with new lamps. The old wooden stairs ______ during the same month, and no one was allowed to enter the west wing. A welcome board ______ at the entrance when the hotel reopened next spring.",
+          "passageLabel": "Passage · 节点 12"
+        }
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "no": "13",
+    "moduleId": 2,
+    "moduleNo": "02",
+    "moduleTitle": "语法基石：时态、语态与非谓语",
+    "syllabusId": "en-10",
+    "syllabusName": "非谓语动词",
+    "title": "非谓语三步判形式",
+    "sub": "先定非谓语，再判主被动与同时/完成/将来",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-10 非谓语动词与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>句子已有谓语且没有并列连词，其余动词先按非谓语处理；再判主被动，最后看同时、完成还是将来。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> The letter <em>written</em> by the tutor answers the first question. → letter 与 write 是被动关系，用过去分词 written 作定语。</li><li><b>反例 ❌</b> The <em>writing</em> letter is posted on the notice board. → letter 不能主动写东西，被动应改为 written；同时式分词用错了方向。</li></ul><h3>判据（做完自问三句）</h3><ol><li>句中是否已有谓语动词、且没有 and/but 之类连词？符合则剩余动词是非谓语。</li><li>非谓语与逻辑主语是主动还是被动？主动 doing/to do，被动 done/being done/to be done。</li><li>动作与谓语同时发生、先于完成、还是将要发生？对应一般式、完成式、不定式。</li></ol><div class=\"note-box\"><b>常见错因：</b>不找已有谓语，把非谓语又当成谓语；只看时间不看主被动，主动被动分词选反。</div><details><summary>想一想</summary><p>The problem ______ now is about course selection. 填 discuss 的什么形式？提示：有 now 且被动，考虑 being done。</p></details><h3>下一步</h3><p>接着学第 14 个节点「非谓语逻辑主语核对」，检查句首分词的发出者是不是主句主语。</p>",
+    "tip": "先定非谓语，再判主被动，最后看时间关系。",
+    "mini": {
+      "id": "en13m",
+      "topic": "非谓语三步判形式",
+      "q": "The proposal ______ at the meeting last Friday will be reviewed again next week.",
+      "options": [
+        "discussed",
+        "discussing",
+        "discusses",
+        "to discuss"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 句子已有谓语 will be reviewed，空格前无连词 → ② proposal 与 discuss 是被动关系，用过去分词 discussed → ③ discussing 主动进行、discusses 谓语形式、to discuss 主动不定式，方向或词性不符 → ④ 选 A。",
+      "syllabusId": "en-10"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en13b01",
+          "topic": "非谓语三步判形式",
+          "q": "The girl ______ by the window is our new classmate from Qingdao.",
+          "options": [
+            "sitting",
+            "sits",
+            "sat",
+            "sit"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 已有谓语 is，girl 与 sit 是主动且同时 → ② 现在分词 sitting 作定语 → ③ sits 谓语第三人称、sat 谓语过去、sit 谓语原形，都把非谓语当成了谓语 → ④ 选 A。",
+          "syllabusId": "en-10"
+        },
+        {
+          "id": "en13b02",
+          "topic": "非谓语三步判形式",
+          "q": "The report ______ by the research team will be published next month.",
+          "options": [
+            "writing",
+            "written",
+            "writes",
+            "write"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先找句中已有谓语 will be published，空格不再作谓语 → ② report 与 write 是被动关系，用过去分词 written 作定语 → ③ writing 是主动分词，writes/write 是谓语形式，主被动方向或词性不符 → ④ 选 B。",
+          "syllabusId": "en-10"
+        },
+        {
+          "id": "en13b03",
+          "topic": "非谓语三步判形式",
+          "q": "Please remember ______ the door before leaving the laboratory.",
+          "options": [
+            "locking",
+            "lock",
+            "to lock",
+            "locked"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① remember 后接非谓语，关门是离开前要做的事 → ② 未发生用 remember to do，即 to lock → ③ locking 表示记得做过，lock/locked 是谓语或过去分词，搭配方向不对 → ④ 选 C。",
+          "syllabusId": "en-10"
+        },
+        {
+          "id": "en13b04",
+          "topic": "非谓语三步判形式",
+          "q": "The students ______ for the evening exam are carrying thick notebooks.",
+          "options": [
+            "wait",
+            "waited",
+            "to wait",
+            "waiting"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 已有谓语 are carrying，students 与 wait 主动且同时 → ② 现在分词 waiting 作后置定语 → ③ wait 谓语原形、waited 被动或过去、to wait 表将来，都不符同时主动 → ④ 选 D。",
+          "syllabusId": "en-10"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en13i01",
+          "topic": "非谓语三步判形式",
+          "q": "______ the instruction twice, he finally started the experiment.",
+          "options": [
+            "Having read",
+            "Reading",
+            "Read",
+            "To read"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 已有谓语 started，he 与 read 主动且先于开始 → ② 主动完成用 Having read → ③ Reading 表同时、Read 过去分词被动、To read 表目的，先后或主被动不符 → ④ 选 A。",
+          "syllabusId": "en-10"
+        },
+        {
+          "id": "en13i02",
+          "topic": "非谓语三步判形式",
+          "q": "The products ______ in this factory are mainly exported to Southeast Asia.",
+          "options": [
+            "making",
+            "made",
+            "make",
+            "to make"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 已有谓语 are exported，products 与 make 被动 → ② 过去分词 made 作定语 → ③ making 主动分词、make 谓语、to make 主动不定式，主被动方向错 → ④ 选 B。",
+          "syllabusId": "en-10"
+        },
+        {
+          "id": "en13i03",
+          "topic": "非谓语三步判形式",
+          "q": "The nurse warned the visitor ______ the medicine after meals.",
+          "options": [
+            "not taking",
+            "not take",
+            "not to take",
+            "not taken"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① warn 后接非谓语，吃药是提醒要避免的动作 → ② warn sb. not to do，用 not to take → ③ not taking 动名词、not take 谓语原形、not taken 过去分词，搭配结构不对 → ④ 选 C。",
+          "syllabusId": "en-10"
+        },
+        {
+          "id": "en13i04",
+          "topic": "非谓语三步判形式",
+          "q": "The novel ______ by the young writer won a prize last month.",
+          "options": [
+            "writing",
+            "write",
+            "to write",
+            "written"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 已有谓语 won，novel 与 write 被动 → ② 过去分词 written 作定语 → ③ writing 主动分词、write 谓语原形、to write 主动不定式，主被动方向错 → ④ 选 D。",
+          "syllabusId": "en-10"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en13c01",
+          "topic": "非谓语三步判形式",
+          "q": "Tom met a classmate ______ a map of the campus.",
+          "options": [
+            "holding",
+            "held",
+            "holds",
+            "hold"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 已有谓语 met，classmate 与 hold 主动且同时 → ② 现在分词 holding 作定语 → ③ held 过去分词被动、holds/hold 谓语形式，主被动或词性不符 → ④ 选 A。",
+          "syllabusId": "en-10",
+          "passage": "On the way to the exam hall, Tom met a classmate ______ a map of the campus. The booklet ______ last year lists all the reference books on the reading list. He stopped at the notice board ______ the timetable posted by the department. The rules ______ by the teacher require every candidate to leave mobile phones outside.",
+          "passageLabel": "Passage · 节点 13"
+        },
+        {
+          "id": "en13c02",
+          "topic": "非谓语三步判形式",
+          "q": "The booklet ______ last year lists all the reference books on the reading list.",
+          "options": [
+            "compiling",
+            "compiled",
+            "compile",
+            "to compile"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 已有谓语 lists，先判定空格为非谓语 → ② booklet 与 compile 被动，且有 last year，用过去分词 compiled → ③ compiling 主动分词、compile 谓语原形、to compile 主动不定式，方向都不对 → ④ 选 B。",
+          "syllabusId": "en-10",
+          "passage": "On the way to the exam hall, Tom met a classmate ______ a map of the campus. The booklet ______ last year lists all the reference books on the reading list. He stopped at the notice board ______ the timetable posted by the department. The rules ______ by the teacher require every candidate to leave mobile phones outside.",
+          "passageLabel": "Passage · 节点 13"
+        },
+        {
+          "id": "en13c03",
+          "topic": "非谓语三步判形式",
+          "q": "He stopped at the notice board ______ the timetable posted by the department.",
+          "options": [
+            "checking",
+            "checked",
+            "to check",
+            "check"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 已有谓语 stopped，停在公告栏的目的是核对时间表 → ② 目的用不定式 to check → ③ checking 表伴随同时、checked 被动、check 谓语原形，目的关系不对 → ④ 选 C。",
+          "syllabusId": "en-10",
+          "passage": "On the way to the exam hall, Tom met a classmate ______ a map of the campus. The booklet ______ last year lists all the reference books on the reading list. He stopped at the notice board ______ the timetable posted by the department. The rules ______ by the teacher require every candidate to leave mobile phones outside.",
+          "passageLabel": "Passage · 节点 13"
+        },
+        {
+          "id": "en13c04",
+          "topic": "非谓语三步判形式",
+          "q": "The rules ______ by the teacher require every candidate to leave mobile phones outside.",
+          "options": [
+            "writing",
+            "write",
+            "to write",
+            "written"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 已有谓语 require，rules 与 write 被动 → ② 过去分词 written 作定语 → ③ writing 主动分词、write 谓语、to write 主动不定式，主被动方向错 → ④ 选 D。",
+          "syllabusId": "en-10",
+          "passage": "On the way to the exam hall, Tom met a classmate ______ a map of the campus. The booklet ______ last year lists all the reference books on the reading list. He stopped at the notice board ______ the timetable posted by the department. The rules ______ by the teacher require every candidate to leave mobile phones outside.",
+          "passageLabel": "Passage · 节点 13"
+        }
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "no": "14",
+    "moduleId": 2,
+    "moduleNo": "02",
+    "moduleTitle": "语法基石：时态、语态与非谓语",
+    "syllabusId": "en-10",
+    "syllabusName": "非谓语动词",
+    "title": "非谓语逻辑主语核对",
+    "sub": "句首非谓语的发出者，必须等于主句主语",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-10 非谓语动词与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>句首分词或不定式的发出者，必须和主句主语是同一个人；对不上就是悬垂结构，要换主语或改从句。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>Hearing</em> the fire alarm, the residents left the building at once. → hearing 的发出者就是主句主语 residents，逻辑一致。</li><li><b>反例 ❌</b> <em>Walking</em> down the street, the old shop caught her eye. → walking 的发出者应是 she，主句主语却是 shop，属悬垂，应改为 she caught sight of the old shop。</li></ul><h3>判据（做完自问三句）</h3><ol><li>句首非谓语（doing/done/to do）的动作是谁发出的？</li><li>这个发出者是不是紧跟其后的主句主语？</li><li>两者对不上时，是换主句主语，还是把短语改成状语从句？</li></ol><div class=\"note-box\"><b>常见错因：</b>只看短语意思通顺，不核对主语；被动分词后接的主语其实是动作发出者，造成方向错误。</div><details><summary>想一想</summary><p>To catch the early train, the suitcase was packed at dawn. 这句悬垂在哪？提示：谁要赶火车，就该谁作主语。</p></details><h3>下一步</h3><p>接着学第 15 个节点「改错①：主谓一致与情态后原形」，从挑错角度复查谓语数与情态搭配。</p>",
+    "tip": "句首非谓语的发出者，必须等于主句主语。",
+    "mini": {
+      "id": "en14m",
+      "topic": "非谓语逻辑主语核对",
+      "q": "Walking along the riverside, ______ noticed a family of ducks on the bank.",
+      "options": [
+        "the old painter",
+        "a gentle breeze",
+        "the wooden bench",
+        "the evening sky"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① Walking 的发出者必须是能走路的人 → ② 主句主语须与之一致，the old painter 符合 → ③ breeze/bench/sky 都不能发出 walking，属悬垂 → ④ 选 A。",
+      "syllabusId": "en-10"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en14b01",
+          "topic": "非谓语逻辑主语核对",
+          "q": "Having finished the homework, ______ turned on the cartoon.",
+          "options": [
+            "the boy",
+            "the video",
+            "the homework",
+            "the chair"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先判断 Having finished 这一动作的发出者必须是人 → ② 主句主语 the boy 与完成作业这一动作逻辑一致 → ③ video、homework、chair 都不能主动完成作业，作主语会造成悬垂结构 → ④ 选 A。",
+          "syllabusId": "en-10"
+        },
+        {
+          "id": "en14b02",
+          "topic": "非谓语逻辑主语核对",
+          "q": "Baked slowly in the oven, ______ smelled sweet enough to wake the whole house.",
+          "options": [
+            "the kitchen",
+            "the apple pie",
+            "the recipe",
+            "the oven"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① baked 的承受者是被烤的食物 → ② 主语 the apple pie 与 baked 被动一致 → ③ kitchen/recipe/oven 都不是被烘烤的对象，方向错 → ④ 选 B。",
+          "syllabusId": "en-10"
+        },
+        {
+          "id": "en14b03",
+          "topic": "非谓语逻辑主语核对",
+          "q": "To finish the task on time, ______ asked for an extra hand.",
+          "options": [
+            "the deadline",
+            "the paperwork",
+            "the intern",
+            "the printer"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 要按时完成任务并请求帮忙的是人 → ② 主句主语 the intern 与 To finish 一致 → ③ deadline/paperwork/printer 不能主动 finish 任务，悬垂 → ④ 选 C。",
+          "syllabusId": "en-10"
+        },
+        {
+          "id": "en14b04",
+          "topic": "非谓语逻辑主语核对",
+          "q": "Hearing the bell ring, ______ rushed to the entrance hall.",
+          "options": [
+            "the bell",
+            "the corridor",
+            "the backpacks",
+            "the students"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先判断 Hearing 这一动作必须由人发出并听到铃声 → ② 主句主语 the students 与听到铃声、冲出大厅的逻辑一致 → ③ bell、corridor、backpacks 既不能听也不能冲，作主语属悬垂 → ④ 选 D。",
+          "syllabusId": "en-10"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en14i01",
+          "topic": "非谓语逻辑主语核对",
+          "q": "Checked against the original report, ______ contained three small errors.",
+          "options": [
+            "the translated summary",
+            "the check mark",
+            "the filing cabinet",
+            "the printer"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先判断 Checked 这一动作被施加在文件上 → ② 主句主语 the translated summary 与被核对的对象一致 → ③ check mark、filing cabinet、printer 都不是被核对的具体内容，方向错误 → ④ 选 A。",
+          "syllabusId": "en-10"
+        },
+        {
+          "id": "en14i02",
+          "topic": "非谓语逻辑主语核对",
+          "q": "Looking up from the microscope, ______ saw the hostess wave from the doorway.",
+          "options": [
+            "the glass slide",
+            "the lab researcher",
+            "the specimen",
+            "the lecture hall"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先判断 Looking up 抬头这一动作必须由人完成 → ② 主句主语 the lab researcher 与从显微镜抬头看人的逻辑一致 → ③ glass slide、specimen、lecture hall 都不能抬头，作主语会悬垂 → ④ 选 B。",
+          "syllabusId": "en-10"
+        },
+        {
+          "id": "en14i03",
+          "topic": "非谓语逻辑主语核对",
+          "q": "To pass the driving test, ______ must practice parallel parking every weekend.",
+          "options": [
+            "the road",
+            "the traffic light",
+            "the learner",
+            "the test centre"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先判断 To pass 要通过考试并练习停车的是人 → ② 主句主语 the learner 与应考、练习的逻辑一致 → ③ road、traffic light、test centre 都不能主动应考，悬垂 → ④ 选 C。",
+          "syllabusId": "en-10"
+        },
+        {
+          "id": "en14i04",
+          "topic": "非谓语逻辑主语核对",
+          "q": "Built on the old harbor site, ______ now offers a wide view of the bay.",
+          "options": [
+            "the harbor",
+            "the old crane",
+            "the wave",
+            "the boardwalk"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 被建在旧址上的是建筑物 → ② 主语 the boardwalk 与 Built 被动一致 → ③ harbor 是原址、crane/wave 不是被新建的观景设施，方向错 → ④ 选 D。",
+          "syllabusId": "en-10"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en14c01",
+          "topic": "非谓语逻辑主语核对",
+          "q": "Finishing the first paragraph early, ____1____ wrote a short note for the next session.",
+          "options": [
+            "the learner",
+            "the exercise",
+            "the notebook",
+            "the morning"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先判断 Finishing 写完段落并写便条的发出者是人 → ② 主句主语 the learner 与完成段落、写便条的逻辑一致 → ③ exercise、notebook、morning 都不能主动完成段落，作主语悬垂 → ④ 选 A。",
+          "syllabusId": "en-10",
+          "passage": "A group of language learners worked through a set of rewriting exercises on Tuesday morning. Finishing the first paragraph early, ____1____ wrote a short note for the next session. Prepared with clear instructions, ____2____ felt confident before the drill. To record the pronunciation accurately, ____3____ chose a quiet corner near the window. Built from the students' own notes, ____4____ became a handy review sheet for the whole class.",
+          "passageLabel": "Passage · 节点 14"
+        },
+        {
+          "id": "en14c02",
+          "topic": "非谓语逻辑主语核对",
+          "q": "Prepared with clear instructions, ____2____ felt confident before the drill.",
+          "options": [
+            "the instruction",
+            "the volunteer",
+            "the timetable",
+            "the pencil"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先判断 Prepared 被备好指引并感到有信心的是人 → ② 主句主语 the volunteer 与获得指引、感到自信的逻辑一致 → ③ instruction、timetable、pencil 都不能感到自信，悬垂 → ④ 选 B。",
+          "syllabusId": "en-10",
+          "passage": "A group of language learners worked through a set of rewriting exercises on Tuesday morning. Finishing the first paragraph early, ____1____ wrote a short note for the next session. Prepared with clear instructions, ____2____ felt confident before the drill. To record the pronunciation accurately, ____3____ chose a quiet corner near the window. Built from the students' own notes, ____4____ became a handy review sheet for the whole class.",
+          "passageLabel": "Passage · 节点 14"
+        },
+        {
+          "id": "en14c03",
+          "topic": "非谓语逻辑主语核对",
+          "q": "To record the pronunciation accurately, ____3____ chose a quiet corner near the window.",
+          "options": [
+            "the recording",
+            "the window",
+            "the learner",
+            "the notebook"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先判断 To record 为录音而选角落的是人 → ② 主句主语 the learner 与录音、选安静角落的逻辑一致 → ③ recording、window、notebook 都不能主动录音选位，悬垂 → ④ 选 C。",
+          "syllabusId": "en-10",
+          "passage": "A group of language learners worked through a set of rewriting exercises on Tuesday morning. Finishing the first paragraph early, ____1____ wrote a short note for the next session. Prepared with clear instructions, ____2____ felt confident before the drill. To record the pronunciation accurately, ____3____ chose a quiet corner near the window. Built from the students' own notes, ____4____ became a handy review sheet for the whole class.",
+          "passageLabel": "Passage · 节点 14"
+        },
+        {
+          "id": "en14c04",
+          "topic": "非谓语逻辑主语核对",
+          "q": "Built from the students' own notes, ____4____ became a handy review sheet for the whole class.",
+          "options": [
+            "the classmate",
+            "the students",
+            "the notes",
+            "the review sheet"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 由笔记编成并成为复习单的是材料成品 → ② 主语 the review sheet 与 Built 被动一致 → ③ classmate/students 是人、notes 是原材料，方向错 → ④ 选 D。",
+          "syllabusId": "en-10",
+          "passage": "A group of language learners worked through a set of rewriting exercises on Tuesday morning. Finishing the first paragraph early, ____1____ wrote a short note for the next session. Prepared with clear instructions, ____2____ felt confident before the drill. To record the pronunciation accurately, ____3____ chose a quiet corner near the window. Built from the students' own notes, ____4____ became a handy review sheet for the whole class.",
+          "passageLabel": "Passage · 节点 14"
+        }
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "no": "15",
+    "moduleId": 2,
+    "moduleNo": "02",
+    "moduleTitle": "语法基石：时态、语态与非谓语",
+    "syllabusId": "en-22",
+    "syllabusName": "常见语法错误",
+    "title": "改错①：主谓一致与情态后原形",
+    "sub": "情态后原形，each/every/everyone 谓语用单数",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-22 常见语法错误与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>挑错时先保证简单句只有一个谓语；情态动词后必须接动词原形；each/every/everyone 类主语谓语用单数。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>Each</em> participant <em>receives</em> a handout before the lecture. → each 作主语视为单数，谓语加 -s；情态 can/must 后接原形。</li><li><b>反例 ❌</b> Everybody <em>have</em> to sign the form, and you must <em>finishing</em> it before noon. → everybody 是单数应用 has；must 后应接原形 finish。</li></ul><h3>判据（做完自问三句）</h3><ol><li>简单句里是不是只留了一个谓语动词，没有两个动词并排？</li><li>情态动词（can/must/should/have to）后面是不是动词原形？</li><li>主语是 each/every/everyone/everybody/nobody/one of 这类单数概念吗？谓语是否一致用单数？</li></ol><div class=\"note-box\"><b>常见错因：</b>被复数插入语迷惑，或把 everybody 当成复数；情态后误加 -s、-ing 或 to。</div><details><summary>想一想</summary><p>One of the reports ______ (need) to be checked again. 谓语用单数还是复数？提示：真正主语是 one。</p></details><h3>下一步</h3><p>接着学第 16 个节点「改错②：连词不并用与平行结构」，再查连词成对与并列成分形式一致。</p>",
+    "tip": "情态后接原形，each/every/everyone 谓语用单数。",
+    "mini": {
+      "id": "en15m",
+      "topic": "改错①：主谓一致与情态后原形",
+      "q": "Each of the workshop participants ______ a copy of the handout before the talk.",
+      "options": [
+        "receive",
+        "receives",
+        "are receiving",
+        "receiving"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① Each of 作主语视为单数概念 → ② 谓语用单数 receives → ③ receive 复数谓语、are receiving 复数进行、receiving 非谓语，数与谓语都不符 → ④ 选 B。",
+      "syllabusId": "en-22"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en15b01",
+          "topic": "改错①：主谓一致与情态后原形",
+          "q": "Nobody in the meeting room ______ where the spare key was kept.",
+          "options": [
+            "knows",
+            "know",
+            "are knowing",
+            "knowing"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① nobody 是单数不定代词 → ② 谓语单数 knows → ③ know 复数谓语、are knowing 复数进行且 know 不用进行、knowing 非谓语，均不符 → ④ 选 A。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en15b02",
+          "topic": "改错①：主谓一致与情态后原形",
+          "q": "You ______ wear a seat belt during the whole drive.",
+          "options": [
+            "must to",
+            "must",
+            "musting",
+            "musts"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 情态动词 must 后接动词原形 → ② 原形 wear 直接跟在 must 后，选 must → ③ must to 多不定式符号、musting 动名词、musts 加 -s，情态搭配都错 → ④ 选 B。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en15b03",
+          "topic": "改错①：主谓一致与情态后原形",
+          "q": "Every student in the tutorial group ______ to hand in the draft on Friday.",
+          "options": [
+            "need",
+            "are needing",
+            "needs",
+            "needing"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先圈出主语 Every student，属于单数概念 → ② 谓语要与单数主语一致，用第三人称单数 needs → ③ need 是复数谓语，are needing 复数进行，needing 是非谓语，主谓都不一致 → ④ 选 C。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en15b04",
+          "topic": "改错①：主谓一致与情态后原形",
+          "q": "Everyone on the ferry ______ asked to stay inside when the wind picked up.",
+          "options": [
+            "were",
+            "are",
+            "have been",
+            "was"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① everyone 是单数不定代词 → ② 过去语境单数被动 was asked → ③ were/are/have been 都是复数形式，与单数主语不一致 → ④ 选 D。",
+          "syllabusId": "en-22"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en15i01",
+          "topic": "改错①：主谓一致与情态后原形",
+          "q": "Each ticket holder ______ allowed to bring one small bag into the hall.",
+          "options": [
+            "is",
+            "are",
+            "were",
+            "have been"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先圈出主语 Each ticket holder，each 限定下视为单数 → ② 单数主语搭配单数被动 is allowed → ③ are、were、have been 都是复数形式，与单数主语不一致 → ④ 选 A。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en15i02",
+          "topic": "改错①：主谓一致与情态后原形",
+          "q": "The new library rules ______ posted on the main notice board yesterday.",
+          "options": [
+            "was",
+            "were",
+            "is",
+            "has been"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先找到真正主语 rules，是可数名词复数 → ② 昨天语境用复数被动 were posted → ③ was、is、has been 都是单数形式，与复数主语不一致 → ④ 选 B。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en15i03",
+          "topic": "改错①：主谓一致与情态后原形",
+          "q": "Passengers ______ show the boarding pass before entering the gate.",
+          "options": [
+            "must to",
+            "must showing",
+            "must",
+            "must shows"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先看情态动词 must，其后必须接动词原形 → ② 原形 show 直接跟在 must 后，搭配 must → ③ must to 多了不定式符号，must showing 是动名词，must shows 加了 -s，情态搭配都错 → ④ 选 C。",
+          "syllabusId": "en-22"
+        },
+        {
+          "id": "en15i04",
+          "topic": "改错①：主谓一致与情态后原形",
+          "q": "One of the classic novels on the list ______ been adapted into a film twice.",
+          "options": [
+            "have",
+            "are",
+            "were",
+            "has"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 先找真正主语是 one，为单数概念，不受后面 of 短语影响 → ② 单数完成用 has been adapted → ③ have、are、were 都是复数形式，与单数主语不一致 → ④ 选 D。",
+          "syllabusId": "en-22"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en15c01",
+          "topic": "改错①：主谓一致与情态后原形",
+          "q": "Every volunteer ______ given a colored armband at the gate.",
+          "options": [
+            "was",
+            "were",
+            "are",
+            "have been"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先圈出主语 Every volunteer，every 限定下是单数概念 → ② 过去语境用单数被动 was given → ③ were、are、have been 都是复数，与单数主语主谓不一致 → ④ 选 A。",
+          "syllabusId": "en-22",
+          "passage": "A volunteer handbook was reviewed before the community fair. Every volunteer ______ given a colored armband at the gate. Nobody ______ allowed to leave the post before the shift ended. Each booth ______ keep a first-aid kit on the shelf. Two of the organizers ______ checking the stalls when the rain started.",
+          "passageLabel": "Passage · 节点 15"
+        },
+        {
+          "id": "en15c02",
+          "topic": "改错①：主谓一致与情态后原形",
+          "q": "Nobody ______ allowed to leave the post before the shift ended.",
+          "options": [
+            "were",
+            "was",
+            "are",
+            "have been"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先看主语 nobody，是单数不定代词 → ② 过去语境用单数被动 was allowed → ③ were、are、have been 都是复数形式，数与主谓都不符 → ④ 选 B。",
+          "syllabusId": "en-22",
+          "passage": "A volunteer handbook was reviewed before the community fair. Every volunteer ______ given a colored armband at the gate. Nobody ______ allowed to leave the post before the shift ended. Each booth ______ keep a first-aid kit on the shelf. Two of the organizers ______ checking the stalls when the rain started.",
+          "passageLabel": "Passage · 节点 15"
+        },
+        {
+          "id": "en15c03",
+          "topic": "改错①：主谓一致与情态后原形",
+          "q": "Each booth ______ keep a first-aid kit on the shelf.",
+          "options": [
+            "must to",
+            "musts",
+            "must",
+            "must keeping"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先看情态动词，情态后必须接动词原形 → ② 原形 keep 前面搭配 must → ③ must to 多了 to，musts 误加 -s，must keeping 是动名词，情态搭配都错 → ④ 选 C。",
+          "syllabusId": "en-22",
+          "passage": "A volunteer handbook was reviewed before the community fair. Every volunteer ______ given a colored armband at the gate. Nobody ______ allowed to leave the post before the shift ended. Each booth ______ keep a first-aid kit on the shelf. Two of the organizers ______ checking the stalls when the rain started.",
+          "passageLabel": "Passage · 节点 15"
+        },
+        {
+          "id": "en15c04",
+          "topic": "改错①：主谓一致与情态后原形",
+          "q": "Two of the organizers ______ checking the stalls when the rain started.",
+          "options": [
+            "was",
+            "is",
+            "has been",
+            "were"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先找主语 Two of the organizers，是明确的复数 → ② 过去进行语境用复数 were checking → ③ was、is、has been 都是单数形式，与复数主语不一致 → ④ 选 D。",
+          "syllabusId": "en-22",
+          "passage": "A volunteer handbook was reviewed before the community fair. Every volunteer ______ given a colored armband at the gate. Nobody ______ allowed to leave the post before the shift ended. Each booth ______ keep a first-aid kit on the shelf. Two of the organizers ______ checking the stalls when the rain started.",
+          "passageLabel": "Passage · 节点 15"
+        }
+      ]
+    }
+  }
+]

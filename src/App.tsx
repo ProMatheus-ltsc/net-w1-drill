@@ -3,7 +3,7 @@ import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'r
 import { Layout } from '@shared/core/components/Layout';
 import { ToastContainer } from '@shared/core/components/Toast';
 import { useToast } from '@shared/core/hooks/useToast';
-import { BarChart3, BookOpen, GraduationCap, Home, ListChecks, LogIn, RotateCcw, Timer } from 'lucide-react';
+import { BarChart3, BookOpen, CalendarCheck, GraduationCap, Home, ListChecks, LogIn, RotateCcw, Timer } from 'lucide-react';
 import { useStudy } from './state/StudyContext';
 import { SUBJECT_ORDER, SUBJECTS, type SubjectId } from './data/subjects';
 import { HomePage } from './pages/HomePage';
@@ -13,6 +13,8 @@ import { WrongPage } from './pages/WrongPage';
 import { MockPage } from './pages/MockPage';
 import { ReportPage } from './pages/ReportPage';
 import { LoginPage } from './pages/LoginPage';
+import { CheckinPage } from './pages/CheckinPage';
+import { MethodPage } from './pages/MethodPage';
 
 function SubjectBar() {
   const { subjectId, setSubjectId } = useStudy();
@@ -64,9 +66,10 @@ function Shell() {
     if (syncStatus === 'error') showToast('云端同步失败，学习记录仍保存在本机', 'warning', 2600);
   }, [syncStatus, showToast]);
 
-  // 四科均为「知识点 + 三档练习」；学位英语另保留整卷限时模考（/mock）
+  // 四科均为「知识点 + 三档练习」；学位英语另保留整卷限时模考（/mock），并新增「今日打卡」（/checkin，每日 1 个单点节点）与 7 大方法模块总览（/method）
   const navItems = [
     { to: '/', icon: Home, label: '首页', end: true },
+    { to: '/checkin', icon: CalendarCheck, label: '今日打卡' },
     { to: '/learn', icon: BookOpen, label: '知识点' },
     { to: '/practice', icon: ListChecks, label: '专项练习' },
     { to: '/wrong', icon: RotateCcw, label: '错题本' },
@@ -90,6 +93,8 @@ function Shell() {
           <SubjectBar />
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/checkin" element={<CheckinPage />} />
+            <Route path="/method" element={<MethodPage />} />
             <Route path="/learn" element={<LearnPage key={subjectId} />} />
             <Route path="/practice" element={<PracticePage />} />
             <Route path="/practice/wrong" element={<PracticePage />} />

@@ -1,0 +1,767 @@
+[
+  {
+    "id": 1,
+    "no": "01",
+    "moduleId": 1,
+    "moduleNo": "01",
+    "moduleTitle": "词汇辨析与词组搭配",
+    "syllabusId": "en-06",
+    "syllabusName": "词汇辨析",
+    "title": "词性先行排除法",
+    "sub": "先看空格前后标志，砍掉词性不符选项",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-06 词汇辨析与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>看到空格先盯前后：冠词 a/an/the、介词、系动词 be、副词 very/too 各对应一种词性，先砍词性不符的选项，再在剩余项里比词义。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> The tutor gave us a <em>clear</em> outline before the review session. → 空格前是 a、后接名词 outline，需要形容词；clear 是形容词，结构与句意都成立。</li><li><b>反例 ❌</b> 误选 clearly：只看中文「清楚」，它是副词，不能放在冠词与名词之间作定语，结构不成立。</li></ul><h3>判据（做完自问三句）</h3><ol><li>空格前后有没有冠词、介词、系动词或副词？</li><li>按这些标志推出需要名词、动词、形容词还是副词？</li><li>被排除的干扰项是不是词性或形式确实不符？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 只凭中文释义选答，忽略 a/an 后要可数名词单数、介词后要名词或动名词；② 把形容词和副词混用，看不出修饰对象是谁。</div><details><summary>想一想</summary><p>句子 The visitors waited ______ for the guide to return. 这里该用 patient 还是 patiently？提示：空格修饰的是动词 waited。</p></details><h3>下一步</h3><p>接着学第 2 个节点「近义动词三维对比」：词性都相符时，再按搭配对象、语义轻重、及物不及物把近义动词分开。</p>",
+    "tip": "冠词、介词、系动词、副词先定词性；词性不符先排除，再比词义。",
+    "mini": {
+      "id": "en01m",
+      "topic": "词性先行排除法",
+      "q": "After the workshop, Lila wrote a ______ note to every guest who had helped the team.",
+      "options": ["warmth", "warm", "warmly", "warmest"],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 空格前冠词 a、后接名词 note，需要形容词作定语 → ② warm 是形容词「温暖的」，可修饰 note → ③ warmth 是名词、warmly 是副词，都不能放在 a 与名词之间；warmest 是最高级，前面应加 the → ④ 选 warm。",
+      "syllabusId": "en-06"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en01b01",
+          "topic": "词性先行排除法",
+          "q": "Tom gave the new arrival a brief ______ of how to find the practice room.",
+          "options": ["explanation", "explain", "explanatory", "explainable"],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 空格前 a、后接 of，需要可数名词单数 → ② explanation 名词「说明」，结构成立 → ③ explain 是动词、explanatory 是形容词、explainable 是形容词，词性均不符 → ④ 选 explanation。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en01b02",
+          "topic": "词性先行排除法",
+          "q": "The audience waited ______ for the announced results to appear on the screen.",
+          "options": ["patient", "patiently", "patience", "patients"],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 空格在谓语 waited 之后、for 之前，修饰动词，需要副词 → ② patiently 副词「耐心地」，修饰 waited 成立 → ③ patient 是形容词、patience 是名词、patients 是名词复数，都不能修饰动词 → ④ 选 patiently。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en01b03",
+          "topic": "词性先行排除法",
+          "q": "The handbook is ______ enough for first-year students to follow without help.",
+          "options": ["simply", "simplicity", "simple", "simplify"],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 空格在系动词 is 之后、enough 之前，需要形容词作表语 → ② simple 形容词「简单的」，与 enough 搭配自然 → ③ simply 是副词、simplicity 是名词、simplify 是动词，表语位置不符 → ④ 选 simple。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en01b04",
+          "topic": "词性先行排除法",
+          "q": "During the mock interview, Mary kept her voice ______ and steady.",
+          "options": ["calmness", "calmly", "calmed", "calm"],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 结构 keep + 宾语 + 补足语，需要形容词说明 voice 的状态 → ② calm 形容词「平稳的」，与 steady 并列成立 → ③ calmness 是名词、calmly 是副词、calmed 是动词过去式，都不能作宾语补足语 → ④ 选 calm。",
+          "syllabusId": "en-06"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en01i01",
+          "topic": "词性先行排除法",
+          "q": "Despite the crowded room, the tutor explained the review plan ______ to each small group.",
+          "options": ["clear", "clearly", "clarity", "clarify"],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 空格修饰动词 explained，需要副词 → ② clearly 副词「清楚地」，可修饰讲解动作 → ③ clear 是形容词、clarity 是名词、clarify 是动词，均不符 → ④ 选 clearly。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en01i02",
+          "topic": "词性先行排除法",
+          "q": "The sudden power cut left the whole workshop in complete ______ before the rehearsal began.",
+          "options": ["silent", "silently", "silentness", "silence"],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 空格在介词 in 与形容词 complete 之后，需要名词 → ② silence 名词「寂静」，in complete silence 成立 → ③ silent 是形容词、silently 是副词，silentness 不是常用标准形式，词性不符 → ④ 选 silence。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en01i03",
+          "topic": "词性先行排除法",
+          "q": "Before the deadline, applicants must upload a ______ copy of their identity card.",
+          "options": ["scanned", "scanning", "scan", "scanner"],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 空格前 a、后接名词 copy，需要形容词或分词作定语 → ② scanned 过去分词「扫描的」，a scanned copy 为常用说法 → ③ scanning 是动名词或现在分词、scan 是动词或名词、scanner 是设备名词，均不作此定语 → ④ 选 scanned。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en01i04",
+          "topic": "词性先行排除法",
+          "q": "After reading the written feedback twice, Lila felt a strong ______ to rewrite the first paragraph.",
+          "options": ["desirable", "desiring", "desire", "desirably"],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 空格前形容词 strong，需要名词作 felt 的宾语 → ② desire 名词「愿望」，a strong desire to do 成立 → ③ desirable 是形容词、desiring 是分词、desirably 是副词，均不能作宾语 → ④ 选 desire。",
+          "syllabusId": "en-06"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en01c01",
+          "topic": "词性先行排除法",
+          "q": "Although most rooms on the third floor were ______ booked by the evening class, a small reading corner remained free until nine.",
+          "options": ["heavy", "heavily", "heaviness", "heavier"],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 空格在 were 与 booked 之间，修饰过去分词 booked，需要副词 → ② heavily 副词「大量地」，were heavily booked 成立 → ③ heavy 是形容词、heaviness 是名词、heavier 是比较级，均不符 → ④ 选 heavily。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en01c02",
+          "topic": "词性先行排除法",
+          "q": "The notice on the library door stated that all borrowed materials must be returned within fourteen days, and ______ fines would apply to late items.",
+          "options": ["regular", "regularly", "regularity", "regularize"],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 空格后名词 fines，需要形容词作定语 → ② regular 形容词「规定的、常规的」，regular fines 成立 → ③ regularly 是副词、regularity 是名词、regularize 是动词，词性不符 → ④ 选 regular。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en01c03",
+          "topic": "词性先行排除法",
+          "q": "When the projector failed again, the tutor handed out a one-page summary so that the students could follow the lecture without ______.",
+          "options": ["difficult", "difficultly", "difficulty", "difficulties"],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 空格在介词 without 后，需要名词 → ② difficulty 名词「困难」，without difficulty 为固定说法 → ③ difficult 是形容词、difficultly 不是标准副词形式，difficulties 是复数，与 without difficulty 的习惯搭配不符 → ④ 选 difficulty。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en01c04",
+          "topic": "词性先行排除法",
+          "q": "After the debate, the judges gave each speaker a short but ______ comment on structure, evidence and delivery.",
+          "options": ["construct", "constructive", "construction", "constructively"],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 空格前 but 与 short 并列修饰 comment，需要形容词 → ② constructive 形容词「建设性的」，与 short 并列成立 → ③ construct 是动词或名词、construction 是名词、constructively 是副词，均不符 → ④ 选 constructive。",
+          "syllabusId": "en-06"
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "no": "02",
+    "moduleId": 1,
+    "moduleNo": "01",
+    "moduleTitle": "词汇辨析与词组搭配",
+    "syllabusId": "en-24",
+    "syllabusName": "词汇 2000 运用",
+    "title": "近义动词三维对比",
+    "sub": "搭配对象、语义轻重、及物不及物分开近义动词",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-24 词汇 2000 运用与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>四个动词中文释义接近时，分三步比：先看搭配对象是人还是物、抽象还是具体，再看语义轻重是否与句中状语匹配，最后分清及物还是不及物。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> Tom <em>glanced</em> at his watch for a second, then kept listening to the talk. → 宾语是「一眼」的短暂动作，glance 表快速瞥一眼，程度与 for a second 吻合。</li><li><b>反例 ❌</b> 换成 stare：stare 是长时间盯着看，程度与 for a second 冲突；glimpse 多作名词或及物动词，不与 at 这样搭配。</li></ul><h3>判据（做完自问三句）</h3><ol><li>本句要的动作是短暂还是持续、轻度还是强烈？</li><li>宾语是人、物还是抽象概念，动词接不接这个对象？</li><li>该动词及物吗，后面要不要介词？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 只认词典共同释义就互换，不看宾语性质；② 忽略程度状语（a second、for long、completely），把轻动词选成重动词；③ 及物不及物混用，漏接介词或多接宾语。</div><details><summary>想一想</summary><p>句中 She refused / rejected the offer. 两个词都译「拒绝」，搭配对象和语气有何不同？提示：refuse 更常用在请求、邀请，reject 强调当面驳回。</p></details><h3>下一步</h3><p>接着学第 3 个节点「形近词成对辨析」：拼写长得像的词，先盯住差异字母再回语境选义。</p>",
+    "tip": "先定本句义项，再比搭配对象、轻重和及物，代入复读不勉强。",
+    "mini": {
+      "id": "en02m",
+      "topic": "近义动词三维对比",
+      "q": "Tom ______ at the stranger for only a second, then turned back to his book.",
+      "options": ["glanced", "stared", "glared", "peered"],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 时间状语 for a second 提示动作短暂 → ② glance 表快速瞥一眼，程度与短暂时间吻合 → ③ stare 是长时间盯着、glare 是怒视、peer 是眯眼细看，程度或情绪方向不符 → ④ 选 glanced。",
+      "syllabusId": "en-24"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en02b01",
+          "topic": "近义动词三维对比",
+          "q": "The coach told the team that they could ______ every opponent on the field if they kept their defence tight.",
+          "options": ["win", "beat", "earn", "gain"],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 宾语是 opponent（对手）→ ② beat 后接对手，表示「击败某人」搭配成立 → ③ win 后接比赛或奖品，不直接接人；earn、gain 表获得，语义不符 → ④ 选 beat。",
+          "syllabusId": "en-24"
+        },
+        {
+          "id": "en02b02",
+          "topic": "近义动词三维对比",
+          "q": "Prices began to ______ again after the strict controls on the market were relaxed.",
+          "options": ["arise", "arouse", "rise", "raise"],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主语 prices 是价格，动作是「上涨」，不及物 → ② rise 不及物「上升、上涨」，prices rise 成立 → ③ raise 是及物「举起、提高」需接宾语；arise 多指问题出现，arouse 是及物「唤起」 → ④ 选 rise。",
+          "syllabusId": "en-24"
+        },
+        {
+          "id": "en02b03",
+          "topic": "近义动词三维对比",
+          "q": "I can ______ you this dictionary for the weekend, but please return it before Monday.",
+          "options": ["borrow", "owe", "charge", "lend"],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主语是借出方，宾语是 you，方向是把东西借出去 → ② lend 表「借出给某人」，lend you the dictionary 成立 → ③ borrow 是借入，方向相反；owe 欠、charge 收费，语义不符 → ④ 选 lend。",
+          "syllabusId": "en-24"
+        },
+        {
+          "id": "en02b04",
+          "topic": "近义动词三维对比",
+          "q": "The manager ______ the staff's request for a longer lunch break and asked them to keep the old schedule.",
+          "options": ["refused", "denied", "declined", "rejected"],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 宾语是 request，语气是上级对请求的回绝 → ② refuse 表「拒绝（请求、帮助）」，refuse the request 搭配自然 → ③ deny 是否认事实、decline 是客气婉拒多用于邀请，reject 强调当面驳回提案，对象与语气不合 → ④ 选 refused。",
+          "syllabusId": "en-24"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en02i01",
+          "topic": "近义动词三维对比",
+          "q": "The report tried to ______ the risk of infection by reminding residents to wear masks in crowded places.",
+          "options": ["curb", "arouse", "raise", "mitigate"],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 宾语 risk（风险），动作是降低风险 → ② mitigate 后接 risk 或 impact，表「减轻、缓和」搭配成立 → ③ curb 后接通胀、趋势等；arouse 唤起、raise 提高，方向相反 → ④ 选 mitigate。",
+          "syllabusId": "en-24"
+        },
+        {
+          "id": "en02i02",
+          "topic": "近义动词三维对比",
+          "q": "The new exchange student soon ______ to the morning timetable after a short trial week.",
+          "options": ["adjusted", "adopted", "admitted", "adjoined"],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 搭配 to，宾语是 timetable，表「适应」→ ② adjust to 表「适应（安排、环境）」，主语 student 成立 → ③ adopt 采纳、admit 承认、adjoin 邻近，均不与 to 表适应 → ④ 选 adjusted。",
+          "syllabusId": "en-24"
+        },
+        {
+          "id": "en02i03",
+          "topic": "近义动词三维对比",
+          "q": "The shop assistant ______ the customer ten yuan for the second-hand notebook, which was priced below the original tag.",
+          "options": ["owed", "offered", "charged", "earned"],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主语店家，宾语顾客，金额 ten yuan，表收费 → ② charge sb money for sth 表「向某人收费」搭配成立 → ③ owe 欠、offer 出价、earn 挣得，主语与对象方向不合 → ④ 选 charged。",
+          "syllabusId": "en-24"
+        },
+        {
+          "id": "en02i04",
+          "topic": "近义动词三维对比",
+          "q": "The two sisters ______ each other of their plans before the family reunion, so nobody felt surprised by the decision.",
+          "options": ["informed", "promised", "warned", "demanded"],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 结构动词 + sb + of sth，宾语是 plans → ② inform sb of sth 表「告知某人某事」搭配成立 → ③ promise 后接 to do 或双宾语、warn 语气是警告、demand 是要求，介词与语义不合 → ④ 选 informed。",
+          "syllabusId": "en-24"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en02c01",
+          "topic": "近义动词三维对比",
+          "q": "Although the lecture was dull at first, the speaker gradually ______ the audience's interest with a series of real campus stories.",
+          "options": ["arose", "aroused", "raised", "rose"],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 宾语 interest（抽象），及物「唤起、激起」→ ② arouse 及物「唤起（兴趣、怀疑）」，arouse interest 成立 → ③ arise 与 rose 不及物，raise 是举起或提高，搭配对象不合 → ④ 选 aroused。",
+          "syllabusId": "en-24"
+        },
+        {
+          "id": "en02c02",
+          "topic": "近义动词三维对比",
+          "q": "The committee will ______ the draft curriculum only after every section has been reviewed by three independent tutors.",
+          "options": ["reject", "refuse", "deny", "decline"],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 宾语 draft curriculum（提案），语境是评审驳回 → ② reject 表「驳回（提案、申请）」，搭配正式文件成立 → ③ refuse 多接请求或邀请、decline 客气婉拒、deny 否认事实，对象不合 → ④ 选 reject。",
+          "syllabusId": "en-24"
+        },
+        {
+          "id": "en02c03",
+          "topic": "近义动词三维对比",
+          "q": "The library decided to ______ students who borrow more than eight books at once to a shorter loan period.",
+          "options": ["offer", "provide", "supply", "grant"],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 结构动词 + sb + sth，表「给予、授予待遇」→ ② grant 表「准予、授予（权限、期限）」，grant students a period 成立 → ③ offer 是主动提供，provide、supply 后接 with 或 for，结构与对象不合 → ④ 选 grant。",
+          "syllabusId": "en-24"
+        },
+        {
+          "id": "en02c04",
+          "topic": "近义动词三维对比",
+          "q": "After the injury, the athlete had to ______ his pace and focus on recovery rather than on breaking records.",
+          "options": ["rise", "moderate", "arouse", "adopt"],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 宾语 pace，语义是「放缓、调节节奏」→ ② moderate 作动词表「使缓和、节制」，moderate one's pace 成立 → ③ rise 不及物、arouse 唤起、adopt 采纳，语义与宾语不合 → ④ 选 moderate。",
+          "syllabusId": "en-24"
+        }
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "no": "03",
+    "moduleId": 1,
+    "moduleNo": "01",
+    "moduleTitle": "词汇辨析与词组搭配",
+    "syllabusId": "en-23",
+    "syllabusName": "词汇 4400 领会",
+    "title": "形近词成对辨析",
+    "sub": "盯住拼写差异位，回语境选义",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-23 词汇 4400 领会与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>遇到拼写相近的成对词，先把两个词的差异字母圈出来，分清各自词性和核心义，再回原句看需要哪个义项、哪种词性。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> The rainy weather may <em>affect</em> our outdoor practice; its <em>effect</em> on attendance was obvious last year. → affect 是动词「影响」，effect 是名词「效果、影响」，按词性分别归位。</li><li><b>反例 ❌</b> 只凭读音相近把 effect 当动词用：误写 the weather may effect the plan，既错词性又错义。</li></ul><h3>判据（做完自问三句）</h3><ol><li>两个词差在哪个字母或哪个词尾？</li><li>空格需要动词还是名词、形容词？</li><li>所选词放回句中，词性与义项都能对上吗？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 读音相近就互换，不看拼写差异；② 忽略词性（affect/effect、adapt/adopt）；③ principal（主要的/校长）与 principle（原则）按中文「原则」混选。</div><details><summary>想一想</summary><p>句子 We must adapt ourselves to the new schedule. 该用 adapt 还是 adopt？提示：adapt to 是适应，adopt 是采纳。</p></details><h3>下一步</h3><p>接着学第 4 个节点「语境褒贬定词」：借 but、though、because、so 等线索判断空格该取正面还是负面方向。</p>",
+    "tip": "先圈出差异字母，分清词性与词义，再代入原句验证。",
+    "mini": {
+      "id": "en03m",
+      "topic": "形近词成对辨析",
+      "q": "The cold weather did not ______ the number of students who came to the morning workshop.",
+      "options": ["effect", "affect", "effort", "afford"],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 句子缺谓语动词，宾语是 the number → ② affect 动词「影响」，结构成立 → ③ effect 是名词「效果」、effort 是名词「努力」、afford 是「负担得起」，词性或语义不符 → ④ 选 affect。",
+      "syllabusId": "en-23"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en03b01",
+          "topic": "形近词成对辨析",
+          "q": "The teachers agreed to ______ the new grading system after a trial month in the small class.",
+          "options": ["adopt", "adapt", "admit", "adjoin"],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 宾语 system，语境是采纳制度 → ② adopt 动词「采纳、采用」，adopt a system 成立 → ③ adapt 是适应或改编、admit 承认、adjoin 邻近，语义不符 → ④ 选 adopt。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en03b02",
+          "topic": "形近词成对辨析",
+          "q": "Freshmen usually need a few weeks to ______ to the pace of the degree course.",
+          "options": ["adopt", "admit", "adapt", "adopt to"],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 空格后搭配介词 to，句意表「适应课程节奏」→ ② adapt to 是固定说法，adapt 为动词，结构成立 → ③ adopt 意为采纳、admit 意为承认，均不与 to 表适应；adopt to 本身搭配错误，不能入选 → ④ 选 adapt。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en03b03",
+          "topic": "形近词成对辨析",
+          "q": "The ______ reason for the delay was that the online materials had not been uploaded in time.",
+          "options": ["principle", "principles", "principled", "principal"],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 空格修饰名词 reason，需要形容词「主要的」→ ② principal 形容词「主要的」，principal reason 成立 → ③ principle 是名词「原则」，principled 是「有原则的」，词性与词义不符 → ④ 选 principal。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en03b04",
+          "topic": "形近词成对辨析",
+          "q": "The club's ______ is simple: every member should share notes and respect different opinions.",
+          "options": ["principal", "principle", "principal head", "principled"],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 空格在名词所有格后作主语，需要名词「原则」→ ② principle 名词「原则」，后接冒号解释成立 → ③ principal 作名词指校长、作形容词是主要的；principled 是形容词，词性不符 → ④ 选 principle。",
+          "syllabusId": "en-23"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en03i01",
+          "topic": "形近词成对辨析",
+          "q": "The ______ of the new course on the students' weekly review could be seen in the improved quiz scores.",
+          "options": ["affect", "affective", "affects", "effect"],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 空格在 the 与 of 之间，需要名词 → ② effect 名词「效果、影响」，the effect of 成立 → ③ affect 是动词、affects 是动词第三人称，affective 是形容词，词性不符 → ④ 选 effect。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en03i02",
+          "topic": "形近词成对辨析",
+          "q": "After living abroad for two years, the young man had to ______ himself to the local customs and food.",
+          "options": ["adapt", "adopt", "adept", "admit"],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 搭配反身代词 + to，表使自己适应 → ② adapt oneself to 「使自己适应」成立 → ③ adopt 采纳、admit 承认，adept 是形容词「熟练的」，语义词性均不符 → ④ 选 adapt。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en03i03",
+          "topic": "形近词成对辨析",
+          "q": "Although the plan looked loose on paper, its ______ objective was to prepare everyone for the June exam.",
+          "options": ["principle", "principles", "principal", "principled"],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 空格修饰名词 objective，需要形容词「主要的」→ ② principal 形容词「主要的」，principal objective 成立 → ③ principle(s) 是名词、principled 是形容词但意为有操守的，不符 → ④ 选 principal。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en03i04",
+          "topic": "形近词成对辨析",
+          "q": "The tutor reminded us that one basic ______ of study is to review mistakes within two days.",
+          "options": ["principal", "principle", "principally", "principled"],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 空格在形容词 basic 后作表语，需要名词「原则」→ ② principle 名词「原则」，a basic principle 成立 → ③ principal 主要的或校长、principally 副词、principled 形容词，词性不符 → ④ 选 principle。",
+          "syllabusId": "en-23"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en03c01",
+          "topic": "形近词成对辨析",
+          "q": "It is hard to tell whether the sudden drop in quiz scores was an ______ of the new teaching method or a temporary fluctuation.",
+          "options": ["affect", "affects", "effect", "affective"],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 空格在 an 与 of 之间，需要名词 → ② effect 名词「效果」，an effect of 成立 → ③ affect、affects 是动词，affective 是形容词，词性不符 → ④ 选 effect。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en03c02",
+          "topic": "形近词成对辨析",
+          "q": "After a careful review, the department decided to ______ the textbook revised by its own teachers rather than the imported one.",
+          "options": ["adopt", "adapt", "admit", "adjoin"],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 宾语 textbook，语境是选用采用 → ② adopt 「采用、选用」，adopt a textbook 成立 → ③ adapt 改编或适应、admit 承认、adjoin 邻近，语义不符 → ④ 选 adopt。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en03c03",
+          "topic": "形近词成对辨析",
+          "q": "The speaker was a former ______ of the evening college, and he still held to the old ______ of strict self-discipline.",
+          "options": ["principle; principal", "principals; principle", "principle; principals", "principal; principle"],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 第一空 former 后接职位名词，第二空 old 后接表示「原则」的名词 → ② principal 作名词指校长，principle 指原则，第二组搭配成立 → ③ 其余两项把两词位置颠倒，或用了复数与职位不符 → ④ 选 principal; principle。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en03c04",
+          "topic": "形近词成对辨析",
+          "q": "The loss of the morning session did not ______ her confidence; in fact, its ______ on her later performance was quite small.",
+          "options": ["effect; affect", "affect; effect", "affect; affect", "effect; effect"],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 第一空助动词 did 后接动词原形，第二空 its 后接名词 → ② affect 动词「影响」、effect 名词「效果」，第二组搭配成立 → ③ 其余组合把动词名词混用，结构不成立 → ④ 选 affect; effect。",
+          "syllabusId": "en-23"
+        }
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "no": "04",
+    "moduleId": 1,
+    "moduleNo": "01",
+    "moduleTitle": "词汇辨析与词组搭配",
+    "syllabusId": "en-06",
+    "syllabusName": "词汇辨析",
+    "title": "语境褒贬定词",
+    "sub": "借逻辑线索定正面/负面方向",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-06 词汇辨析与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>读句子先划 but、though、because、so 等逻辑词：转折后方向相反，因果或并列方向相同；按线索确定空格是褒义还是贬义，再到选项里匹配。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> The first draft was full of ideas, <em>but</em> its grammar was so <em>messy</em> that the tutor marked every paragraph. → but 提示前后对比，前句褒义，后句取贬义 messy。</li><li><b>反例 ❌</b> 顺着前句选 fluent 或 precise：忽略 but 的反向作用，褒贬方向选反。</li></ul><h3>判据（做完自问三句）</h3><ol><li>句中有没有 but、though、because、so、while 这类线索词？</li><li>空格与前文是同向承接还是反向转折？</li><li>所选词的褒贬色彩和方向与线索一致吗？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 不读全句，只看空格附近单词选褒义；② 把 but 当并列，方向判断成同向；③ 因果句里把结果方向选反。</div><details><summary>想一想</summary><p>句中 Though the method was new, most students found it ______ and easy to follow. 空格取正面还是负面？提示：though 引导让步，主句与从句方向相反。</p></details><h3>下一步</h3><p>接着学第 5 个节点「构词法猜生词」：用词缀和词根拆解长词，预判词性与大意。</p>",
+    "tip": "先划 but/though/because/so，定空格同向还是反向，再选褒贬一致的词。",
+    "mini": {
+      "id": "en04m",
+      "topic": "语境褒贬定词",
+      "q": "The review session was short, but the feedback was ______ enough to help Lila fix several real mistakes.",
+      "options": ["vague", "useless", "valuable", "dull"],
+      "answer": 2,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① but 转折：短但有帮助 → ② 空格取褒义，valuable 「有价值的」与 help 呼应 → ③ vague 含糊、useless 无用、dull 沉闷，都是贬义，方向相反 → ④ 选 valuable。",
+      "syllabusId": "en-06"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en04b01",
+          "topic": "语境褒贬定词",
+          "q": "Though the test was difficult, Tom kept a ______ attitude and finished every section calmly.",
+          "options": ["positive", "negative", "worried", "hopeless"],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① though 引导让步从句，题虽难，主句却要取正面态度 → ② positive 褒义「积极的」，与后半句 calmly finish 呼应 → ③ worried 焦虑、hopeless 无望、negative 消极，都是负面情绪，与让步方向相反 → ④ 选 positive。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en04b02",
+          "topic": "语境褒贬定词",
+          "q": "Because the weather forecast warned of heavy rain, the outdoor picnic was ______ to a small classroom gathering.",
+          "options": ["promoted", "reduced", "extended", "celebrated"],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① because 因果：下雨导致活动缩水 → ② reduce 此处表「缩小为」，reduced to a gathering 成立，方向偏负面 → ③ promote 提升、extend 延长、celebrate 庆祝，都是正面方向，与因果不符 → ④ 选 reduced。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en04b03",
+          "topic": "语境褒贬定词",
+          "q": "The speaker's explanation was so ______ that several listeners left the room before the questions began.",
+          "options": ["clear", "amusing", "brief", "confusing"],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 结果从句「听众提前离场」提示负面 → ② confusing 「令人困惑的」，解释不清导致离场 → ③ clear 清楚、amusing 有趣、brief 简短，都解释不了离场 → ④ 选 confusing。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en04b04",
+          "topic": "语境褒贬定词",
+          "q": "The first draft was ______, so the tutor asked Mary to reorganize the paragraphs and check every example.",
+          "options": ["organized", "messy", "polished", "fluent"],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① so 因果：结果是要求重排，前句取贬义 → ② messy 「杂乱的」，导致需要重组 → ③ organized、polished、fluent 都是正面，与因果结果不符 → ④ 选 messy。",
+          "syllabusId": "en-06"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en04i01",
+          "topic": "语境褒贬定词",
+          "q": "Although every member had a busy week, the team's response to the new workshop plan was surprisingly ______.",
+          "options": ["cold", "indifferent", "critical", "enthusiastic"],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① although 让步：虽忙，反应却积极 → ② enthusiastic 褒义「热情的」，与 surprisingly 呼应 → ③ cold、indifferent 冷淡、critical 批评，都是负面方向 → ④ 选 enthusiastic。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en04i02",
+          "topic": "语境褒贬定词",
+          "q": "The new schedule was ______ to first-year students, since it listed every deadline and room in plain language.",
+          "options": ["friendly", "strict", "complex", "unfair"],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① since 因果：列明截止日期和教室 → ② friendly 此处表「友好易用的」，褒义与因果一致 → ③ strict 严格、complex 复杂、unfair 不公平，方向不符 → ④ 选 friendly。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en04i03",
+          "topic": "语境褒贬定词",
+          "q": "The coach praised the group for their focus, yet warned that their teamwork still needed ______.",
+          "options": ["praise", "compliment", "improvement", "celebration"],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① yet 转折：表扬专注，但团队配合仍需…… → ② improvement 「改进」，与 warned 呼应 → ③ praise、compliment、celebration 都是正面评价，与转折不符 → ④ 选 improvement。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en04i04",
+          "topic": "语境褒贬定词",
+          "q": "After the rehearsal, the director found most parts smooth, but the opening scene was still too ______.",
+          "options": ["polished", "rough", "fluent", "vivid"],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① but 转折：大部分顺畅，开场仍粗糙 → ② rough 「粗糙的、未打磨的」，贬义对应 → ③ polished、fluent、vivid 都是正面，方向相反 → ④ 选 rough。",
+          "syllabusId": "en-06"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en04c01",
+          "topic": "语境褒贬定词",
+          "q": "The handbook looked ______ at first, but once Lila followed its steps, she found every section clear and practical.",
+          "options": ["helpful", "practical", "dull", "useful"],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① but 转折：初看……，实则清晰实用 → ② 空格取贬义，dull 「枯燥乏味的」与后句褒义对比 → ③ helpful、practical、useful 都是正面，与 but 后方向相同不构成转折 → ④ 选 dull。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en04c02",
+          "topic": "语境褒贬定词",
+          "q": "Because the online materials had not been updated for two years, the tutor's comments on them were deliberately ______.",
+          "options": ["critical", "favorable", "warm", "neutral"],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① because 因果：材料两年未更新 → ② critical 「批评的」，与陈旧材料的语境一致 → ③ favorable 赞许、warm 热情、neutral 中立，都解释不了对陈旧材料的态度 → ④ 选 critical。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en04c03",
+          "topic": "语境褒贬定词",
+          "q": "The group discussion ran quietly at first; the ______ questions from the tutor finally turned it into a lively debate.",
+          "options": ["gentle", "simple", "dull", "sharp"],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 结果「变成热烈辩论」提示问题有力度 → ② sharp 「尖锐的、犀利的」，与 lively debate 呼应 → ③ gentle 温和、simple 简单、dull 沉闷，推不出热烈场面 → ④ 选 sharp。",
+          "syllabusId": "en-06"
+        },
+        {
+          "id": "en04c04",
+          "topic": "语境褒贬定词",
+          "q": "Though the student's earlier quizzes were weak, her final project showed steady progress, so the tutor judged her overall performance as ______.",
+          "options": ["disappointing", "satisfactory", "ordinary", "uncertain"],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① Though 让步加 so 因果：进步稳定 → ② satisfactory 「令人满意的」，褒义与 progress 呼应 → ③ disappointing 失望、ordinary 普通、uncertain 不确定，方向不符 → ④ 选 satisfactory。",
+          "syllabusId": "en-06"
+        }
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "no": "05",
+    "moduleId": 1,
+    "moduleNo": "01",
+    "moduleTitle": "词汇辨析与词组搭配",
+    "syllabusId": "en-23",
+    "syllabusName": "词汇 4400 领会",
+    "title": "构词法猜生词",
+    "sub": "前缀定向、后缀定词性、词根定核心义",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-23 词汇 4400 领会与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "content": "<h3>一句话方法</h3><p>遇到长词先拆三段：前缀定方向（un-/in-/re-/dis- 表否定、重复、相反），后缀定词性（-tion 名词、-ful 形容词、-ly 副词、-ize 动词），词根定核心大意，再回句中确认。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> The worksheet is <em>reusable</em>: students can fill it in again after the first review. → re- 表重复，-able 表可……的，结合语境猜出「可重复使用的」。</li><li><b>反例 ❌</b> 见到 in- 一律当「不」：invaluable 并非「没价值」，而是「极宝贵的」；这类反例词必须回句中核实。</li></ul><h3>判据（做完自问三句）</h3><ol><li>词能拆成前缀、词根、后缀哪几段？</li><li>后缀显示它是名词、动词、形容词还是副词？</li><li>组合出的大意放回原句说得通吗，是不是反例词？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 只拆词不回语境，猜偏义项；② 把否定前缀一律译成「不」，误判反例词；③ 只看词根忽略后缀，词性判错。</div><details><summary>想一想</summary><p>句中 The manager simplified the report so that everyone could understand it quickly. simplified 大概是什么词性、什么意思？提示：-fy 是动词后缀。</p></details><h3>下一步</h3><p>接着学第 6 个节点「动词+介词固定搭配」：按动词义推导介词方向，锁定 look after、take off 一类短语。</p>",
+    "tip": "拆前缀+词根+后缀，先判词性和方向，再回句中确认大意。",
+    "mini": {
+      "id": "en05m",
+      "topic": "构词法猜生词",
+      "q": "In the sentence 'The workshop was informative for new students,' the word 'informative' most probably means ______.",
+      "options": ["giving no information", "providing useful information", "filled with long stories", "easy to forget"],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① informative 拆出词根 inform（告知）+ 形容词后缀 -ative → ② 结合语境「对新生有帮助」，猜为「提供有用信息的」→ ③ 第一项是否定方向、第三项偏故事性、第四项与词义无关 → ④ 选 providing useful information。",
+      "syllabusId": "en-23"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en05b01",
+          "topic": "构词法猜生词",
+          "q": "The word 'uncomfortable' in 'The old chair felt uncomfortable during the long lecture' most nearly means ______.",
+          "options": ["not comfortable", "very comfortable", "comfortable again", "more comfortable"],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先拆词：un- 是否定前缀，comfortable 是词根「舒服的」→ ② 前缀加词根组合为「不舒服的」，与旧椅子坐久的语境一致 → ③ very 表程度、again 表重复、more 表比较，都不是否定前缀 un- 的方向 → ④ 选 not comfortable。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en05b02",
+          "topic": "构词法猜生词",
+          "q": "The teacher asked us to ______ our notes before the quiz, so we could check the main points once more.",
+          "options": ["uncover", "discover", "recheck", "misread"],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① once more 提示动作要再做一遍，前缀 re- 表「再次、重复」→ ② recheck 由 re- 加 check 构成，意为「重新检查」，符合课前复查笔记的语境 → ③ un-、dis- 表相反方向，mis- 表错误，均不表重复；disread 也不是标准词 → ④ 选 recheck。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en05b03",
+          "topic": "构词法猜生词",
+          "q": "The ______ of the new teaching method could be seen in the students' higher quiz scores.",
+          "options": ["effective", "effectively", "effecting", "effect"],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 空格在定冠词 the 与介词 of 之间，语法上需要名词作主语 → ② effect 是名词「效果、影响」，the effect of the method 结构完整 → ③ effective 是形容词、effectively 是副词、effecting 是现在分词，词性都不能作 the 后面的主语 → ④ 选 effect。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en05b04",
+          "topic": "构词法猜生词",
+          "q": "After the tutor explained the rule ______, every student in the room nodded with understanding.",
+          "options": ["clear", "clearly", "clearful", "clearness"],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 空格修饰动词 explained，-ly 是副词后缀 → ② clearly 副词「清楚地」，修饰讲解成立 → ③ clear 是形容词、clearful 为生造词、clearness 是名词，词性不符 → ④ 选 clearly。",
+          "syllabusId": "en-23"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en05i01",
+          "topic": "构词法猜生词",
+          "q": "The coach found the schedule quite ______, so he agreed to join the weekend workshop.",
+          "options": ["unreasonable", "disagreeable", "unpleasant", "reasonable"],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① so 因果：教练同意参加 → ② reasonable 「合理的」，方向与同意参加一致 → ③ unreasonable、disagreeable、unpleasant 都是否定或负面方向，与同意参加不符 → ④ 选 reasonable。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en05i02",
+          "topic": "构词法猜生词",
+          "q": "Many students ______ the instruction at first, but after re-reading it they understood what to hand in.",
+          "options": ["misread", "reread", "unread", "disread"],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① but 转折：初读误解，重读后明白 → ② mis- 表错误，misread 「误读」与转折呼应 → ③ re- 表重复、un-、dis- 表相反，disread 不是标准词，方向不符 → ④ 选 misread。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en05i03",
+          "topic": "构词法猜生词",
+          "q": "The guide gave us a ______ account of the museum, listing room numbers, opening hours and free facilities.",
+          "options": ["vaguely", "vague", "detailed", "detail"],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 空格修饰 account，需要形容词；语境列明房间号、时间、设施 → ② detailed 「详尽的」，detail 加 -ed 构成形容词 → ③ vaguely 副词、vague 贬义「含糊的」、detail 名词，词性或方向不符 → ④ 选 detailed。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en05i04",
+          "topic": "构词法猜生词",
+          "q": "The platform ______ the outdated clips so that learners would not click the wrong material.",
+          "options": ["rebuilt", "disabled", "released", "disliked"],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 语境是下架失效旧片段 → ② disable 「使失效、停用」，dis- 表相反方向，符合平台操作 → ③ rebuild 重建、release 发布方向相反，dislike 是主观厌恶，主语不符 → ④ 选 disabled。",
+          "syllabusId": "en-23"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en05c01",
+          "topic": "构词法猜生词",
+          "q": "In the passage, the word 'irregular' most probably describes a test schedule that ______.",
+          "options": ["follows a fixed timetable", "has no fixed order or time", "is repeated every week", "is neatly organized"],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① ir- 是 in- 的变体，表否定；regular 「规则的」→ ② 组合为「不规则的、无固定时间的」→ ③ 固定、重复、整齐都是肯定方向，与否定前缀不符 → ④ 选 has no fixed order or time。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en05c02",
+          "topic": "构词法猜生词",
+          "q": "The handbook lists all the ______ materials needed for the workshop: pencils, paper, a timer and a mirror.",
+          "options": ["usable", "useless", "unused", "userless"],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① -able 后缀表「可……的」，语境是列出可用材料 → ② usable 「可用的」，与清单内容呼应 → ③ useless 无用、unused 未用，userless 生造，方向不符 → ④ 选 usable。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en05c03",
+          "topic": "构词法猜生词",
+          "q": "The tutor ______ the difficult paragraph into three short sentences so that the class could follow it step by step.",
+          "options": ["widened", "loosened", "lengthened", "simplified"],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① -ify 是动词后缀，语境是把难段改简单 → ② simplify 「简化」，simplified 与 step by step 呼应 → ③ widen 加宽、loosen 放松、lengthen 加长，语义与拆解长句不符 → ④ 选 simplified。",
+          "syllabusId": "en-23"
+        },
+        {
+          "id": "en05c04",
+          "topic": "构词法猜生词",
+          "q": "Although the lecturer spoke quickly, his notes were well ______, with every key term repeated in a clear order.",
+          "options": ["organize", "organized", "organization", "organizingly"],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 空格在 were well 后，需要过去分词或形容词；语境条理清楚 → ② organized 「有条理的」，organize 加 -ed 成立 → ③ organize 动词原形、organization 名词、organizingly 生造副词，词性不符 → ④ 选 organized。",
+          "syllabusId": "en-23"
+        }
+      ]
+    }
+  }
+]

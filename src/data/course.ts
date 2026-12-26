@@ -18,6 +18,8 @@ export type Module = {
   mini: Question;
   levels: Record<TierId, Question[]>;
   preview: PreviewMode;
+  /** 阶梯解锁（学位英语 60 个单点节点）：需前一节点三档全部过关，本节点的三档才解锁 */
+  gatePrev?: boolean;
 };
 
 export const TIER_ORDER: TierId[] = ['basic', 'improve', 'challenge'];
@@ -46,8 +48,13 @@ export const LEVELS: Record<TierId, { id: TierId; name: string; subtitle: string
   },
 };
 
-/** 每档按题量的 80% 向上取整过关（10 题即 8 题过关）。 */
+/**
+ * 每档过关线（向上取整）：
+ * - 三科专业课（每档 10—11 题）沿用原 80%：10 题需答对 8 题、11 题需答对 9 题，与原行为完全一致；
+ * - 学位英语 60 个单点节点每档 4 题小练：按约 3/4 取 3 题（4 × 0.8 = 3.2 会变 4 题全对，因此 4 题档单独用 75%）。
+ */
 export function passLine(total: number): number {
+  if (total <= 4) return Math.max(1, Math.ceil(total * 0.75));
   return Math.max(1, Math.ceil(total * 0.8));
 }
 

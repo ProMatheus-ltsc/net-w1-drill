@@ -1,0 +1,1108 @@
+[
+  {
+    "id": 41,
+    "no": "41",
+    "moduleId": 5,
+    "moduleNo": "05",
+    "moduleTitle": "阅读理解：定位、主旨、推断与词义",
+    "syllabusId": "en-05",
+    "syllabusName": "阅读速度与长难句",
+    "title": "词义猜测：上下文线索",
+    "sub": "借解释、对比、因果线索猜出生词并代回验证",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-05 与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "tip": "先看词性搭配，再抓上下文线索，候选义代回原句读通才算数。",
+    "content": "<h3>一句话方法</h3>\n<p>碰到画线生词先判词性与搭配，再抓解释、对比、因果线索猜义，最后把候选义代回原句读通。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n<li><b>正例 ✅</b> The plan was <em>voluntary</em>; that is, no one was forced to join. 后句 that is 解释“没人被强迫”，故 voluntary 意为“自愿的”。</li>\n<li><b>反例 ❌</b> 只按词根或熟词常见义硬猜，把 voluntary 当成“志愿兵的”，不看冒号后的解释，也不代回句子验证。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>画线词在句中作什么词性、跟什么搭配？</li><li>前后句是解释、对比还是因果关系？</li><li>候选义代回原句后通顺、褒贬一致吗？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① 脱离语境只背熟义，熟词僻义被当成常见义；② 把对比、因果方向看反，选出与线索相反的词。</div>\n<details><summary>想一想</summary><p>若画线词后面跟 but，前后句语义一般同向还是反向？提示：先找转折连词再定褒贬方向。</p></details>\n<h3>下一步</h3><p>接着学第 42 个节点「长难句拆主干＋阅读时间分配」：猜出生词后，还要学会把长句子拆成主干来读。</p>",
+    "mini": {
+      "id": "en41m",
+      "topic": "词义猜测：上下文线索",
+      "q": "Lily found the old lesson plan rather cryptic; that is, it was written so unclearly that even she could not follow the steps. The word 'cryptic' in the sentence probably means ___.",
+      "options": [
+        "清晰易懂的",
+        "含义隐晦、费解的",
+        "精心打印的",
+        "激动人心的"
+      ],
+      "answer": 1,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 先看 cryptic 作宾语补语，描述 lesson plan → ② 后句 that is 是解释线索，“unclearly”直接同义复现 → ③ 再看褒贬为负向、难懂 → ④ 选 1。干扰项 0 与 unclearly 相反；2、3 与解释线索和上下文情绪均不符，属于脱离语境按熟义硬猜。",
+      "syllabusId": "en-05"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en41b01",
+          "topic": "词义猜测：上下文线索",
+          "q": "The technician was wary of the machine: in other words, she kept watching it closely before pressing any button. 'Wary' probably means ___.",
+          "options": [
+            "粗心的",
+            "放松的",
+            "谨慎警惕的",
+            "熟练的"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 定位 wary 修饰主语 she → ② 冒号后 in other words 给出解释，“先观察再动手”是谨慎表现 → ③ 代入后通顺、褒贬一致 → ④ 选 2。干扰项 0、1 与“先观察再操作”相反；3 讲技术熟练度，与警惕情绪无关。",
+          "syllabusId": "en-05"
+        },
+        {
+          "id": "en41b02",
+          "topic": "词义猜测：上下文线索",
+          "q": "Tom expected the exam to be exhausting, but the questions turned out surprisingly facile. 'Facile' probably means ___.",
+          "options": [
+            "简单容易的",
+            "疲惫的",
+            "复杂困难的",
+            "陌生的"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 先看 but 构成转折对比 → ② 前文 expecting exhausting，转折后语义反向，facile 应与“累人、难”相反 → ③ 代回“题目出人意料地简单”通顺 → ④ 选 0。干扰项 2 与转折方向相反；1 照搬前句 exhausting；3 原文无“陌生”线索。",
+          "syllabusId": "en-05"
+        },
+        {
+          "id": "en41b03",
+          "topic": "词义猜测：上下文线索",
+          "q": "Because the rain was relentless all afternoon, the outdoor workshop had to be moved indoors. 'Relentless' probably means ___.",
+          "options": [
+            "断断续续的",
+            "猛烈不停的",
+            "提前停的",
+            "温柔轻柔的"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① because 表因果，结果是活动被迫移入室内 → ② 反推原因：雨下得持续不停才会迫使转移 → ③ 代入“雨一直下个不停”因果成立 → ④ 选 1。干扰项 0、3 若是轻柔阵雨不会迫使转移；2 与“all afternoon”持续时间矛盾。",
+          "syllabusId": "en-05"
+        },
+        {
+          "id": "en41b04",
+          "topic": "词义猜测：上下文线索",
+          "q": "The librarian sorted the returned books and shelved them before locking the room. Here 'shelved' most likely means ___.",
+          "options": [
+            "把书丢弃处理",
+            "给书打折扣",
+            "把书借出登记",
+            "把书放上书架摆放"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① shelved 是谓语动词，宾语是 books，发生在图书馆场景 → ② 与 sorted、returned 并列，动作对象是归还图书 → ③ 按场景搭配推为“上架归位” → ④ 选 3。干扰项 0 丢书、1 打折、2 借出登记均与还书流程和搭配对象不符。",
+          "syllabusId": "en-05"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en41i01",
+          "topic": "词义猜测：上下文线索",
+          "q": "Unlike her younger brother, who rushes into every debate without preparation, Anna is deliberate about every choice she makes. 'Deliberate' probably means ___.",
+          "options": [
+            "匆忙草率的",
+            "经过深思熟虑的",
+            "完全随意的",
+            "犹豫不决的"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① unlike 引出对比对象，brother 是“不加准备就冲上去” → ② 对比项语义相反，deliberate 应是与匆忙相对的“慎重” → ③ 代入“她做每个选择都先想清楚”通顺 → ④ 选 1。干扰项 0、2 与对比方向相反；3 偏向“拿不定主意”，原文强调审慎而非迟疑。",
+          "syllabusId": "en-05"
+        },
+        {
+          "id": "en41i02",
+          "topic": "词义猜测：上下文线索",
+          "q": "The online course received scant praise from the reviewers: only one short sentence mentioned its design, and most comments criticized the exercises. 'Scant' probably means ___.",
+          "options": [
+            "大量充分的",
+            "几乎没有的、稀少的",
+            "公开热烈的",
+            "勉强及格的"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① scant 修饰 praise，冒号后是补充证据 → ② “only one short sentence”说明赞誉很少，criticized 为主流 → ③ 按程度线索选“稀少” → ④ 选 2。干扰项 0 与 only 相反；1 无“热烈”依据；3 把评价对象错当成评分，原文未谈及格与否。",
+          "syllabusId": "en-05"
+        },
+        {
+          "id": "en41i03",
+          "topic": "词义猜测：上下文线索",
+          "q": "The old bridge had deteriorated so badly that pedestrians were advised to avoid it. 'Deteriorated' probably means ___.",
+          "options": [
+            "变得破旧失修",
+            "被重新粉刷一新",
+            "被扩建加宽",
+            "被拆除清空"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① so…that 表因果，结果是建议行人避开 → ② 反推桥的状态变差，才需要绕行 → ③ 代入“桥损坏失修”因果一致 → ④ 选 0。干扰项 1、2 都是向好变化，与“避开”不符；3 拆除后桥已不存在，也就无需再“avoid it”。",
+          "syllabusId": "en-05"
+        },
+        {
+          "id": "en41i04",
+          "topic": "词义猜测：上下文线索",
+          "q": "The coach trimmed the training list by cutting three long-distance events, keeping only the short sprints. Here 'trimmed' most likely means ___.",
+          "options": [
+            "修剪树枝",
+            "平整场地",
+            "装饰点缀",
+            "削减删减"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① trimmed 作谓语，宾语是 training list，后接 cutting three events 作解释 → ② 按搭配对象（清单、条目）取“删减”僻义 → ③ 代回“教练砍掉三项长跑”通顺 → ④ 选 3。干扰项 0、2 取熟义“修剪、装饰”，搭配不到 list；1 平整场地与训练清单无关。",
+          "syllabusId": "en-05"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en41c01",
+          "topic": "词义猜测：上下文线索",
+          "q": "In the passage, the word 'hesitant' most nearly means ___.",
+          "options": [
+            "迫不及待的",
+            "犹豫不决、放不开的",
+            "熟练自信的",
+            "生气不满的"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位第一段“most participants were hesitant” → ② 冒号后解释“从未用过工具、担心越修越坏”，说明放不开、不敢动手 → ③ 代入后与后文逐渐敢动手形成对照 → ④ 选 1。干扰项 0、2 与担心情绪相反；3 原文无“生气”线索。",
+          "syllabusId": "en-05",
+          "passage": "Last spring, the neighborhood center started a small repair workshop for elderly residents. At first, most participants were hesitant: they had never used tools before, and they worried that their attempts would only make the broken chairs worse. The volunteers, however, were patient and methodical. They demonstrated each step slowly, and encouraged the residents to try again whenever a joint slipped or a screw refused to turn. Within two weeks, the participants' confidence grew noticeably. They no longer watched from the sidelines; they began to reupholster cushions and glue cracked tables on their own. One retired teacher, who had previously kept to herself, even offered to explain the rules to newcomers. The organizers were surprised by how quickly the group adapted. What had begun as a cautious experiment turned into a regular weekly gathering that people looked forward to.",
+          "passageLabel": "Passage · 节点 41"
+        },
+        {
+          "id": "en41c02",
+          "topic": "词义猜测：上下文线索",
+          "q": "In the passage, the word 'methodical' most nearly means ___.",
+          "options": [
+            "杂乱无章的",
+            "缓慢拖沓的",
+            "有条不紊、按步骤来的",
+            "随意即兴的"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位“volunteers were patient and methodical” → ② 后文“demonstrated each step slowly”是解释线索，说明志愿者一步步示范 → ③ 与 patient 并列，应是褒义的有条理 → ④ 选 2。干扰项 0、3 为贬义杂乱，与示范行为相反；1 只强调慢，未体现按步骤安排。",
+          "syllabusId": "en-05",
+          "passage": "Last spring, the neighborhood center started a small repair workshop for elderly residents. At first, most participants were hesitant: they had never used tools before, and they worried that their attempts would only make the broken chairs worse. The volunteers, however, were patient and methodical. They demonstrated each step slowly, and encouraged the residents to try again whenever a joint slipped or a screw refused to turn. Within two weeks, the participants' confidence grew noticeably. They no longer watched from the sidelines; they began to reupholster cushions and glue cracked tables on their own. One retired teacher, who had previously kept to herself, even offered to explain the rules to newcomers. The organizers were surprised by how quickly the group adapted. What had begun as a cautious experiment turned into a regular weekly gathering that people looked forward to.",
+          "passageLabel": "Passage · 节点 41"
+        },
+        {
+          "id": "en41c03",
+          "topic": "词义猜测：上下文线索",
+          "q": "The phrase 'kept to herself' suggests that the retired teacher ___.",
+          "options": [
+            "喜欢独处、不主动与人交往",
+            "总是主动帮助他人",
+            "负责保管集体物品",
+            "把自己锁在房间里"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位“who had previously kept to herself” → ② 后文转折“even offered to explain the rules to newcomers”，说明以前与现在相反，以前不主动与人接触 → ③ 按上下文反推短语义为“独处、不交往” → ④ 选 0。干扰项 1 与转折后的表现同向；2 误解了 keep 的搭配；3 过度引申为锁门，原文无依据。",
+          "syllabusId": "en-05",
+          "passage": "Last spring, the neighborhood center started a small repair workshop for elderly residents. At first, most participants were hesitant: they had never used tools before, and they worried that their attempts would only make the broken chairs worse. The volunteers, however, were patient and methodical. They demonstrated each step slowly, and encouraged the residents to try again whenever a joint slipped or a screw refused to turn. Within two weeks, the participants' confidence grew noticeably. They no longer watched from the sidelines; they began to reupholster cushions and glue cracked tables on their own. One retired teacher, who had previously kept to herself, even offered to explain the rules to newcomers. The organizers were surprised by how quickly the group adapted. What had begun as a cautious experiment turned into a regular weekly gathering that people looked forward to.",
+          "passageLabel": "Passage · 节点 41"
+        },
+        {
+          "id": "en41c04",
+          "topic": "词义猜测：上下文线索",
+          "q": "In the passage, the word 'adapted' most nearly means ___.",
+          "options": [
+            "拒绝参加活动",
+            "变得疲惫消沉",
+            "模仿他人动作",
+            "适应新环境并融入"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 定位“how quickly the group adapted” → ② 前文讲参与者从观望到自己动手、再到互相介绍，说明逐渐适应工坊环境 → ③ 代回“群体很快适应并融入”与全篇走向一致 → ④ 选 3。干扰项 0 与积极参与相反；1 无疲惫消沉线索；2 把适应误解为模仿动作。",
+          "syllabusId": "en-05",
+          "passage": "Last spring, the neighborhood center started a small repair workshop for elderly residents. At first, most participants were hesitant: they had never used tools before, and they worried that their attempts would only make the broken chairs worse. The volunteers, however, were patient and methodical. They demonstrated each step slowly, and encouraged the residents to try again whenever a joint slipped or a screw refused to turn. Within two weeks, the participants' confidence grew noticeably. They no longer watched from the sidelines; they began to reupholster cushions and glue cracked tables on their own. One retired teacher, who had previously kept to herself, even offered to explain the rules to newcomers. The organizers were surprised by how quickly the group adapted. What had begun as a cautious experiment turned into a regular weekly gathering that people looked forward to.",
+          "passageLabel": "Passage · 节点 41"
+        }
+      ]
+    }
+  },
+  {
+    "id": 42,
+    "no": "42",
+    "moduleId": 5,
+    "moduleNo": "05",
+    "moduleTitle": "阅读理解：定位、主旨、推断与词义",
+    "syllabusId": "en-05",
+    "syllabusName": "阅读速度与长难句",
+    "title": "长难句拆主干＋阅读时间分配",
+    "sub": "圈谓语找主谓宾，剥离修饰，按略读定位顺序控时",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-05 与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "tip": "先说出谁做了什么，再回看从句和插入语；单篇 9—10 分钟，卡住先标记。",
+    "content": "<h3>一句话方法</h3>\n<p>读长难句先圈谓语、找主谓宾主干，再把插入语、从句、分词短语当修饰剥离；做题按略读建地图、先题后文定位的顺序安排时间。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n<li><b>正例 ✅</b> The report, which was written by the team, showed a rise. 剥离 which 从句后主干是 The report showed a rise，先读懂主干再回看修饰。</li>\n<li><b>反例 ❌</b> 一遇到插入语和从句就逐词硬译，卡在生僻词上反复推敲，整篇阅读超时还没定位到题目区间。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>句子谓语动词是谁、主干主语和宾语分别是什么？</li><li>哪些成分是插入语、定语从句或分词修饰？</li><li>单篇阅读是否控制在 9—10 分钟，卡住的题是否标记后回填？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① 把修饰成分当成主干，导致偷换主语；② 逐字阅读、忽视略读定位，时间被生词耗尽。</div>\n<details><summary>想一想</summary><p>两个逗号之间的成分通常是什么？提示：先判断它能否独立作谓语。</p></details>\n<h3>下一步</h3><p>接着学第 43 个节点「英译汉①：先拆句子找主干」：把阅读拆主干的方法用到英译汉翻译上。</p>",
+    "mini": {
+      "id": "en42m",
+      "topic": "长难句拆主干＋阅读时间分配",
+      "q": "句子 'The report, which was written by the research team, showed a steady rise in reading scores.' 主干是 ___.",
+      "options": [
+        "The report showed a steady rise in reading scores.",
+        "The research team wrote the report.",
+        "Reading scores rose every week.",
+        "The report was written by the team."
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 先圈谓语动词，主句谓语是 showed → ② 两个逗号之间 which 引导的定语从句是修饰，先剥离 → ③ 主干 = 主语 The report + 谓语 showed + 宾语 rise in scores → ④ 选 0。干扰项 1、3 把定语从句内容当成主干；2 偷换了句子主语，原文未逐周递增。",
+      "syllabusId": "en-05"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en42b01",
+          "topic": "长难句拆主干＋阅读时间分配",
+          "q": "The books borrowed by the evening class have been returned to the shelf. 剥离修饰后，句子主干是 ___.",
+          "options": [
+            "The books have been returned.",
+            "The evening class borrowed books.",
+            "The shelf was borrowed.",
+            "Books were bought for the class."
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 找谓语 have been returned，主语是 the books → ② borrowed by the evening class 是过去分词作后置定语，先剥离 → ③ 主干为“书已归还” → ④ 选 0。干扰项 1 把分词定语当成谓语；2、3 偷换主语与宾语；4 原文无购买动作。",
+          "syllabusId": "en-05"
+        },
+        {
+          "id": "en42b02",
+          "topic": "长难句拆主干＋阅读时间分配",
+          "q": "做一篇阅读时，时间紧张最合理的做法是 ___.",
+          "options": [
+            "先通读全文三遍再做题",
+            "略读首尾段与段首句建地图，再先题后文定位作答",
+            "卡住的题反复推敲直到选出",
+            "把所有生词逐个查完再读"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 阅读顺序应先略读建地图，再带题定位 → ② 时间紧张时先做定位明确的题，卡住的题标记后回填 → ③ 逐词通读、逐个查词都会耗尽时间 → ④ 选 1。干扰项 0、3、4 都是把时间花在通读和推敲上，不符合先题后文、限时定位的策略。",
+          "syllabusId": "en-05"
+        },
+        {
+          "id": "en42b03",
+          "topic": "长难句拆主干＋阅读时间分配",
+          "q": "Walking past the workshop, Tom noticed a notice taped to the door. 句中 Walking past the workshop 是 ___.",
+          "options": [
+            "主句的谓语动作",
+            "宾语从句",
+            "时间背景的分词修饰",
+            "并列分句"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主句谓语是 noticed，主语 Tom → ② 句首现在分词短语交代背景时间，不是谓语 → ③ 主干为“汤姆注意到一张通知” → ④ 选 2。干扰项 0 把分词当谓语；1、4 误判为从句或并列句，句中没有连词和从句引导词。",
+          "syllabusId": "en-05"
+        },
+        {
+          "id": "en42b04",
+          "topic": "长难句拆主干＋阅读时间分配",
+          "q": "The machine, according to the technician, needs a monthly check. 主干信息是 ___.",
+          "options": [
+            "技师认为机器每月要检查",
+            "技师每月检查机器",
+            "机器属于技师",
+            "机器需要每月检修"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 圈谓语 needs，主语 the machine → ② according to the technician 是插入语，交代信息来源，先剥离 → ③ 主干为“机器需要每月检修” → ④ 选 3。干扰项 0 把插入语当主干；1 偷换动作发出者；2 原文未谈及归属。",
+          "syllabusId": "en-05"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en42i01",
+          "topic": "长难句拆主干＋阅读时间分配",
+          "q": "The proposal that the students handed in yesterday was discussed briefly at the meeting. 剥离从句后主干是 ___.",
+          "options": [
+            "The proposal was discussed.",
+            "The students handed in a proposal.",
+            "The meeting lasted briefly.",
+            "The students attended the meeting."
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主句谓语 was discussed，主语 the proposal → ② that the students handed in yesterday 是定语从句，修饰 proposal，先剥离 → ③ 主干为“建议被讨论” → ④ 选 0。干扰项 1 把从句动作当成主干；2、3 偷换主语；briefly 是修饰讨论方式，不是会议时长。",
+          "syllabusId": "en-05"
+        },
+        {
+          "id": "en42i02",
+          "topic": "长难句拆主干＋阅读时间分配",
+          "q": "Those who finish the basic exercises first, according to the tutor, may move on to the improve tasks. 主干是 ___.",
+          "options": [
+            "辅导老师最先完成练习",
+            "先完成基础练习的人可以进入提升任务",
+            "基础练习比提升任务更难",
+            "老师把任务分给全班"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 圈谓语 may move on，主语 those → ② who finish…first 是定语从句，according to the tutor 是插入语，均先剥离 → ③ 主干为“先完成基础练习的人可进入提升任务” → ④ 选 1。干扰项 0 误把插入语来源当主语；2 原文无难度比较；3 无分配动作。",
+          "syllabusId": "en-05"
+        },
+        {
+          "id": "en42i03",
+          "topic": "长难句拆主干＋阅读时间分配",
+          "q": "整卷 120 分钟，阅读部分时间安排最稳妥的是 ___.",
+          "options": [
+            "把时间全部留给最后一篇阅读",
+            "先写作文再做阅读",
+            "四篇约 33 分钟，单篇 9—10 分钟，超时标记后回填",
+            "每篇读到完全没有生词为止"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 阅读四篇建议约 33 分钟，单篇 9—10 分钟 → ② 单题超时先标记跳过，最后回填，不留白 → ③ 写作需另留 25—30 分钟，不能挤占阅读 → ④ 选 2。干扰项 0 厚此薄彼；1 顺序颠倒；4 追求零生词会超时。",
+          "syllabusId": "en-05"
+        },
+        {
+          "id": "en42i04",
+          "topic": "长难句拆主干＋阅读时间分配",
+          "q": "The workshop collects old books, repairs damaged covers, and sells them to raise money for the library. 句中并列谓语的主干是 ___.",
+          "options": [
+            "收集书是为了卖掉封面",
+            "图书馆负责修补旧书",
+            "修补由买书人完成",
+            "收集、修补、转售三个并列动作，主语都是 workshop"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 找三个并列谓语 collects、repairs、sells，主语都是 the workshop → ② to raise money 是目的状语，先剥离 → ③ 主干为工坊依次完成收集、修补、转售 → ④ 选 3。干扰项 0 误解 sells them 的对象；1、2 偷换动作发出者。",
+          "syllabusId": "en-05"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en42c01",
+          "topic": "长难句拆主干＋阅读时间分配",
+          "q": "句子 'The plan, which had been prepared by a small group of evening-class teachers, aimed to introduce a weekly reading corner…' 的主干是 ___.",
+          "options": [
+            "计划旨在设立一个每周读书角",
+            "教师们准备了一份小组计划",
+            "读书角由学生装饰而成",
+            "晚间课程计划准备了一间教室"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 圈谓语 aimed，主语 the plan → ② which 从句说明计划由谁准备，是修饰成分，先剥离 → ③ 主干为“计划旨在设立读书角” → ④ 选 0。干扰项 1 把定语从句当主干；2、3 偷换主语，学生装饰与本句无关。",
+          "syllabusId": "en-05",
+          "passage": "The plan, which had been prepared by a small group of evening-class teachers, aimed to introduce a weekly reading corner where students could share books they had finished during the week. The room, decorated with posters that the previous term's students had drawn, was on the second floor of the community center, above the repair workshop. On the first afternoon, only a handful of visitors arrived; however, the teachers who stayed to read aloud noticed that several passers-by paused at the doorway before continuing on their way. The organizers, confident that the idea would grow slowly rather than burst into popularity overnight, decided to keep the corner open for at least two more months before judging its success. By the fourth week, the number of regular visitors had doubled, and a few students, who had once sat in silence, began to recommend novels to each other after class.",
+          "passageLabel": "Passage · 节点 42"
+        },
+        {
+          "id": "en42c02",
+          "topic": "长难句拆主干＋阅读时间分配",
+          "q": "句中 'where students could share books…' 修饰的是 ___.",
+          "options": [
+            "一间教室",
+            "读书角",
+            "晚间课程",
+            "修补工坊"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① where 引导定语从句，回找先行词 → ② 从句紧跟 a weekly reading corner，说明学生在该地点分享图书 → ③ 从句内 they had finished 又是 books 的定语，不影响先行词判断 → ④ 选 1。干扰项 0 把房间当先行词；2、3 与从句地点关系不符。",
+          "syllabusId": "en-05",
+          "passage": "The plan, which had been prepared by a small group of evening-class teachers, aimed to introduce a weekly reading corner where students could share books they had finished during the week. The room, decorated with posters that the previous term's students had drawn, was on the second floor of the community center, above the repair workshop. On the first afternoon, only a handful of visitors arrived; however, the teachers who stayed to read aloud noticed that several passers-by paused at the doorway before continuing on their way. The organizers, confident that the idea would grow slowly rather than burst into popularity overnight, decided to keep the corner open for at least two more months before judging its success. By the fourth week, the number of regular visitors had doubled, and a few students, who had once sat in silence, began to recommend novels to each other after class.",
+          "passageLabel": "Passage · 节点 42"
+        },
+        {
+          "id": "en42c03",
+          "topic": "长难句拆主干＋阅读时间分配",
+          "q": "句子 'The room, decorated with posters that the previous term's students had drawn, was on the second floor…' 剥离修饰后主干是 ___.",
+          "options": [
+            "海报是上学期学生画的",
+            "学生装饰了二楼房间",
+            "房间在二楼",
+            "工坊位于社区中心楼下"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 圈谓语 was on，主语 the room → ② decorated with posters 是分词修饰，that 从句修饰 posters，均先剥离 → ③ 主干为“房间在二楼” → ④ 选 2。干扰项 0、1 把修饰成分当主干；3 地点方向与原文 second floor 不符。",
+          "syllabusId": "en-05",
+          "passage": "The plan, which had been prepared by a small group of evening-class teachers, aimed to introduce a weekly reading corner where students could share books they had finished during the week. The room, decorated with posters that the previous term's students had drawn, was on the second floor of the community center, above the repair workshop. On the first afternoon, only a handful of visitors arrived; however, the teachers who stayed to read aloud noticed that several passers-by paused at the doorway before continuing on their way. The organizers, confident that the idea would grow slowly rather than burst into popularity overnight, decided to keep the corner open for at least two more months before judging its success. By the fourth week, the number of regular visitors had doubled, and a few students, who had once sat in silence, began to recommend novels to each other after class.",
+          "passageLabel": "Passage · 节点 42"
+        },
+        {
+          "id": "en42c04",
+          "topic": "长难句拆主干＋阅读时间分配",
+          "q": "根据 'the idea would grow slowly rather than burst into popularity overnight'，组织者判断这项活动 ___.",
+          "options": [
+            "会立刻火爆全城",
+            "应在一周内判断成败",
+            "注定失败应尽快停办",
+            "会缓慢发展，需留足观察期"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 先抓主干：organizers 决定再开两个月再评判 → ② rather than 对比“慢慢发展”与“一夜走红” → ③ 由此推出活动需要留足观察期 → ④ 选 3。干扰项 0 与 slowly 相反；1 与 two more months 矛盾；2 无失败依据，属于过度推断。",
+          "syllabusId": "en-05",
+          "passage": "The plan, which had been prepared by a small group of evening-class teachers, aimed to introduce a weekly reading corner where students could share books they had finished during the week. The room, decorated with posters that the previous term's students had drawn, was on the second floor of the community center, above the repair workshop. On the first afternoon, only a handful of visitors arrived; however, the teachers who stayed to read aloud noticed that several passers-by paused at the doorway before continuing on their way. The organizers, confident that the idea would grow slowly rather than burst into popularity overnight, decided to keep the corner open for at least two more months before judging its success. By the fourth week, the number of regular visitors had doubled, and a few students, who had once sat in silence, began to recommend novels to each other after class.",
+          "passageLabel": "Passage · 节点 42"
+        }
+      ]
+    }
+  },
+  {
+    "id": 43,
+    "no": "43",
+    "moduleId": 6,
+    "moduleNo": "06",
+    "moduleTitle": "翻译：英译汉与汉译英",
+    "syllabusId": "en-18",
+    "syllabusName": "英译汉句法转换",
+    "title": "英译汉①：先拆句子找主干",
+    "sub": "按连词关系词切分，标出主句主谓宾再重组",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-18 与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "tip": "先切分找主句主干，再把从句修饰按汉语语序前置或拆短句。",
+    "content": "<h3>一句话方法</h3>\n<p>英译汉先按连词、关系词、介词、分词切分句子，标出主句主谓宾，再把从句和修饰成分按汉语语序重组。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n<li><b>正例 ✅</b> The students who finished early handed in sheets and left. 主干 students handed in and left，定语 who finished early 前置为“提前答完的学生”，译文通顺。</li>\n<li><b>反例 ❌</b> 不切分句子就逐词直译，把定语从句也按英语顺序铺开，译文出现“被……被……”的堆砌长句。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>主句的主语、谓语、宾语分别是什么？</li><li>哪些从句或非谓语在修饰主干？</li><li>译文按汉语语序把修饰前置或拆短句了吗？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① 把从句内容当成主干，偷换动作发出者；② 保留英语被动与长定语，汉语译文拗口不通。</div>\n<details><summary>想一想</summary><p>遇到 which/who 引导的从句，第一步应先判断它在句子里的地位还是直接翻译？提示：先剥离看主干。</p></details>\n<h3>下一步</h3><p>接着学第 44 个节点「英译汉②：词义随搭配与上下文」：主干理清后，再解决一词多义怎么选义。</p>",
+    "mini": {
+      "id": "en43m",
+      "topic": "英译汉①：先拆句子找主干",
+      "q": "下列译文最准确的一项是（ ）：The students who finished the paper early handed in their answer sheets and left the hall quietly.",
+      "options": [
+        "提前答完试卷的学生交上答卷，安静地离开了大厅。",
+        "学生们早早做完论文，把答卷交给大厅，安静地离开。",
+        "提前交卷的学生被大厅留下，安静地写完答案。",
+        "学生们在大厅里安静地练习，然后交上试卷离开。"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 先拆句：主句主语 the students，谓语 and 连接 handed in 与 left → ② who finished the paper early 是定语从句，剥离后先译主干 → ③ 再把定语前置为“提前答完试卷的”，quietly 修饰离开 → ④ 选 0。干扰项 1 把 hall 误作交卷地点；2 被动关系译反；3 把 finish the paper 误作“练习”。",
+      "syllabusId": "en-18"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en43b01",
+          "topic": "英译汉①：先拆句子找主干",
+          "q": "下列译文最准确的一项是（ ）：The volunteer recorded the guests' names on a yellow clipboard.",
+          "options": [
+            "志愿者把客人的名字记在黄色夹板上。",
+            "志愿者用黄色夹板录下客人的声音。",
+            "客人把名字写在黄色木板上交给志愿者。",
+            "志愿者给黄色夹板起了客人的名字。"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 找主干：主语 the volunteer，谓语 recorded，宾语 names → ② on a yellow clipboard 是地点介词短语，先剥离 → ③ 主干“志愿者记录名字”，再补地点 → ④ 选 0。干扰项 1 把 recorded 误作录音；2 偷换主语；3 误解 clipboard 与搭配。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en43b02",
+          "topic": "英译汉①：先拆句子找主干",
+          "q": "下列译文最准确的一项是（ ）：When the bell rang, the participants put down their pens and checked the last page.",
+          "options": [
+            "铃声响了，参与者把笔放进口袋，翻到最后一页。",
+            "铃响时，参与者放下笔，检查了最后一页。",
+            "当铃被敲响，钢笔被放下，最后一页被检查。",
+            "参与者响过铃声后，把笔和最后一页收了起来。"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主句主语 the participants，并列谓语 put down 与 checked → ② when 引导时间状语从句，先译主干再前置 → ③ their pens、the last page 分别为宾语 → ④ 选 1。干扰项 0 把 put down 误作放进口袋；2 保留被动堆砌；3 偷换铃声发出者。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en43b03",
+          "topic": "英译汉①：先拆句子找主干",
+          "q": "下列译文最准确的一项是（ ）：The notebook that Tom borrowed from the library belongs to the reading club.",
+          "options": [
+            "汤姆借了图书馆，俱乐部把笔记本给他。",
+            "读书俱乐部把笔记本借给了图书馆。",
+            "汤姆从图书馆借走的笔记本属于读书俱乐部。",
+            "图书馆从汤姆那里拿走了笔记本。"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 主干：主语 the notebook，谓语 belongs to，宾语 the reading club → ② that Tom borrowed from the library 是定语从句，前置为“汤姆从图书馆借走的” → ③ 关系词 that 作从句宾语，不另译 → ④ 选 2。干扰项 0、1、3 均把介词方向与所属关系译反。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en43b04",
+          "topic": "英译汉①：先拆句子找主干",
+          "q": "下列译文最准确的一项是（ ）：The organizer checked the list, distributed the worksheets and waited for everyone to sit down.",
+          "options": [
+            "组织者把名单、讲义和座位都发给了大家。",
+            "名单被核对后，讲义被组织者坐下等待。",
+            "组织者坐在名单旁，分发讲义并等待名单。",
+            "组织者核对名单、分发讲义，然后等大家入座。"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 找三个并列谓语 checked、distributed、waited，主语都是 the organizer → ② 三个动作按先后并列，for everyone to sit down 是 waited 的对象 → ③ 主干依次译出即可 → ④ 选 3。干扰项 0 把并列动作合并成一次发放；1 被动堆砌且主语错乱；2 把 wait 误作坐着等名单。",
+          "syllabusId": "en-18"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en43i01",
+          "topic": "英译汉①：先拆句子找主干",
+          "q": "下列译文最准确的一项是（ ）：The report submitted by the research team yesterday focuses on how reading habits change after short reviews.",
+          "options": [
+            "研究小组昨天在报告里练习阅读习惯，然后改变了复习方式。",
+            "研究小组昨天提交的报告重点讨论了短时复习之后阅读习惯如何变化。",
+            "报告被小组提交，习惯在复习后被阅读并改变。",
+            "研究团队昨天参观了阅读习惯，重点在短时复习上。"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主干：主语 the report，谓语 focuses on，宾语是 how 引导的名词性从句 → ② submitted by the team 是过去分词作定语，yesterday 为时间状语，先剥离 → ③ 宾语从句再按汉语语序译出 → ④ 选 1。干扰项 0 把 report 误作练习；2 被动堆砌且从句未理顺；3 把 focuses on 误作参观。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en43i02",
+          "topic": "英译汉①：先拆句子找主干",
+          "q": "下列译文最准确的一项是（ ）：Faced with a long list of unfamiliar words, the learner chose to review them in groups rather than one by one.",
+          "options": [
+            "一张长单词表面对学习者，他选择一组一组地从头读到尾。",
+            "生词太多，学习者决定一个一个背，而不是分组。",
+            "面对一长串生词，这位学习者选择分组复习，而不是逐个背诵。",
+            "学习者把生词分成小组，面对长清单逐个改掉。"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主句主语 the learner，谓语 chose，宾语 to review them → ② Faced with… 是分词状语，先剥离；rather than 对比两种方式 → ③ 主干为“选择分组而非逐个” → ④ 选 2。干扰项 0 把状语主语译错；1 把 rather than 方向译反；3 把 review 误作改掉。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en43i03",
+          "topic": "英译汉①：先拆句子找主干",
+          "q": "下列译文最准确的一项是（ ）：The idea that the workshop should open on weekends was raised by several residents who lived nearby.",
+          "options": [
+            "工坊周末开门的主意被几位居民在附近居住提出。",
+            "附近居民提出周末应该离开工坊，去其他地方。",
+            "几位居民在周末开办了工坊并住在附近。",
+            "几位住在附近的居民提出了工坊应在周末开放的建议。"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主干：主语 the idea，谓语 was raised → ② that…weekends 是同位语从句，who lived nearby 修饰 residents，均前置或重组 → ③ 被动句按汉语转成主动“居民提出建议” → ④ 选 3。干扰项 0 被动堆砌、语序生硬；1 把 open 误作离开；2 把 raised 误作开办。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en43i04",
+          "topic": "英译汉①：先拆句子找主干",
+          "q": "下列译文最准确的一项是（ ）：The new reading platform will be tested by twenty volunteers before it opens to all members.",
+          "options": [
+            "新阅读平台向全体会员开放前，将先由二十名志愿者试用。",
+            "二十名志愿者将被平台测试，然后全体会员开放。",
+            "新平台测试了二十名志愿者，之后向会员打开。",
+            "志愿者在平台上测试会员，开放前先看二十人。"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 主干：主语 platform，谓语 will be tested，by 短语给出执行者 → ② before 引导时间状语从句 → ③ 被动转主动“由志愿者试用”，时间从句前置 → ④ 选 0。干扰项 1 把被动施受译反；2、3 把 volunteers 误作被测试对象；4 宾语错乱。",
+          "syllabusId": "en-18"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en43c01",
+          "topic": "英译汉①：先拆句子找主干",
+          "q": "下列译文最准确的一项是（ ）：The suggestions collected from last month's survey, which covered both morning classes and evening classes, were discussed at the monthly meeting held in the community center.",
+          "options": [
+            "上月问卷收集到的建议覆盖了晨课与晚课，已在社区中心召开的月会上讨论。",
+            "上月的调查被收集，早晚课在社区中心被讨论，建议在月会上被收集。",
+            "社区中心的月度会议讨论了如何安排晨课和晚课。",
+            "上个月调查建议早晚课都去社区中心开会。"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主干：主语 the suggestions，谓语 were discussed → ② collected from survey 与 which 从句都是修饰 suggestions，held in… 修饰 meeting → ③ 各修饰按汉语前置，被动自然化 → ④ 选 0。干扰项 1 被动堆砌、从句归属错乱；2 把讨论对象误成课程安排；3 误解 suggestions 为建议开会。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en43c02",
+          "topic": "英译汉①：先拆句子找主干",
+          "q": "下列译文最准确的一项是（ ）：Having finished the first draft, the tutor asked each student to mark the sentences that still needed rewriting.",
+          "options": [
+            "初稿完成后，学生把需要改写的句子标给了老师。",
+            "完成初稿后，老师让每位学生标出仍需改写的句子。",
+            "老师写完第一份草稿，学生在句子上标出需要重写。",
+            "学生们完成初稿后，被老师要求改掉所有句子。"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主句主语 the tutor，谓语 asked，宾语 each student → ② Having finished… 是分词状语，that still needed rewriting 修饰 sentences → ③ 主干为“老师要求学生标出句子” → ④ 选 1。干扰项 0 把执行者换成学生；2 混淆分词逻辑主语；3 把 still needed 误成所有句子都要改。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en43c03",
+          "topic": "英译汉①：先拆句子找主干",
+          "q": "下列译文最准确的一项是（ ）：The notice said that members should return borrowed books before Friday, and that any damaged item had to be reported to the librarian.",
+          "options": [
+            "通知说会员周五前借书，损坏的物品报告给图书管理员。",
+            "管理员在周五前收到归还的书，并报告破损通知。",
+            "通知写道：会员应在周五前归还借阅图书，如有破损须告知管理员。",
+            "会员应该在周五前归还通知，损坏物品向图书馆报告。"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 主干：主语 the notice，谓语 said，后接两个 that 并列宾语从句 → ② 第一从句 return borrowed books，第二从句 damaged item 报告给管理员 → ③ 两从句按汉语顺序译出 → ④ 选 2。干扰项 0 把 return 误作借；1 偷换主语；3 把 notice 误作归还对象。",
+          "syllabusId": "en-18"
+        },
+        {
+          "id": "en43c04",
+          "topic": "英译汉①：先拆句子找主干",
+          "q": "下列译文最准确的一项是（ ）：The more regularly the students review what they have learned, the more confidently they answer questions in class.",
+          "options": [
+            "学生越多复习，学到的东西就越多，回答问题也越快。",
+            "课堂上回答问题越自信，学生复习得就越有规律。",
+            "规律性复习使学生在课堂上没有信心回答问题。",
+            "学生复习所学内容越有规律，课堂上回答问题就越有信心。"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 识别 the more…the more… 比较结构，前句为条件、后句为结果 → ② what they have learned 是 review 的宾语从句 → ③ 主干为“复习越有规律，回答越有信心” → ④ 选 3。干扰项 0 把 regularly 误作多少；1 因果倒置；2 把 confidently 译反为没信心。",
+          "syllabusId": "en-18"
+        }
+      ]
+    }
+  },
+  {
+    "id": 44,
+    "no": "44",
+    "moduleId": 6,
+    "moduleNo": "06",
+    "moduleTitle": "翻译：英译汉与汉译英",
+    "syllabusId": "en-17",
+    "syllabusName": "英译汉词义选择",
+    "title": "英译汉②：词义随搭配与上下文",
+    "sub": "看搭配与话题选义，固定短语不逐词硬译",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-17 与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "tip": "先看动宾、形名搭配，再按话题场景选义，代回译文核对自然度。",
+    "content": "<h3>一句话方法</h3>\n<p>一词多义先看前后搭配与话题场景，按动词宾语、名词修饰关系选定汉语词义，再代回译文核对是否自然。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n<li><b>正例 ✅</b> The center will take measures to reduce noise. take measures 是固定搭配，译为“采取措施”，不把 take 直译成“拿”。</li>\n<li><b>反例 ❌</b> 只取单词最常见的熟义，把 run a workshop 译成“在工坊后面跑”，脱离搭配和场景硬译。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>关键词与什么词搭配（动宾、形名、介词短语）？</li><li>话题场景支持哪个义项？</li><li>选定义项代回译文是否自然、不生硬？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① 按最熟词义直译，忽略搭配义与僻义；② 把固定短语拆开逐词解释，译文与原意相反。</div>\n<details><summary>想一想</summary><p>make an impression 里 make 该译“制造”还是“留下”？提示：看宾语是发现还是印象。</p></details>\n<h3>下一步</h3><p>接着学第 45 个节点「英译汉③：词性转换」：词义选定后，再通过词性转换让汉语译文更通顺。</p>",
+    "mini": {
+      "id": "en44m",
+      "topic": "英译汉②：词义随搭配与上下文",
+      "q": "下列译文最准确的一项是（ ）：The scientist made an important discovery about how bees recognize colors.",
+      "options": [
+        "科学家在蜜蜂辨色方面有了一项重要发现。",
+        "科学家制造了一项关于蜜蜂颜色的重要发明。",
+        "科学家对蜜蜂的颜色做了重要印象。",
+        "蜜蜂认出了科学家关于颜色的重要成果。"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 先看搭配 make an important discovery，discovery 与 recognize 挂钩 → ② make 此处取“做出（发现）”，不是“制造” → ③ 话题是蜜蜂辨色，bees 是 recognize 主语 → ④ 选 0。干扰项 1 把 discovery 误作发明；2 把 discovery 误作印象；3 偷换主语。",
+      "syllabusId": "en-17"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en44b01",
+          "topic": "英译汉②：词义随搭配与上下文",
+          "q": "下列译文最准确的一项是（ ）：The center will take measures to reduce noise near the reading room.",
+          "options": [
+            "中心将采取措施减少阅览室附近的噪音。",
+            "中心会拿一把尺子去测量阅览室附近的噪音。",
+            "噪音被中心测量，阅览室附近减少了一把尺子。",
+            "阅览室附近的噪音被减少，中心拿走了措施。"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 固定搭配 take measures 意为“采取措施” → ② 宾语是 reduce noise，话题为降噪 → ③ take 不按“拿、测量”直译 → ④ 选 0。干扰项 1 把 measure 误作尺子；2、3 逐词硬译 measure 与 take，汉语不通。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en44b02",
+          "topic": "英译汉②：词义随搭配与上下文",
+          "q": "下列译文最准确的一项是（ ）：Mrs. Chen runs a small repair workshop behind the community center.",
+          "options": [
+            "陈女士在工坊后面跑过社区中心。",
+            "陈女士在社区中心后面开办并经营一家小型维修工坊。",
+            "小工坊被陈女士开在社区中心前面并修理跑道。",
+            "社区中心后面的修理工坊由陈女士运行机器。"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 看搭配 run + 机构（workshop），此处义为“经营、开办” → ② 地点 behind the community center 作状语 → ③ 按场景选“经营”而非奔跑 → ④ 选 1。干扰项 0 取 run 的奔跑义；2 把 behind 译反并误解 runway；3 把 run 误作运行机器。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en44b03",
+          "topic": "英译汉②：词义随搭配与上下文",
+          "q": "下列译文最准确的一项是（ ）：It took her three months to break the habit of checking messages during class.",
+          "options": [
+            "她用三个月时间打断了课堂上的消息习惯。",
+            "她把课堂上的消息打破了，花了三个月。",
+            "她花了三个月才改掉上课看消息的习惯。",
+            "三个月后，她打断了上课发消息的人。"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 固定搭配 break the habit 意为“改掉习惯” → ② of checking messages 是 habit 的定语 → ③ break 此处不取“打断、打破” → ④ 选 2。干扰项 0、1 按字面译“打断、打破”；3 把 habit 误作发消息的人。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en44b04",
+          "topic": "英译汉②：词义随搭配与上下文",
+          "q": "下列译文最准确的一项是（ ）：The lecture covers the history of paper-making from the Song dynasty to today.",
+          "options": [
+            "讲座盖住了宋代到今天的造纸历史。",
+            "纸张在讲座上被覆盖，从宋代保存到今天。",
+            "讲座把造纸史从宋代覆盖到今天的纸面。",
+            "讲座内容涵盖从宋代到今天的造纸历史。"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 搭配 cover + 话题（history），义为“涵盖、涉及” → ② from…to… 是时间范围状语 → ③ cover 不取“覆盖、盖住”的物理义 → ④ 选 3。干扰项 0、1、2 均按“覆盖”字面直译，搭配对象与汉语搭配不通。",
+          "syllabusId": "en-17"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en44i01",
+          "topic": "英译汉②：词义随搭配与上下文",
+          "q": "下列译文最准确的一项是（ ）：The trainer will deliver a short speech before the volunteers start their task.",
+          "options": [
+            "培训师会在志愿者送货之前发表简短讲话。",
+            "志愿者开始任务前，培训师将做一段简短发言。",
+            "培训师把一份演讲稿交给志愿者，然后开始任务。",
+            "志愿者在任务前把简短发言递交给培训师。"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 搭配 deliver a speech 意为“发表讲话”，不译“递送” → ② before 从句交代先后顺序 → ③ 话题是培训活动，deliver 取发言义 → ④ 选 1。干扰项 0 取 delivery 送货义；2、3 把 deliver 误作递交稿子。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en44i02",
+          "topic": "英译汉②：词义随搭配与上下文",
+          "q": "下列译文最准确的一项是（ ）：The tutor fixed a spare pen to the notebook and wrote the contact number on the cover.",
+          "options": [
+            "辅导老师把笔记本和备用笔修理好，封面上写着日期。",
+            "辅导老师确定了一支备用笔，把联系人号码写在封面上。",
+            "辅导老师把一支备用笔固定在笔记本上，并在封面写下联系电话。",
+            "备用笔被固定在封面上，笔记本写好了联系日期。"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 搭配 fix A to B，此处义为“把 A 固定在 B 上” → ② on the cover 是写号码的位置 → ③ fixed 不取“修理、确定”义 → ④ 选 2。干扰项 0 取修理义；1 取确定义；3 把 contact number 误作日期。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en44i03",
+          "topic": "英译汉②：词义随搭配与上下文",
+          "q": "下列译文最准确的一项是（ ）：From the survey results, the researchers drew the conclusion that short reviews help retention.",
+          "options": [
+            "研究者从问卷结果中画画，得出短时复习有助于记忆的结论。",
+            "调查结果被研究者画成表格，结论是复习很短。",
+            "研究者把结论画进问卷，认为短时复习有帮助。",
+            "研究者根据调查结果得出结论：短时复习有助于巩固记忆。"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 固定搭配 draw the conclusion 意为“得出结论” → ② that 从句是 conclusion 的内容 → ③ draw 不取绘画义 → ④ 选 3。干扰项 0、1、2 均按 draw 的绘画义直译，搭配对象错乱。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en44i04",
+          "topic": "英译汉②：词义随搭配与上下文",
+          "q": "下列译文最准确的一项是（ ）：The reading club holds its weekly meeting in the room upstairs.",
+          "options": [
+            "读书俱乐部每周在楼上房间召开例会。",
+            "读书俱乐部把书抱在楼上房间里。",
+            "楼上的房间被俱乐部握住，每周一次。",
+            "俱乐部每周把会议举办在楼上拿着的房间里。"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 搭配 hold a meeting 意为“召开会议” → ② in the room upstairs 是地点状语 → ③ hold 不取“握住、抱着” → ④ 选 0。干扰项 1 取握持义；2 被动直译；3 把 holding 房间当成拿在手里的房间。",
+          "syllabusId": "en-17"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en44c01",
+          "topic": "英译汉②：词义随搭配与上下文",
+          "q": "下列译文最准确的一项是（ ）：After retiring, Mr. Lin took up painting watercolors and joined the community art group.",
+          "options": [
+            "林先生退休后拿起颜料，把社区美术组拆开了。",
+            "退休后林先生拿起水彩，加入了社区艺术小组。",
+            "林先生退休后开始学画水彩，并加入了社区美术小组。",
+            "林先生把绘画水彩占用了，退休后才加入美术组。"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 搭配 take up + 爱好（painting），义为“开始从事、学着做” → ② joined the group 是并列动作 → ③ take up 不取“拿起、占用”字面义 → ④ 选 2。干扰项 0 把 joined 误作拆开；1 取拿起义不够准确；3 取占用义且语序生硬。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en44c02",
+          "topic": "英译汉②：词义随搭配与上下文",
+          "q": "下列译文最准确的一项是（ ）：Halfway through the paper, the student realized she had run out of time and hurried to finish the last passage.",
+          "options": [
+            "试卷做了一半，学生意识到时间不够了，急忙做完最后一篇。",
+            "学生把时间用完跑掉了，最后一篇被匆匆写完。",
+            "半张试卷跑完后，学生冲出时间，匆忙结束最后一段。",
+            "做卷中途，学生发现自己没时间了，便加快速度做完最后一篇。"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 短语 run out of time 意为“时间用完、时间不够” → ② hurried to finish 是结果动作 → ③ run out 不取“跑掉、冲出” → ④ 选 3。干扰项 0 虽接近但未点出 run out 的短语义；1 取跑掉义；2 逐词硬译“冲出时间”。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en44c03",
+          "topic": "英译汉②：词义随搭配与上下文",
+          "q": "下列译文最准确的一项是（ ）：The workshop offers beginners a chance to practice basic repair skills under guidance.",
+          "options": [
+            "工坊为初学者提供在指导下练习基础维修技能的机会。",
+            "初学者在工坊下面抓住机会修理基础技能。",
+            "工坊把机会送给初学者，让他们指导别人维修。",
+            "基础技能被工坊提供，初学者在指导下修理机会。"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 搭配 offer sb. a chance 意为“给某人提供机会” → ② under guidance 是方式状语，practice skills 是 chance 的内容 → ③ offer 不取“送、递” → ④ 选 0。干扰项 1 把 beginners 误作执行者；2 把 under guidance 译反；3 把 opportunity 误作可修理对象。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en44c04",
+          "topic": "英译汉②：词义随搭配与上下文",
+          "q": "下列译文最准确的一项是（ ）：Small daily reviews make a real difference to how much students remember after a month.",
+          "options": [
+            "每天的小复习被制造出来，对学生记住多少有差异。",
+            "每天少量的复习能真正影响学生一个月后能记住多少。",
+            "学生记住一个月后有多大差别，取决于日常复习制造。",
+            "日常复习制造了不同，学生一个月后记得更多更少。"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 固定搭配 make a difference 意为“有影响、起作用” → ② how much… 是 to 的宾语从句 → ③ make 不取“制造” → ④ 选 1。干扰项 0、3、4 均按 make/ difference 字面直译，“制造差异”汉语不通且改变原意。",
+          "syllabusId": "en-17"
+        }
+      ]
+    }
+  },
+  {
+    "id": 45,
+    "no": "45",
+    "moduleId": 6,
+    "moduleNo": "06",
+    "moduleTitle": "翻译：英译汉与汉译英",
+    "syllabusId": "en-17",
+    "syllabusName": "英译汉词义选择",
+    "title": "英译汉③：词性转换",
+    "sub": "名词转动词、形副互换，避免逐词硬译",
+    "minutes": "4 分钟",
+    "source": "依据学位英语考纲 en-17 与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
+    "tip": "直译最生硬的名词转成动词，形副按汉语习惯互换，主干清楚搭配自然。",
+    "content": "<h3>一句话方法</h3>\n<p>英译汉时把英语名词、动词、形容词、副词按汉语习惯互相转换，如名词转动词、形容词转副词，避免逐词硬译。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n<li><b>正例 ✅</b> Her quick understanding of the rule made the team confident. 名词 understanding 转成动词“理解得很快”，译文“她对规则理解得很快，小组很有信心”。</li>\n<li><b>反例 ❌</b> 保留英语词性直译，译成“她的快速理解给了小组信心”，名词堆砌，汉语读起来拗口。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>句中哪个名词直译后最生硬，能否转成汉语动词？</li><li>形容词、副词是否按汉语习惯互换？</li><li>转换后句子主干清楚、搭配自然吗？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① 词性一律照搬，导致“的”字堆砌；② 转换时改变原意，把修饰对象译错。</div>\n<details><summary>想一想</summary><p>encouragement 是名词，译成汉语时最适合转成哪类词？提示：看它后面带不带动作内容。</p></details>\n<h3>下一步</h3><p>接着学第 46 个节点「英译汉④：被动转主动与长定语拆分」：在词性转换基础上处理被动语态与长定语。</p>",
+    "mini": {
+      "id": "en45m",
+      "topic": "英译汉③：词性转换",
+      "q": "下列译文最通顺的一项是（ ）：Her quick understanding of the instruction made the group confident about the plan.",
+      "options": [
+        "她对指令理解得很快，这让小组对方案很有信心。",
+        "她的快速理解使小组对计划有信心。",
+        "指令被她快速理解，小组计划变得自信。",
+        "她理解指令的快使计划让小组感到信心。"
+      ],
+      "answer": 0,
+      "source": "本节点·读后小练（自编，非官方真题）",
+      "explain": "① 原句 understanding 是名词，直译“快速的理解”偏生硬 → ② 转成汉语动词“理解得很快”更通顺 → ③ make the group confident 转译为“让小组有信心” → ④ 选 0。干扰项 1 保留名词直译，汉语拗口；2 把 confident 误作计划；3 词性转换错误，“理解的快”不通。",
+      "syllabusId": "en-17"
+    },
+    "levels": {
+      "basic": [
+        {
+          "id": "en45b01",
+          "topic": "英译汉③：词性转换",
+          "q": "下列译文最通顺的一项是（ ）：The teacher gave a clear explanation of the new rule.",
+          "options": [
+            "老师把新规则解释得很清楚。",
+            "老师给了新规则一个清晰的解释动作。",
+            "新规则被老师清晰解释。",
+            "老师的解释清楚地规则了新内容。"
+          ],
+          "answer": 0,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 名词 explanation 直译“解释”偏生硬，转成汉语动词“解释” → ② clear 转成补语“很清楚” → ③ 主干为“老师解释规则” → ④ 选 0。干扰项 1 保留名词堆砌；2 被动直译仍生硬；3 把 explanation 误转动词“规则”。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en45b02",
+          "topic": "英译汉③：词性转换",
+          "q": "下列译文最通顺的一项是（ ）：The newcomer was warmly welcomed by the reading club.",
+          "options": [
+            "阅读俱乐部冷冷地欢迎了新来的人。",
+            "阅读俱乐部热情地欢迎了这位新成员。",
+            "新来的人被俱乐部温暖地欢迎着。",
+            "新成员把温暖带给了阅读俱乐部。"
+          ],
+          "answer": 1,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 副词 warmly 修饰 welcomed，转译为汉语形容词“热情”加副词“地” → ② 被动转主动，俱乐部作主语 → ③ 词义与方向保持一致 → ④ 选 1。干扰项 0 把 warmly 译反；2 被动保留、语序生硬；3 偷换主语与动作。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en45b03",
+          "topic": "英译汉③：词性转换",
+          "q": "下列译文最通顺的一项是（ ）：His refusal to join the discussion surprised the other members.",
+          "options": [
+            "其他成员被他的讨论拒绝吓了一跳。",
+            "他的拒绝讨论让其他成员感到惊喜。",
+            "他拒绝加入讨论，这让其他成员感到意外。",
+            "他对讨论的拒绝动作让别人感到意外。"
+          ],
+          "answer": 2,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 名词 refusal 转成动词“拒绝加入” → ② to join the discussion 是 refusal 的内容 → ③ surprised 译为“感到意外” → ④ 选 2。干扰项 0 被动直译、成分错乱；1 把 surprised 误作惊喜；3 保留名词“拒绝动作”，汉语生硬。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en45b04",
+          "topic": "英译汉③：词性转换",
+          "q": "下列译文最通顺的一项是（ ）：The rapid growth of the reading corner surprised the organizers.",
+          "options": [
+            "阅读角落生长很快，组织者很吃惊。",
+            "阅读角发展迅速，让组织者感到意外。",
+            "组织者被阅读角落的快速生长吓到。",
+            "阅读角的迅速发展出乎组织者意料。"
+          ],
+          "answer": 3,
+          "source": "本节点·基础小练（自编，非官方真题）",
+          "explain": "① 名词 growth 在此转译为“发展”，避免“生长”的字面义 → ② rapid 修饰 growth，译为“迅速” → ③ surprised 转译为“出乎意料” → ④ 选 3。干扰项 0 把 growth 误作生长；1 虽接近但“发展迅速”未落实名词转换；2 被动直译且“吓到”改变原意。",
+          "syllabusId": "en-17"
+        }
+      ],
+      "improve": [
+        {
+          "id": "en45i01",
+          "topic": "英译汉③：词性转换",
+          "q": "下列译文最通顺的一项是（ ）：The writer's description of the village brought back memories for many residents.",
+          "options": [
+            "作家对村庄的描述让许多居民回忆起往事。",
+            "作家描述村庄，被居民带回了记忆。",
+            "村庄被作家描写，回忆带回给居民。",
+            "许多居民的记忆被作家描述得很生动。"
+          ],
+          "answer": 1,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 名词 description 转成动词“描述（村庄）” → ② brought back memories 译为“唤起回忆” → ③ 主干主语为作家，从句顺译 → ④ 选 1。干扰项 0 保留名词“描述”偏生硬；2、3 被动直译，施受关系错乱；4 把 memories 误作被描述对象。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en45i02",
+          "topic": "英译汉③：词性转换",
+          "q": "下列译文最通顺的一项是（ ）：The learner made a careful comparison between the two versions of the text.",
+          "options": [
+            "学习者把两个版本小心地比较了一遍。",
+            "学习者对两份文本做了细心的比较。",
+            "学习者仔细比较了文本的两个版本。",
+            "两个版本被学习者细心地比较起来。"
+          ],
+          "answer": 2,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 名词 comparison 转成动词“比较” → ② 形容词 careful 转为副词“仔细” → ③ between the two versions 作比较对象 → ④ 选 2。干扰项 0 保留比较对象语序生硬；1 保留名词“比较”；3 被动直译，主语被动化。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en45i03",
+          "topic": "英译汉③：词性转换",
+          "q": "下列译文最通顺的一项是（ ）：She succeeded in organizing the weekend book sale after several practice sessions.",
+          "options": [
+            "她成功后组织了周末售书，经过几次练习。",
+            "她在几次练习后成功了周末售书活动。",
+            "周末售书活动被她几次练习后组织成功。",
+            "经过几次演练，她成功办成了周末售书活动。"
+          ],
+          "answer": 3,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① succeed in doing 译为“成功办成、做好” → ② organizing 动名词转成汉语动词“办成” → ③ after…sessions 前置为“经过几次演练” → ④ 选 3。干扰项 0 把 after 误作成功后；1 把 succeeded 误作及物动词；2 被动直译。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en45i04",
+          "topic": "英译汉③：词性转换",
+          "q": "下列译文最通顺的一项是（ ）：The manager's suggestion of splitting the list into two groups won support from the team.",
+          "options": [
+            "经理建议把清单分成两组，得到了团队支持。",
+            "经理的建议拆分清单被团队支持分成两组。",
+            "清单被分成两组，团队支持了经理的建议。",
+            "团队把支持分给经理，并建议拆分清单。"
+          ],
+          "answer": 0,
+          "source": "本节点·提升小练（自编，非官方真题）",
+          "explain": "① 名词 suggestion 转成动词“建议” → ② splitting… 是建议内容 → ③ won support 译为“得到支持” → ④ 选 0。干扰项 1 保留名词堆砌、被动生硬；2 偷换支持对象；3 把 support 误作可分配物品。",
+          "syllabusId": "en-17"
+        }
+      ],
+      "challenge": [
+        {
+          "id": "en45c01",
+          "topic": "英译汉③：词性转换",
+          "q": "下列译文最通顺的一项是（ ）：The steady improvement of her listening skills gave her confidence in speaking English in public.",
+          "options": [
+            "她听力稳步提高，这让她有信心当众说英语。",
+            "听力技能的稳定改进给了她公开说英语的信心。",
+            "她的听力水平稳步提升，使她敢于当众开口说英语。",
+            "她在公开场合说英语的信心来自听力的稳定改进。"
+          ],
+          "answer": 2,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 名词 improvement 转成动词“提升、提高” → ② 形容词 steady 转为状语“稳步” → ③ confidence 译为“有信心、敢于” → ④ 选 2。干扰项 0 接近但未落实名词转动词；1 保留名词“改进、信心”堆砌；3 把主宾关系倒置。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en45c02",
+          "topic": "英译汉③：词性转换",
+          "q": "下列译文最通顺的一项是（ ）：The coach's encouragement to keep practicing was the main reason for the team's rapid progress.",
+          "options": [
+            "教练的鼓励被团队快速进步的主要原因。",
+            "团队进步很快，主要因为教练鼓励他们坚持练习。",
+            "教练鼓励继续练习，这是团队进步迅速的主要原因。",
+            "团队的快速进步主要来自教练的鼓励坚持练习。"
+          ],
+          "answer": 3,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 名词 encouragement 转成动词“鼓励（坚持练习）” → ② to keep practicing 是鼓励内容 → ③ rapid progress 译为“进步迅速” → ④ 选 3。干扰项 0 缺谓语、被动不通；1 把 encouragement 保留为名词且因果语序错位；2 接近但“鼓励坚持练习”未完成词性转换。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en45c03",
+          "topic": "英译汉③：词性转换",
+          "q": "下列译文最通顺的一项是（ ）：A clear presentation of the rules helps new members understand the system more easily.",
+          "options": [
+            "把规则讲清楚，有助于新成员更容易地理解这套体系。",
+            "规则的清晰展示帮助新成员更容易理解系统。",
+            "新成员被规则清楚地介绍，体系理解得更容易。",
+            "规则清晰地被展示，帮助新成员轻松理解体系。"
+          ],
+          "answer": 0,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 名词 presentation 转成动词“讲清楚” → ② 形容词 clear 转为补语 → ③ helps new members understand 顺译为“有助于新成员理解” → ④ 选 0。干扰项 1 保留名词“展示”；2、3 被动直译，主语与施受关系错乱。",
+          "syllabusId": "en-17"
+        },
+        {
+          "id": "en45c04",
+          "topic": "英译汉③：词性转换",
+          "q": "下列译文最通顺的一项是（ ）：His refusal to give up the difficult task showed his determination to finish the course on time.",
+          "options": [
+            "他拒绝放弃这项困难任务，体现出他决心按时修完这门课程。",
+            "他不肯放弃这项难题，说明他下定决心按时修完课程。",
+            "困难任务被他放弃，决心按时完成课程。",
+            "他对困难任务的拒绝放弃展示了他准时完成课程的决心。"
+          ],
+          "answer": 1,
+          "source": "本节点·挑战小练（自编，非官方真题）",
+          "explain": "① 名词 refusal 转成动词“不肯放弃” → ② determination 转译为“下定决心” → ③ on time 译为“按时” → ④ 选 1。干扰项 0 接近但“拒绝放弃”偏生硬；2 被动译反，与原意相反；3 保留名词“拒绝放弃、决心”堆砌。",
+          "syllabusId": "en-17"
+        }
+      ]
+    }
+  }
+]

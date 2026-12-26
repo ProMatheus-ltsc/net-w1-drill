@@ -40,17 +40,17 @@ describe('multi-subject fixed question bank', () => {
         expect(q.explain.length).toBeGreaterThan(0);
       }
     }
-    // 学位英语：同样为「知识点 + 三档练习」（7 模块 × 3 档 × 10 题 + 每模块 1 道读后小练），另保留模拟卷（二）整卷限时模考 50 题
+    // 学位英语：60 个单点知识点（每节点 1 张单点卡 + 1 道读后小练 + 3 档 × 4 题），另保留模拟卷（二）整卷限时模考 50 题
     const en = SUBJECTS.english;
     expect(en.kind).toBe('tiers');
-    expect(en.modules).toHaveLength(7);
+    expect(en.modules).toHaveLength(60);
     for (const mod of en.modules) {
-      for (const tier of TIER_ORDER) expect(mod.levels[tier]).toHaveLength(10);
+      for (const tier of TIER_ORDER) expect(mod.levels[tier]).toHaveLength(4);
       expect(mod.mini.options).toHaveLength(4);
       expect(mod.mini.source).toContain('非官方真题');
     }
     expect(en.mock.questions).toHaveLength(50);
-    expect(Object.values(en.allQuestions)).toHaveLength(7 * 30 + 7 + 50);
+    expect(Object.values(en.allQuestions)).toHaveLength(60 * 13 + 50);
     expect(en.paper!.questionIds).toHaveLength(50);
     expect(en.paper!.parts.map((p) => p.questionIds.length)).toEqual([20, 20, 10]);
     for (const q of Object.values(en.allQuestions)) {
