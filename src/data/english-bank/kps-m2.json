@@ -1,0 +1,18 @@
+[
+  {
+    "id": "en-08",
+    "card": "<b>时态选择</b>：先圈时间标志词定基准时间（现在/过去/将来），再看动作状态（习惯/进行/完成/将完成）匹配结构；明确过去时间点用一般过去时，结果延续到现在用现在完成时，参照点在过去用过去完成时。例：He has served here for five years."
+  },
+  {
+    "id": "en-09",
+    "card": "<b>被动语态</b>：先问主语是发出者还是承受者；承受者用被动，结构为 be（按时态变形）+ 过去分词，时态由 be 承载；be 与过去分词缺一不可，happen/arrive/occur 等不及物动词无被动。例：The report will be finished tonight."
+  },
+  {
+    "id": "en-10",
+    "card": "<b>非谓语动词</b>：句中已有谓语且无并列连词时，空格动词转非谓语；先找逻辑主语判施受（主动 doing/to do，被动 done/being done/to be done），再按同时/完成/将来定形式；句首分词的逻辑主语必须等于主句主语。例：Encouraged by the tutor, she joined the contest."
+  },
+  {
+    "id": "en-22",
+    "card": "<b>常见语法错误改错</b>：按「主谓一致 → 时态一致 → 被动完整 → 情态后原形 → 动词搭配 → 非谓语一致」逐条扫；because/so、although/but 不连用，简单句只留一个谓语，情态动词后接原形。例：She decided to apply for the scholarship."
+  }
+]

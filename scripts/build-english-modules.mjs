@@ -37,7 +37,7 @@ export const SOURCE_LABELS = {
 };
 
 const ALLOWED_TAGS = new Set(['h3', 'p', 'ul', 'ol', 'li', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'b', 'em', 'code', 'div', 'details', 'summary', 'br']);
-const FORBIDDEN_CONTENT = [/<script/i, /<style/i, /<img/i, /<svg/i, /<iframe/i, /\son[a-z]+\s*=/i, /javascript:/i];
+const FORBIDDEN_CONTENT = [/<script/i, /<style/i, /<img/i, /<svg/i, /<iframe/i, /<a\b/i, /https?:\/\//i, /\son[a-z]+\s*=/i, /javascript:/i];
 const FORBIDDEN_CLASS = ['topo', 'fig', 'osi', 'flow'];
 
 const errors = [];
@@ -63,7 +63,7 @@ function checkQuestion(mod, q, tier, expectId, kps) {
   }
   if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) fail(mod, `${where} answer must be 0..3`);
   if (q.source !== SOURCE_LABELS[tier === 'mini' ? 'mini' : tier]) fail(mod, `${where} bad source: ${q.source}`);
-  if (typeof q.explain !== 'string' || chineseCount(q.explain) < 15) fail(mod, `${where} explain too short (needs Chinese explanation)`);
+  if (typeof q.explain !== 'string' || chineseCount(q.explain) < 28) fail(mod, `${where} explain too short (needs Chinese explanation with method steps, >=28 chars)`);
   if (!kps.includes(q.syllabusId)) fail(mod, `${where} syllabusId ${q.syllabusId} not in module kps ${kps.join(',')}`);
   if ((q.passage === undefined) !== (q.passageLabel === undefined)) fail(mod, `${where} passage and passageLabel must appear together`);
   if (q.passage !== undefined) {
@@ -78,16 +78,31 @@ function checkQuestion(mod, q, tier, expectId, kps) {
 function checkCard(mod, content) {
   if (typeof content !== 'string' || content.length < 100) return fail(mod, 'content too short');
   const cn = chineseCount(content);
-  if (cn < 350 || cn > 1600) warn(mod, `knowledge card Chinese length ${cn} outside 350-1600`);
+  if (cn < 800 || cn > 2400) warn(mod, `knowledge card Chinese length ${cn} outside 800-2400`);
   for (const re of FORBIDDEN_CONTENT) if (re.test(content)) fail(mod, `content has forbidden pattern ${re}`);
   const tags = [...content.matchAll(/<\/?([a-zA-Z0-9]+)/g)].map((m) => m[1].toLowerCase());
   for (const t of tags) if (!ALLOWED_TAGS.has(t)) fail(mod, `content uses tag <${t}>`);
   for (const m of content.matchAll(/class="([^"]+)"/g)) {
     for (const c of m[1].split(/\s+/)) if (FORBIDDEN_CLASS.includes(c)) fail(mod, `content uses class ${c}`);
   }
-  if (!content.includes('先接上你已经会的')) warn(mod, 'card missing “先接上你已经会的” section');
-  if (!content.includes('下一步')) warn(mod, 'card missing “下一步” section');
-  if (!content.includes('note-box')) warn(mod, 'card missing note-box');
+  // 指导性硬要求：方法总览表 + 步骤 + 判据 + 常见错因 + 考场动作 + 自查/模板 + 思考题 + 下一步
+  const NEED_SECTIONS = [
+    ['先接上你已经会的', '先接上你已经会的'],
+    ['方法总览', '方法总览表'],
+    ['步骤', '可执行步骤'],
+    ['判据', '判断标准/判据'],
+    ['错因', '常见错因'],
+    ['考场', '考场动作'],
+    ['下一步', '下一步'],
+    ['note-box', 'note-box 易错点'],
+    ['details', 'details 想一想'],
+  ];
+  for (const [needle, label] of NEED_SECTIONS) {
+    if (!content.includes(needle)) fail(mod, `card missing guidance section: ${label} (${needle})`);
+  }
+  if (!/<table[\s\S]*<\/table>/i.test(content)) fail(mod, 'card missing method overview table');
+  const cnTables = (content.match(/<th/g) ?? []).length;
+  if (cnTables < 3) warn(mod, 'card method table has fewer than 3 header cells');
 }
 
 const modules = [];
@@ -149,6 +164,35 @@ for (const idStr of Object.keys(ENGLISH_MODULE_SPEC)) {
     }
   }
   modules.push(raw);
+}
+
+// 考纲点操作卡（kps-m*.json）：覆盖模块全部考纲点，卡片要写“怎么做”
+for (const idStr of Object.keys(ENGLISH_MODULE_SPEC)) {
+  const mod = Number(idStr);
+  const spec = ENGLISH_MODULE_SPEC[mod];
+  let kpsRaw;
+  try {
+    kpsRaw = JSON.parse(readFileSync(resolve(BANK_DIR, `kps-m${mod}.json`), 'utf8'));
+  } catch (e) {
+    fail(mod, `cannot read/parse kps-m${mod}.json: ${e.message}`);
+    continue;
+  }
+  if (!Array.isArray(kpsRaw)) { fail(mod, 'kps file must be an array'); continue; }
+  const ids = kpsRaw.map((x) => x?.id).sort();
+  const expectIds = [...spec.kps].sort();
+  if (JSON.stringify(ids) !== JSON.stringify(expectIds)) fail(mod, `kps file ids ${ids.join(',')} != ${expectIds.join(',')}`);
+  for (const kp of kpsRaw) {
+    const card = kp?.card;
+    if (typeof card !== 'string' || !card.trim()) { fail(mod, `kps ${kp?.id} empty card`); continue; }
+    const cn = chineseCount(card);
+    if (cn < 40) fail(mod, `kps ${kp.id} card too short (${cn} Chinese chars, need >=40)`);
+    else if (cn < 55 || cn > 150) warn(mod, `kps ${kp.id} card Chinese length ${cn} outside 55-150`);
+    for (const re of FORBIDDEN_CONTENT) if (re.test(card)) fail(mod, `kps ${kp.id} card has forbidden pattern ${re}`);
+    for (const t of [...card.matchAll(/<\/?([a-zA-Z0-9]+)/g)].map((m) => m[1].toLowerCase())) {
+      if (!['b', 'em', 'code'].includes(t)) fail(mod, `kps ${kp.id} card uses tag <${t}> (only b/em/code)`);
+    }
+    if (/(?<!非)官方真题/.test(card)) fail(mod, `kps ${kp.id} card claims official exam paper`);
+  }
 }
 
 // 完形/阅读的短文题：同一篇短文下的各题必须带同一份 passage（避免渲染不一致）

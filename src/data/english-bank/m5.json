@@ -2,25 +2,25 @@
   "id": 5,
   "no": "05",
   "title": "阅读理解：定位、主旨、推断与词义",
-  "sub": "细节定位、主旨概括、推理判断、词义猜测与长难句",
+  "sub": "先题后文圈定位，三行窗口比对；主旨抓首尾与高频词，推断只推一步",
   "minutes": "7 分钟",
   "preview": "basic",
   "source": "学位英语考纲 第二部分·阅读理解；自编知识卡与例题（非官方真题）",
-  "content": "<h3>先接上你已经会的</h3>\n<p>在模块 01 你已经练过词汇辨析与词组搭配，在模块 04 你已经在语篇里体会过上下文搭配。本模块把“看懂每个单词”再往前推一步：<b>找准依据、快速定位</b>——面对一篇短文，先看清题目要什么，再回原文找到那句话，最后在选项里选出有原文支撑的答案。</p>\n<h3>五类题型与基本步骤</h3>\n<table>\n<thead><tr><th>题型</th><th>题目信号</th><th>做法</th></tr></thead>\n<tbody>\n<tr><td>细节题（en-03）</td><td>According to…, Why…, When…, How often…</td><td>圈出题干关键词，回原文划定位句；正确项常是原文的同义替换，警惕偷换范围、时间与人物。</td></tr>\n<tr><td>主旨题（en-02）</td><td>mainly about, best title, main idea</td><td>看首段、尾段与反复出现的高频词；只讲某一段的局部细节不能当主旨。</td></tr>\n<tr><td>推断题（en-04）</td><td>infer, suggest, imply, likely</td><td>必须有原文依据；照抄原句的选项不是推断，超出原文范围的过度推断也不选。</td></tr>\n<tr><td>词义猜测（en-05）</td><td>The word “…” probably means…</td><td>借助并列、转折、对比和构词法判断，不要只按单词字面义猜。</td></tr>\n<tr><td>长难句 / 句意（en-05）</td><td>The sentence “…” means…</td><td>先找主谓，去掉插入语与从句，按意群断句，再核对选项与句意是否一致。</td></tr>\n</tbody>\n</table>\n<h3>限时阅读节奏</h3>\n<ol>\n<li>先读题干，划出人名、时间、数字、名词等定位词；</li>\n<li>带着问题扫读短文，找到定位句再细读；</li>\n<li>每个选项都回原文核对：有依据才选，找不到依据的排除；</li>\n<li>态度题留意作者用词：赞扬、批评、客观、怀疑，分别对应 positive、critical、objective、doubtful。</li>\n</ol>\n<h3>例句与高频错法</h3>\n<ul>\n<li>细节：原文 <code>Most members meet every Saturday morning.</code>，选项说 <code>every Sunday afternoon</code>，时间被偷换，应排除。</li>\n<li>主旨：原文讲一座城市图书馆的阅读俱乐部，选项只说“借书流程”，属于局部细节，不能概括全文。</li>\n<li>推断：原文说经理 <code>saved her many hours of effort</code>，只能推出“工作有帮助”，不能推出“志愿者报酬很高”。</li>\n<li>词义：<code>unlike his brother, who talks little</code> 是对比提示，outgoing 与“话少”相反，意为外向、好交往。</li>\n</ul>\n<div class=\"note-box\">易错点：细节题最怕范围偷换（most 换成 all）、时间偷换（last spring 换成 next year）；推断题最怕选原文原句照抄，或把作者没说的结论补上；词义题最怕望文生义。</div>\n<details class=\"think\"><summary>想一想：一篇短文里出现了三句例子，主旨题能不能选其中一句的内容？</summary><p>不能。例子是用来支撑主旨的局部材料，主旨题要选覆盖全篇的概括；只描述某一句、某一段的选项应排除。</p></details>\n<p>下一步：模块 06 翻译会把你在本模块练出的“读懂长难句、抓住句意”直接用到英译汉与汉译英中。</p>",
-  "tip": "先题干后定位：圈定位词→回原文划句→核对选项；主旨看首尾段与高频词，不选局部细节；推断必有原文依据，既不选照抄原句，也不选过度推断；词义靠对比、并列与构词法；长难句先找主谓再按意群断句。",
+  "content": "<h3>先接上你已经会的</h3>\n<p>模块 01 练过词汇辨析，模块 04 在完形语境体会过搭配。本模块从“看懂单词”推进一步：<b>检索信息、概括主旨、合理推断、猜出生词</b>，看清题目要什么，回原文找句，选出有支撑的一项。</p>\n<h3>方法总览：看到什么题，用什么招</h3>\n<table>\n<thead><tr><th>题型</th><th>识别信号</th><th>执行步骤</th><th>判据</th></tr></thead>\n<tbody>\n<tr><td>细节题 en-03</td><td>who/what/why/how many；人名、数字、专名</td><td>圈定位词 → 题文同序扫读 → 停在三行窗口 → 概括定位句 → 比对同义替换与限定词</td><td>意思一致、对象范围一致；无窗口外新增信息</td></tr>\n<tr><td>主旨题 en-02</td><td>main idea / mainly about / best title / purpose</td><td>略读首尾段与段首句 → 逐段一句话笔记 → 圈高频词 → 代入排除片面细节与过宽表述</td><td>覆盖全篇主干，不以偏概全、不过宽</td></tr>\n<tr><td>推断题 en-04</td><td>imply / suggest / infer / can be concluded</td><td>找证据句圈事实与倾向 → 只推一步 → 排除跨多步、需额外假设的选项 → 回填验证</td><td>有线索支撑，是证据最可能走向</td></tr>\n<tr><td>态度题 en-04 变体</td><td>author's attitude / tone；选项为褒贬立场词</td><td>定位评价段，看 but/however 后立场 → 圈褒贬词 → 区分作者与他人观点</td><td>由褒贬词与立场推出；有褒贬不选中立冷漠</td></tr>\n<tr><td>词义猜测 en-05</td><td>word/phrase “X” probably means；生僻词或熟词僻义</td><td>看词性 → 看前后搭配 → 看解释/对比/因果线索 → 同义词代回验证</td><td>语境自洽、褒贬一致；不靠词根硬猜</td></tr>\n<tr><td>长难句 en-05</td><td>定位句多从句、插入语、并列结构；做题偏慢</td><td>找谓语与主谓宾主干 → 剥离修饰成分 → 略读抓主旨、扫读找定位</td><td>说清谁做了什么；只在定位句附近减速</td></tr>\n</tbody>\n</table>\n<h3>方法 1｜先题后文，圈定位词（细节题）</h3>\n<p><b>什么时候用：</b>题干是细节题，含人名、地名、机构名、数字、年份、大写词或长复合词。</p>\n<ol>\n<li>先扫题干不读选项，圈出 1—2 个最稳定的定位词。</li>\n<li>优先选专名、数字、年份、大写词、长复合词；高频主题词不作锚点。</li>\n<li>按题文同序扫读，第一题在前两段附近，其后题目依次向后，不每题从头找。</li>\n<li>找到定位词或其同根词、同义词所在句即停下，进入窗口精读。</li>\n</ol>\n<p><b>判据：</b>定位词在原文有明确对应，前后一两句覆盖题干；找不到就按题目顺序在相邻段落找。</p>\n<p><b>模板：</b>定位词 ______ 出现在第 ____ 段；下一题答案在该位置之后，不用从头扫。</p>\n<p><b>正反例：</b>正例：问 2024 年志愿者活动，圈 2024 与 volunteers 锁定该句。反例：先通读全文再做题，或拿高频主题词当定位词，导致每段都像答案。</p>\n<h3>方法 2｜三行窗口比对，同义替换确认（细节题）</h3>\n<p><b>什么时候用：</b>已找到定位句，选项措辞与原文不完全相同。</p>\n<ol>\n<li>精读范围限定在定位句、前一句、后一句，窗口外先不管。</li>\n<li>用自己的话概括定位句核心（主角+动作+条件），再逐项对照。</li>\n<li>识别同义替换：近义词汇、词性转换、主被动互换、上下义概括、正话反说。</li>\n<li>核对程度与范围词：some/most/all、often/always/never 逐一比对，发出者与承受者一致。</li>\n</ol>\n<p><b>判据：</b>意思一致、说法不同即成立；有偏差或含新信息即排除；原词堆砌、语义偏转不算正确项。</p>\n<table>\n<thead><tr><th>替换类型</th><th>原文</th><th>选项</th></tr></thead>\n<tbody>\n<tr><td>近义词汇</td><td>important</td><td>significant</td></tr>\n<tr><td>主被动互换</td><td>the team designed the app</td><td>the app was designed by the team</td></tr>\n<tr><td>正话反说</td><td>few visitors came</td><td>not many visitors came</td></tr>\n</tbody>\n</table>\n<p><b>正反例：</b>正例：原文 important，选项 significant，语义一致即选。反例：只挑原词最多的选项，忽略限定条件被删、因果被颠倒。</p>\n<h3>方法 3｜主旨题：首尾段、段首句与高频词</h3>\n<p><b>什么时候用：</b>题干出现 main idea、mainly about、best title、purpose，问整篇或某段中心。</p>\n<ol>\n<li>略读首段（首句与末句）、末段（末句）和各段第一句，跳过细节与生词。</li>\n<li>给每段一句话笔记（问题、方法、批评、结论），串起主线。</li>\n<li>圈反复出现的核心概念与高频词。</li>\n<li>选项代入：覆盖全篇主干的保留，只讲一段细节或宽泛过头的排除。</li>\n</ol>\n<p><b>判据：</b>既不以偏概全，也不过宽；与首尾段、高频词指向一致。</p>\n<p><b>模板：</b>首段讲 ______，末段收束 ______，段首句围绕 ______；主旨应为 ______；某项只是局部细节，某项范围过大。</p>\n<p><b>正反例：</b>正例：文章讲远程办公的效率、沟通、成本与反馈，主旨概括为“远程办公的多方面影响”。反例：被某段例子带走，或选大而空、文章只谈一个侧面的主题。</p>\n<h3>方法 4｜推断题：立足原文，只推一步（含态度题）</h3>\n<p><b>什么时候用：</b>题干出现 imply、suggest、infer、can be concluded，答案无法直接抄到；或问作者态度、语气。</p>\n<ol>\n<li>找到证据句，圈出明写的事实、观点与倾向。</li>\n<li>线索结合常识只跨一步，推出最直接、最可能的一项。</li>\n<li>排除跨多步、需额外假设、与原文倾向相反的选项。</li>\n<li>态度题看 but/however 后的褒贬词，区分作者态度与文中他人观点。</li>\n</ol>\n<p><b>判据：</b>推断有线索作底，是证据最可能的走向；可能成立但无证据不选；明写的细节不算推断。</p>\n<p><b>模板：</b>原文线索是 ______，由此直接推出 ______；某项需要额外假设 ______，推得太远，排除。</p>\n<p><b>正反例：</b>正例：扩车道三年、事故率未升反降，可推出“扩道未带来更多事故”，不是“唯一原因”。反例：把关联当因果、把可能当必然，用自己经历补原文没说的环节。</p>\n<h3>方法 5｜词义猜测四步与长难句拆主干</h3>\n<p><b>什么时候用：</b>问某词/短语在语境中的含义，画线词为生僻词或熟词僻义；或定位句含多个从句、插入语、并列结构。</p>\n<ol>\n<li>猜词：看形态词性，再看前后搭配（动宾、形名修饰）。</li>\n<li>看前后句是解释、举例、对比、因果还是转折；并列对比常给同义反义提示。</li>\n<li>候选词义代回原句，通顺、逻辑一致、褒贬相同才成立。</li>\n<li>长难句：先圈谓语动词找主谓宾，划出插入语、定语从句、状语从句、分词短语，主干读完再回看修饰。</li>\n</ol>\n<p><b>判据：</b>词义在语境自洽，不靠词根硬猜，熟词按上下文取僻义；说清长句谁做了什么。</p>\n<p><b>模板：</b>X 是 ______（词性），与 ______ 搭配，前后句是 ______ 关系，意为 ______；长句主干：主语 ______ + 谓语 ______ + 宾语 ______。</p>\n<p><b>正反例：</b>正例：reluctant 与 finally agreed 对照，推出“不情愿的”，unwilling 替换成立。反例：只按词根和熟义项选；逐词翻译遇生词就停。</p>\n<h3>模板与自查清单（交卷前照着做）</h3>\n<ul>\n<li>细节题先写定位词再回原文找句，不凭印象选。</li>\n<li>圈出 some/most/all、often/always 等范围程度词，逐一核对。</li>\n<li>主旨题代入首尾段与高频词，排除局部细节和大而空的项。</li>\n<li>推断题自问：是否证据直接推出？需要额外假设就排除。</li>\n<li>词义题把候选词代回原句读一遍，通顺、褒贬一致才选。</li>\n<li>长难句先说出主谓宾，再核对选项没偷换修饰。</li>\n<li>交卷前查漏选、答其所问、不拿窗口外信息当依据。</li>\n</ul>\n<h3>考场动作（时间与顺序）</h3>\n<p>整卷 120 分钟，阅读四篇建议约 33 分钟，单篇 9—10 分钟：略读建地图 1 分钟，读题圈词半分钟，作答比对 6—7 分钟，复核回填 1 分钟。单题 1.5—2 分钟，超时就标记跳过、最后回填，不留空。顺序：略读首尾段与段首句 → 圈定位词 → 题文同序定位 → 三行窗口比对 → 按套路排除；时间紧张先做定位明确的细节题。</p>\n<div class=\"note-box\">常见错因：① 先通读全文再做题，时间耗尽还漏了定位区间，应先题后文、按题检索。② 只认原词复现，把原词堆砌当正确信号，正确项多为同义改写，须核对限定条件。③ 拿常识当原文依据，选窗口内无支撑的内容。④ 过度推断，把关联说成因果、把可能说成必然，应只推一步。⑤ 被例子带偏选成主旨，或以偏概全、选得过大。</div>\n<details class=\"think\"><summary>想一想：一篇短文里出现三句例子，主旨题能不能选其中一句的内容？</summary><p>不能。例子是支撑主旨的局部材料，主旨题要选覆盖全篇的概括；只描述某一句、某一段的选项是以偏概全。反过来，选项大到超出文章实际讨论范围，也不能选。</p></details>\n<h3>下一步</h3>\n<p>模块 06 翻译会把本模块练出的“读懂长难句、抓住句意、按上下文猜词义”直接用到英译汉与汉译英；定位与比对方法也会在整卷模考的阅读篇目中继续使用。</p>",
+  "tip": "先题干后定位：圈定位词→回原文划句→三行窗口比对同义替换与限定词；主旨看首尾段、段首句与高频词，不选局部细节；推断立足证据只推一步，态度题抓转折后褒贬词；词义按词性、搭配与对比线索猜，长难句先拆主谓宾主干。",
   "mini": {
     "id": "en5m",
     "topic": "阅读理解：定位、主旨、推断与词义",
-    "q": "Micro 1: The city library opened a free reading club for local residents last spring. Members meet every Saturday morning to share one book they have read. The club now has about 40 members, and some come from nearby villages. What is this passage mainly about?",
+    "q": "On the first Saturday of each month, a children's chess corner meets in the community room. Children aged seven to twelve play short matches in pairs, and an older volunteer explains the rules between rounds. The corner now welcomes about fifteen members each week. What is this passage mainly about?",
     "options": [
-      "How the city library was built",
-      "A free reading club run by the city library",
-      "Why villagers rarely visit the library",
-      "The history of local writers"
+      "How chess pieces are made in factories",
+      "A monthly children's chess corner in the community room",
+      "Why children dislike board games at home",
+      "The long history of chess in Europe"
     ],
     "answer": 1,
     "source": "本节点知识卡·读后小练（自编，非官方真题）",
-    "explain": "短文围绕图书馆去年春天开设的免费读书俱乐部展开，讲活动时间、参与人数等，选“图书馆运营的一个读书俱乐部”。其余三项分别讲图书馆建造、村民不来馆、本地作家历史，原文均未涉及。",
+    "explain": "① 题干信号 mainly about，按主旨题方法略读全段；② 首句给出话题“children's chess corner”，后两句讲参与年龄、活动形式与人数；③ 选项 A 讲棋子制造、C 讲讨厌桌游、D 讲欧洲棋史，均无原文支撑；④ 选 B。",
     "syllabusId": "en-02"
   },
   "levels": {
@@ -28,146 +28,146 @@
       {
         "id": "en5b01",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "Micro 1: The city library opened a free reading club for local residents last spring. Members meet every Saturday morning to share one book they have read. The club now has about 40 members, and some come from nearby villages. What is Micro 1 mainly about?",
+        "q": "What is Micro 1 mainly about?",
         "options": [
-          "How the city library was built",
-          "A free reading club run by the city library",
-          "Why villagers rarely visit the library",
-          "The history of local writers"
+          "How farmers grow vegetables in nearby villages",
+          "A weekly farmers' market held in the town square",
+          "Why customers leave the square before noon",
+          "The history of the old town hall"
         ],
         "answer": 1,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "首句“opened a free reading club”即全文话题，后面两句讲活动时间与人数，都是俱乐部的细节。选与“图书馆读书俱乐部”对应的一项；讲图书馆建造、村民不登门、本地作家历史的三项原文没有依据。",
+        "explain": "① 题干 mainly about 走主旨题流程；② 首句“farmers' market opens in the square behind the town hall”即话题，后两句讲货源与客流；③ A 讲种植过程、C 讲提前离场的原因、D 讲市政厅历史，都是局部或未提及内容；④ 选 B。",
         "syllabusId": "en-02",
-        "passage": "The city library opened a free reading club for local residents last spring. Members meet every Saturday morning to share one book they have read. The club now has about 40 members, and some come from nearby villages.",
+        "passage": "Every Saturday morning, a small farmers' market opens in the square behind the town hall. Farmers from nearby villages bring fresh vegetables, fruit and homemade honey, and set out their goods on wooden tables. Most customers come before ten o'clock, and by noon most stalls have sold out.",
         "passageLabel": "Micro 1"
       },
       {
         "id": "en5b02",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "According to Micro 1, how often do members meet?",
+        "q": "According to Micro 1, what do farmers bring to the market?",
         "options": [
-          "Every Sunday afternoon",
-          "Once a month",
-          "Every Saturday morning",
-          "Twice a week"
+          "Handmade clothes and woolen shoes",
+          "Fresh fish and homemade bread",
+          "Fresh vegetables, fruit and honey",
+          "Garden tools and seeds"
         ],
         "answer": 2,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "定位句为“Members meet every Saturday morning to share one book they have read.”，时间是每周六上午，选第三项。周日下午、每月一次、每周两次都是把时间换了说法，原文没有支持。",
+        "explain": "① 题干定位词 farmers、bring；② 回原文定位第二句“bring fresh vegetables, fruit and homemade honey”；③ A 的衣物鞋履、B 的鱼和面包、D 的工具种子在窗口内均无依据，属于把货品换掉；④ 选 C。",
         "syllabusId": "en-03",
-        "passage": "The city library opened a free reading club for local residents last spring. Members meet every Saturday morning to share one book they have read. The club now has about 40 members, and some come from nearby villages.",
+        "passage": "Every Saturday morning, a small farmers' market opens in the square behind the town hall. Farmers from nearby villages bring fresh vegetables, fruit and homemade honey, and set out their goods on wooden tables. Most customers come before ten o'clock, and by noon most stalls have sold out.",
         "passageLabel": "Micro 1"
       },
       {
         "id": "en5b03",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "When Mrs. Wang was asked about her evening class, she replied that she had signed up for the computer course two months earlier. When did Mrs. Wang sign up for the course?",
+        "q": "The express bus between the town and the railway station leaves every twenty minutes during the morning rush hour. According to the sentence, how often does the bus run during the morning rush hour?",
         "options": [
-          "Two months earlier",
-          "Last evening",
-          "Two weeks earlier",
-          "Next month"
+          "Every twenty minutes",
+          "Every ten minutes",
+          "Every half hour",
+          "Every hour"
         ],
         "answer": 0,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "句子末段“two months earlier”直接给出报名时间，选第一项。last evening 把 evening class 误解成上课时间，two weeks 与原文 two months 数量不符，next month 是未来时间，原文未提。",
+        "explain": "① 定位词 how often、morning rush hour；② 句子状语 every twenty minutes 直接给出发车间隔；③ B 把二十分钟改成十分钟、C 改成半小时、D 改成一小时，均为时间被偷换；④ 选 A。",
         "syllabusId": "en-03"
       },
       {
         "id": "en5b04",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "Micro 2: Last weekend, twenty students volunteered at a community center. They helped cook lunch, played games with the children, and cleared the garden. After the work, the center manager said the volunteers had saved her many hours of effort. What can we infer from Micro 2?",
+        "q": "What can we infer from the owner's remark in Micro 2?",
         "options": [
-          "The volunteers were paid well",
-          "The work troubled the manager",
-          "The children refused to play games",
-          "The work was helpful to the center"
+          "The café will soon hire more part-time workers",
+          "The owner dislikes working on weekends",
+          "Regular customers dislike Lin's service",
+          "Lin's part-time work was valuable to the café"
         ],
         "answer": 3,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "经理说志愿者“saved her many hours of effort”，说明工作帮了中心大忙，可推断出第四项。原文未提报酬，排除“报酬很高”；经理是正面评价，排除“给她添麻烦”；孩子们是被陪伴做游戏，排除“拒绝玩耍”。",
+        "explain": "① 题干 infer 走推断题流程；② 证据句“the café could hardly manage without him”意为缺了他很难运转；③ 由此一步推出 Lin 的工作对店里很有价值；A 招更多人、B 店主讨厌周末、C 顾客不满在原文均无依据；④ 选 D。",
         "syllabusId": "en-04",
-        "passage": "Last weekend, twenty students volunteered at a community center. They helped cook lunch, played games with the children, and cleared the garden. After the work, the center manager said the volunteers had saved her many hours of effort.",
+        "passage": "On weekends, Lin works as a part-time assistant at a neighborhood café. He serves drinks, wipes the tables and helps the regular customers find their usual seats. After the Sunday rush, the owner said the café could hardly manage without him.",
         "passageLabel": "Micro 2"
       },
       {
         "id": "en5b05",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "What does the manager's remark in Micro 2 suggest?",
+        "q": "What does the owner's remark in Micro 2 suggest?",
         "options": [
-          "Volunteers needed more practice",
-          "The work greatly reduced her workload",
-          "She doubted the volunteers' ability",
-          "The center was short of money"
+          "Lin still needed more practice in serving",
+          "The work greatly reduced the owner's burden",
+          "The owner doubted Lin's cooking ability",
+          "The café was short of weekend customers"
         ],
         "answer": 1,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "“saved her many hours of effort”意为省下好几个小时的工夫，即减轻了她的工作量，选第二项。需要更多练习、怀疑能力、中心缺钱在原文都没有依据，属于过度推断。",
+        "explain": "① 题干 suggest 找证据句；② “could hardly manage without him”说明他分担了大量经营事务，即减轻了店主负担；③ A 说需要更多练习、C 怀疑能力、D 缺顾客，均与店主正面评价相反或无依据；④ 选 B。",
         "syllabusId": "en-04",
-        "passage": "Last weekend, twenty students volunteered at a community center. They helped cook lunch, played games with the children, and cleared the garden. After the work, the center manager said the volunteers had saved her many hours of effort.",
+        "passage": "On weekends, Lin works as a part-time assistant at a neighborhood café. He serves drinks, wipes the tables and helps the regular customers find their usual seats. After the Sunday rush, the owner said the café could hardly manage without him.",
         "passageLabel": "Micro 2"
       },
       {
         "id": "en5b06",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "The report claimed that most students had finished the task on time, but the teacher doubted the claim. The word “claim” in this sentence probably means ______.",
+        "q": "Although the old wooden bridge looked fragile, it had carried heavy trucks safely for forty years. The word \"fragile\" in this sentence probably means ______.",
         "options": [
-          "prove",
-          "deny",
-          "state without sure evidence",
-          "repeat loudly"
+          "wide and solid",
+          "brightly painted",
+          "weak and easily broken",
+          "heavily crowded"
         ],
         "answer": 2,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "后半句老师“doubted the claim”说明这个说法证据不足、还没被证实，claim 在此意为“未经证实地声称”，选第三项。prove 是证明，deny 是否认，repeat loudly 是大声重复，都与“被怀疑”的语境不符。",
+        "explain": "① 词义题先看词性：fragile 是形容词修饰 bridge；② although 提示让步转折，后半句说它安全通行重卡四十年，前半句应指外观脆弱；③ 代回 weak and easily broken 通顺；A 宽而结实与转折方向相反，B 油漆鲜艳、D 拥挤与句意无关；④ 选 C。",
         "syllabusId": "en-05"
       },
       {
         "id": "en5b07",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "Unlike his brother, who talks little, Tom is an outgoing boy and makes friends easily. The word “outgoing” here probably means ______.",
+        "q": "Her first draft was vague and full of gaps; the second, by contrast, was concrete and easy to follow. The word \"vague\" in this sentence probably means ______.",
         "options": [
-          "quiet and shy",
-          "sociable and friendly",
-          "tired and busy",
-          "away from home"
+          "unclear and not specific",
+          "clear and detailed",
+          "short but complete",
+          "carefully checked"
         ],
-        "answer": 1,
+        "answer": 0,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "Unlike 提示对比：哥哥话少，Tom 正好相反，且“makes friends easily”（容易交朋友），可见 outgoing 意为外向、好交往，选第二项。quiet and shy 是与对比方向相反的干扰项，tired、离家在外都和句意无关。",
+        "explain": "① by contrast 是对比线索；② 与后半句 concrete（具体的）、easy to follow 相对，vague 意为含糊、不具体；③ 代回 unclear and not specific 通顺；B 是对比方向的反义项，C 短而完整、D 仔细核对都与线索不符；④ 选 A。",
         "syllabusId": "en-05"
       },
       {
         "id": "en5b08",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "The book, which was written by a young doctor who had worked in a rural clinic for ten years, describes the daily life of patients there. What does this sentence mainly tell us?",
+        "q": "The survey, carried out among 300 first-year students last autumn, suggests that short daily reading aloud builds confidence more steadily than long evening practice. What does this sentence mainly tell us?",
         "options": [
-          "The doctor treats patients online",
-          "The clinic has ten doctors",
-          "The book sells medicine in the countryside",
-          "A book describing patients' life, written by a doctor with ten years' rural experience"
+          "The survey was completed by old farmers",
+          "Evening reading is the most reliable method",
+          "Students dislike reading aloud in class",
+          "Short daily practice builds confidence more steadily"
         ],
         "answer": 3,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "长难句先找主干“The book describes the daily life of patients there”；两个 which/who 从句补充：作者是在乡村诊所工作十年的年轻医生。第四项同时概括主干与修饰信息。online 问诊、诊所医生数量、卖药在句中均未出现。",
+        "explain": "① 长难句先找主干：The survey suggests that...；② 逗号之间 carried out... 是插入定语，补充调查对象与时间；③ 宾语从句核心是 short daily reading aloud builds confidence more steadily；A 调查者、B 晚上最可靠、C 不喜欢朗读均被修饰或语义偷换；④ 选 D。",
         "syllabusId": "en-05"
       },
       {
         "id": "en5b09",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "Micro 3: More people in small towns now pay for groceries with a phone instead of cash. Shop owners say digital payment makes daily business faster, and many elderly residents have learned to scan a code with their children's help. According to Micro 3, who helps elderly residents learn digital payment?",
+        "q": "According to Micro 3, when do the new lamps turn on?",
         "options": [
-          "Their grandchildren",
-          "Bank staff",
-          "Their children",
-          "Shop assistants"
+          "At noon every day",
+          "Before sunrise only",
+          "After dark, automatically",
+          "When the wind rises"
         ],
         "answer": 2,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "定位句“learned to scan a code with their children's help”明确帮助者是子女，选第三项。grandchildren、银行职员、店员在原文都没有被提到，属于把帮助者换了对象。",
+        "explain": "① 定位词 new lamps、turn on；② 原文第二句“turn on automatically after dark”直接给出点亮时间；③ A 正午、B 只在日出前、D 风起时在窗口内都无依据，属于把触发条件换掉；④ 选 C。",
         "syllabusId": "en-03",
-        "passage": "More people in small towns now pay for groceries with a phone instead of cash. Shop owners say digital payment makes daily business faster, and many elderly residents have learned to scan a code with their children's help.",
+        "passage": "Last spring, the town replaced the old lamps along the riverside path with solar-powered lights. The new lamps charge during the day and turn on automatically after dark. Local walkers say the path now feels safer in winter, when sunset comes early.",
         "passageLabel": "Micro 3"
       },
       {
@@ -175,16 +175,16 @@
         "topic": "阅读理解：定位、主旨、推断与词义",
         "q": "What is Micro 3 mainly about?",
         "options": [
-          "Cash remains the only way to pay in small towns",
-          "Digital payment has become common in small towns",
-          "Why old people refuse to use phones",
-          "How online shopping changes towns"
+          "Old lamps caused several road accidents",
+          "Solar lights have brightened the riverside path",
+          "Why winter sunsets come early in the town",
+          "How local walkers repair the old lamps"
         ],
         "answer": 1,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "首句“More people… pay for groceries with a phone”即话题：小镇上手机支付越来越普遍；后句讲店主和老人的使用情况。第二项概括全文。“现金仍是唯一方式”与原文相反，“老人拒用手机”“网购改变小镇”原文未谈。",
+        "explain": "① 主旨题串三句主线：旧灯被换成太阳能灯、白天充电天黑自动亮、行人觉得更安全；② 高频概念是 solar-powered lights；③ A 旧灯事故、C 日落早的原因、D 行人修灯均为未提及或局部内容；④ 选 B。",
         "syllabusId": "en-02",
-        "passage": "More people in small towns now pay for groceries with a phone instead of cash. Shop owners say digital payment makes daily business faster, and many elderly residents have learned to scan a code with their children's help.",
+        "passage": "Last spring, the town replaced the old lamps along the riverside path with solar-powered lights. The new lamps charge during the day and turn on automatically after dark. Local walkers say the path now feels safer in winter, when sunset comes early.",
         "passageLabel": "Micro 3"
       }
     ],
@@ -194,84 +194,84 @@
         "topic": "阅读理解：定位、主旨、推断与词义",
         "q": "What is Reading 1 mainly about?",
         "options": [
-          "How to grow native flowers in gardens",
-          "Small urban gardens that brighten daily life",
-          "Why large parks are being closed",
-          "The history of city planning"
+          "How to run a movie theater in the town",
+          "Weekend open-air film nights in the town park",
+          "Why older films are no longer shown indoors",
+          "The history of the oak trees in the park"
         ],
         "answer": 1,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "全文讲城市把闲置空地改成小型公共花园，居民使用后压力减轻、街道人流略增，末段又说其目的是“brighten daily life”，第二项概括全篇。种花技术、关闭大公园、城市规划史都只是局部或未提及的内容。",
+        "explain": "① 主旨题先略读首段与各段首句：首段讲公园露天电影，第二段讲片单与现场，第三段讲组织者定位与本年客流；② 高频词 open-air cinema、screenings 指向户外观影；③ A 讲经营影院、C 讲室内不再放老片、D 讲橡树历史，均为局部或无关；④ 选 B。",
         "syllabusId": "en-02",
-        "passage": "Many cities are turning unused land into small public gardens. These green spaces, often only a few hundred square meters, are planted with native trees, flowers and herbs. In the past, such empty corners usually became waste piles or parking spots. Today, local residents are invited to take part in designing and looking after them.\n\nA recent survey in a mid-sized city asked 300 residents how they used the new gardens. Most said they walked through the spaces on their way to work or sat there to rest. Nearly half said they felt less stressed after spending ten minutes among the plants. Shop owners along the streets also reported a slight rise in foot traffic.\n\nCity planners stress that the gardens do not replace large parks. They are cheap, quick to build, and meant to brighten daily life. Officials now plan to add green corners near bus stops and community schools.",
+        "passage": "Every summer, the small town of Millbrook sets up an open-air cinema in the main park. On Friday and Saturday evenings, long wooden benches are placed under the trees, and a large white screen is fixed between two oak trees. Residents bring blankets and small tables, and many arrive early for a spot near the screen.\n\nThe list mixes recent comedies and older films parents remember from youth. Volunteers run the projector and sell cold drinks and fruit slices from a corner table. Most screenings last about two hours, and the audience usually keeps quiet except for laughter during funny scenes.\n\nOrganizers say the cinema is not meant to replace movie theaters. It gives neighbors a free evening outdoors and a chance to talk before the film starts. This year, more families brought their own chairs, and the crowd near the front grew noticeably larger. Officials plan to keep the weekend schedule and add one film for older children.",
         "passageLabel": "Reading 1"
       },
       {
         "id": "en5i02",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "According to Reading 1, what were such empty corners often used for in the past?",
+        "q": "According to Reading 1, what do many residents bring to the screenings?",
         "options": [
-          "Community meetings",
-          "Open-air markets",
-          "Waste piles or parking spots",
-          "Children's libraries"
+          "Large radios and cameras",
+          "Pet dogs and children's bikes",
+          "Blankets and small tables",
+          "Home-baked cakes and bread"
         ],
         "answer": 2,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "第一段“such empty corners usually became waste piles or parking spots”直接给出过去的用途，选第三项。社区聚会、露天集市、儿童图书馆在原文都未出现，属于把空地用途换成别的说法。",
+        "explain": "① 定位词取 residents、bring；② 按题文同序回原文找到第一段末句“Residents bring blankets and small tables”；③ A 的收音机相机、B 的狗和童车、D 的糕点在三行窗口内均无依据，属于把携带物品换掉；④ 选 C。",
         "syllabusId": "en-03",
-        "passage": "Many cities are turning unused land into small public gardens. These green spaces, often only a few hundred square meters, are planted with native trees, flowers and herbs. In the past, such empty corners usually became waste piles or parking spots. Today, local residents are invited to take part in designing and looking after them.\n\nA recent survey in a mid-sized city asked 300 residents how they used the new gardens. Most said they walked through the spaces on their way to work or sat there to rest. Nearly half said they felt less stressed after spending ten minutes among the plants. Shop owners along the streets also reported a slight rise in foot traffic.\n\nCity planners stress that the gardens do not replace large parks. They are cheap, quick to build, and meant to brighten daily life. Officials now plan to add green corners near bus stops and community schools.",
+        "passage": "Every summer, the small town of Millbrook sets up an open-air cinema in the main park. On Friday and Saturday evenings, long wooden benches are placed under the trees, and a large white screen is fixed between two oak trees. Residents bring blankets and small tables, and many arrive early for a spot near the screen.\n\nThe list mixes recent comedies and older films parents remember from youth. Volunteers run the projector and sell cold drinks and fruit slices from a corner table. Most screenings last about two hours, and the audience usually keeps quiet except for laughter during funny scenes.\n\nOrganizers say the cinema is not meant to replace movie theaters. It gives neighbors a free evening outdoors and a chance to talk before the film starts. This year, more families brought their own chairs, and the crowd near the front grew noticeably larger. Officials plan to keep the weekend schedule and add one film for older children.",
         "passageLabel": "Reading 1"
       },
       {
         "id": "en5i03",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "According to the survey in Reading 1, how did most residents use the new gardens?",
+        "q": "The sentence \"The cinema is not meant to replace movie theaters\" in Reading 1 most likely means that ______.",
         "options": [
-          "They walked through or rested there",
-          "They held weekly concerts there",
-          "They sold herbs there",
-          "They built bird houses there"
+          "Open-air films are more beautiful than theater films",
+          "All movie theaters will be closed soon",
+          "People should stop visiting indoor theaters",
+          "The outdoor events serve a different, complementary purpose"
         ],
-        "answer": 0,
+        "answer": 3,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "第二段“Most said they walked through the spaces on their way to work or sat there to rest.”说明多数人路过穿行或坐下休息，选第一项。音乐会、卖草药、搭鸟窝在调查结果里均未提到。",
-        "syllabusId": "en-03",
-        "passage": "Many cities are turning unused land into small public gardens. These green spaces, often only a few hundred square meters, are planted with native trees, flowers and herbs. In the past, such empty corners usually became waste piles or parking spots. Today, local residents are invited to take part in designing and looking after them.\n\nA recent survey in a mid-sized city asked 300 residents how they used the new gardens. Most said they walked through the spaces on their way to work or sat there to rest. Nearly half said they felt less stressed after spending ten minutes among the plants. Shop owners along the streets also reported a slight rise in foot traffic.\n\nCity planners stress that the gardens do not replace large parks. They are cheap, quick to build, and meant to brighten daily life. Officials now plan to add green corners near bus stops and community schools.",
+        "explain": "① 句子理解题先拆主干：cinema 不是 meant to replace theaters；② 下句补充它提供免费户外晚间与开场前交流，可见二者用途不同、互为补充；③ A 比较美感、B 影院将全部关闭、C 不要再进室内影院，都把“不取代”说成了取代；④ 选 D。",
+        "syllabusId": "en-05",
+        "passage": "Every summer, the small town of Millbrook sets up an open-air cinema in the main park. On Friday and Saturday evenings, long wooden benches are placed under the trees, and a large white screen is fixed between two oak trees. Residents bring blankets and small tables, and many arrive early for a spot near the screen.\n\nThe list mixes recent comedies and older films parents remember from youth. Volunteers run the projector and sell cold drinks and fruit slices from a corner table. Most screenings last about two hours, and the audience usually keeps quiet except for laughter during funny scenes.\n\nOrganizers say the cinema is not meant to replace movie theaters. It gives neighbors a free evening outdoors and a chance to talk before the film starts. This year, more families brought their own chairs, and the crowd near the front grew noticeably larger. Officials plan to keep the weekend schedule and add one film for older children.",
         "passageLabel": "Reading 1"
       },
       {
         "id": "en5i04",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "What can be inferred from the shop owners' report in Reading 1?",
+        "q": "What can be inferred from this year's crowd near the front in Reading 1?",
         "options": [
-          "The gardens brought more passers-by to the streets",
-          "The gardens raised prices sharply",
-          "The owners moved their shops away",
-          "The owners worried about garden noise"
+          "The open-air cinema has grown more popular",
+          "The screen has been moved to the front row",
+          "Families prefer sitting in the back rows",
+          "Volunteers are selling chairs near the screen"
         ],
         "answer": 0,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "“a slight rise in foot traffic”指路过人流略有增加，可推出花园给街道带来更多行人，选第一项。foot traffic 不等于商品涨价，原文也没说店主搬离或担心噪音，后三项属无依据推断。",
+        "explain": "① 推断题证据句为“the crowd near the front grew noticeably larger”；② 前排人群明显变大，一步推出露天观影更受欢迎；③ B 屏幕挪到前排、C 家庭偏好后排、D 志愿者卖椅子在原文均无依据；④ 选 A。",
         "syllabusId": "en-04",
-        "passage": "Many cities are turning unused land into small public gardens. These green spaces, often only a few hundred square meters, are planted with native trees, flowers and herbs. In the past, such empty corners usually became waste piles or parking spots. Today, local residents are invited to take part in designing and looking after them.\n\nA recent survey in a mid-sized city asked 300 residents how they used the new gardens. Most said they walked through the spaces on their way to work or sat there to rest. Nearly half said they felt less stressed after spending ten minutes among the plants. Shop owners along the streets also reported a slight rise in foot traffic.\n\nCity planners stress that the gardens do not replace large parks. They are cheap, quick to build, and meant to brighten daily life. Officials now plan to add green corners near bus stops and community schools.",
+        "passage": "Every summer, the small town of Millbrook sets up an open-air cinema in the main park. On Friday and Saturday evenings, long wooden benches are placed under the trees, and a large white screen is fixed between two oak trees. Residents bring blankets and small tables, and many arrive early for a spot near the screen.\n\nThe list mixes recent comedies and older films parents remember from youth. Volunteers run the projector and sell cold drinks and fruit slices from a corner table. Most screenings last about two hours, and the audience usually keeps quiet except for laughter during funny scenes.\n\nOrganizers say the cinema is not meant to replace movie theaters. It gives neighbors a free evening outdoors and a chance to talk before the film starts. This year, more families brought their own chairs, and the crowd near the front grew noticeably larger. Officials plan to keep the weekend schedule and add one film for older children.",
         "passageLabel": "Reading 1"
       },
       {
         "id": "en5i05",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "The sentence “The gardens do not replace large parks” in Reading 1 most likely means that ______.",
+        "q": "The word \"audience\" in paragraph 2 of Reading 1 probably means ______.",
         "options": [
-          "Small gardens are more beautiful than parks",
-          "Large parks will all be removed",
-          "The gardens serve a smaller, different purpose while parks still matter",
-          "People should stop visiting large parks"
+          "Volunteers who run the projector",
+          "Sellers at the corner table",
+          "The people watching the film",
+          "Benches placed under the trees"
         ],
         "answer": 2,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "句意为小花园并不取代大公园：二者规模与用途不同，大公园仍然重要，第三项正确。“小花园更美”“大公园全部拆除”“不要再去大公园”都把不取代说成了取代，与句意相反。",
+        "explain": "① audience 是名词，在句中作 keeps quiet 的主语；② 搭配线索：观影时保持安静、被笑声带动，指的是观看电影的人群；③ 代回 The people watching the film 通顺；A 放映志愿者、B 摊贩、D 长椅都不是被笑声带动的对象；④ 选 C。",
         "syllabusId": "en-05",
-        "passage": "Many cities are turning unused land into small public gardens. These green spaces, often only a few hundred square meters, are planted with native trees, flowers and herbs. In the past, such empty corners usually became waste piles or parking spots. Today, local residents are invited to take part in designing and looking after them.\n\nA recent survey in a mid-sized city asked 300 residents how they used the new gardens. Most said they walked through the spaces on their way to work or sat there to rest. Nearly half said they felt less stressed after spending ten minutes among the plants. Shop owners along the streets also reported a slight rise in foot traffic.\n\nCity planners stress that the gardens do not replace large parks. They are cheap, quick to build, and meant to brighten daily life. Officials now plan to add green corners near bus stops and community schools.",
+        "passage": "Every summer, the small town of Millbrook sets up an open-air cinema in the main park. On Friday and Saturday evenings, long wooden benches are placed under the trees, and a large white screen is fixed between two oak trees. Residents bring blankets and small tables, and many arrive early for a spot near the screen.\n\nThe list mixes recent comedies and older films parents remember from youth. Volunteers run the projector and sell cold drinks and fruit slices from a corner table. Most screenings last about two hours, and the audience usually keeps quiet except for laughter during funny scenes.\n\nOrganizers say the cinema is not meant to replace movie theaters. It gives neighbors a free evening outdoors and a chance to talk before the film starts. This year, more families brought their own chairs, and the crowd near the front grew noticeably larger. Officials plan to keep the weekend schedule and add one film for older children.",
         "passageLabel": "Reading 1"
       },
       {
@@ -279,84 +279,84 @@
         "topic": "阅读理解：定位、主旨、推断与词义",
         "q": "What is Reading 2 mainly about?",
         "options": [
-          "A museum that reorganized exhibits around local people's stories",
-          "Why old tools are sold in markets",
-          "How video interviews are recorded",
-          "How to run a family shop"
+          "A weekly program where volunteers help older residents use smartphones",
+          "Why elderly people refuse to use digital services",
+          "How high schools train new volunteer teachers",
+          "The history of smartphone apps in the town"
         ],
         "answer": 0,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "首段说博物馆围绕普通镇民的故事重做主展厅，后两段讲客流变化、年轻人的感受与馆长的设想，第一项概括全篇。旧工具买卖、录像访谈制作、经营家庭店铺都是枝节或未提及内容。",
+        "explain": "① 主旨题串三段：老人每周学智能手机、志愿者分步教学、两学期后的进步与目标；② 高频概念 elderly residents、smartphones、volunteers 指向帮扶课程；③ B 拒绝数字服务、C 培训志愿者、D 应用史均为局部或无关；④ 选 A。",
         "syllabusId": "en-02",
-        "passage": "The local history museum used to be a quiet building that few young people visited. Last year, it redesigned its main exhibition around the stories of ordinary townspeople. Old workers, farmers and shopkeepers recorded their memories on video, and their daily tools, photos and written notes were put on show.\n\nThe changes have drawn more visitors. On weekends, school classes come to listen to recorded interviews, and families sometimes stay for an hour. Guides say many young visitors are surprised to find that their grandparents once walked the same streets and used similar tools.\n\nThe museum's budget is still small, and some older exhibits remain in storage. Yet the director believes the new direction works: a museum does not only show rare objects, but also the history of people living nearby. She hopes to add a corner where visitors can write down their own family stories.",
+        "passage": "Once a week, twenty elderly residents gather in the community room to learn how to use their smartphones. High-school volunteers sit beside them and go through each operation slowly. Most learners already know how to make phone calls, but they want to send photos, read messages and pay for bus tickets online.\n\nClasses start with a review: opening an app, typing a message, saving a contact. Volunteers avoid technical words and show each step twice before the learner tries it alone. Many feel lost when the screen changes without warning, and worry about a mistake that cannot be undone.\n\nThe program has run for two terms. The teacher in charge says she has seen real progress: most learners can now read and reply to messages, and some even send short voice notes to their children. She does not expect anyone to master every feature, but hopes the classes reduce the gap between daily life and the digital world.",
         "passageLabel": "Reading 2"
       },
       {
         "id": "en5i07",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "What did the museum put on show after the redesign?",
+        "q": "Who teaches the weekly classes according to Reading 2?",
         "options": [
-          "Famous paintings from abroad",
-          "Workers' daily tools, photos and written notes",
-          "Modern electronic games",
-          "Rare foreign coins"
+          "Paid teachers from a nearby college",
+          "High-school volunteers",
+          "Relatives of the elderly residents",
+          "Staff of the community room"
         ],
         "answer": 1,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "第一段“their daily tools, photos and written notes were put on show”直接列出展品，选第二项。国外名画、电子游戏、外国古币在文中均未出现，属于把展品类型换掉。",
+        "explain": "① 定位词取 teaches 和 weekly classes；② 回原文第一段，High-school volunteers 坐在老人身旁分步操作，明确授课者是高中生志愿者；③ A 大学付费教师、C 亲属、D 社区室工作人员在窗口内均无依据；④ 选 B。",
         "syllabusId": "en-03",
-        "passage": "The local history museum used to be a quiet building that few young people visited. Last year, it redesigned its main exhibition around the stories of ordinary townspeople. Old workers, farmers and shopkeepers recorded their memories on video, and their daily tools, photos and written notes were put on show.\n\nThe changes have drawn more visitors. On weekends, school classes come to listen to recorded interviews, and families sometimes stay for an hour. Guides say many young visitors are surprised to find that their grandparents once walked the same streets and used similar tools.\n\nThe museum's budget is still small, and some older exhibits remain in storage. Yet the director believes the new direction works: a museum does not only show rare objects, but also the history of people living nearby. She hopes to add a corner where visitors can write down their own family stories.",
+        "passage": "Once a week, twenty elderly residents gather in the community room to learn how to use their smartphones. High-school volunteers sit beside them and go through each operation slowly. Most learners already know how to make phone calls, but they want to send photos, read messages and pay for bus tickets online.\n\nClasses start with a review: opening an app, typing a message, saving a contact. Volunteers avoid technical words and show each step twice before the learner tries it alone. Many feel lost when the screen changes without warning, and worry about a mistake that cannot be undone.\n\nThe program has run for two terms. The teacher in charge says she has seen real progress: most learners can now read and reply to messages, and some even send short voice notes to their children. She does not expect anyone to master every feature, but hopes the classes reduce the gap between daily life and the digital world.",
         "passageLabel": "Reading 2"
       },
       {
         "id": "en5i08",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "What surprised many young visitors according to Reading 2?",
+        "q": "What do most learners want to be able to do after the classes, according to Reading 2?",
         "options": [
-          "Their grandparents' stories were never recorded",
-          "The museum charged high fees",
-          "Their grandparents once lived similar local lives",
-          "The guides were very young"
+          "Repair broken smartphone screens",
+          "Write computer programs",
+          "Sell goods through online shops",
+          "Send photos, read messages and buy bus tickets online"
         ],
-        "answer": 2,
+        "answer": 3,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "第二段“surprised to find that their grandparents once walked the same streets and used similar tools”说明他们惊讶于祖辈也曾在本地过着相似的生活，选第三项。故事没被记录、门票贵、讲解员年轻在原文都无依据。",
+        "explain": "① 定位词取 learners 和 want to；② 回原文第一段末句，send photos、read messages、pay for bus tickets online 列出他们想学会的技能；③ A 修手机屏幕、B 写计算机程序、C 开网店卖货在原文均未出现，属于拔高需求；④ 选 D。",
         "syllabusId": "en-03",
-        "passage": "The local history museum used to be a quiet building that few young people visited. Last year, it redesigned its main exhibition around the stories of ordinary townspeople. Old workers, farmers and shopkeepers recorded their memories on video, and their daily tools, photos and written notes were put on show.\n\nThe changes have drawn more visitors. On weekends, school classes come to listen to recorded interviews, and families sometimes stay for an hour. Guides say many young visitors are surprised to find that their grandparents once walked the same streets and used similar tools.\n\nThe museum's budget is still small, and some older exhibits remain in storage. Yet the director believes the new direction works: a museum does not only show rare objects, but also the history of people living nearby. She hopes to add a corner where visitors can write down their own family stories.",
+        "passage": "Once a week, twenty elderly residents gather in the community room to learn how to use their smartphones. High-school volunteers sit beside them and go through each operation slowly. Most learners already know how to make phone calls, but they want to send photos, read messages and pay for bus tickets online.\n\nClasses start with a review: opening an app, typing a message, saving a contact. Volunteers avoid technical words and show each step twice before the learner tries it alone. Many feel lost when the screen changes without warning, and worry about a mistake that cannot be undone.\n\nThe program has run for two terms. The teacher in charge says she has seen real progress: most learners can now read and reply to messages, and some even send short voice notes to their children. She does not expect anyone to master every feature, but hopes the classes reduce the gap between daily life and the digital world.",
         "passageLabel": "Reading 2"
       },
       {
         "id": "en5i09",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "What does the director believe according to Reading 2?",
+        "q": "What does the teacher in charge believe according to Reading 2?",
         "options": [
-          "Museums should focus only on rare objects",
-          "A museum can also present local people's history",
-          "Video interviews cost too much to keep",
-          "School classes should not visit museums"
+          "Every learner must master every app feature",
+          "The classes can narrow the digital gap in daily life",
+          "Older residents should stop using smartphones",
+          "Voice notes are the most useful function"
         ],
         "answer": 1,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "第三段馆长说“a museum does not only show rare objects, but also the history of people living nearby”，即博物馆也能呈现本地人的历史，选第二项。“只看珍稀物品”与她的观点相反，访谈成本、不接待班级在文中未提。",
+        "explain": "① 定位词 teacher in charge、believes；② 末句“reduce the gap between daily life and the digital world”即她的信念；③ A 掌握全部功能与“不期望任何人掌握每个功能”相反，C 停用手机、D 语音消息最有用在原文无依据；④ 选 B。",
         "syllabusId": "en-04",
-        "passage": "The local history museum used to be a quiet building that few young people visited. Last year, it redesigned its main exhibition around the stories of ordinary townspeople. Old workers, farmers and shopkeepers recorded their memories on video, and their daily tools, photos and written notes were put on show.\n\nThe changes have drawn more visitors. On weekends, school classes come to listen to recorded interviews, and families sometimes stay for an hour. Guides say many young visitors are surprised to find that their grandparents once walked the same streets and used similar tools.\n\nThe museum's budget is still small, and some older exhibits remain in storage. Yet the director believes the new direction works: a museum does not only show rare objects, but also the history of people living nearby. She hopes to add a corner where visitors can write down their own family stories.",
+        "passage": "Once a week, twenty elderly residents gather in the community room to learn how to use their smartphones. High-school volunteers sit beside them and go through each operation slowly. Most learners already know how to make phone calls, but they want to send photos, read messages and pay for bus tickets online.\n\nClasses start with a review: opening an app, typing a message, saving a contact. Volunteers avoid technical words and show each step twice before the learner tries it alone. Many feel lost when the screen changes without warning, and worry about a mistake that cannot be undone.\n\nThe program has run for two terms. The teacher in charge says she has seen real progress: most learners can now read and reply to messages, and some even send short voice notes to their children. She does not expect anyone to master every feature, but hopes the classes reduce the gap between daily life and the digital world.",
         "passageLabel": "Reading 2"
       },
       {
         "id": "en5i10",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "The word “exhibits” in paragraph 3 of Reading 2 probably means ______.",
+        "q": "The word \"undone\" in paragraph 2 of Reading 2 probably means ______.",
         "options": [
-          "visitors",
-          "workers",
-          "recorded interviews",
-          "objects shown for display"
+          "loudly repeated",
+          "quickly written",
+          "canceled or taken back",
+          "fully recorded"
         ],
-        "answer": 3,
+        "answer": 2,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "上文说工具、照片、笔记被 put on show，第三段“some older exhibits remain in storage”指部分旧展品仍存放在库房，exhibits 意为陈列出来的物件，选第四项。visitors 是参观者，workers 是工作人员，interviews 是访谈录音，都不是展品。",
+        "explain": "① undone 是过去分词，搭配 mistake that cannot be undone；② 语境是老人担心操作失误后无法挽回，即错误不能撤销；③ 代回 canceled or taken back 通顺；A 重复、B 写下、D 记录都与“失误补救”语境不符；④ 选 C。",
         "syllabusId": "en-05",
-        "passage": "The local history museum used to be a quiet building that few young people visited. Last year, it redesigned its main exhibition around the stories of ordinary townspeople. Old workers, farmers and shopkeepers recorded their memories on video, and their daily tools, photos and written notes were put on show.\n\nThe changes have drawn more visitors. On weekends, school classes come to listen to recorded interviews, and families sometimes stay for an hour. Guides say many young visitors are surprised to find that their grandparents once walked the same streets and used similar tools.\n\nThe museum's budget is still small, and some older exhibits remain in storage. Yet the director believes the new direction works: a museum does not only show rare objects, but also the history of people living nearby. She hopes to add a corner where visitors can write down their own family stories.",
+        "passage": "Once a week, twenty elderly residents gather in the community room to learn how to use their smartphones. High-school volunteers sit beside them and go through each operation slowly. Most learners already know how to make phone calls, but they want to send photos, read messages and pay for bus tickets online.\n\nClasses start with a review: opening an app, typing a message, saving a contact. Volunteers avoid technical words and show each step twice before the learner tries it alone. Many feel lost when the screen changes without warning, and worry about a mistake that cannot be undone.\n\nThe program has run for two terms. The teacher in charge says she has seen real progress: most learners can now read and reply to messages, and some even send short voice notes to their children. She does not expect anyone to master every feature, but hopes the classes reduce the gap between daily life and the digital world.",
         "passageLabel": "Reading 2"
       }
     ],
@@ -366,84 +366,84 @@
         "topic": "阅读理解：定位、主旨、推断与词义",
         "q": "What is Reading 3 mainly about?",
         "options": [
-          "Why short videos stay popular at night",
-          "The role of sleep and healthy sleep habits",
-          "How sleeping pills are produced",
-          "Methods of revising for an exam"
+          "Why large cities attract most college graduates",
+          "Graduates returning to county towns: reasons, limits and views",
+          "How county towns build new hospitals and networks",
+          "The history of online businesses in rural areas"
         ],
         "answer": 1,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "文章先讲长期缺觉的危害，再讲睡眠中大脑整理记忆的作用，最后给出规律作息等健康睡眠建议，第二项概括全篇。短视频受欢迎、安眠药生产、考前复习方法都是局部细节或未提及内容。",
+        "explain": "① 主旨题串四段：返乡现象、街道变化与政府支持、研究者看法与现实限制、调查结论；② 高频概念 returnees、county towns 覆盖全篇；③ A 讲大城市吸引力、C 讲医院网络建设、D 讲网店史，均为局部或无关；④ 选 B。",
         "syllabusId": "en-02",
-        "passage": "Students often hear that eight hours of sleep is necessary, but many stay up late to finish tasks or watch short videos. Researchers warn that chronic poor sleep does more than make people feel tired the next day; it weakens memory, slows reaction and lowers the ability to keep attention for long periods.\n\nSleep is not a passive switch-off. During the night, the brain sorts what was learned during the day, connects new information with old memories, and throws away what is not needed. This explains why learners who sleep well before an exam usually recall ideas more clearly than those who revise all night.\n\nExperts do not advise taking sleeping pills regularly without a doctor's advice. Instead, they suggest steady habits: going to bed and waking up at similar times, keeping screens away from the bed for the last hour, and avoiding heavy meals late in the evening. Light exercise in the afternoon also helps some people fall asleep more easily.\n\nThe amount of sleep needed varies a little from person to person. What matters most is not the exact number of hours but whether one feels alert and rested in the morning. If daytime sleepiness continues for weeks, it may be worth talking to a doctor.",
+        "passage": "Over five years, more college graduates have chosen to return to their home county towns rather than seek jobs in large cities. Many grew up there, know the local roads and shops, and keep close ties with relatives who still live nearby. A smaller rent bill and a quieter daily life are often mentioned as reasons for the choice.\n\nThe trend has changed the appearance of some county streets. Small cafés, bookshops and coaching centers have opened in former clothing stores, and several young founders run online businesses from spare rooms. Local governments have offered small loans and free training to support these new businesses, though the number of full-time jobs on offer remains limited.\n\nResearchers point out that the move is not a simple return to laziness. Returnees bring back skills from the city: design, writing and customer service. At the same time, they face real limits: hospitals are fewer, professional networks are thinner, and partners with similar interests can be hard to find.\n\nA survey of 300 returnees found that most were satisfied with their slower pace of life, but nearly a third worried that their careers would stop growing. The choice, researchers conclude, depends less on fashion than on each person's family situation, skills and willingness to adapt to a smaller local market.",
         "passageLabel": "Reading 3"
       },
       {
         "id": "en5c02",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "According to researchers, what can chronic poor sleep weaken?",
+        "q": "According to Reading 3, what is often mentioned as a reason for returning home?",
         "options": [
-          "Morning appetite and hair",
-          "Social skills in class",
-          "Memory, reaction and attention",
-          "Weekend plans only"
+          "Higher salaries in county towns",
+          "Better hospitals and theaters nearby",
+          "A smaller rent bill and a quieter life",
+          "Free training in large cities"
         ],
         "answer": 2,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "第一段“it weakens memory, slows reaction and lowers the ability to keep attention”明确列出受影响的是记忆、反应和注意力，选第三项。食欲头发、课堂社交能力、周末计划在原文都没有被列入缺觉的影响。",
+        "explain": "① 定位词 reason、mentioned；② 第一段末句“A smaller rent bill and a quieter daily life are often mentioned as reasons”；③ A 县城薪水更高、B 医院剧院更好、D 大城市免费培训与原文限制表述相反或无依据；④ 选 C。",
         "syllabusId": "en-03",
-        "passage": "Students often hear that eight hours of sleep is necessary, but many stay up late to finish tasks or watch short videos. Researchers warn that chronic poor sleep does more than make people feel tired the next day; it weakens memory, slows reaction and lowers the ability to keep attention for long periods.\n\nSleep is not a passive switch-off. During the night, the brain sorts what was learned during the day, connects new information with old memories, and throws away what is not needed. This explains why learners who sleep well before an exam usually recall ideas more clearly than those who revise all night.\n\nExperts do not advise taking sleeping pills regularly without a doctor's advice. Instead, they suggest steady habits: going to bed and waking up at similar times, keeping screens away from the bed for the last hour, and avoiding heavy meals late in the evening. Light exercise in the afternoon also helps some people fall asleep more easily.\n\nThe amount of sleep needed varies a little from person to person. What matters most is not the exact number of hours but whether one feels alert and rested in the morning. If daytime sleepiness continues for weeks, it may be worth talking to a doctor.",
+        "passage": "Over five years, more college graduates have chosen to return to their home county towns rather than seek jobs in large cities. Many grew up there, know the local roads and shops, and keep close ties with relatives who still live nearby. A smaller rent bill and a quieter daily life are often mentioned as reasons for the choice.\n\nThe trend has changed the appearance of some county streets. Small cafés, bookshops and coaching centers have opened in former clothing stores, and several young founders run online businesses from spare rooms. Local governments have offered small loans and free training to support these new businesses, though the number of full-time jobs on offer remains limited.\n\nResearchers point out that the move is not a simple return to laziness. Returnees bring back skills from the city: design, writing and customer service. At the same time, they face real limits: hospitals are fewer, professional networks are thinner, and partners with similar interests can be hard to find.\n\nA survey of 300 returnees found that most were satisfied with their slower pace of life, but nearly a third worried that their careers would stop growing. The choice, researchers conclude, depends less on fashion than on each person's family situation, skills and willingness to adapt to a smaller local market.",
         "passageLabel": "Reading 3"
       },
       {
         "id": "en5c03",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "Why do learners who sleep well recall ideas more clearly according to Reading 3?",
+        "q": "What support have local governments offered according to Reading 3?",
         "options": [
-          "They revise all night long",
-          "The brain organizes memories during sleep",
-          "They drink more coffee in the morning",
-          "They take notes faster than others"
+          "Small loans and free training for new businesses",
+          "Guaranteed full-time jobs for every returnee",
+          "Free housing in former clothing stores",
+          "Interest-free tickets to large cities"
         ],
-        "answer": 1,
+        "answer": 0,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "第二段说夜间大脑整理当天所学、把新旧记忆联系起来并丢弃无用信息，这正是睡得好的人回忆更清楚的原因，选第二项。彻夜复习与文意相反，咖啡、记笔记速度在文中均未作为解释出现。",
-        "syllabusId": "en-04",
-        "passage": "Students often hear that eight hours of sleep is necessary, but many stay up late to finish tasks or watch short videos. Researchers warn that chronic poor sleep does more than make people feel tired the next day; it weakens memory, slows reaction and lowers the ability to keep attention for long periods.\n\nSleep is not a passive switch-off. During the night, the brain sorts what was learned during the day, connects new information with old memories, and throws away what is not needed. This explains why learners who sleep well before an exam usually recall ideas more clearly than those who revise all night.\n\nExperts do not advise taking sleeping pills regularly without a doctor's advice. Instead, they suggest steady habits: going to bed and waking up at similar times, keeping screens away from the bed for the last hour, and avoiding heavy meals late in the evening. Light exercise in the afternoon also helps some people fall asleep more easily.\n\nThe amount of sleep needed varies a little from person to person. What matters most is not the exact number of hours but whether one feels alert and rested in the morning. If daytime sleepiness continues for weeks, it may be worth talking to a doctor.",
+        "explain": "① 定位词取 local governments 和 support；② 回原文第二段，地方政府提供 small loans 和 free training 扶持新创业，直接对应；③ B 保证全职岗位与“full-time jobs remains limited”相反，C 免费住房、D 进城车票在原文无依据；④ 选 A。",
+        "syllabusId": "en-03",
+        "passage": "Over five years, more college graduates have chosen to return to their home county towns rather than seek jobs in large cities. Many grew up there, know the local roads and shops, and keep close ties with relatives who still live nearby. A smaller rent bill and a quieter daily life are often mentioned as reasons for the choice.\n\nThe trend has changed the appearance of some county streets. Small cafés, bookshops and coaching centers have opened in former clothing stores, and several young founders run online businesses from spare rooms. Local governments have offered small loans and free training to support these new businesses, though the number of full-time jobs on offer remains limited.\n\nResearchers point out that the move is not a simple return to laziness. Returnees bring back skills from the city: design, writing and customer service. At the same time, they face real limits: hospitals are fewer, professional networks are thinner, and partners with similar interests can be hard to find.\n\nA survey of 300 returnees found that most were satisfied with their slower pace of life, but nearly a third worried that their careers would stop growing. The choice, researchers conclude, depends less on fashion than on each person's family situation, skills and willingness to adapt to a smaller local market.",
         "passageLabel": "Reading 3"
       },
       {
         "id": "en5c04",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "The word “chronic” in paragraph 1 of Reading 3 probably means ______.",
+        "q": "What can be inferred from the survey result in the last paragraph of Reading 3?",
         "options": [
-          "sudden and brief",
-          "serious and dangerous",
-          "joyful and relaxing",
-          "long-lasting and repeated"
+          "Most returnees were unhappy with their life pace",
+          "A third of returnees planned to return to the city immediately",
+          "Career growth is the only thing returnees worry about",
+          "Satisfaction with life pace does not remove career concerns"
         ],
         "answer": 3,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "chronic 修饰 poor sleep，后文讲它长期影响记忆、反应和注意力，结合常识 chronic 意为“长期的、反复出现的”，选第四项。sudden and brief 是相反方向；serious and dangerous 过度加重；joyful and relaxing 与语境完全不符。",
-        "syllabusId": "en-05",
-        "passage": "Students often hear that eight hours of sleep is necessary, but many stay up late to finish tasks or watch short videos. Researchers warn that chronic poor sleep does more than make people feel tired the next day; it weakens memory, slows reaction and lowers the ability to keep attention for long periods.\n\nSleep is not a passive switch-off. During the night, the brain sorts what was learned during the day, connects new information with old memories, and throws away what is not needed. This explains why learners who sleep well before an exam usually recall ideas more clearly than those who revise all night.\n\nExperts do not advise taking sleeping pills regularly without a doctor's advice. Instead, they suggest steady habits: going to bed and waking up at similar times, keeping screens away from the bed for the last hour, and avoiding heavy meals late in the evening. Light exercise in the afternoon also helps some people fall asleep more easily.\n\nThe amount of sleep needed varies a little from person to person. What matters most is not the exact number of hours but whether one feels alert and rested in the morning. If daytime sleepiness continues for weeks, it may be worth talking to a doctor.",
+        "explain": "① 证据句：多数满意慢节奏，但近三分之一担心职业停滞；② 一步推出生活节奏上的满意并不能消除职业顾虑；③ A 与“satisfied”相反，B 立即回城、C 职业是唯一担忧在原文均无依据；④ 选 D。",
+        "syllabusId": "en-04",
+        "passage": "Over five years, more college graduates have chosen to return to their home county towns rather than seek jobs in large cities. Many grew up there, know the local roads and shops, and keep close ties with relatives who still live nearby. A smaller rent bill and a quieter daily life are often mentioned as reasons for the choice.\n\nThe trend has changed the appearance of some county streets. Small cafés, bookshops and coaching centers have opened in former clothing stores, and several young founders run online businesses from spare rooms. Local governments have offered small loans and free training to support these new businesses, though the number of full-time jobs on offer remains limited.\n\nResearchers point out that the move is not a simple return to laziness. Returnees bring back skills from the city: design, writing and customer service. At the same time, they face real limits: hospitals are fewer, professional networks are thinner, and partners with similar interests can be hard to find.\n\nA survey of 300 returnees found that most were satisfied with their slower pace of life, but nearly a third worried that their careers would stop growing. The choice, researchers conclude, depends less on fashion than on each person's family situation, skills and willingness to adapt to a smaller local market.",
         "passageLabel": "Reading 3"
       },
       {
         "id": "en5c05",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "The sentence “Sleep is not a passive switch-off” in Reading 3 suggests that ______.",
+        "q": "The word \"trend\" in paragraph 2 of Reading 3 probably means ______.",
         "options": [
-          "The brain keeps active work during sleep",
-          "People should turn off sleep modes",
-          "Sleep rests only the body, not the brain",
-          "Sleep lasts exactly eight hours"
+          "a sudden single event",
+          "an old-fashioned habit",
+          "a general direction of change",
+          "a strict local rule"
         ],
-        "answer": 0,
+        "answer": 2,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "下一句解释夜间大脑仍在整理、联系和筛选记忆，可见睡眠时大脑并未关机，第一项正确。“关闭睡眠模式”是对 switch-off 的字面误读；“只休息身体不休息大脑”与句意相反；八小时时长在该句中未作论断。",
+        "explain": "① trend 是名词，承接第一段毕业生返乡这一持续多年的现象；② 上下文为五年来越来越多毕业生选择返乡，指总体变化方向；③ 代回 a general direction of change 通顺；A 单次事件、B 旧习惯、D 严格规定与语境不符；④ 选 C。",
         "syllabusId": "en-05",
-        "passage": "Students often hear that eight hours of sleep is necessary, but many stay up late to finish tasks or watch short videos. Researchers warn that chronic poor sleep does more than make people feel tired the next day; it weakens memory, slows reaction and lowers the ability to keep attention for long periods.\n\nSleep is not a passive switch-off. During the night, the brain sorts what was learned during the day, connects new information with old memories, and throws away what is not needed. This explains why learners who sleep well before an exam usually recall ideas more clearly than those who revise all night.\n\nExperts do not advise taking sleeping pills regularly without a doctor's advice. Instead, they suggest steady habits: going to bed and waking up at similar times, keeping screens away from the bed for the last hour, and avoiding heavy meals late in the evening. Light exercise in the afternoon also helps some people fall asleep more easily.\n\nThe amount of sleep needed varies a little from person to person. What matters most is not the exact number of hours but whether one feels alert and rested in the morning. If daytime sleepiness continues for weeks, it may be worth talking to a doctor.",
+        "passage": "Over five years, more college graduates have chosen to return to their home county towns rather than seek jobs in large cities. Many grew up there, know the local roads and shops, and keep close ties with relatives who still live nearby. A smaller rent bill and a quieter daily life are often mentioned as reasons for the choice.\n\nThe trend has changed the appearance of some county streets. Small cafés, bookshops and coaching centers have opened in former clothing stores, and several young founders run online businesses from spare rooms. Local governments have offered small loans and free training to support these new businesses, though the number of full-time jobs on offer remains limited.\n\nResearchers point out that the move is not a simple return to laziness. Returnees bring back skills from the city: design, writing and customer service. At the same time, they face real limits: hospitals are fewer, professional networks are thinner, and partners with similar interests can be hard to find.\n\nA survey of 300 returnees found that most were satisfied with their slower pace of life, but nearly a third worried that their careers would stop growing. The choice, researchers conclude, depends less on fashion than on each person's family situation, skills and willingness to adapt to a smaller local market.",
         "passageLabel": "Reading 3"
       },
       {
@@ -451,84 +451,84 @@
         "topic": "阅读理解：定位、主旨、推断与词义",
         "q": "What is Reading 4 mainly about?",
         "options": [
-          "Strict rules for avoiding all sweets",
-          "Why coffee should leave the diet",
-          "Balanced eating and regular light activity",
-          "Training for one-hour sports matches"
+          "Why children should be forced to learn instruments",
+          "The best way to join a local band or choir",
+          "Adults learning musical instruments: reasons, advantages and practice habits",
+          "How music theory is taught in primary schools"
         ],
         "answer": 2,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "文章先讲饮食讲究平衡而非严格禁食，再讲早餐选择，最后讲短时间、规律的运动习惯，第三项概括饮食与日常活动两条线。彻底戒糖、戒掉咖啡、一小时体育训练都是对原文建议的过度加码。",
+        "explain": "① 主旨题串四段：成人学乐器的原因、成人学习者的优劣、社交价值、练习节奏；② 高频概念 adult learners、instruments 覆盖全篇；③ A 强迫孩子、B 加入乐队的方法、D 小学乐理教学均为局部或无关；④ 选 C。",
         "syllabusId": "en-02",
-        "passage": "Nutrition advice has changed a lot in the past twenty years. Older rules told people to avoid certain food groups altogether; today's guidance usually stresses balance and small, steady choices rather than strict bans.\n\nA common mistake is to replace breakfast with a sweet coffee drink and a snack. Such a meal raises blood sugar quickly, but energy falls again within two or three hours, which makes people hungry and unable to focus. A simpler breakfast — bread, an egg, fruit or milk — keeps energy steadier through the morning.\n\nExercise is another part of the picture. Experts no longer require one hour of hard training every day. Short walks, cycling and stair climbing also count, and splitting activity into several ten-minute blocks works just as well for most adults. The key is that movement becomes a regular habit instead of a short, painful program.\n\nFinally, the advice keeps returning to simple facts: drink enough water, eat a range of vegetables, and do not treat one sweet meal as a failure. Healthy choices are built over weeks and months, not in a single day.",
+        "passage": "Most children who take piano or violin lessons drop them before adolescence, but more adults are picking up instruments for the first time in their thirties or later. They come to lessons for different reasons: some remember a childhood wish that was never fulfilled, others want a hobby that has nothing to do with office work, and a few hope to join a local band or choir.\n\nAdults learn more slowly than children in some ways. Their fingers are less flexible, and music theory often takes repeated explanation. Yet teachers say adult learners have clear advantages. They can sit still for longer, understand why a certain technique matters, and choose pieces that match their own taste. Practice at home is usually planned around a busy week rather than arranged by a parent.\n\nResearch on lifelong learning suggests that playing an instrument can improve concentration and memory, and the social side of music matters too. Adult learners often meet others at monthly recitals, and several local groups welcome players who only want to read simple parts.\n\nTeachers do not promise quick results. The goal is rarely a public performance; more often, it is a private skill that brings steady pleasure. Learners who keep short daily practice sessions, rather than long weekend efforts, usually make the steadiest progress over the first year.",
         "passageLabel": "Reading 4"
       },
       {
         "id": "en5c07",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "What happens after a sweet coffee drink and a snack, according to Reading 4?",
+        "q": "According to Reading 4, what advantage do adult learners have?",
         "options": [
-          "Energy stays steady all morning",
-          "Blood sugar rises and then drops again soon",
-          "Focus improves for two hours",
-          "One feels full until evening"
+          "They can sit still longer and understand why a technique matters",
+          "Their fingers are more flexible than children's",
+          "They learn music theory without any explanation",
+          "Their practice is arranged by a parent"
         ],
-        "answer": 1,
+        "answer": 0,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "第二段“Such a meal raises blood sugar quickly, but energy falls again within two or three hours”说明血糖先升、两三小时内又回落，选第二项。能量一上午稳定、专注改善两小时、饱到晚上都与“随后回落、容易饿”的原文相反。",
+        "explain": "① 定位词 advantage、adult learners；② 第二段“They can sit still for longer, understand why a certain technique matters”即优势；③ B 手指更灵活与“less flexible”相反，C 无需讲解、D 家长安排练习与原文表述不符；④ 选 A。",
         "syllabusId": "en-03",
-        "passage": "Nutrition advice has changed a lot in the past twenty years. Older rules told people to avoid certain food groups altogether; today's guidance usually stresses balance and small, steady choices rather than strict bans.\n\nA common mistake is to replace breakfast with a sweet coffee drink and a snack. Such a meal raises blood sugar quickly, but energy falls again within two or three hours, which makes people hungry and unable to focus. A simpler breakfast — bread, an egg, fruit or milk — keeps energy steadier through the morning.\n\nExercise is another part of the picture. Experts no longer require one hour of hard training every day. Short walks, cycling and stair climbing also count, and splitting activity into several ten-minute blocks works just as well for most adults. The key is that movement becomes a regular habit instead of a short, painful program.\n\nFinally, the advice keeps returning to simple facts: drink enough water, eat a range of vegetables, and do not treat one sweet meal as a failure. Healthy choices are built over weeks and months, not in a single day.",
+        "passage": "Most children who take piano or violin lessons drop them before adolescence, but more adults are picking up instruments for the first time in their thirties or later. They come to lessons for different reasons: some remember a childhood wish that was never fulfilled, others want a hobby that has nothing to do with office work, and a few hope to join a local band or choir.\n\nAdults learn more slowly than children in some ways. Their fingers are less flexible, and music theory often takes repeated explanation. Yet teachers say adult learners have clear advantages. They can sit still for longer, understand why a certain technique matters, and choose pieces that match their own taste. Practice at home is usually planned around a busy week rather than arranged by a parent.\n\nResearch on lifelong learning suggests that playing an instrument can improve concentration and memory, and the social side of music matters too. Adult learners often meet others at monthly recitals, and several local groups welcome players who only want to read simple parts.\n\nTeachers do not promise quick results. The goal is rarely a public performance; more often, it is a private skill that brings steady pleasure. Learners who keep short daily practice sessions, rather than long weekend efforts, usually make the steadiest progress over the first year.",
         "passageLabel": "Reading 4"
       },
       {
         "id": "en5c08",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "What does the author imply about exercise in Reading 4?",
+        "q": "What does the writer imply about progress in the first year, according to Reading 4?",
         "options": [
-          "Brief regular movement is also useful",
-          "Hard training must be done daily",
-          "Stair climbing is harmful",
-          "Walking cannot replace sports"
+          "Long weekend practice works best for beginners",
+          "Public performance is the main goal of most learners",
+          "Teachers promise quick results after a few lessons",
+          "Short, steady daily practice brings the steadiest progress"
         ],
-        "answer": 0,
+        "answer": 3,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "第三段说步行、骑车、爬楼也算锻炼，拆成几个十分钟片段对多数成人同样有效，可推知短时间、规律的活动也有用，选第一项。“每天必须高强度训练”与原文相反，爬楼有害、步行不能代替运动在文中没有依据。",
+        "explain": "① 推断题证据句为末句：short daily practice sessions 比 long weekend efforts 进步最稳；② 一步推出短时规律日常练习最利于第一年进步；③ A 长周末练习最优与原文相反，B 公开演出是主要目标、C 老师承诺速成在原文均无依据；④ 选 D。",
         "syllabusId": "en-04",
-        "passage": "Nutrition advice has changed a lot in the past twenty years. Older rules told people to avoid certain food groups altogether; today's guidance usually stresses balance and small, steady choices rather than strict bans.\n\nA common mistake is to replace breakfast with a sweet coffee drink and a snack. Such a meal raises blood sugar quickly, but energy falls again within two or three hours, which makes people hungry and unable to focus. A simpler breakfast — bread, an egg, fruit or milk — keeps energy steadier through the morning.\n\nExercise is another part of the picture. Experts no longer require one hour of hard training every day. Short walks, cycling and stair climbing also count, and splitting activity into several ten-minute blocks works just as well for most adults. The key is that movement becomes a regular habit instead of a short, painful program.\n\nFinally, the advice keeps returning to simple facts: drink enough water, eat a range of vegetables, and do not treat one sweet meal as a failure. Healthy choices are built over weeks and months, not in a single day.",
+        "passage": "Most children who take piano or violin lessons drop them before adolescence, but more adults are picking up instruments for the first time in their thirties or later. They come to lessons for different reasons: some remember a childhood wish that was never fulfilled, others want a hobby that has nothing to do with office work, and a few hope to join a local band or choir.\n\nAdults learn more slowly than children in some ways. Their fingers are less flexible, and music theory often takes repeated explanation. Yet teachers say adult learners have clear advantages. They can sit still for longer, understand why a certain technique matters, and choose pieces that match their own taste. Practice at home is usually planned around a busy week rather than arranged by a parent.\n\nResearch on lifelong learning suggests that playing an instrument can improve concentration and memory, and the social side of music matters too. Adult learners often meet others at monthly recitals, and several local groups welcome players who only want to read simple parts.\n\nTeachers do not promise quick results. The goal is rarely a public performance; more often, it is a private skill that brings steady pleasure. Learners who keep short daily practice sessions, rather than long weekend efforts, usually make the steadiest progress over the first year.",
         "passageLabel": "Reading 4"
       },
       {
         "id": "en5c09",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "Which breakfast does the writer call simpler and steadier?",
+        "q": "The word \"flexible\" in paragraph 2 of Reading 4 probably means ______.",
         "options": [
-          "A sweet coffee drink and chips",
-          "Only a glass of milk",
-          "A large piece of cake",
-          "Bread, an egg, fruit or milk"
+          "bendable and supple",
+          "stiff and hard",
+          "weak and tired",
+          "long and thin"
         ],
-        "answer": 3,
+        "answer": 0,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "第二段“A simpler breakfast — bread, an egg, fruit or milk — keeps energy steadier through the morning”直接给出更简单、能量更平稳的早餐组合，选第四项。甜咖啡配薯片是被批评的错误搭配，只喝牛奶、一块蛋糕在文中未被推荐为平稳早餐。",
-        "syllabusId": "en-03",
-        "passage": "Nutrition advice has changed a lot in the past twenty years. Older rules told people to avoid certain food groups altogether; today's guidance usually stresses balance and small, steady choices rather than strict bans.\n\nA common mistake is to replace breakfast with a sweet coffee drink and a snack. Such a meal raises blood sugar quickly, but energy falls again within two or three hours, which makes people hungry and unable to focus. A simpler breakfast — bread, an egg, fruit or milk — keeps energy steadier through the morning.\n\nExercise is another part of the picture. Experts no longer require one hour of hard training every day. Short walks, cycling and stair climbing also count, and splitting activity into several ten-minute blocks works just as well for most adults. The key is that movement becomes a regular habit instead of a short, painful program.\n\nFinally, the advice keeps returning to simple facts: drink enough water, eat a range of vegetables, and do not treat one sweet meal as a failure. Healthy choices are built over weeks and months, not in a single day.",
+        "explain": "① flexible 是形容词，修饰成人手指；② 语境说成人手指不如孩子灵活，与 less 搭配，指易弯曲、柔软；③ 代回 bendable and supple 通顺；stiff and hard 是反义项，weak and tired、long and thin 与线索不符；④ 选 A。",
+        "syllabusId": "en-05",
+        "passage": "Most children who take piano or violin lessons drop them before adolescence, but more adults are picking up instruments for the first time in their thirties or later. They come to lessons for different reasons: some remember a childhood wish that was never fulfilled, others want a hobby that has nothing to do with office work, and a few hope to join a local band or choir.\n\nAdults learn more slowly than children in some ways. Their fingers are less flexible, and music theory often takes repeated explanation. Yet teachers say adult learners have clear advantages. They can sit still for longer, understand why a certain technique matters, and choose pieces that match their own taste. Practice at home is usually planned around a busy week rather than arranged by a parent.\n\nResearch on lifelong learning suggests that playing an instrument can improve concentration and memory, and the social side of music matters too. Adult learners often meet others at monthly recitals, and several local groups welcome players who only want to read simple parts.\n\nTeachers do not promise quick results. The goal is rarely a public performance; more often, it is a private skill that brings steady pleasure. Learners who keep short daily practice sessions, rather than long weekend efforts, usually make the steadiest progress over the first year.",
         "passageLabel": "Reading 4"
       },
       {
         "id": "en5c10",
         "topic": "阅读理解：定位、主旨、推断与词义",
-        "q": "The word “bans” in paragraph 1 of Reading 4 probably means ______.",
+        "q": "The word \"adolescence\" in paragraph 1 of Reading 4 probably means ______.",
         "options": [
-          "warm invitations",
-          "health examinations",
-          "strict prohibitions",
-          "cooking methods"
+          "early childhood",
+          "old age after retirement",
+          "the working years after graduation",
+          "the teenage period"
         ],
-        "answer": 2,
+        "answer": 3,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "与前半句“避免整类食物”相对，bans 指严格禁止，选第三项。warm invitations 是热情邀请，health examinations 是体检，cooking methods 是烹饪方法，都与“禁止食用某类食物”的语境不符。",
+        "explain": "① adolescence 是名词，与 children 相对，指孩子长大之后的阶段；② 后文对比成年人三十多岁才起步，语境为年龄阶段；③ 代回 the teenage period 通顺；A 幼儿期、B 退休老年、C 毕业后工作阶段均与年龄线索不符；④ 选 D。",
         "syllabusId": "en-05",
-        "passage": "Nutrition advice has changed a lot in the past twenty years. Older rules told people to avoid certain food groups altogether; today's guidance usually stresses balance and small, steady choices rather than strict bans.\n\nA common mistake is to replace breakfast with a sweet coffee drink and a snack. Such a meal raises blood sugar quickly, but energy falls again within two or three hours, which makes people hungry and unable to focus. A simpler breakfast — bread, an egg, fruit or milk — keeps energy steadier through the morning.\n\nExercise is another part of the picture. Experts no longer require one hour of hard training every day. Short walks, cycling and stair climbing also count, and splitting activity into several ten-minute blocks works just as well for most adults. The key is that movement becomes a regular habit instead of a short, painful program.\n\nFinally, the advice keeps returning to simple facts: drink enough water, eat a range of vegetables, and do not treat one sweet meal as a failure. Healthy choices are built over weeks and months, not in a single day.",
+        "passage": "Most children who take piano or violin lessons drop them before adolescence, but more adults are picking up instruments for the first time in their thirties or later. They come to lessons for different reasons: some remember a childhood wish that was never fulfilled, others want a hobby that has nothing to do with office work, and a few hope to join a local band or choir.\n\nAdults learn more slowly than children in some ways. Their fingers are less flexible, and music theory often takes repeated explanation. Yet teachers say adult learners have clear advantages. They can sit still for longer, understand why a certain technique matters, and choose pieces that match their own taste. Practice at home is usually planned around a busy week rather than arranged by a parent.\n\nResearch on lifelong learning suggests that playing an instrument can improve concentration and memory, and the social side of music matters too. Adult learners often meet others at monthly recitals, and several local groups welcome players who only want to read simple parts.\n\nTeachers do not promise quick results. The goal is rarely a public performance; more often, it is a private skill that brings steady pleasure. Learners who keep short daily practice sessions, rather than long weekend efforts, usually make the steadiest progress over the first year.",
         "passageLabel": "Reading 4"
       }
     ]

@@ -6,118 +6,173 @@
   "minutes": "6 分钟",
   "preview": "full",
   "source": "学位英语考纲 第一部分·选择题（词汇）与词汇表；自编知识卡与例题（非官方真题）",
-  "content": "<h3>先接上你已经会的</h3><p>你在模拟卷（二）的选择题部分已经接触过一批高频词和固定搭配；本模块把这些零散的词整理成「辨析、搭配、词性」三条主线。这是全科起点模块，不预设语法基础；本模块把词和搭配辨清楚之后，再进入模块 02 学时态、语态与非谓语。</p><h3>一、近义与形近词辨析</h3><p>学位英语选择题最爱考「意思相近、但语境不同」的词。做题时先看句子给出的线索（情绪、结果、搭配对象），再回到选项逐一比对。</p><table><thead><tr><th>词组</th><th>区别要点</th><th>例句</th></tr></thead><tbody><tr><td>disappointed / satisfied / pleased / proud</td><td>disappointed 失望；satisfied、pleased 满意、高兴；proud 自豪，常与 of 搭配。</td><td>She was pleased with the progress. / He is proud of his students.</td></tr><tr><td>effective / efficient</td><td>effective 强调有效果；efficient 强调效率高、省时省力。</td><td>The medicine is effective. / The machine is efficient.</td></tr><tr><td>solve / answer / reply</td><td>solve 接 problem；answer、reply 接 question、letter、email；reply 常与 to 搭配。</td><td>Solve the problem. / Reply to the email.</td></tr><tr><td>understandable / acceptable / available / reasonable</td><td>understandable 易懂；acceptable 可接受；available 可获得、有空；reasonable 合理（价格、理由）。</td><td>The price seems reasonable.</td></tr><tr><td>except / besides</td><td>except 除……之外（不含）；besides 除……之外（还包含）。</td><td>Everyone came except him. / Besides English, he studies math.</td></tr></tbody></table><h3>二、动词短语与固定搭配</h3><p>短语要整体记忆，不要逐字猜。下列搭配在学位英语里反复出现：</p><ul><li><b>put off</b> 推迟；<b>put out</b> 扑灭；<b>put up</b> 张贴、搭建；<b>put on</b> 穿上、上演。</li><li><b>devote … to …</b> 把……奉献给……（to 是介词，后接名词或动名词）。</li><li><b>observe the rules</b> 遵守规则；<b>keep a balance (between … and …)</b> 保持平衡。</li><li><b>touch sb</b> 感动某人；<b>take measures (to do …)</b> 采取措施（做……）。</li></ul><h3>三、词性判断与高频派生</h3><p>选词前先看空格需要什么词性：名词作主语或宾语，动词作谓语，形容词修饰名词，副词修饰动词或形容词。判断时还可以看空格前后的线索：冠词后面通常接名词，系动词后面常接形容词，副词位置多在动词前后或句末。常见派生规律如下：</p><table><thead><tr><th>动词 / 名词</th><th>名词</th><th>形容词</th><th>副词</th></tr></thead><tbody><tr><td>care</td><td>care</td><td>careful</td><td>carefully</td></tr><tr><td>help</td><td>help</td><td>helpful</td><td>helpfully</td></tr><tr><td>use</td><td>use</td><td>useful</td><td>usefully</td></tr></tbody></table><h3>四、固定搭配整体记忆法</h3><ol><li>先记「动词 + 介词 / 副词」整体，再套进句子，例如 keep a balance、take measures。</li><li>同一个动词的不同短语列成表对比（put off / out / up / on），避免看到短语只认识其中一个意思。</li><li>做完题把错项里的搭配连同例句一起抄一遍，下次按整体回忆，而不是逐字翻译。</li></ol><p>学位英语词汇题不考偏难怪词，重点是大纲内高频词在句子中的准确使用；做题时先排除词性不合的选项，再在剩下的近义词里比较差别，比凭感觉选词更稳。</p><div class=\"note-box\">易错点：devote … to … 里的 to 是介词，后面要接名词或 doing；except 表示排除，besides 表示追加，方向不要搞反。</div><details class=\"think\"><summary>想一想：The plan was ______ but the team was not efficient enough to finish it on time. 这里选 effective 还是 efficient？</summary><p>前半句说计划本身有效果，用 effective；后半句说队员效率不足，用 efficient。两词一个看结果，一个看效率。</p></details><p>下一步：本模块把词和搭配辨清楚后，进入模块 02《语法基石：时态、语态与非谓语》，看这些词在句子里以什么形式出现。</p>",
-  "tip": "先看句子线索再比对选项；短语整体记、不逐字猜；选空前先判断空格所需词性；except 排除、besides 包含，devote … to 中的 to 是介词。",
+  "content": "<h3>先接上你已经会的</h3><p>本模块是选择题词汇部分的起点，只假设你认识最基础的高频词，不预设完整语法体系。你在模考中已经碰到过一批四个选项都“像对的”词汇题；本模块把这类题拆成三条可执行的线：<b>先判词性、再辨近义、最后套搭配</b>。词选准之后，再进入模块 02《语法基石：时态、语态与非谓语》处理词形变化。</p><h3>方法总览：看到什么题，用什么招</h3><table><thead><tr><th>题型</th><th>识别信号</th><th>执行步骤</th><th>判据</th></tr></thead><tbody><tr><td>近义词辨析</td><td>四选项中文释义接近</td><td>按义项、搭配对象、色彩、程度、语域五维对比</td><td>搭配对象与程度均吻合，代入复读通顺</td></tr><tr><td>形近词辨析</td><td>选项拼写或读音相近</td><td>先辨拼写差异，再按词性与句意区分</td><td>所选义项放入句中结构完整</td></tr><tr><td>短语动词</td><td>同动词加不同小品词，或同小品词加不同动词</td><td>拆动词本义与小品词方向，验证后接成分</td><td>短语义贴合动作方向，to do / doing 正确</td></tr><tr><td>固定搭配</td><td>空格后是介词或宾语，选项考伙伴词</td><td>调取搭配卡片，核对介词与宾语</td><td>介词、宾语与登记词块一致</td></tr><tr><td>语境词义推断</td><td>句中含 but / so / while / 冒号等线索</td><td>划逻辑词 → 定方向 → 推义项 → 匹配选项</td><td>推断方向与逻辑线索一致，前后不矛盾</td></tr><tr><td>派生词预判</td><td>长词、派生词，后缀可判词性</td><td>拆前缀 + 词根 + 后缀，回句中确认</td><td>词性相符、大意通顺，且非常见反例词</td></tr></tbody></table><h3>方法 1｜词性先行排除法</h3><p><b>什么时候用：</b>空格前后出现冠词 a/an/the、介词、系动词 be、副词 very/too，或四个选项可按词性分组。</p><ol><li>读全句，标出空格前后的结构标志词。</li><li>判定空格需要的词性与形式：名词可数/单复数、动词时态/语态、形容词或副词位置。</li><li>先剔除词性或形式不符的选项。</li><li>剩余选项再比较词义与搭配。</li></ol><p><b>判据：</b>代入后结构完整——a/an 后接可数名词单数，介词后接名词或动名词，be 后接过去分词表被动，副词修饰形容词或动词。</p><p><b>模板：</b>空格前是 ___（冠词/介词/系动词/副词），需要一个 ___（名词/动词/形容词/副词），先排除词性不符的 ___。</p><table><thead><tr><th>正例</th><th>反例与错因</th></tr></thead><tbody><tr><td>The audience applauded warmly.（applauded 动词过去式作谓语）</td><td>误选 applause（名词）：只看中文“鼓掌”，忽略句子缺谓语。</td></tr></tbody></table><h3>方法 2｜近义词五维对比法</h3><p><b>什么时候用：</b>四个选项中文释义接近，单靠释义分不出高下。</p><ol><li>定本句所需义项：动作还是结果，对象是人还是物。</li><li>看搭配对象：主语/宾语抽象还是具体、是人还是物。</li><li>看情感色彩：褒义、贬义还是中性。</li><li>看程度轻重：是否与句中 slightly / very / completely 一类状语匹配。</li><li>候选词代入整句复读一遍；任一维度冲突即排除。</li></ol><p><b>判据：</b>搭配对象与程度两项必须同时吻合，不保留“勉强可以”的项。</p><table><thead><tr><th>对比维度</th><th>本句线索</th><th>示例区别</th></tr></thead><tbody><tr><td>搭配对象</td><td>宾语是 risk / plan / person 哪一类</td><td>effective 看结果，efficient 看效率</td></tr><tr><td>程度轻重</td><td>句中有无 very / slightly 等程度词</td><td>distinct 截然不同，similar 只是相近</td></tr><tr><td>情感色彩</td><td>评价是褒是贬还是中立</td><td>neutral 中立，critical 批评，favorable 赞许</td></tr></tbody></table><p><b>正例：</b>The two methods differ in approach, yet both lead to the same conclusion.（differ in 表“在……方面不同”，后接方式。）<b>反例：</b>见词典都译“不同/分开”就互换，不看宾语与转折方向。</p><h3>方法 3｜短语动词拆分推导法</h3><p><b>什么时候用：</b>选项是同一动词加不同介词/副词，或同一小品词加不同动词。</p><ol><li>判断题型：同动词异小品词，还是同小品词异动词。</li><li>回忆小品词方向：about 着手、off 脱离、up 完成、apart 拆开、out 出来。</li><li>用动词本义加小品词义组合出短语大意。</li><li>代入句中因果或顺承关系验证。</li><li>核对小品词后接成分：to do 还是 doing，接名词还是动名词。</li></ol><p><b>判据：</b>短语整体义贴合句中动作方向，且后续语法成分成立。</p><p><b>模板：</b>动词是 ___，小品词 ___ 表 ___，合起来是 ___；句中需要“___”义。</p><p><b>正例：</b>They set about looking for cheap furniture.（set about doing = 着手做，about 后接 -ing。）<b>反例：</b>只背动词原形中文，把 set out（to do）与 set about（doing）的后接形式混用。</p><h3>方法 4｜固定搭配登记法（词块卡片）</h3><p><b>什么时候用：</b>考名词+介词、动词+介词、形容词+介词或动宾短语，如 keen on、entitled to、take notes。</p><ol><li>遇到搭配即按“节点词 + 伙伴词”登记一张卡，不记孤立单词。</li><li>卡片分三栏：节点词、伙伴词（介词/宾语）、自己造的句子。</li><li>标注强弱搭配与例外，错一个介词即重做。</li><li>考前遮中栏回忆：能脱口说出完整短语才算过关。</li></ol><p><b>判据：</b>看着节点词能说出完整短语及后接成分，介词与宾语和卡片一致。</p><p><b>模板：</b>___（v./n./adj.）+ ___（prep./obj.）= ___；例句：___。</p><p><b>正例：</b>rely on、keen on、consult the tutor、take notes。<b>反例：</b>单词本只写单词加中文，不记介词与宾语，考试拼出 rely in、interested of 一类错配。</p><h3>方法 5｜上下文线索与构词预判法</h3><p><b>什么时候用：</b>句子为并列或复合句，含转折、因果、对比线索；或选项出现长词、派生词。</p><ol><li>先读全句不看选项，划出逻辑连接词。</li><li>判断空格方向：正向承接、反向转折还是因果结果。</li><li>从前后释义推出空格应含的义项，再到选项匹配。</li><li>长词先拆前缀、词根、后缀：前缀定向、后缀定词性。</li><li>回句中确认义项；警惕 inflammable、invaluable 一类前缀并非简单否定的反例词。</li></ol><p><b>判据：</b>推断义项与逻辑方向一致；拆解所得词性与句子结构需要相符。</p><h3>模板与自查清单（交卷前照着做）</h3><ul><li>读全句再看选项，先划冠词、介词、系动词、副词等结构标志。</li><li>先判空格词性与时态形式，剔除词性不符项。</li><li>近义词按搭配对象、色彩、程度逐项比较，不凭中文释义勾选。</li><li>短语动词先拆小品词方向，再核对后接 to do / doing。</li><li>固定搭配核对介词与宾语，不凭语感拼伙伴词。</li><li>有 but / so / while / 冒号时，先确认空格方向同向还是反向。</li><li>选中后把整句复读一遍，确认结构、方向、搭配都成立。</li></ul><h3>考场动作（时间与顺序）</h3><p>词汇选择题单题目标 30—45 秒，整组不在单题上长停。动作顺序：约 10 秒读全句、划结构标志与逻辑词；约 10 秒判定所需词性与形式，先剔不符项；约 10—15 秒按五维对比、短语拆分或搭配卡片逐项比较；约 5 秒代入复读。超过 45 秒仍纠结，先标记最可能项，做完其他题再回看。改答案必须有新的结构或搭配证据，不凭第一印象反复改；空着等于放弃，纠结时选搭配证据最充分的一项。</p><div class=\"note-box\">常见错因：① 只记中文释义，不看词性与可数性，选入语法不符的词；② 近义词只认共同释义，不比搭配对象、色彩与程度，被近义干扰项带偏；③ 固定搭配记不全伙伴词，介词或宾语凭语感拼出错配。纠正动作：每选一个词前，先说出它的词性和伙伴词。</div><details class=\"think\"><summary>想一想：The new policy proved ______ in reducing classroom noise, but the room stayed a little slow to quiet down. 这里选 effective 还是 efficient？</summary><p>前半句讲政策本身有效果，用 effective（看结果）；若讲流程省时、执行效率高，才用 efficient。两者比较对象不同，不能互换。</p></details><h3>下一步</h3><p>本模块解决“选哪个词”；进入模块 02《语法基石：时态、语态与非谓语》后，再看这些词在句子里以什么形式出现——谓语时态、被动还是非谓语。</p>",
+  "tip": "先看句子线索再比对选项；短语整体记、不逐字猜；选空前先判断空格所需词性；近义比较搭配对象与程度，固定搭配记全介词和宾语。",
   "mini": {
     "id": "en1m",
     "topic": "词汇辨析与词组搭配",
-    "q": "When the team returned with the cup, everyone was ______ of their hard work and cheered in the lobby.",
-    "options": ["proud", "ashamed", "afraid", "bored"],
+    "q": "Learners should take ______ of the free writing clinic offered by the language center.",
+    "options": [
+      "advantage",
+      "care",
+      "notice",
+      "charge"
+    ],
     "answer": 0,
     "source": "本节点知识卡·读后小练（自编，非官方真题）",
-    "explain": "捧着奖杯归来、在大厅欢呼，说明队员为自己的努力感到自豪，proud 与 of 搭配；ashamed 羞愧，afraid 害怕，bored 厌倦，均与举杯欢呼的语境相反。",
-    "syllabusId": "en-06"
+    "syllabusId": "en-07",
+    "explain": "① 看空格后 of 与句意“利用免费资源” → ② 调取搭配卡片 take advantage of（利用） → ③ take care of 是照顾、take notice of 是注意到、take charge of 是负责，都与“利用资源”不符 → ④ 选 advantage。"
   },
   "levels": {
     "basic": [
       {
         "id": "en1b01",
         "topic": "词汇辨析与词组搭配",
-        "q": "After losing the match, the players looked ______ and walked off the field with their heads down.",
-        "options": ["disappointed", "careless", "grateful", "nervous"],
+        "q": "The sudden change in schedule did not ______ her preparation for the degree exam.",
+        "options": [
+          "affect",
+          "effect",
+          "effort",
+          "afford"
+        ],
         "answer": 0,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "比赛失利、低头离场，情绪是失望，用 disappointed；careless 粗心，grateful 感激，nervous 紧张，都不符合刚输比赛后低头离场的心情。",
+        "explain": "① 句中需要一个谓语动词，宾语是 her preparation → ② affect 是动词“影响”，结构与句意都成立 → ③ effect 是名词“效果”、effort 是名词“努力”，词性不符；afford 意为“负担得起”，语义不通 → ④ 选 affect。",
         "syllabusId": "en-06"
       },
       {
         "id": "en1b02",
         "topic": "词汇辨析与词组搭配",
-        "q": "The mountain doctor ______ more than forty years to treating villagers in remote villages.",
-        "options": ["managed", "devoted", "cost", "saved"],
-        "answer": 1,
+        "q": "After renting the flat near campus, they ______ looking for cheap furniture and second-hand books.",
+        "options": [
+          "set out",
+          "set off",
+          "set about",
+          "set up"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "devote … to … 表示把……奉献给……，与后面的 to treating 呼应；managed 设法做到，saved 节省，cost 主语是物，都不能接 to treating 这一结构。",
+        "explain": "① 选项是同动词 set 加不同小品词，按短语动词拆分法处理 → ② about 表着手做，set about doing 意为“着手做某事”，后接 looking → ③ set out 后接 to do、set off 是出发、set up 是搭建，后接成分或句意均不合 → ④ 选 set about。",
         "syllabusId": "en-07"
       },
       {
         "id": "en1b03",
         "topic": "词汇辨析与词组搭配",
-        "q": "The word \"generous\" most nearly means ______.",
-        "options": ["good-looking", "careful with money", "willing to give and share", "famous"],
-        "answer": 2,
+        "q": "The word \"reluctant\" most nearly means ______.",
+        "options": [
+          "ready and happy",
+          "unwilling to do something",
+          "quick to forget",
+          "easily excited"
+        ],
+        "answer": 1,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "generous 意为慷慨的、大方的，指乐于给予和分享；good-looking 好看，careful with money 节俭，famous 出名，都不是该词的含义。",
+        "explain": "① 这是领会式词义题，只需辨认词的核心义 → ② reluctant 指勉强、不愿做某事 → ③ ready and happy 是乐意的反义，quick to forget 善忘、easily excited 易激动，都不是该词义 → ④ 选 unwilling to do something。",
         "syllabusId": "en-23"
       },
       {
         "id": "en1b04",
         "topic": "词汇辨析与词组搭配",
-        "q": "It is polite to ______ \"thank you\" clearly when someone gives you a hand.",
-        "options": ["talk", "tell", "speak", "say"],
+        "q": "When the speaker paused for breath, the audience ______ warmly for several minutes.",
+        "options": [
+          "applaud",
+          "applause",
+          "applauding",
+          "applauded"
+        ],
         "answer": 3,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "say 后接具体说出的内容（say thank you）；talk 侧重交谈，tell 侧重告诉某人某事，speak 侧重说某种语言或发言，三者都不直接接“谢谢”这一具体话语。",
+        "explain": "① 句子缺谓语，主语 audience 与动作是主动关系，故事用过去时动词 → ② applauded 是动词过去式“鼓掌”，可作谓语 → ③ applaud 是原形与时态不符，applause 是名词、applauding 是分词，都不能独立作谓语 → ④ 选 applauded。",
         "syllabusId": "en-24"
       },
       {
         "id": "en1b05",
         "topic": "词汇辨析与词组搭配",
-        "q": "The new machine is ______: it finishes the same task in half the time the old one needed.",
-        "options": ["effective", "efficient", "affecting", "ordinary"],
+        "q": "The lecture was rather ______: only a few students stayed awake through it.",
+        "options": [
+          "vivid",
+          "dull",
+          "neat",
+          "bright"
+        ],
         "answer": 1,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "句子强调省时省力、效率高，用 efficient；effective 强调有效果而非效率，affecting 动人的，ordinary 普通的，都与“省一半时间”的线索不符。",
+        "explain": "① 冒号后“没几个人听得清醒”提示词义偏无聊、沉闷 → ② dull 意为枯燥沉闷，与线索一致 → ③ vivid 生动、bright 明亮明快、neat 整洁，都与“昏昏欲睡”的语境相反 → ④ 选 dull。",
         "syllabusId": "en-06"
       },
       {
         "id": "en1b06",
         "topic": "词汇辨析与词组搭配",
-        "q": "All passengers must ______ the safety rules before getting on the helicopter.",
-        "options": ["look for", "point out", "observe", "talk about"],
+        "q": "She has been keen ______ classical music since she joined the campus choir last year.",
+        "options": [
+          "in",
+          "at",
+          "on",
+          "with"
+        ],
         "answer": 2,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "observe the rules 是固定搭配，意为遵守规则；look for 寻找，point out 指出，talk about 谈论，都不能与 rules 构成“遵守”的意思。",
+        "explain": "① 空格在形容词 keen 之后，考形容词加介词的固定搭配 → ② 调取卡片：be keen on 意为“喜爱、热衷于” → ③ in、at、with 都不与 keen 搭配表示这一含义 → ④ 选 on。",
         "syllabusId": "en-07"
       },
       {
         "id": "en1b07",
         "topic": "词汇辨析与词组搭配",
-        "q": "Which of the following words means \"easy to carry from place to place\"?",
-        "options": ["heavy", "local", "empty", "portable"],
-        "answer": 3,
+        "q": "Which word best describes a person who keeps his promises and can be trusted?",
+        "options": [
+          "generous",
+          "curious",
+          "reliable",
+          "modest"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "portable 意为便携的、便于携带的；heavy 重的，local 本地的，empty 空的，都不表示“便于携带”。",
+        "explain": "① 题干给出释义“守承诺、可托付”，要求匹配同义形容词 → ② reliable 意为可靠的、可信赖的，正好对应 → ③ generous 慷慨、curious 好奇、modest 谦虚，都不表示“值得信赖” → ④ 选 reliable。",
         "syllabusId": "en-23"
       },
       {
         "id": "en1b08",
         "topic": "词汇辨析与词组搭配",
-        "q": "The children usually ______ football on the grass behind the community center every Sunday.",
-        "options": ["play", "play the", "play with", "plays"],
+        "q": "The two methods ______ in their approach, yet both lead to the same conclusion.",
+        "options": [
+          "differ",
+          "separate",
+          "divide",
+          "change"
+        ],
         "answer": 0,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "球类运动前不加冠词，play football；一般现在时主语 children 为复数，谓语用原形 play；play the 用于乐器，play with 意为玩弄，plays 与主语数不一致。",
+        "explain": "① 后句“结论相同”转折，说明前句讲方法有差异 → ② differ in 意为“在……方面不同”，后接 in their approach 成立 → ③ separate 是分开、divide 是划分、change 是改变，都不与 in 搭配表示“存在差异” → ④ 选 differ。",
         "syllabusId": "en-24"
       },
       {
         "id": "en1b09",
         "topic": "词汇辨析与词组搭配",
-        "q": "The textbook is written for beginners, so its explanations are ______ and easy to follow.",
-        "options": ["acceptable", "understandable", "reasonable", "valuable"],
-        "answer": 1,
+        "q": "It is hard to tell the ______ between the two Chinese versions of the textbook.",
+        "options": [
+          "reference",
+          "preference",
+          "conference",
+          "difference"
+        ],
+        "answer": 3,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "为初学者编写、容易跟上，说明解释通俗易懂，用 understandable；acceptable 可接受的，reasonable 合理的，valuable 宝贵的，都不强调“看得懂”。",
+        "explain": "① 空格前 the、后 between，需要一个表示“两者间差别”的名词 → ② difference between … 是固定说法，句意“两版教材差别难辨” → ③ reference 参考、preference 偏好、conference 会议，拼写相近但词义与 between 都不搭 → ④ 选 difference。",
         "syllabusId": "en-06"
       },
       {
         "id": "en1b10",
         "topic": "词汇辨析与词组搭配",
-        "q": "Many new workers find it hard to ______ a balance between heavy workload and family life.",
-        "options": ["hold", "get", "keep", "leave"],
-        "answer": 2,
+        "q": "Students should make good ______ of every practice set before the final review.",
+        "options": [
+          "trouble",
+          "fun",
+          "sense",
+          "use"
+        ],
+        "answer": 3,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "keep a balance between … and … 是固定搭配，意为保持……之间的平衡；hold 握住，get 得到，leave 离开，都不能与 balance 构成这一搭配。",
+        "explain": "① 空格在 make good … of 结构中，考动宾搭配 → ② make use of 意为“利用”，句意“好好利用每套练习” → ③ make trouble 惹麻烦、make fun of 嘲笑、make sense 有道理，均与“利用练习”不符 → ④ 选 use。",
         "syllabusId": "en-07"
       }
     ],
@@ -125,101 +180,151 @@
       {
         "id": "en1i01",
         "topic": "词汇辨析与词组搭配",
-        "q": "Almost every classmate went to the birthday party ______ Xiao Lin, who had to stay home with a fever.",
-        "options": ["besides", "unlike", "toward", "except"],
-        "answer": 3,
+        "q": "After several rounds of negotiation, both sides finally reached a ______ agreement that held for more than ten years.",
+        "options": [
+          "temporary",
+          "lasting",
+          "private",
+          "secret"
+        ],
+        "answer": 1,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "小林发烧留在家里，属于被排除在外的人，用 except（除……之外，不含）；besides 表示除……之外还包含，unlike 不像，toward 朝向，都不表示排除或追加。",
+        "explain": "① 定语从句“维持了十多年”提示协议是长期有效的 → ② lasting 意为持久的，与时间线索吻合 → ③ temporary 临时的与“十多年”矛盾，private 私人的、secret 秘密的，语境都未涉及 → ④ 选 lasting。",
         "syllabusId": "en-06"
       },
       {
         "id": "en1i02",
         "topic": "词汇辨析与词组搭配",
-        "q": "The room was cold, so she ______ a thick coat before stepping out into the snow.",
-        "options": ["put on", "put off", "put out", "put up"],
+        "q": "The notice asked visitors to ______ the grass while the seeds were still young.",
+        "options": [
+          "keep off",
+          "get off",
+          "take off",
+          "set off"
+        ],
         "answer": 0,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "put on 表示穿上、戴上；put off 推迟，put out 扑灭，put up 张贴、搭建；出门前加衣服，只能用 put on。",
+        "explain": "① 同小品词 off 加不同动词，按短语动词拆分法比较动词本义 → ② keep off 意为“不靠近、不踏上”，接 the grass 符合告示语境 → ③ get off 下车、take off 起飞或脱下、set off 出发，都不表示“避开草地” → ④ 选 keep off。",
         "syllabusId": "en-07"
       },
       {
         "id": "en1i03",
         "topic": "词汇辨析与词组搭配",
-        "q": "The adjective \"anxious\" is used to describe someone who feels ______.",
-        "options": ["calm", "nervous", "shy", "ashamed"],
+        "q": "In the sentence \"She gave a brief account of her research plan,\" the word \"brief\" most probably means ______.",
+        "options": [
+          "formal and detailed",
+          "short and clear",
+          "angry and rude",
+          "cheerful and lively"
+        ],
         "answer": 1,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "anxious 意为焦虑的、紧张的，与 nervous 近义；calm 平静，shy 害羞，ashamed 羞愧，情绪方向都不同。",
+        "explain": "① 词义题回到原句语境：她对研究计划做了一段……说明 → ② brief 此处指简短扼要，short and clear 对应 → ③ formal and detailed 是详尽正式，与 brief 相反；angry、cheerful 是情绪方向，句中无线索 → ④ 选 short and clear。",
         "syllabusId": "en-23"
       },
       {
         "id": "en1i04",
         "topic": "词汇辨析与词组搭配",
-        "q": "He listed every reason clearly, which ______ all our doubts about the plan.",
-        "options": ["kept", "made", "removed", "doubted"],
-        "answer": 2,
+        "q": "The tutor ______ the recent drop in scores to poor sleep rather than to laziness.",
+        "options": [
+          "contributed",
+          "devoted",
+          "referred",
+          "attributed"
+        ],
+        "answer": 3,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "remove one's doubts 表示消除疑虑；kept 保留，made 制造，doubted 怀疑，都不能与 doubts 搭配表示“打消顾虑”。",
+        "explain": "① 句中结构为“把 A 归因于 B”，后接 to poor sleep → ② attribute A to B 意为“把 A 归因于 B”，主语是人，搭配成立 → ③ contribute to 是促成、devote … to 是奉献、refer to 是提及，均不表示归因 → ④ 选 attributed。",
         "syllabusId": "en-24"
       },
       {
         "id": "en1i05",
         "topic": "词汇辨析与词组搭配",
-        "q": "I wrote to the support desk on Monday, and they ______ to my email before Wednesday evening.",
-        "options": ["replied", "wrote", "solved", "reported"],
-        "answer": 0,
+        "q": "The two twins look alike, but their personalities are quite ______.",
+        "options": [
+          "similar",
+          "ordinary",
+          "distinct",
+          "gentle"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "reply to the email 表示回复邮件，reply 与 to 搭配；wrote 写信，solve 接 problem，reported 汇报，都不与 to 搭配表示“回邮件”。",
+        "explain": "① but 提示转折：长相像，性格却不同 → ② distinct 意为截然不同的，方向与 alike 相对 → ③ similar 相似与转折相反，ordinary 普通、gentle 温和，都不构成对比 → ④ 选 distinct。",
         "syllabusId": "en-06"
       },
       {
         "id": "en1i06",
         "topic": "词汇辨析与词组搭配",
-        "q": "The young nurse ______ herself to caring for the sick children in the ward day after day.",
-        "options": ["passed", "owned", "cost", "devoted"],
-        "answer": 3,
+        "q": "As a freshman, you are entitled ______ all resources available in the campus library.",
+        "options": [
+          "with",
+          "for",
+          "to",
+          "of"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "devote oneself to doing sth 表示投身于、致力于做某事；passed 经过，owned 拥有，cost 花费且物作主语，均不能接 oneself to doing 这一结构。",
+        "explain": "① 空格在过去分词 entitled 之后，考形容词化搭配 be entitled to → ② 该搭配意为“有权享用……”，后接名词资源 → ③ with、for、of 都不与 entitled 搭配表示这一含义 → ④ 选 to。",
         "syllabusId": "en-07"
       },
       {
         "id": "en1i07",
         "topic": "词汇辨析与词组搭配",
-        "q": "Which word best describes something that is \"fairly good but not excellent\"?",
-        "options": ["excellent", "average", "terrible", "perfect"],
+        "q": "A feasible plan is one that ______.",
+        "options": [
+          "costs a lot of money",
+          "can be carried out easily",
+          "has never been tried",
+          "sounds exciting but false"
+        ],
         "answer": 1,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "average 可表示普通的、一般水平的，即不算出色也不算差；excellent 优秀，perfect 完美，terrible 糟糕，都与“尚可但不突出”不符。",
+        "explain": "① 题干用释义反推词义，需要匹配 feasible 的核心义 → ② feasible 指可行的、容易实施，can be carried out easily 对应 → ③ 花钱多少、是否试过、听起来是否虚假，都不是 feasible 的判别维度 → ④ 选 can be carried out easily。",
         "syllabusId": "en-23"
       },
       {
         "id": "en1i08",
         "topic": "词汇辨析与词组搭配",
-        "q": "The yellowed photograph always ______ me of the winter I spent in my hometown.",
-        "options": ["remembered", "spoke", "reminded", "thought"],
-        "answer": 2,
+        "q": "The handbook ______ the students not to copy answers from any source, even if the deadline is near.",
+        "options": [
+          "reminds",
+          "urges",
+          "excuses",
+          "warns"
+        ],
+        "answer": 3,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "remind sb of sth 表示使某人想起某事；remember 主语是人，speak 说，think 想，都不用于“某物使某人回忆起”的结构。",
+        "explain": "① 句中结构是“动词加 sb 加 not to do”，对象是抄答案这类违规行为 → ② warn sb not to do 意为“警告某人不要做”，语气与违规事项匹配 → ③ remind 是提醒、urge 是敦促做、excuse 是原谅，语气与搭配方向都不合 → ④ 选 warns。",
         "syllabusId": "en-24"
       },
       {
         "id": "en1i09",
         "topic": "词汇辨析与词组搭配",
-        "q": "The rescue story ______ the whole neighborhood, and several residents signed up to volunteer.",
-        "options": ["amazed", "touched", "shocked", "praised"],
-        "answer": 1,
+        "q": "The review was ______ of the project: it listed its strengths and its weaknesses side by side.",
+        "options": [
+          "critical",
+          "biased",
+          "favorable",
+          "neutral"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "touch sb 表示感动某人，后句“报名做志愿者”正是被打动的结果；amazed 使惊讶，shocked 使震惊，praised 表扬，都不表示“触动情感”。",
+        "explain": "① 冒号后“优缺点并列”提示评价不偏不倚 → ② neutral 意为中立的、不偏向的，与线索一致 → ③ critical 批评的、favorable 赞许的都只取一端，biased 有偏见与“并列”相反 → ④ 选 neutral。",
         "syllabusId": "en-06"
       },
       {
         "id": "en1i10",
         "topic": "词汇辨析与词组搭配",
-        "q": "As the saying goes, don't ______ until tomorrow what you can finish today.",
-        "options": ["put off", "put away", "put down", "put together"],
-        "answer": 0,
+        "q": "It took the repair team two hours to ______ the faulty machine before the workshop opened to visitors.",
+        "options": [
+          "take up",
+          "take on",
+          "take in",
+          "take apart"
+        ],
+        "answer": 3,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "谚语意为今日事今日毕，put off 表示推迟；put away 收好，put down 放下，put together 组装，都与“拖延”无关。",
+        "explain": "① 同动词 take 加不同小品词，先拆小品词方向 → ② apart 表分开、拆开，take apart 意为“拆开（检修）”，接 faulty machine 成立 → ③ take up 占据、take on 承担、take in 吸收，都不表示拆修机器 → ④ 选 take apart。",
         "syllabusId": "en-07"
       }
     ],
@@ -227,107 +332,157 @@
       {
         "id": "en1c01",
         "topic": "词汇辨析与词组搭配",
-        "q": "Although the experiment did not produce the expected result, the coach was ______ with the players' effort and praised them in his report.",
-        "options": ["disappointed", "satisfied", "puzzled", "ashamed"],
-        "answer": 1,
+        "q": "Although the data looked convincing, the reviewer refused to ______ the conclusion until every figure had been rechecked.",
+        "options": [
+          "reject",
+          "ignore",
+          "adopt",
+          "review"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "后半句“表扬了队员的努力”说明教练是满意的，satisfied with；disappointed 与表扬矛盾，puzzled 困惑，ashamed 羞愧，均不与 with 搭配表示满意。",
+        "explain": "① 让步从句“数据看似有说服力”，主句说未复核前不接受结论 → ② adopt 此处意为“采纳、接受（结论）”，与 recheck 语境呼应 → ③ reject 拒绝与“未复核”不构成对应，ignore 忽视、review 复查，都不表示“采纳” → ④ 选 adopt。",
         "syllabusId": "en-06"
       },
       {
         "id": "en1c02",
         "topic": "词汇辨析与词组搭配",
-        "q": "After the fire broke out in the wooden garage, neighbors worked together to ______ it before it spread further.",
-        "options": ["put up", "put on", "put out", "put aside"],
-        "answer": 2,
+        "q": "The club had to ______ the annual picnic because half the members were away for the winter holiday.",
+        "options": [
+          "call up",
+          "call off",
+          "call on",
+          "call for"
+        ],
+        "answer": 1,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "put out a fire 表示扑灭火灾；put up 张贴或搭建，put on 穿上或上演，put aside 留出或搁置，都不能与火灾搭配。",
+        "explain": "① 原因状语“半数成员缺席”说明活动取消 → ② call off 意为“取消（活动）”，接 picnic 成立 → ③ call up 打电话、call on 拜访、call for 需要，都不表示取消活动 → ④ 选 call off。",
         "syllabusId": "en-07"
       },
       {
         "id": "en1c03",
         "topic": "词汇辨析与词组搭配",
-        "q": "In the sentence \"The lecture was too abstract for the freshmen,\" the word \"abstract\" most probably means ______.",
-        "options": ["general and hard to grasp", "colorful and artistic", "full of numbers", "short and simple"],
-        "answer": 0,
+        "q": "In the passage, the word \"skim\" most probably means ______.",
+        "options": [
+          "read every line aloud",
+          "read carefully with a dictionary",
+          "read quickly for the main idea",
+          "read backwards"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "新生听不懂、抓不住大意，说明 abstract 此处指抽象的、笼统难懂的；artistic 艺术的是另一常见义项，full of numbers 满是数字，short and simple 简短简单，都不贴合“听不懂”的语境。",
-        "syllabusId": "en-23"
+        "explain": "① 词义题回到语境：开学第一天发厚读本、下次课前完成，时间有限 → ② skim 在此指快速浏览抓大意，read quickly for the main idea 对应 → ③ 逐行朗读、逐词查词典是精读，与“下次课前”的时间安排不符；倒读毫无依据 → ④ 选 read quickly for the main idea。",
+        "syllabusId": "en-23",
+        "passage": "On the first day of the degree course, Mrs. Wang handed out a thick reader and asked us to skim it before the next session. She warned that the course was not designed to entertain, but to train independent study. Each unit ends with a short self-test, and students who miss three tests must consult the tutor before the final review.",
+        "passageLabel": "Passage 1"
       },
       {
         "id": "en1c04",
         "topic": "词汇辨析与词组搭配",
-        "q": "During the review class, the tutor should ______ every question raised by the students patiently and clearly.",
-        "options": ["reply", "raise", "discuss", "answer"],
-        "answer": 3,
+        "q": "Students who miss three tests must ______ the tutor before the final review.",
+        "options": [
+          "instruct",
+          "consult",
+          "remind",
+          "dismiss"
+        ],
+        "answer": 1,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "answer a question 表示回答问题；reply 为不及物动词，需加 to 再接问题，raise 提出，discuss 讨论，都不表示“给出答案”。",
-        "syllabusId": "en-24"
+        "explain": "① 语境是缺测三次的学生在总复习前找老师处理 → ② consult sb 意为“请教、咨询某人”，与 the tutor 搭配自然 → ③ instruct 是指导、remind 是提醒、dismiss 是解散，主语都应是老师而非学生 → ④ 选 consult。",
+        "syllabusId": "en-24",
+        "passage": "On the first day of the degree course, Mrs. Wang handed out a thick reader and asked us to skim it before the next session. She warned that the course was not designed to entertain, but to train independent study. Each unit ends with a short self-test, and students who miss three tests must consult the tutor before the final review.",
+        "passageLabel": "Passage 1"
       },
       {
         "id": "en1c05",
         "topic": "词汇辨析与词组搭配",
-        "q": "The monthly rent seems ______ for a flat near the campus, especially since heating and furniture are included.",
-        "options": ["understandable", "acceptable", "reasonable", "valuable"],
-        "answer": 2,
+        "q": "The course was not designed to ______ students, but to train them to study on their own.",
+        "options": [
+          "challenge",
+          "frighten",
+          "encourage",
+          "entertain"
+        ],
+        "answer": 3,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "租金含暖气和家具，价格算公道，用 reasonable 修饰价格；understandable 易懂，acceptable 侧重勉强可接受，valuable 宝贵，都不强调价格公道。",
-        "syllabusId": "en-06"
+        "explain": "① but 连接对比：课程目的不是……，而是训练独立学习 → ② entertain 意为“逗乐、消遣”，与“训练自学”构成目的对比 → ③ challenge 挑战、encourage 鼓励都与自学不冲突，frighten 恐吓程度过重且无线索 → ④ 选 entertain。",
+        "syllabusId": "en-06",
+        "passage": "On the first day of the degree course, Mrs. Wang handed out a thick reader and asked us to skim it before the next session. She warned that the course was not designed to entertain, but to train independent study. Each unit ends with a short self-test, and students who miss three tests must consult the tutor before the final review.",
+        "passageLabel": "Passage 1"
       },
       {
         "id": "en1c06",
         "topic": "词汇辨析与词组搭配",
-        "q": "Mr. Chen ______ most of his life to keeping the small workshop open for the neighborhood.",
-        "options": ["owned", "devoted", "passed", "cost"],
-        "answer": 1,
+        "q": "The renovated lecture hall is ______ easy access to students with mobility problems.",
+        "options": [
+          "taken for",
+          "relied on",
+          "provided with",
+          "resulted in"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "devote one's life to doing sth 表示把一生奉献于某事；owned 拥有，passed 经过，cost 物作主语，都不能接 life to doing 的结构。",
-        "syllabusId": "en-07",
-        "passage": "Last summer, a small repair workshop opened near our community. Its owner, Mr. Chen, has run it for twenty years. He takes his work seriously, keeps his shop tidy, and always prepares his tools in advance. Local residents often bring him clocks, lamps and bicycles that have been left unused for years.",
-        "passageLabel": "Cloze 1"
+        "explain": "① 句中结构为“场地为……提供便利条件”，考动词加介词搭配 → ② provide sth with sth 意为“为……配备/提供……”，主语 hall 成立 → ③ take for 误认为、rely on 依赖、result in 导致，语义与结构都不合 → ④ 选 provided with。",
+        "syllabusId": "en-07"
       },
       {
         "id": "en1c07",
         "topic": "词汇辨析与词组搭配",
-        "q": "In the passage, the word \"tidy\" most nearly means ______.",
-        "options": ["noisy", "dirty", "brand-new", "neat and in order"],
-        "answer": 3,
+        "q": "A curriculum that covers ten subjects in one semester is best described as ______.",
+        "options": [
+          "demanding",
+          "relaxing",
+          "informal",
+          "familiar"
+        ],
+        "answer": 0,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "tidy 意为整洁的、整齐有序的，与 neat and in order 同义；noisy 吵闹，dirty 脏乱，brand-new 崭新，都不是该词含义。",
-        "syllabusId": "en-23",
-        "passage": "Last summer, a small repair workshop opened near our community. Its owner, Mr. Chen, has run it for twenty years. He takes his work seriously, keeps his shop tidy, and always prepares his tools in advance. Local residents often bring him clocks, lamps and bicycles that have been left unused for years.",
-        "passageLabel": "Cloze 1"
+        "explain": "① 题干释义“一学期覆盖十门课”提示负担重、要求高 → ② demanding 意为要求高的、费力的，与线索吻合 → ③ relaxing 轻松、informal 非正式、familiar 熟悉，都不体现课程强度 → ④ 选 demanding。",
+        "syllabusId": "en-23"
       },
       {
         "id": "en1c08",
         "topic": "词汇辨析与词组搭配",
-        "q": "Residents bring him old items that have been ______ unused in their homes for years.",
-        "options": ["lying", "laying", "lain", "lied"],
-        "answer": 0,
+        "q": "The tutor ______ that steady weekly practice, not overnight cramming, would raise the listening score.",
+        "options": [
+          "persisted",
+          "resisted",
+          "insisted",
+          "assisted"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "lie（躺、平放）的现在分词为 lying，lie unused 表示闲置着；laying 来自动词 lay（放置），lain 是过去分词，lied 是 lie（撒谎）的过去式，形式与词义均不合。",
-        "syllabusId": "en-24",
-        "passage": "Last summer, a small repair workshop opened near our community. Its owner, Mr. Chen, has run it for twenty years. He takes his work seriously, keeps his shop tidy, and always prepares his tools in advance. Local residents often bring him clocks, lamps and bicycles that have been left unused for years.",
-        "passageLabel": "Cloze 1"
+        "explain": "① 句中宾语从句是老师明确主张的观点，主句动词表“坚持认为” → ② insist that … 意为“坚持认为……”，可接 that 从句 → ③ persist 后接 in doing、resist 抵抗、assist 协助，均不接 that 从句表达主张 → ④ 选 insisted。",
+        "syllabusId": "en-24"
       },
       {
         "id": "en1c09",
         "topic": "词汇辨析与词组搭配",
-        "q": "______ the monthly membership fee, club members also need to buy their own sports shoes before the course starts.",
-        "options": ["Except", "Unlike", "Besides", "As for"],
-        "answer": 2,
+        "q": "The first draft was full of good ideas, but its grammar was so ______ that the tutor marked nearly every paragraph.",
+        "options": [
+          "fluent",
+          "precise",
+          "brief",
+          "messy"
+        ],
+        "answer": 3,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "会费之外还要另购鞋，表示追加、包含在内，用 besides；except 表示排除，unlike 不像，as for 至于，都不表示“除……之外还”。",
+        "explain": "① but 转折：想法好，语法却差；后句“段段被批注”印证混乱 → ② messy 意为杂乱无章的，与线索一致 → ③ fluent 流利、precise 精确都是正面评价，brief 简短，都解释不了段段批注 → ④ 选 messy。",
         "syllabusId": "en-06"
       },
       {
         "id": "en1c10",
         "topic": "词汇辨析与词组搭配",
-        "q": "To protect the old town, the local council has ______ measures to limit private cars on the narrow streets.",
-        "options": ["done", "made", "taken", "kept"],
-        "answer": 2,
+        "q": "New students are advised to ______ notes on every lecture rather than rely on memory after class.",
+        "options": [
+          "take",
+          "keep",
+          "make",
+          "write"
+        ],
+        "answer": 0,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "take measures to do sth 是固定搭配，意为采取措施做某事；done 做，made 制造，kept 保持，都不能与 measures 构成这一搭配。",
+        "explain": "① 空格在动词与 notes 之间，考动宾搭配 → ② take notes 是固定说法“记笔记”，接 every lecture 成立 → ③ keep 保存、make 制造、write 写，都不与 notes 构成这一搭配 → ④ 选 take。",
         "syllabusId": "en-07"
       }
     ]

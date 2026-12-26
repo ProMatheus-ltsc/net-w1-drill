@@ -49,9 +49,14 @@ describe('学位英语知识点 + 三档练习（按最近发展区编排）', (
       expect(mod.content, `module ${mod.id} card`).toContain('下一步');
       expect(mod.content).toContain('note-box');
       expect(mod.content).not.toMatch(/<script|<style|<img|<svg|<iframe|javascript:/i);
-      expect(chinese(mod.content)).toBeGreaterThanOrEqual(350);
+      expect(chinese(mod.content)).toBeGreaterThanOrEqual(800);
       expect(mod.tip.trim().length).toBeGreaterThan(6);
       expect(mod.source).toContain('非官方真题');
+      // 指导性：方法总览表 + 步骤 + 判据 + 常见错因 + 考场动作 + 模板/自查清单
+      for (const kw of ['方法总览', '步骤', '判据', '错因', '考场', '自查', '<table', '<th']) {
+        expect(mod.content, `module ${mod.id} card missing ${kw}`).toContain(kw);
+      }
+      expect(englishModuleSyllabus(mod.id).every((p) => chinese(p.card) >= 40)).toBe(true);
     }
     // 每张卡都提到后续模块的承接关系（最后一张写整卷模考/复盘）
     for (const mod of EN_MODULES.slice(0, -1)) {
@@ -83,7 +88,9 @@ describe('学位英语知识点 + 三档练习（按最近发展区编排）', (
           expect(new Set(q.options).size).toBe(4);
           expect(q.options.every((o) => o.trim().length > 0 && !/^[A-D][.、)]\s*/.test(o))).toBe(true);
           expect(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4).toBe(true);
-          expect(chinese(q.explain)).toBeGreaterThanOrEqual(20);
+          expect(chinese(q.explain)).toBeGreaterThanOrEqual(28);
+          // 解析要示范方法步骤（编号/箭头/先后顺序）
+          expect(q.explain, `module ${mod.id} ${q.id} explain lacks steps`).toMatch(/(①|→|先|第一步|步骤)/);
           expect(q.source).toContain('非官方真题');
           expect((q.passage === undefined) === (q.passageLabel === undefined)).toBe(true);
         }

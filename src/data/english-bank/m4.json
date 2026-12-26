@@ -2,20 +2,25 @@
   "id": 4,
   "no": "04",
   "title": "完形填空：语境与搭配",
-  "sub": "上下文逻辑、复现线索、词义与搭配辨析",
+  "sub": "通读抓基调，按逻辑、复现、搭配三类线索锁定每空",
   "minutes": "6 分钟",
   "preview": "basic",
   "source": "学位英语考纲 第三部分·完形填空；自编知识卡与例题（非官方真题）",
-  "content": "<h3>先接上你已经会的</h3>\n<p>在模块 01 里，你已经积累了一批常见词组搭配；在模块 02、03 里，你也能在单句中判断时态、语态、非谓语和从句结构。本模块把这些单句判断放进<b>篇章语境</b>：完形填空不是四个孤立的词，而是上下文互相提示的一段短文，答案常常藏在前一句或后一句里。</p>\n<h3>核心规则：完形五步</h3>\n<ol>\n<li><b>通读首句抓主题</b>：首句通常不设空，先看清人物、场景和话题，再带着主题往下读。</li>\n<li><b>判逻辑关系</b>：看空格前后是转折、因果、递进还是选择，先选逻辑连接词，再回填实词。</li>\n<li><b>找复现线索</b>：后文出现的原词、同义词、反义词，往往正是空格要填的意思。</li>\n<li><b>看固定搭配</b>：动词与介词、副词与形容词、名词与介词的搭配，先排除搭配不通的选项。</li>\n<li><b>代入通读检查</b>：把选中的词放回原文，检查时态、人称、单复数和上下文是否一致。</li>\n</ol>\n<h3>高频逻辑连接词</h3>\n<table>\n<thead><tr><th>连接词</th><th>关系</th><th>例句</th></tr></thead>\n<tbody>\n<tr><td><code>however</code></td><td>转折</td><td>It was cold; however, we kept walking.</td></tr>\n<tr><td><code>instead</code></td><td>替代/相反</td><td>He did not argue; instead, he left quietly.</td></tr>\n<tr><td><code>besides</code></td><td>递进</td><td>The house is cheap; besides, it has a garden.</td></tr>\n<tr><td><code>therefore</code></td><td>因果（结果）</td><td>It rained, therefore the match was canceled.</td></tr>\n<tr><td><code>otherwise</code></td><td>否则</td><td>Hurry up, otherwise we will miss the bus.</td></tr>\n<tr><td><code>while</code></td><td>对比/同时</td><td>Some like tea, while others prefer coffee.</td></tr>\n</tbody>\n</table>\n<h3>复现线索三类</h3>\n<ul>\n<li><b>原词复现</b>：后文再次出现同一名词，如前句讲 a garden，后句说 grew tomatoes in it。</li>\n<li><b>同义词复现</b>：后文用近义词提示，如 easy 的反义是 difficult，前句说 looked easy，后句说 proved harder。</li>\n<li><b>反义对比</b>：通过 but / however 形成对照，选出与前文意义相反的词。</li>\n</ul>\n<h3>词义与搭配辨析</h3>\n<p>完形常考容易混用的副词、介词短语和名词：<code>quietly</code>（安静地）与 <code>loudly</code>（大声地）要按场景选；<code>with the help of</code>（在……帮助下）、<code>in front of</code>（在……前面）、<code>because of</code>（因为）各自搭配的对象不同；分词作宾补时，如 <code>notice sb. sitting</code>，用现在分词表示动作正在进行。</p>\n<div class=\"note-box\">易错点：不要只看空格所在的句子就选答案；四个选项都能放进句子时，回读前后两句找线索。同时检查时态是否与全文一致、主谓单复数是否吻合。</div>\n<details class=\"think\"><summary>想一想：这道题先看哪一步？</summary><p>遇到先空格、后解释的句子，先走第 2 步判断逻辑，再走第 3 步找复现；遇到四个实词都通顺的句子，先走第 4 步排除搭配错误项，最后用第 5 步通读核对。</p></details>\n<p>下一步：模块 05《阅读理解：定位、主旨、推断与词义》会把篇章阅读从“填一个词”扩展到“读懂整段并答题”，复用本模块的语境与复现线索。</p>",
-  "tip": "先通读首句定主题，再按“逻辑 → 复现 → 搭配 → 通读”五步填空；拿不准时优先回前后句找复现线索。",
+  "content": "<h3>先接上你已经会的</h3>\n<p>模块 01 你积累了高频词与词组搭配，模块 02、03 你能在单句里判断时态、语态、非谓语和从句。本模块把单句判断放进<b>完整短文</b>：完形答案常藏在前一句、后一句或段尾结论里。你要练的是先读懂整篇走向，再按线索和搭配锁定每个空。</p>\n<h3>方法总览：看到什么题，用什么招</h3>\n<table>\n<thead><tr><th>题型</th><th>识别信号</th><th>执行步骤</th><th>判据</th></tr></thead>\n<tbody>\n<tr><td>主旨基调题</td><td>首句完整无空；选项褒贬不一</td><td>读首句与段首句，圈主题词和情感词，记下方向</td><td>选项与话题、褒贬方向一致；方向相反优先排除</td></tr>\n<tr><td>逻辑关系题</td><td>句间有 but / however / because / so / then 等连接词</td><td>圈连接词，判转折/因果/时序/并列，再读前后语义方向</td><td>前后方向与连接词标示的关系匹配，冲突即排除</td></tr>\n<tr><td>复现线索题</td><td>前后出现同词、同根、近义、反义或上下义词</td><td>由近及远检索句内→句间→段落，圈出复现概念</td><td>选项与线索指同一概念场；形似同根但概念不符不算线索</td></tr>\n<tr><td>搭配短语题</td><td>动词+介词/副词，或名词、形容词+介词框架</td><td>先判词性与成分，再核搭配对象、介词副词与句型</td><td>搭配是硬约束须先成立；语义不矛盾，冲突时搭配优先</td></tr>\n<tr><td>词义辨析题</td><td>四选项词性相同、词义相近，单句都通顺</td><td>先预测词性与语义，再按词性、搭配、语境三关逐项排除</td><td>保留同时通过三关的一项，任一关不满足即排除</td></tr>\n<tr><td>复核回填题</td><td>第一遍跳过的难题、段尾结论空、含代词的句子</td><td>带答案通读，查通顺、连贯、搭配、指代，借后文反推</td><td>代入后通顺连贯、指代明确、搭配正确、首尾照应</td></tr>\n</tbody>\n</table>\n<h3>方法 1｜首句定主题，通读抓基调</h3>\n<p><b>什么时候用：</b>刚拿到题、还没看选项；首句完整不设空。</p>\n<ol>\n<li>只读文章不读选项：精读首句，划出主角、场景、核心事件。</li>\n<li>扫读段首句与段尾句，跳过空格，判断话题、情感正负和段落间关系。</li>\n<li>记下主题词与情感方向，作为后续选向的终裁基准。</li>\n</ol>\n<p><b>判据：</b>答案与记下的话题、褒贬方向一致；方向相反的选项先排除。<b>模板：</b>首句讲 ______，主角是 ______，情感偏 ______。<b>正例：</b>冷风中坚持刷墙的志愿者，基调正面，选 cheerful；<b>反例：</b>不读首句被生词带偏，选出与基调相反的 nervous。</p>\n<h3>方法 2｜逻辑关系词判定</h3>\n<p><b>什么时候用：</b>句中或相邻句出现 and / but / however / because / so / although / then / instead / therefore 等连接词。</p>\n<ol>\n<li>圈出连接词，判定并列、转折、因果、时序、对比或解释。</li>\n<li>读前后语义方向：转折对比要求相反，因果要求前因后果，并列顺承要求同向。</li>\n<li>按关系方向选词：转折句答案常与前文情感相反，因果句承接结果或原因。</li>\n</ol>\n<p><b>判据：</b>代入后前后方向与连接词标示的关系一致；冲突即排除。<b>模板：</b>连接词是 ______，表 ______ 关系，前句说 ______，后句应同向或反向。<b>正例：</b>起初害怕、练后放松，由 but 转折；<b>反例：</b>忽略 but 要求相反，选成同向的因果词。</p>\n<h3>方法 3｜复现与同义反义线索检索</h3>\n<p><b>什么时候用：</b>前后出现与选项同形、同根、近义、反义或上下义的概念词，主题词反复出现。</p>\n<ol>\n<li>由近及远检索：先句内，再前后一两句，仍不行再看段落主题与首尾照应。</li>\n<li>圈出线索概念：原词、同根词、同义词、近义词、反义词、上下义词。</li>\n<li>确认选项与线索指同一概念（或对立概念）再落笔；线索冲突时以主旨为准。</li>\n</ol>\n<p><b>判据：</b>选项与复现线索属同一概念场；形似同根但概念不符不算线索。<b>模板：</b>第 ____ 句出现 ____（线索词），构成复现/同义/反义/上下义，故选 ____。<b>正例：</b>花园果树复现，选 fruits；<b>反例：</b>抓到同根词就选，没核对概念是否一致。</p>\n<h3>方法 4｜固定搭配与短语动词锁定</h3>\n<p><b>什么时候用：</b>空格是“动词+介词/副词”的短语动词，或处于“名词/形容词+介词”框架中；四选项近义但搭配对象不同。</p>\n<ol>\n<li>先拆结构：判断所需词性、及物与否、后接成分。</li>\n<li>核对搭配对象：动词后接哪个介词/副词，名词、形容词习惯接什么介词，句型是否成立。</li>\n<li>搭配成立后再代入语义；语义矛盾时，短语再常见也不选。</li>\n</ol>\n<p><b>判据：</b>搭配为硬约束，必须先成立；三层冲突时以语法搭配优先。</p>\n<table>\n<thead><tr><th>框架</th><th>不可替换部分</th><th>例句</th></tr></thead>\n<tbody>\n<tr><td>pay attention to</td><td>介词 to、名词 attention</td><td>Pay attention to the notes at the bottom.</td></tr>\n<tr><td>depend on</td><td>介词 on</td><td>Success depends on careful preparation.</td></tr>\n<tr><td>stop sb. from doing</td><td>介词 from</td><td>Worry should not stop you from trying.</td></tr>\n<tr><td>bring sth. back to life</td><td>动词 bring、副词 back</td><td>Care can bring a dead space back to life.</td></tr>\n</tbody>\n</table>\n<h3>方法 5｜先预测再对选项，逐项排除</h3>\n<p><b>什么时候用：</b>四选项词性相同、词义相近，单句内都可能通顺。</p>\n<ol>\n<li>不看选项，先读空的前后成分，预测所需词性与大致语义。</li>\n<li>形成自己的候选词或方向后，再对照四个选项。</li>\n<li>逐项排除：词性不符先剔，搭配不成立再剔，方向矛盾最后剔，保留三关都过的一项。</li>\n</ol>\n<p><b>判据：</b>保留项同时通过词性、搭配、语境三关；任一关不满足即排除，不靠“读着顺”定案。</p>\n<h3>方法 6｜代入通读复核，查连贯与指代</h3>\n<p><b>什么时候用：</b>所有空初步填完；跳过的难题待回填；段尾结论句、含代词的句子需核对。</p>\n<ol>\n<li>带已选答案通读，不再改看选项：查通顺、衔接连贯、逻辑转承是否符合。</li>\n<li>核对语法搭配：时态、单复数、介词、句型是否正确。</li>\n<li>核对指代：it / they / this / these 的先行词是否明确，单复数、有生命性是否一致。</li>\n<li>回头解标记难题：借后文或段际结论反推，检查首尾照应。</li>\n</ol>\n<p><b>判据：</b>代入后通顺、连贯、指代无歧义、搭配正确、与首尾照应；发现矛盾立即回改。</p>\n<h3>模板与自查清单（交卷前照着做）</h3>\n<ul>\n<li>首句圈出主题词与情感方向，写下一句话基调。</li>\n<li>每个空先预测词性和语义，再对照选项。</li>\n<li>逻辑连接词先圈出，判断转折/因果/时序/并列方向。</li>\n<li>复现线索由近及远划线，确认概念一致再落笔。</li>\n<li>搭配题先核介词、副词与句型框架，再看词义。</li>\n<li>难题做标记跳过，不卡在一个空上纠结。</li>\n<li>填完带答案通读，核对指代单复数与时态。</li>\n<li>首尾照应检查一遍，与基调相反的选项回改。</li>\n</ul>\n<h3>考场动作（时间与顺序）</h3>\n<p>本板块建议约 8 分钟，按三遍分配：第一遍约 2 分钟通读，不看选项，抓主题与基调；第二遍约 5 分钟先易后难逐空作答，单空犹豫超过 1 分钟先跳过；第三遍约 1 分钟带答案复核、回填标记空。拿不准的空先往下读，借后文复现词和结论句回头解；到时间上限即停手，把时间留给后续大题。</p>\n<div class=\"note-box\">常见错因：① 拿题就逐空看选项，未读语篇先被选项带节奏；纠正：先花 2 分钟通读首句和段首句再动笔。② 只盯空格所在句，不向前向后找线索；纠正：每空至少回读前后各一句。③ 凭语感勾选、说不出证据，忽略介词、副词、时态与搭配；纠正：说出排除另外三项的搭配或线索理由。</div>\n<details class=\"think\"><summary>想一想：四个实词放进单句都通顺，这一空先走哪一步？</summary><p>先走方法 5：不看选项预测词性与语义，再按词性、搭配、语境三关逐项排除；仍有两项接近时，回到方法 3 检索复现线索，最后用方法 6 代入通读核对，而不是凭第一感觉勾选。</p></details>\n<h3>下一步</h3>\n<p>模块 05《阅读理解：定位、主旨、推断与词义》会把阅读从“填一个词”扩展到“读懂整段并答题”，本模块练的通读抓基调、复现检索和句间逻辑判断，正是阅读定位与推断的基础。</p>",
+  "tip": "先通读首句定主题与基调，再按“逻辑 → 复现 → 搭配 → 通读”四步填空；拿不准先跳过，借后文线索回填，交卷前带答案复核指代与连贯。",
   "mini": {
     "id": "en4m",
     "topic": "完形填空：语境与搭配",
-    "q": "In the sentence \"The work was tiring, ______ she felt proud to have finished it.\", which connector best fits the blank?",
-    "options": ["so", "however", "because", "therefore"],
-    "answer": 1,
+    "q": "The draft looked rough at first, ______ after several revisions the whole class approved it.",
+    "options": [
+      "but",
+      "so",
+      "because",
+      "therefore"
+    ],
+    "answer": 0,
     "source": "本节点知识卡·读后小练（自编，非官方真题）",
-    "explain": "前句疲惫与后句自豪是转折关系，however（然而）符合；so 和 therefore 表因果，because 表原因，都不能连接转折。",
+    "explain": "① 看空前：初稿粗糙，空后：全班认可，语义方向相反；② 判定为转折关系；③ so、therefore 表因果结果，because 表原因，均不能连接前后相反；④ 选 but（然而）。",
     "syllabusId": "en-26"
   },
   "levels": {
@@ -23,101 +28,151 @@
       {
         "id": "en4b01",
         "topic": "完形填空：语境与搭配",
-        "q": "The road was icy this morning; ______, the bus arrived earlier than usual.",
-        "options": ["Otherwise", "Besides", "However", "Therefore"],
-        "answer": 2,
+        "q": "The morning practice felt long and tiring, ______ by the end of the week everyone looked forward to it.",
+        "options": [
+          "but",
+          "so",
+          "or",
+          "because"
+        ],
+        "answer": 0,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "路面结冰按常理公交车会晚点，结果却比平时早到，前后是转折关系，However（然而）符合；Otherwise 否则、Besides 而且、Therefore 因此，均不表转折。",
+        "explain": "① 空前说练习又长又累，空后说大家开始期待，前后方向相反；② 判定为转折关系；③ so 表因果结果，or 表选择，because 表原因，都不能连接相反方向；④ 选 but。",
         "syllabusId": "en-26"
       },
       {
         "id": "en4b02",
         "topic": "完形填空：语境与搭配",
-        "q": "My grandfather keeps a small ______ in the backyard. He grows tomatoes and carrots in it every spring.",
-        "options": ["garden", "pool", "library", "kitchen"],
-        "answer": 0,
+        "q": "Every weekend, Grandma prepares a jar of jam from the ______ growing in her garden.",
+        "options": [
+          "papers",
+          "fruits",
+          "keys",
+          "books"
+        ],
+        "answer": 1,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "后句“种西红柿和胡萝卜”复现了花园的线索，garden 花园符合；pool 水池、library 图书馆、kitchen 厨房都不能用来种菜。",
+        "explain": "① 由末句 garden 与 jam 检索复现线索；② 果酱由园中果实制成，属于同一概念场；③ papers 纸张、keys 钥匙、books 书籍都不能做果酱，与花园场景不符；④ 选 fruits。",
         "syllabusId": "en-26"
       },
       {
         "id": "en4b03",
         "topic": "完形填空：语境与搭配",
-        "q": "She had practiced the speech many times; ______, her hands still shook when she stood on stage.",
-        "options": ["therefore", "besides", "otherwise", "yet"],
-        "answer": 3,
+        "q": "The path was covered in fallen leaves; ______ the children kept slipping and laughing as they walked.",
+        "options": [
+          "however",
+          "instead",
+          "therefore",
+          "still"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "排练多次与上台仍手抖构成转折，yet（然而）连接转折；therefore 因此、besides 而且、otherwise 否则，逻辑方向不符。",
+        "explain": "① 前句落叶铺路，后句孩子不断打滑，前因后果；② 判定为因果关系，空后是结果；③ however 然而、instead 相反、still 仍然，均不承接结果；④ 选 therefore（因此）。",
         "syllabusId": "en-26"
       },
       {
         "id": "en4b04",
         "topic": "完形填空：语境与搭配",
-        "q": "The two boys ______ their bicycles to the park and spent the whole afternoon there.",
-        "options": ["ride", "rode", "riding", "ridden"],
+        "q": "The problem looked simple on the surface, yet it turned out to be far more ______ than the team had thought.",
+        "options": [
+          "gentle",
+          "complex",
+          "cheap",
+          "quiet"
+        ],
         "answer": 1,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "后句 spent 是一般过去时，and 并列动作时态需一致，用过去式 rode；ride 是原形，riding 是分词，ridden 是过去分词，都不能单独作谓语。",
+        "explain": "① 由 yet 判定前后反义对比；② simple 的对立面应是“复杂”，符合“起初以为简单、实际更难”的对照；③ gentle 温和、cheap 便宜、quiet 安静，都不能与 simple 构成对照；④ 选 complex。",
         "syllabusId": "en-26"
       },
       {
         "id": "en4b05",
         "topic": "完形填空：语境与搭配",
-        "q": "The question looked easy at first, but it proved far more ______ than we had expected.",
-        "options": ["difficult", "boring", "famous", "gentle"],
-        "answer": 0,
+        "q": "Despite the cold wind, the volunteers remained ______ and finished painting the wall before noon.",
+        "options": [
+          "nervous",
+          "doubtful",
+          "cheerful",
+          "silent"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "but 前后反义对比，easy 的反义词是 difficult（难的），符合“起初以为简单、实际更难”的对照；boring 无聊、famous 著名、gentle 温和，都不能与 easy 构成反义对照。",
+        "explain": "① Despite 提示语境为正面坚持；② 通读基调是积极完成任务；③ nervous 紧张、doubtful 怀疑、silent 沉默均为消极或中性，与基调相反；④ 选 cheerful（欢快的）。",
         "syllabusId": "en-26"
       },
       {
         "id": "en4b06",
         "topic": "完形填空：语境与搭配",
-        "q": "______ the help of her classmates, Lily finished the project on time.",
-        "options": ["On", "For", "Because", "With"],
+        "q": "Readers are advised to pay ______ to the author's notes at the bottom of each chapter.",
+        "options": [
+          "care",
+          "notice",
+          "focus",
+          "attention"
+        ],
         "answer": 3,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "with the help of sb. 是固定搭配“在某人帮助下”，介词必须用 with；because 后接从句、不能直接接名词短语，on/for 也都不能与 the help of 构成搭配。",
+        "explain": "① 先拆结构：pay + 名词 + to 是固定框架；② pay attention to 为固定搭配“注意”，介词与名词均不可替换；③ care 与 focus 不接 to 构成此框架，notice 习惯搭配为 take notice of；④ 选 attention。",
         "syllabusId": "en-27"
       },
       {
         "id": "en4b07",
         "topic": "完形填空：语境与搭配",
-        "q": "The baby was sleeping, so the speaker turned off the music and spoke ______.",
-        "options": ["loudly", "quietly", "angrily", "proudly"],
-        "answer": 1,
+        "q": "Success in this task depends largely ______ careful preparation rather than luck.",
+        "options": [
+          "in",
+          "at",
+          "on",
+          "for"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "婴儿在睡觉，说话必须轻，quietly 安静地符合场景；loudly 大声地相反，angrily 生气地、proudly 自豪地与语境无关。",
+        "explain": "① 空格在 depend 之后，考查动词与介词搭配；② depend on 是固定搭配“依靠、取决于”；③ in、at、for 都不能与 depend 搭配，介词替换后框架不成立；④ 选 on。",
         "syllabusId": "en-27"
       },
       {
         "id": "en4b08",
         "topic": "完形填空：语境与搭配",
-        "q": "We took shelter ______ the heavy rain and waited for the bus at the stop.",
-        "options": ["in front of", "with the help of", "because of", "instead of"],
-        "answer": 2,
+        "q": "It took him two afternoons to ______ the old radio he found in the basement.",
+        "options": [
+          "fix up",
+          "put up",
+          "give up",
+          "take off"
+        ],
+        "answer": 0,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "躲雨是因为下大雨，because of（因为）后接名词短语；in front of 在……前面、with the help of 在……帮助下、instead of 代替，语义不通。",
+        "explain": "① 宾语是旧收音机，动作应为修理；② 短语动词 fix up 表示“修理、修整”；③ put up 张贴/搭建，give up 放弃，take off 起飞/脱下，语义与收音机不符；④ 选 fix up。",
         "syllabusId": "en-27"
       },
       {
         "id": "en4b09",
         "topic": "完形填空：语境与搭配",
-        "q": "The letter from his old friend was such a warm ______ after a lonely winter.",
-        "options": ["gift", "enemy", "mistake", "shadow"],
-        "answer": 0,
+        "q": "The campers set ______ a tent by the lake before the rain started.",
+        "options": [
+          "out",
+          "up",
+          "off",
+          "down"
+        ],
+        "answer": 1,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "老友来信是温暖的礼物，gift 在此处比喻心意；enemy 敌人、mistake 错误、shadow 阴影，都是负面意义，与 warm 不搭配。",
+        "explain": "① 宾语是帐篷，考查 set 短语动词；② set up 表示“搭起、支起”，与帐篷搭配成立；③ set out 出发，set off 动身，set down 放下，均不接帐篷作宾语；④ 选 up。",
         "syllabusId": "en-27"
       },
       {
         "id": "en4b10",
         "topic": "完形填空：语境与搭配",
-        "q": "I noticed an old man ______ on the bench, feeding birds from a paper bag.",
-        "options": ["sits", "sat", "to sit", "sitting"],
-        "answer": 3,
+        "q": "I noticed a stranger ______ at the door, reading the notice carefully.",
+        "options": [
+          "stands",
+          "stood",
+          "standing",
+          "to stand"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·基础自测（自编，非官方真题）",
-        "explain": "notice sb. doing sth. 表示注意到某人正在做某事，用现在分词 sitting；sits 三单、sat 过去式、to sit 不定式，都不符合宾补结构。",
+        "explain": "① 句中已有谓语 noticed，空格需作宾语补足语；② notice sb. doing sth. 表示注意到某人正在做，用现在分词；③ stands 三单谓语、stood 过去式谓语、to stand 不定式均不符合宾补结构；④ 选 standing。",
         "syllabusId": "en-27"
       }
     ],
@@ -126,121 +181,171 @@
         "id": "en4i01",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 1 in Cloze A.",
-        "options": ["argue", "stop", "sleep", "shout"],
-        "answer": 1,
+        "options": [
+          "quit",
+          "sing",
+          "wait",
+          "arrive"
+        ],
+        "answer": 0,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "前句“路过走得很快”，与“从没想停下来看看”呼应，stop 符合；argue 争吵、sleep 睡觉、shout 喊叫，均与路过市场的语境不符。",
+        "explain": "① 首段讲第一节课手颤、泥团总滑下转盘，处境受挫；② 基调是“差点想放弃”；③ sing 唱歌、wait 等待、arrive 到达都不带受挫退出之意；④ 选 quit（放弃）。",
         "syllabusId": "en-26",
         "passageLabel": "Cloze A",
-        "passage": "A small open-air market started last month on the square near my apartment. Every Saturday morning, vendors lay out fresh fruit, homemade bread and old books. At first, I walked past it quickly and never thought to ____1____.\n\nOne rainy Saturday, I waited under a shop window for the rain to pass. A seller offered me hot tea, and we began to talk. His bread used the recipes his mother left ____2____.\n\nThe market has changed my weekends. I now buy vegetables there and have met several neighbors I once only nodded to. Some people worry the prices are higher than those in the supermarket, ____3____ most visitors say the friendly talk and fresh food are worth the money. The square, once quiet after breakfast, now fills with voices and the smell of baking. What began as a simple market has ____4____ a warm meeting place for the community. I am glad I did not ____5____ the first rainy morning away."
+        "passage": "Last spring, I signed up for a weekly pottery class, mostly to fill my weekends. The first lesson was harder than I expected. My hands trembled, and the clay kept slipping off the wheel. I almost decided to ____1____ after that first messy attempt.\n\nOur teacher did not push us to be perfect; she walked around each table and watched our hands work, saying, \"Feel the clay; it tells you what it wants.\" In the second month, my first small bowl finally came out smooth. I ____2____ it carefully all the way home.\n\nSome classmates dropped out saying the work was too slow and ____3____. Yet I look forward to Saturday evenings. The class has taught me to stay calm when things go wrong. A good potter does not ____4____ the wheel after one cracked bowl; she starts again with fresh clay. If you are thinking about joining a class, choose one that fits your own speed, ____5____ one that sounds impressive."
       },
       {
         "id": "en4i02",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 2 in Cloze A.",
-        "options": ["out", "up", "off", "behind"],
-        "answer": 3,
+        "options": [
+          "drove",
+          "carried",
+          "threw",
+          "dropped"
+        ],
+        "answer": 1,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "leave behind 是固定搭配“留下、遗留”，指母亲留下的配方；leave out 遗漏、leave up 留下张贴、leave off 停止，均不与 recipes 搭配。",
+        "explain": "① 宾语是亲手做好的小碗，状语 carefully all the way home；② 动作应是小心捧带回家；③ drove 驾车、threw 扔、dropped 掉落都与珍惜成果的语境不符；④ 选 carried。",
         "syllabusId": "en-27",
         "passageLabel": "Cloze A",
-        "passage": "A small open-air market started last month on the square near my apartment. Every Saturday morning, vendors lay out fresh fruit, homemade bread and old books. At first, I walked past it quickly and never thought to ____1____.\n\nOne rainy Saturday, I waited under a shop window for the rain to pass. A seller offered me hot tea, and we began to talk. His bread used the recipes his mother left ____2____.\n\nThe market has changed my weekends. I now buy vegetables there and have met several neighbors I once only nodded to. Some people worry the prices are higher than those in the supermarket, ____3____ most visitors say the friendly talk and fresh food are worth the money. The square, once quiet after breakfast, now fills with voices and the smell of baking. What began as a simple market has ____4____ a warm meeting place for the community. I am glad I did not ____5____ the first rainy morning away."
+        "passage": "Last spring, I signed up for a weekly pottery class, mostly to fill my weekends. The first lesson was harder than I expected. My hands trembled, and the clay kept slipping off the wheel. I almost decided to ____1____ after that first messy attempt.\n\nOur teacher did not push us to be perfect; she walked around each table and watched our hands work, saying, \"Feel the clay; it tells you what it wants.\" In the second month, my first small bowl finally came out smooth. I ____2____ it carefully all the way home.\n\nSome classmates dropped out saying the work was too slow and ____3____. Yet I look forward to Saturday evenings. The class has taught me to stay calm when things go wrong. A good potter does not ____4____ the wheel after one cracked bowl; she starts again with fresh clay. If you are thinking about joining a class, choose one that fits your own speed, ____5____ one that sounds impressive."
       },
       {
         "id": "en4i03",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 3 in Cloze A.",
-        "options": ["but", "so", "because", "and"],
-        "answer": 0,
+        "options": [
+          "exciting",
+          "famous",
+          "boring",
+          "lucky"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "前半句有人嫌价高，后半句多数人觉得值，前后转折用 but；so 因此、because 因为、and 并列，逻辑不符。",
+        "explain": "① 与 slow 并列，描述退课同学眼中的缺点，应是贬义；② 与作者每周期待形成对比；③ exciting 令人兴奋、famous 著名、lucky 幸运均为褒义，方向相反；④ 选 boring（枯燥的）。",
         "syllabusId": "en-26",
         "passageLabel": "Cloze A",
-        "passage": "A small open-air market started last month on the square near my apartment. Every Saturday morning, vendors lay out fresh fruit, homemade bread and old books. At first, I walked past it quickly and never thought to ____1____.\n\nOne rainy Saturday, I waited under a shop window for the rain to pass. A seller offered me hot tea, and we began to talk. His bread used the recipes his mother left ____2____.\n\nThe market has changed my weekends. I now buy vegetables there and have met several neighbors I once only nodded to. Some people worry the prices are higher than those in the supermarket, ____3____ most visitors say the friendly talk and fresh food are worth the money. The square, once quiet after breakfast, now fills with voices and the smell of baking. What began as a simple market has ____4____ a warm meeting place for the community. I am glad I did not ____5____ the first rainy morning away."
+        "passage": "Last spring, I signed up for a weekly pottery class, mostly to fill my weekends. The first lesson was harder than I expected. My hands trembled, and the clay kept slipping off the wheel. I almost decided to ____1____ after that first messy attempt.\n\nOur teacher did not push us to be perfect; she walked around each table and watched our hands work, saying, \"Feel the clay; it tells you what it wants.\" In the second month, my first small bowl finally came out smooth. I ____2____ it carefully all the way home.\n\nSome classmates dropped out saying the work was too slow and ____3____. Yet I look forward to Saturday evenings. The class has taught me to stay calm when things go wrong. A good potter does not ____4____ the wheel after one cracked bowl; she starts again with fresh clay. If you are thinking about joining a class, choose one that fits your own speed, ____5____ one that sounds impressive."
       },
       {
         "id": "en4i04",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 4 in Cloze A.",
-        "options": ["turned", "paid", "become", "opened"],
+        "options": [
+          "clean",
+          "repair",
+          "blame",
+          "feed"
+        ],
         "answer": 2,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "句意为“从一个普通社区市场变成了温暖的聚会场所”，become 变得符合；turn 需搭配 into，pay 支付，open 打开，搭配和语义都不通。",
-        "syllabusId": "en-26",
+        "explain": "① 句意为一只碗开裂后，好陶工不责怪转盘，而是换泥重来；② 空后 the wheel 是动作对象，含推诿责任之意；③ clean 清理、repair 修理、feed 喂养都不接转盘作责怪对象；④ 选 blame（责怪）。",
+        "syllabusId": "en-27",
         "passageLabel": "Cloze A",
-        "passage": "A small open-air market started last month on the square near my apartment. Every Saturday morning, vendors lay out fresh fruit, homemade bread and old books. At first, I walked past it quickly and never thought to ____1____.\n\nOne rainy Saturday, I waited under a shop window for the rain to pass. A seller offered me hot tea, and we began to talk. His bread used the recipes his mother left ____2____.\n\nThe market has changed my weekends. I now buy vegetables there and have met several neighbors I once only nodded to. Some people worry the prices are higher than those in the supermarket, ____3____ most visitors say the friendly talk and fresh food are worth the money. The square, once quiet after breakfast, now fills with voices and the smell of baking. What began as a simple market has ____4____ a warm meeting place for the community. I am glad I did not ____5____ the first rainy morning away."
+        "passage": "Last spring, I signed up for a weekly pottery class, mostly to fill my weekends. The first lesson was harder than I expected. My hands trembled, and the clay kept slipping off the wheel. I almost decided to ____1____ after that first messy attempt.\n\nOur teacher did not push us to be perfect; she walked around each table and watched our hands work, saying, \"Feel the clay; it tells you what it wants.\" In the second month, my first small bowl finally came out smooth. I ____2____ it carefully all the way home.\n\nSome classmates dropped out saying the work was too slow and ____3____. Yet I look forward to Saturday evenings. The class has taught me to stay calm when things go wrong. A good potter does not ____4____ the wheel after one cracked bowl; she starts again with fresh clay. If you are thinking about joining a class, choose one that fits your own speed, ____5____ one that sounds impressive."
       },
       {
         "id": "en4i05",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 5 in Cloze A.",
-        "options": ["keep", "waste", "hide", "share"],
-        "answer": 1,
+        "options": [
+          "because of",
+          "along with",
+          "according to",
+          "rather than"
+        ],
+        "answer": 3,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "waste sth. away 在此指“把那个雨天白白错过”，waste 与 away 搭配；keep 保留、hide 藏、share 分享，与“庆幸没有错过”的语境相反。",
+        "explain": "① 比较两类选择：适合自己节奏的班，____ 听起来光鲜的班；② 前后是取舍并列，需引出被舍弃的一项；③ because of 因为、along with 连同、according to 根据，均不表取舍；④ 选 rather than（而不是）。",
         "syllabusId": "en-27",
         "passageLabel": "Cloze A",
-        "passage": "A small open-air market started last month on the square near my apartment. Every Saturday morning, vendors lay out fresh fruit, homemade bread and old books. At first, I walked past it quickly and never thought to ____1____.\n\nOne rainy Saturday, I waited under a shop window for the rain to pass. A seller offered me hot tea, and we began to talk. His bread used the recipes his mother left ____2____.\n\nThe market has changed my weekends. I now buy vegetables there and have met several neighbors I once only nodded to. Some people worry the prices are higher than those in the supermarket, ____3____ most visitors say the friendly talk and fresh food are worth the money. The square, once quiet after breakfast, now fills with voices and the smell of baking. What began as a simple market has ____4____ a warm meeting place for the community. I am glad I did not ____5____ the first rainy morning away."
+        "passage": "Last spring, I signed up for a weekly pottery class, mostly to fill my weekends. The first lesson was harder than I expected. My hands trembled, and the clay kept slipping off the wheel. I almost decided to ____1____ after that first messy attempt.\n\nOur teacher did not push us to be perfect; she walked around each table and watched our hands work, saying, \"Feel the clay; it tells you what it wants.\" In the second month, my first small bowl finally came out smooth. I ____2____ it carefully all the way home.\n\nSome classmates dropped out saying the work was too slow and ____3____. Yet I look forward to Saturday evenings. The class has taught me to stay calm when things go wrong. A good potter does not ____4____ the wheel after one cracked bowl; she starts again with fresh clay. If you are thinking about joining a class, choose one that fits your own speed, ____5____ one that sounds impressive."
       },
       {
         "id": "en4i06",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 1 in Cloze B.",
-        "options": ["carefully", "angrily", "suddenly", "bravely"],
-        "answer": 0,
+        "options": [
+          "follow",
+          "return",
+          "shine",
+          "disappear"
+        ],
+        "answer": 3,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "捡到钱包后小心地打开，carefully 符合拾物者的谨慎态度；angrily 生气地、suddenly 突然地、bravely 勇敢地，均不贴合场景。",
-        "syllabusId": "en-27",
+        "explain": "① 火车出站后，窗外房屋依次向后退去；② 动作应是从视野中消失；③ follow 跟随、return 返回、shine 发亮，都不符合车窗外的视角；④ 选 disappear。",
+        "syllabusId": "en-26",
         "passageLabel": "Cloze B",
-        "passage": "Last Friday afternoon, Lin Tao was walking home from school when he spotted a dark wallet outside the bus stop. He picked it up and opened it ____1____. Inside there were a bank card, a few coins and a photo of an old couple.\n\nThere was no name on the wallet, but the photo gave him a clue. The bus driver said the couple often ____2____ the 4:30 bus to the market, so Lin Tao waited at the stop the next afternoon. Sure enough, a white-haired lady arrived and asked if anyone had ____3____ a wallet.\n\nThe wallet belonged to her husband, who had just left hospital. The lady was so thankful that she ____4____ Lin Tao a box of chocolates. He refused, saying anyone would have done the same. His teacher later praised him in class, but Lin Tao simply said the honest thing had also been the ____5____ thing."
+        "passage": "Last summer, I took the train to visit my grandmother in the countryside, my first long journey without my parents. The station was crowded, and I double-checked my ticket three times before boarding. When the train pulled out, I pressed my face to the window and watched the houses ____1____.\n\nAn elderly lady sitting next to me noticed I was nervous. She offered me a candy and asked whom I was visiting. When I told her, she smiled and said her own granddaughter lived in the same town. We talked for most of the trip, and she ____2____ me how to read the signs along the railway.\n\nI arrived before dark, and Grandma was waiting at the exit with a warm coat. That trip taught me that a first attempt always looks ____3____ than it really is. You may feel frightened before you start, ____4____ once you begin, the fear usually fades quickly. Next time, I will not let worry ____5____ me from trying something new."
       },
       {
         "id": "en4i07",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 2 in Cloze B.",
-        "options": ["ran", "missed", "drove", "took"],
-        "answer": 3,
+        "options": [
+          "taught",
+          "paid",
+          "sold",
+          "asked"
+        ],
+        "answer": 0,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "take the bus 是固定搭配“乘公交”，句中说老夫妇常坐 4:30 的车；ran 跑、miss 错过、drive 开车，与 bus 搭配不当。",
-        "syllabusId": "en-26",
+        "explain": "① 结构为 teach sb. how to do，意为“教某人如何做”；② 邻座老人讲解如何辨认沿线路标；③ paid 支付、sold 出售、asked 询问都不接 how to read 作说明内容；④ 选 taught。",
+        "syllabusId": "en-27",
         "passageLabel": "Cloze B",
-        "passage": "Last Friday afternoon, Lin Tao was walking home from school when he spotted a dark wallet outside the bus stop. He picked it up and opened it ____1____. Inside there were a bank card, a few coins and a photo of an old couple.\n\nThere was no name on the wallet, but the photo gave him a clue. The bus driver said the couple often ____2____ the 4:30 bus to the market, so Lin Tao waited at the stop the next afternoon. Sure enough, a white-haired lady arrived and asked if anyone had ____3____ a wallet.\n\nThe wallet belonged to her husband, who had just left hospital. The lady was so thankful that she ____4____ Lin Tao a box of chocolates. He refused, saying anyone would have done the same. His teacher later praised him in class, but Lin Tao simply said the honest thing had also been the ____5____ thing."
+        "passage": "Last summer, I took the train to visit my grandmother in the countryside, my first long journey without my parents. The station was crowded, and I double-checked my ticket three times before boarding. When the train pulled out, I pressed my face to the window and watched the houses ____1____.\n\nAn elderly lady sitting next to me noticed I was nervous. She offered me a candy and asked whom I was visiting. When I told her, she smiled and said her own granddaughter lived in the same town. We talked for most of the trip, and she ____2____ me how to read the signs along the railway.\n\nI arrived before dark, and Grandma was waiting at the exit with a warm coat. That trip taught me that a first attempt always looks ____3____ than it really is. You may feel frightened before you start, ____4____ once you begin, the fear usually fades quickly. Next time, I will not let worry ____5____ me from trying something new."
       },
       {
         "id": "en4i08",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 3 in Cloze B.",
-        "options": ["lost", "borrowed", "found", "sold"],
-        "answer": 2,
+        "options": [
+          "worse",
+          "cheaper",
+          "safer",
+          "clearer"
+        ],
+        "answer": 0,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "女士询问是否有人捡到钱包，found 与开篇捡到钱包复现；lost 丢失、borrow 借入、sell 卖出，与寻物场景不符。",
+        "explain": "① 后文说开始后恐惧很快消退，可见首次尝试事前看着比实际更糟；② than 提示比较级，语义偏负面；③ cheaper 更便宜、safer 更安全、clearer 更清楚，方向与语境不符；④ 选 worse。",
         "syllabusId": "en-26",
         "passageLabel": "Cloze B",
-        "passage": "Last Friday afternoon, Lin Tao was walking home from school when he spotted a dark wallet outside the bus stop. He picked it up and opened it ____1____. Inside there were a bank card, a few coins and a photo of an old couple.\n\nThere was no name on the wallet, but the photo gave him a clue. The bus driver said the couple often ____2____ the 4:30 bus to the market, so Lin Tao waited at the stop the next afternoon. Sure enough, a white-haired lady arrived and asked if anyone had ____3____ a wallet.\n\nThe wallet belonged to her husband, who had just left hospital. The lady was so thankful that she ____4____ Lin Tao a box of chocolates. He refused, saying anyone would have done the same. His teacher later praised him in class, but Lin Tao simply said the honest thing had also been the ____5____ thing."
+        "passage": "Last summer, I took the train to visit my grandmother in the countryside, my first long journey without my parents. The station was crowded, and I double-checked my ticket three times before boarding. When the train pulled out, I pressed my face to the window and watched the houses ____1____.\n\nAn elderly lady sitting next to me noticed I was nervous. She offered me a candy and asked whom I was visiting. When I told her, she smiled and said her own granddaughter lived in the same town. We talked for most of the trip, and she ____2____ me how to read the signs along the railway.\n\nI arrived before dark, and Grandma was waiting at the exit with a warm coat. That trip taught me that a first attempt always looks ____3____ than it really is. You may feel frightened before you start, ____4____ once you begin, the fear usually fades quickly. Next time, I will not let worry ____5____ me from trying something new."
       },
       {
         "id": "en4i09",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 4 in Cloze B.",
-        "options": ["borrowed", "returned", "lent", "offered"],
-        "answer": 3,
+        "options": [
+          "so",
+          "because",
+          "but",
+          "and"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "offer sb. sth. 表示“主动给某人某物”，女士主动塞给他一盒巧克力；borrow 借入、return 归还、lend 借出，方向与搭配都不对。",
-        "syllabusId": "en-27",
+        "explain": "① 前句出发前害怕，后句一开始恐惧就消退，前后语义相反；② 判定为转折关系；③ so 因此、because 因为、and 并列，都不能连接相反方向；④ 选 but。",
+        "syllabusId": "en-26",
         "passageLabel": "Cloze B",
-        "passage": "Last Friday afternoon, Lin Tao was walking home from school when he spotted a dark wallet outside the bus stop. He picked it up and opened it ____1____. Inside there were a bank card, a few coins and a photo of an old couple.\n\nThere was no name on the wallet, but the photo gave him a clue. The bus driver said the couple often ____2____ the 4:30 bus to the market, so Lin Tao waited at the stop the next afternoon. Sure enough, a white-haired lady arrived and asked if anyone had ____3____ a wallet.\n\nThe wallet belonged to her husband, who had just left hospital. The lady was so thankful that she ____4____ Lin Tao a box of chocolates. He refused, saying anyone would have done the same. His teacher later praised him in class, but Lin Tao simply said the honest thing had also been the ____5____ thing."
+        "passage": "Last summer, I took the train to visit my grandmother in the countryside, my first long journey without my parents. The station was crowded, and I double-checked my ticket three times before boarding. When the train pulled out, I pressed my face to the window and watched the houses ____1____.\n\nAn elderly lady sitting next to me noticed I was nervous. She offered me a candy and asked whom I was visiting. When I told her, she smiled and said her own granddaughter lived in the same town. We talked for most of the trip, and she ____2____ me how to read the signs along the railway.\n\nI arrived before dark, and Grandma was waiting at the exit with a warm coat. That trip taught me that a first attempt always looks ____3____ than it really is. You may feel frightened before you start, ____4____ once you begin, the fear usually fades quickly. Next time, I will not let worry ____5____ me from trying something new."
       },
       {
         "id": "en4i10",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 5 in Cloze B.",
-        "options": ["hardest", "right", "last", "dull"],
-        "answer": 1,
+        "options": [
+          "invite",
+          "save",
+          "praise",
+          "stop"
+        ],
+        "answer": 3,
         "source": "本节点知识卡·过渡题（自编，非官方真题）",
-        "explain": "句意为“诚实的做法同时也是正确的做法”，right 与 honest 同义复现；hardest 最难、last 最后、dull 乏味，语义不通。",
-        "syllabusId": "en-26",
+        "explain": "① 框架为 stop sb. from doing sth.，表示“阻止某人做某事”；② 句意为不让担忧阻止自己尝试新事物；③ invite 邀请、save 挽救、praise 表扬均不与 from doing 搭配；④ 选 stop。",
+        "syllabusId": "en-27",
         "passageLabel": "Cloze B",
-        "passage": "Last Friday afternoon, Lin Tao was walking home from school when he spotted a dark wallet outside the bus stop. He picked it up and opened it ____1____. Inside there were a bank card, a few coins and a photo of an old couple.\n\nThere was no name on the wallet, but the photo gave him a clue. The bus driver said the couple often ____2____ the 4:30 bus to the market, so Lin Tao waited at the stop the next afternoon. Sure enough, a white-haired lady arrived and asked if anyone had ____3____ a wallet.\n\nThe wallet belonged to her husband, who had just left hospital. The lady was so thankful that she ____4____ Lin Tao a box of chocolates. He refused, saying anyone would have done the same. His teacher later praised him in class, but Lin Tao simply said the honest thing had also been the ____5____ thing."
+        "passage": "Last summer, I took the train to visit my grandmother in the countryside, my first long journey without my parents. The station was crowded, and I double-checked my ticket three times before boarding. When the train pulled out, I pressed my face to the window and watched the houses ____1____.\n\nAn elderly lady sitting next to me noticed I was nervous. She offered me a candy and asked whom I was visiting. When I told her, she smiled and said her own granddaughter lived in the same town. We talked for most of the trip, and she ____2____ me how to read the signs along the railway.\n\nI arrived before dark, and Grandma was waiting at the exit with a warm coat. That trip taught me that a first attempt always looks ____3____ than it really is. You may feel frightened before you start, ____4____ once you begin, the fear usually fades quickly. Next time, I will not let worry ____5____ me from trying something new."
       }
     ],
     "challenge": [
@@ -248,121 +353,171 @@
         "id": "en4c01",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 1 in Cloze C.",
-        "options": ["and", "so", "but", "because"],
-        "answer": 2,
+        "options": [
+          "in",
+          "with",
+          "at",
+          "for"
+        ],
+        "answer": 1,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "前面想退出，后面管理员挽留再留一周，前后转折用 but；and 并列、so 因果、because 原因，方向不符。",
-        "syllabusId": "en-26",
+        "explain": "① 结构为 call sb. with a question，介词 with 表示“带着（问题）”；② 母亲每晚带着一个问题打来电话；③ in、at、for 都不能在该结构中表示携带问题；④ 选 with。",
+        "syllabusId": "en-27",
         "passageLabel": "Cloze C",
-        "passage": "When I first volunteered at the city animal shelter, I expected to spend my time playing with cats and dogs. The reality was different: most of my work consisted of cleaning, feeding and writing down medical records. At the beginning, the dirty cages and loud barking made me want to quit, ____1____ the shelter keeper asked me to stay for one more week.\n\nDuring that week, a small scared dog was brought in from a rainy street. It refused food and hid behind a door, and no one could get close to it. Slowly, however, it began to recognize my voice. One evening, it walked out of its corner and allowed me to ____2____ its head. That moment changed everything.\n\nI now return every Saturday. The animals do not speak our language, but they read our patience. A kind word and a steady hand can ____3____ a frightened dog feel safe again. Some people say volunteering costs too much time, ____4____ the hours I spend there have given me a calmer mind and better understanding of responsibility. The shelter still needs more hands, and every new volunteer ____5____ the lives of both the animals and themselves."
+        "passage": "When a free smartphone class opened at the community center last winter, my mother signed up at once. At sixty-two, she had used a basic phone for years, but friends kept sending voice messages and videos she could not open.\n\nThe class met twice a week. Most learners were over sixty and wrote every step in a small notebook. The teacher moved slowly, repeating each step twice. At first, my mother called me nearly every evening ____1____ a question: how to save a photo, how to add a contact. I tried to explain over the phone, but some steps were hard to show without a screen.\n\nAfter a month, she called less often. One Saturday morning, she ____2____ me a video of her garden, filmed and edited on her own. She had also learned to read the news and call old classmates. Her confidence grew with each skill.\n\nSome people say older learners cannot keep up with new technology. ____3____, the class showed that patience and regular practice work at any age. My mother still asks me things from time to time, ____4____ now she can solve most small problems by herself. The class has not only taught her a few phone skills; it has ____5____ opened a door to a busier social life."
       },
       {
         "id": "en4c02",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 2 in Cloze C.",
-        "options": ["pet", "cut", "wash", "borrow"],
+        "options": [
+          "sent",
+          "borrowed",
+          "sold",
+          "returned"
+        ],
         "answer": 0,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "pet its head 指“抚摸它的头”，pet 作动词符合狗亲近人的动作；cut 剪、wash 洗、borrow 借，与怕人的狗场景不符。",
-        "syllabusId": "en-27",
+        "explain": "① 时间是周六早晨，母亲独立拍完剪辑了自家花园视频；② 动作是把视频发给我；③ borrowed 借入、sold 出售、returned 归还，都与分享学习成果的语境不符；④ 选 sent。",
+        "syllabusId": "en-26",
         "passageLabel": "Cloze C",
-        "passage": "When I first volunteered at the city animal shelter, I expected to spend my time playing with cats and dogs. The reality was different: most of my work consisted of cleaning, feeding and writing down medical records. At the beginning, the dirty cages and loud barking made me want to quit, ____1____ the shelter keeper asked me to stay for one more week.\n\nDuring that week, a small scared dog was brought in from a rainy street. It refused food and hid behind a door, and no one could get close to it. Slowly, however, it began to recognize my voice. One evening, it walked out of its corner and allowed me to ____2____ its head. That moment changed everything.\n\nI now return every Saturday. The animals do not speak our language, but they read our patience. A kind word and a steady hand can ____3____ a frightened dog feel safe again. Some people say volunteering costs too much time, ____4____ the hours I spend there have given me a calmer mind and better understanding of responsibility. The shelter still needs more hands, and every new volunteer ____5____ the lives of both the animals and themselves."
+        "passage": "When a free smartphone class opened at the community center last winter, my mother signed up at once. At sixty-two, she had used a basic phone for years, but friends kept sending voice messages and videos she could not open.\n\nThe class met twice a week. Most learners were over sixty and wrote every step in a small notebook. The teacher moved slowly, repeating each step twice. At first, my mother called me nearly every evening ____1____ a question: how to save a photo, how to add a contact. I tried to explain over the phone, but some steps were hard to show without a screen.\n\nAfter a month, she called less often. One Saturday morning, she ____2____ me a video of her garden, filmed and edited on her own. She had also learned to read the news and call old classmates. Her confidence grew with each skill.\n\nSome people say older learners cannot keep up with new technology. ____3____, the class showed that patience and regular practice work at any age. My mother still asks me things from time to time, ____4____ now she can solve most small problems by herself. The class has not only taught her a few phone skills; it has ____5____ opened a door to a busier social life."
       },
       {
         "id": "en4c03",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 3 in Cloze C.",
-        "options": ["refuse", "prevent", "advise", "make"],
-        "answer": 3,
+        "options": [
+          "Therefore",
+          "Besides",
+          "However",
+          "Otherwise"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "make sb./sth. feel safe 是使役结构“使……感到安全”，make 符合；refuse 拒绝、prevent 阻止、advise 建议，后不接此宾补结构表达该义。",
+        "explain": "① 前句说有人认为年长者跟不上新技术，后句说课堂证明耐心练习任何年龄都行；② 前后观点相反，判定转折；③ Therefore 因此、Besides 而且、Otherwise 否则，逻辑方向不符；④ 选 However。",
         "syllabusId": "en-26",
         "passageLabel": "Cloze C",
-        "passage": "When I first volunteered at the city animal shelter, I expected to spend my time playing with cats and dogs. The reality was different: most of my work consisted of cleaning, feeding and writing down medical records. At the beginning, the dirty cages and loud barking made me want to quit, ____1____ the shelter keeper asked me to stay for one more week.\n\nDuring that week, a small scared dog was brought in from a rainy street. It refused food and hid behind a door, and no one could get close to it. Slowly, however, it began to recognize my voice. One evening, it walked out of its corner and allowed me to ____2____ its head. That moment changed everything.\n\nI now return every Saturday. The animals do not speak our language, but they read our patience. A kind word and a steady hand can ____3____ a frightened dog feel safe again. Some people say volunteering costs too much time, ____4____ the hours I spend there have given me a calmer mind and better understanding of responsibility. The shelter still needs more hands, and every new volunteer ____5____ the lives of both the animals and themselves."
+        "passage": "When a free smartphone class opened at the community center last winter, my mother signed up at once. At sixty-two, she had used a basic phone for years, but friends kept sending voice messages and videos she could not open.\n\nThe class met twice a week. Most learners were over sixty and wrote every step in a small notebook. The teacher moved slowly, repeating each step twice. At first, my mother called me nearly every evening ____1____ a question: how to save a photo, how to add a contact. I tried to explain over the phone, but some steps were hard to show without a screen.\n\nAfter a month, she called less often. One Saturday morning, she ____2____ me a video of her garden, filmed and edited on her own. She had also learned to read the news and call old classmates. Her confidence grew with each skill.\n\nSome people say older learners cannot keep up with new technology. ____3____, the class showed that patience and regular practice work at any age. My mother still asks me things from time to time, ____4____ now she can solve most small problems by herself. The class has not only taught her a few phone skills; it has ____5____ opened a door to a busier social life."
       },
       {
         "id": "en4c04",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 4 in Cloze C.",
-        "options": ["but", "so", "unless", "because"],
-        "answer": 0,
+        "options": [
+          "so",
+          "unless",
+          "but",
+          "because"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "前句说有人嫌花时间，后句说自己收获很多，前后转折用 but；so 因此、unless 除非、because 表原因，逻辑方向都不符。",
+        "explain": "① 前句母亲仍偶尔问我问题，后句说现在多数小问题能自己解决；② 前后让步转折，语义相对；③ so 因此、unless 除非、because 因为，均不表转折；④ 选 but。",
         "syllabusId": "en-26",
         "passageLabel": "Cloze C",
-        "passage": "When I first volunteered at the city animal shelter, I expected to spend my time playing with cats and dogs. The reality was different: most of my work consisted of cleaning, feeding and writing down medical records. At the beginning, the dirty cages and loud barking made me want to quit, ____1____ the shelter keeper asked me to stay for one more week.\n\nDuring that week, a small scared dog was brought in from a rainy street. It refused food and hid behind a door, and no one could get close to it. Slowly, however, it began to recognize my voice. One evening, it walked out of its corner and allowed me to ____2____ its head. That moment changed everything.\n\nI now return every Saturday. The animals do not speak our language, but they read our patience. A kind word and a steady hand can ____3____ a frightened dog feel safe again. Some people say volunteering costs too much time, ____4____ the hours I spend there have given me a calmer mind and better understanding of responsibility. The shelter still needs more hands, and every new volunteer ____5____ the lives of both the animals and themselves."
+        "passage": "When a free smartphone class opened at the community center last winter, my mother signed up at once. At sixty-two, she had used a basic phone for years, but friends kept sending voice messages and videos she could not open.\n\nThe class met twice a week. Most learners were over sixty and wrote every step in a small notebook. The teacher moved slowly, repeating each step twice. At first, my mother called me nearly every evening ____1____ a question: how to save a photo, how to add a contact. I tried to explain over the phone, but some steps were hard to show without a screen.\n\nAfter a month, she called less often. One Saturday morning, she ____2____ me a video of her garden, filmed and edited on her own. She had also learned to read the news and call old classmates. Her confidence grew with each skill.\n\nSome people say older learners cannot keep up with new technology. ____3____, the class showed that patience and regular practice work at any age. My mother still asks me things from time to time, ____4____ now she can solve most small problems by herself. The class has not only taught her a few phone skills; it has ____5____ opened a door to a busier social life."
       },
       {
         "id": "en4c05",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 5 in Cloze C.",
-        "options": ["hide", "change", "waste", "doubt"],
-        "answer": 1,
+        "options": [
+          "never",
+          "hardly",
+          "also",
+          "only"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "句意为志愿者改变了动物和自己的生活，change 改变与责任语境搭配；hide 藏、waste 浪费、doubt 怀疑，均为负面意义。",
+        "explain": "① 前半句 not only taught skills，后半句并列递进打开社交之门；② not only...but also 框架中需用 also 呼应；③ never 从不、hardly 几乎不、only 只，都不表递进；④ 选 also。",
         "syllabusId": "en-27",
         "passageLabel": "Cloze C",
-        "passage": "When I first volunteered at the city animal shelter, I expected to spend my time playing with cats and dogs. The reality was different: most of my work consisted of cleaning, feeding and writing down medical records. At the beginning, the dirty cages and loud barking made me want to quit, ____1____ the shelter keeper asked me to stay for one more week.\n\nDuring that week, a small scared dog was brought in from a rainy street. It refused food and hid behind a door, and no one could get close to it. Slowly, however, it began to recognize my voice. One evening, it walked out of its corner and allowed me to ____2____ its head. That moment changed everything.\n\nI now return every Saturday. The animals do not speak our language, but they read our patience. A kind word and a steady hand can ____3____ a frightened dog feel safe again. Some people say volunteering costs too much time, ____4____ the hours I spend there have given me a calmer mind and better understanding of responsibility. The shelter still needs more hands, and every new volunteer ____5____ the lives of both the animals and themselves."
+        "passage": "When a free smartphone class opened at the community center last winter, my mother signed up at once. At sixty-two, she had used a basic phone for years, but friends kept sending voice messages and videos she could not open.\n\nThe class met twice a week. Most learners were over sixty and wrote every step in a small notebook. The teacher moved slowly, repeating each step twice. At first, my mother called me nearly every evening ____1____ a question: how to save a photo, how to add a contact. I tried to explain over the phone, but some steps were hard to show without a screen.\n\nAfter a month, she called less often. One Saturday morning, she ____2____ me a video of her garden, filmed and edited on her own. She had also learned to read the news and call old classmates. Her confidence grew with each skill.\n\nSome people say older learners cannot keep up with new technology. ____3____, the class showed that patience and regular practice work at any age. My mother still asks me things from time to time, ____4____ now she can solve most small problems by herself. The class has not only taught her a few phone skills; it has ____5____ opened a door to a busier social life."
       },
       {
         "id": "en4c06",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 1 in Cloze D.",
-        "options": ["break", "walk", "drive", "turn"],
-        "answer": 1,
+        "options": [
+          "delayed",
+          "canceled",
+          "ignored",
+          "approved"
+        ],
+        "answer": 3,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "walk in 指“走进来”，与新成员自然入座的语境一致；break in 闯入、打断，drive in 把车开进场地，turn in 上交或就寝，均与走进活动室入座的场景不符。",
+        "explain": "① 后文工人整个夏天修缮钟楼，说明计划最终通过；② 几次公听会后计划被批准；③ delayed 推迟、canceled 取消、ignored 忽视，都与后文动工矛盾；④ 选 approved。",
         "syllabusId": "en-26",
         "passageLabel": "Cloze D",
-        "passage": "Mr. Chen has run a small chess club in the community hall for fifteen years. On Friday evenings, a group of regulars gather around two wooden boards, moving black and white pieces in silence. The club has no advertisement and no membership fee; newcomers simply ____1____ in and sit down.\n\nI joined the club last autumn, knowing only the basic rules of the game. At my first matches, I lost nearly every round, and I kept ____2____ whether I should come back. An old member noticed my disappointment and invited me to review my losses with him after the session. He never gave me ready-made answers; ____3____, he asked questions that helped me see my own mistakes.\n\nLittle by little, my games improved. Chess teaches patience above all: a hasty move may ruin an hour's careful planning. The club also taught me to lose without complaining and to win without ____4____. People come for the board, but they stay for the friendship. If you feel bored by the same weekend routine, give the club a try. You do not need to be an expert; the only ____5____ is an open mind and a little spare time."
+        "passage": "For thirty years, the old clock tower at the square stood silent: its hands had stopped at a quarter past nine, its paint peeling, birds nesting under the roof. Most residents walked past without a look, though older people still remembered its chimes.\n\nLast spring, citizens proposed restoring the tower. At first, the council hesitated over the cost. Supporters argued the tower was part of the town's memory, not merely stone and wood. After several public meetings, the plan was ____1____.\n\nWorkers spent the summer cleaning the stone, replacing the clock face and repairing the bell. Schoolchildren drew pictures of the tower and hung them along the fence. When the bell rang again on an autumn morning, crowds gathered to listen. The ____2____ sound brought back memories for the elderly, while young children counted each strike with wide eyes.\n\nThe project has changed more than a building. Neighbors who once only nodded now stop to talk there. A small book-exchange shelf stood beside it, and musicians play there now and then. Critics warned that the money was wasted; ____3____, few visitors today leave without a photo. Preserving an old landmark does not hold a town back; it gives people a place to ____4____. A little care can ____5____ a dead space back to life."
       },
       {
         "id": "en4c07",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 2 in Cloze D.",
-        "options": ["hoping", "forgetting", "imagining", "wondering"],
-        "answer": 3,
+        "options": [
+          "strange",
+          "familiar",
+          "loudest",
+          "silent"
+        ],
+        "answer": 1,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "wonder whether 是固定搭配“想知道是否”，符合输棋后犹豫要不要再来的心理；hope 希望、forget 忘记、imagine 想象，不接 whether 表此义。",
+        "explain": "① 末句老年人重新想起当年钟声，复现前文 remembered the chimes；② 钟声对老人是熟悉的；③ strange 陌生、silent 寂静与钟声响起矛盾，loudest 最响在文中无比较依据；④ 选 familiar。",
         "syllabusId": "en-27",
         "passageLabel": "Cloze D",
-        "passage": "Mr. Chen has run a small chess club in the community hall for fifteen years. On Friday evenings, a group of regulars gather around two wooden boards, moving black and white pieces in silence. The club has no advertisement and no membership fee; newcomers simply ____1____ in and sit down.\n\nI joined the club last autumn, knowing only the basic rules of the game. At my first matches, I lost nearly every round, and I kept ____2____ whether I should come back. An old member noticed my disappointment and invited me to review my losses with him after the session. He never gave me ready-made answers; ____3____, he asked questions that helped me see my own mistakes.\n\nLittle by little, my games improved. Chess teaches patience above all: a hasty move may ruin an hour's careful planning. The club also taught me to lose without complaining and to win without ____4____. People come for the board, but they stay for the friendship. If you feel bored by the same weekend routine, give the club a try. You do not need to be an expert; the only ____5____ is an open mind and a little spare time."
+        "passage": "For thirty years, the old clock tower at the square stood silent: its hands had stopped at a quarter past nine, its paint peeling, birds nesting under the roof. Most residents walked past without a look, though older people still remembered its chimes.\n\nLast spring, citizens proposed restoring the tower. At first, the council hesitated over the cost. Supporters argued the tower was part of the town's memory, not merely stone and wood. After several public meetings, the plan was ____1____.\n\nWorkers spent the summer cleaning the stone, replacing the clock face and repairing the bell. Schoolchildren drew pictures of the tower and hung them along the fence. When the bell rang again on an autumn morning, crowds gathered to listen. The ____2____ sound brought back memories for the elderly, while young children counted each strike with wide eyes.\n\nThe project has changed more than a building. Neighbors who once only nodded now stop to talk there. A small book-exchange shelf stood beside it, and musicians play there now and then. Critics warned that the money was wasted; ____3____, few visitors today leave without a photo. Preserving an old landmark does not hold a town back; it gives people a place to ____4____. A little care can ____5____ a dead space back to life."
       },
       {
         "id": "en4c08",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 3 in Cloze D.",
-        "options": ["Besides", "Instead", "Therefore", "Otherwise"],
-        "answer": 1,
+        "options": [
+          "therefore",
+          "besides",
+          "instead",
+          "otherwise"
+        ],
+        "answer": 2,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "老师不给现成答案，反而用提问引导，instead 表“相反、而是”；besides 而且、therefore 因此、otherwise 否则，逻辑不符。",
+        "explain": "① 前句批评者说钱白花，后句说如今游客都拍照留念，前后评价相反；② 需引出与批评相反的实际情况；③ therefore 因此、besides 而且、otherwise 否则，均不表相反替代；④ 选 instead（相反）。",
         "syllabusId": "en-26",
         "passageLabel": "Cloze D",
-        "passage": "Mr. Chen has run a small chess club in the community hall for fifteen years. On Friday evenings, a group of regulars gather around two wooden boards, moving black and white pieces in silence. The club has no advertisement and no membership fee; newcomers simply ____1____ in and sit down.\n\nI joined the club last autumn, knowing only the basic rules of the game. At my first matches, I lost nearly every round, and I kept ____2____ whether I should come back. An old member noticed my disappointment and invited me to review my losses with him after the session. He never gave me ready-made answers; ____3____, he asked questions that helped me see my own mistakes.\n\nLittle by little, my games improved. Chess teaches patience above all: a hasty move may ruin an hour's careful planning. The club also taught me to lose without complaining and to win without ____4____. People come for the board, but they stay for the friendship. If you feel bored by the same weekend routine, give the club a try. You do not need to be an expert; the only ____5____ is an open mind and a little spare time."
+        "passage": "For thirty years, the old clock tower at the square stood silent: its hands had stopped at a quarter past nine, its paint peeling, birds nesting under the roof. Most residents walked past without a look, though older people still remembered its chimes.\n\nLast spring, citizens proposed restoring the tower. At first, the council hesitated over the cost. Supporters argued the tower was part of the town's memory, not merely stone and wood. After several public meetings, the plan was ____1____.\n\nWorkers spent the summer cleaning the stone, replacing the clock face and repairing the bell. Schoolchildren drew pictures of the tower and hung them along the fence. When the bell rang again on an autumn morning, crowds gathered to listen. The ____2____ sound brought back memories for the elderly, while young children counted each strike with wide eyes.\n\nThe project has changed more than a building. Neighbors who once only nodded now stop to talk there. A small book-exchange shelf stood beside it, and musicians play there now and then. Critics warned that the money was wasted; ____3____, few visitors today leave without a photo. Preserving an old landmark does not hold a town back; it gives people a place to ____4____. A little care can ____5____ a dead space back to life."
       },
       {
         "id": "en4c09",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 4 in Cloze D.",
-        "options": ["shouting", "smiling", "boasting", "leaving"],
-        "answer": 2,
+        "options": [
+          "hide",
+          "sleep",
+          "work",
+          "meet"
+        ],
+        "answer": 3,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "与 complain 对照，赢棋不夸耀，boast 自夸符合；shout 喊叫、smile 微笑、leave 离开，与“赢而不傲”的对照不符。",
+        "explain": "① 前文邻居如今在塔下驻足交谈，场所功能是邻里相聚；② 空处填“聚会、碰面”之义；③ hide 躲藏、sleep 睡觉、work 工作，都不符合邻里往来的场景；④ 选 meet。",
         "syllabusId": "en-27",
         "passageLabel": "Cloze D",
-        "passage": "Mr. Chen has run a small chess club in the community hall for fifteen years. On Friday evenings, a group of regulars gather around two wooden boards, moving black and white pieces in silence. The club has no advertisement and no membership fee; newcomers simply ____1____ in and sit down.\n\nI joined the club last autumn, knowing only the basic rules of the game. At my first matches, I lost nearly every round, and I kept ____2____ whether I should come back. An old member noticed my disappointment and invited me to review my losses with him after the session. He never gave me ready-made answers; ____3____, he asked questions that helped me see my own mistakes.\n\nLittle by little, my games improved. Chess teaches patience above all: a hasty move may ruin an hour's careful planning. The club also taught me to lose without complaining and to win without ____4____. People come for the board, but they stay for the friendship. If you feel bored by the same weekend routine, give the club a try. You do not need to be an expert; the only ____5____ is an open mind and a little spare time."
+        "passage": "For thirty years, the old clock tower at the square stood silent: its hands had stopped at a quarter past nine, its paint peeling, birds nesting under the roof. Most residents walked past without a look, though older people still remembered its chimes.\n\nLast spring, citizens proposed restoring the tower. At first, the council hesitated over the cost. Supporters argued the tower was part of the town's memory, not merely stone and wood. After several public meetings, the plan was ____1____.\n\nWorkers spent the summer cleaning the stone, replacing the clock face and repairing the bell. Schoolchildren drew pictures of the tower and hung them along the fence. When the bell rang again on an autumn morning, crowds gathered to listen. The ____2____ sound brought back memories for the elderly, while young children counted each strike with wide eyes.\n\nThe project has changed more than a building. Neighbors who once only nodded now stop to talk there. A small book-exchange shelf stood beside it, and musicians play there now and then. Critics warned that the money was wasted; ____3____, few visitors today leave without a photo. Preserving an old landmark does not hold a town back; it gives people a place to ____4____. A little care can ____5____ a dead space back to life."
       },
       {
         "id": "en4c10",
         "topic": "完形填空：语境与搭配",
         "q": "Choose the best word for blank 5 in Cloze D.",
-        "options": ["requirement", "decision", "record", "habit"],
+        "options": [
+          "bring",
+          "carry",
+          "push",
+          "keep"
+        ],
         "answer": 0,
         "source": "本节点知识卡·综合应用题（自编，非官方真题）",
-        "explain": "句意为唯一要求是开放的心态和一点空闲时间，requirement 要求与前句“不必是专家”复现；decision 决定、record 记录、habit 习惯，语义不通。",
-        "syllabusId": "en-26",
+        "explain": "① 框架为 bring sth. back to life，表示“使……恢复生机”；② 句意为一点用心让冷清角落重获生机；③ carry 搬运、push 推、keep 保持，均不与 back to life 构成该搭配；④ 选 bring。",
+        "syllabusId": "en-27",
         "passageLabel": "Cloze D",
-        "passage": "Mr. Chen has run a small chess club in the community hall for fifteen years. On Friday evenings, a group of regulars gather around two wooden boards, moving black and white pieces in silence. The club has no advertisement and no membership fee; newcomers simply ____1____ in and sit down.\n\nI joined the club last autumn, knowing only the basic rules of the game. At my first matches, I lost nearly every round, and I kept ____2____ whether I should come back. An old member noticed my disappointment and invited me to review my losses with him after the session. He never gave me ready-made answers; ____3____, he asked questions that helped me see my own mistakes.\n\nLittle by little, my games improved. Chess teaches patience above all: a hasty move may ruin an hour's careful planning. The club also taught me to lose without complaining and to win without ____4____. People come for the board, but they stay for the friendship. If you feel bored by the same weekend routine, give the club a try. You do not need to be an expert; the only ____5____ is an open mind and a little spare time."
+        "passage": "For thirty years, the old clock tower at the square stood silent: its hands had stopped at a quarter past nine, its paint peeling, birds nesting under the roof. Most residents walked past without a look, though older people still remembered its chimes.\n\nLast spring, citizens proposed restoring the tower. At first, the council hesitated over the cost. Supporters argued the tower was part of the town's memory, not merely stone and wood. After several public meetings, the plan was ____1____.\n\nWorkers spent the summer cleaning the stone, replacing the clock face and repairing the bell. Schoolchildren drew pictures of the tower and hung them along the fence. When the bell rang again on an autumn morning, crowds gathered to listen. The ____2____ sound brought back memories for the elderly, while young children counted each strike with wide eyes.\n\nThe project has changed more than a building. Neighbors who once only nodded now stop to talk there. A small book-exchange shelf stood beside it, and musicians play there now and then. Critics warned that the money was wasted; ____3____, few visitors today leave without a photo. Preserving an old landmark does not hold a town back; it gives people a place to ____4____. A little care can ____5____ a dead space back to life."
       }
     ]
   }

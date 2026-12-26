@@ -1,0 +1,26 @@
+[
+  {
+    "id": "en-11",
+    "card": "<b>定语从句：还原—补缺—看成分</b>：先找关系词前最近的先行词，把它放回从句内部；从句缺主语或宾语用关系代词 who/which/that，缺“谁的”用 whose，主谓宾完整、先行词作状语用 when/where/why；介词后只能用 which/whom，非限制性从句不用 that。"
+  },
+  {
+    "id": "en-12",
+    "card": "<b>名词性从句：四看定位</b>：一看位置定主语/宾语/表语/同位语从句；二看从句成分，缺主/宾/表用 what/who 等连接代词，缺状语用连接副词；三看词义，陈述事实用 that，“是否”用 whether；四看语序，从句一律陈述语序；介词后、句首、与 or not 连用只用 whether。"
+  },
+  {
+    "id": "en-13",
+    "card": "<b>状语从句：拆主从—判逻辑—选连词—查时态</b>：先找出两个谓语拆开主从句，译成中文判断时间、条件、原因、让步、目的、结果等逻辑，再按逻辑匹配连词；时间、条件从句主将从现；although 不与 but 同现，because 不与 so 同现，unless 等于 if not。"
+  },
+  {
+    "id": "en-14",
+    "card": "<b>虚拟语气：定时—套式—查含蓄</b>：先判断与现在、过去还是将来事实相反；现在从句 did/were、主句 would do；过去从句 had done、主句 would have done；将来从句 did/were to/should do、主句 would do；without/but for/otherwise 为含蓄条件；suggest/order/demand/insist 后从句用 (should) 动词原形。"
+  },
+  {
+    "id": "en-15",
+    "card": "<b>倒装与强调：触发排查＋去框架还原</b>：句首否定词、only+状语、so/such…that、so/neither/nor 触发部分倒装，把助动词/情态动词/be 提至主语前；only 修饰主语不倒装。强调句用 It is/was…that/who，去掉框架后剩余部分必须还原成完整句；强调时间/地点状语后仍用 that，不用 when/where。"
+  },
+  {
+    "id": "en-16",
+    "card": "<b>主谓一致：划插入—定原则—看齐</b>：先划掉 with/as well as/together with/but/except 等插入短语，找出真正主语；就远谓语随前面主语，就近（or/either…or/neither…nor/not only…but also/there be）随紧邻主语；动名词、不定式、从句作主语用单数；a number of 接复数谓语，the number of 接单数谓语。"
+  }
+]
