@@ -1,3 +1,4 @@
+import { englishModuleSyllabus } from './english-syllabus';
 export type CoverageStatus = 'covered' | 'partial' | 'missing';
 
 export type QuickCheck = {
@@ -107,7 +108,8 @@ export const SYLLABUS: Record<'network' | 'ds' | 'db', SyllabusPoint[]> = {
 };
 
 
-export function moduleSyllabus(subjectId: 'network' | 'ds' | 'db', moduleId: number) {
+export function moduleSyllabus(subjectId: 'network' | 'ds' | 'db' | 'english', moduleId: number): { id: string; name: string; card: string }[] {
+  if (subjectId === 'english') return englishModuleSyllabus(moduleId);
   return SYLLABUS[subjectId].filter((p) => p.moduleId === moduleId);
 }
 

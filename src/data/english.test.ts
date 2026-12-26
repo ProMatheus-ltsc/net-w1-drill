@@ -50,16 +50,25 @@ describe('学位英语模拟卷（二）固定题库', () => {
     expect(new Set(reading.map((q) => q.topic)).size).toBeGreaterThanOrEqual(4);
   });
 
-  it('英语科目作为整卷型挂载：无知识点模块、模考为 50 题，allQuestions 与题库一致', () => {
+  it('英语科目挂载：7 个知识点模块（三档）+ 整卷模考 50 题；allQuestions 同时包含三档题库与整卷客观题', () => {
     const en = SUBJECTS.english;
-    expect(en.kind).toBe('paper');
-    expect(en.modules).toEqual([]);
+    expect(en.kind).toBe('tiers');
+    expect(en.modules).toHaveLength(7);
     expect(en.mock.questions).toEqual(ENGLISH_QUESTIONS);
     expect(en.mock.minutes).toBe(120);
     expect(en.mock.pass).toBe(30);
-    expect(Object.keys(en.allQuestions)).toHaveLength(50);
+    expect(en.paper?.questionIds).toEqual(ENGLISH_PAPER.questionIds);
+    expect(Object.keys(en.allQuestions)).toHaveLength(7 * 30 + 7 + 50);
+    // 三档题库与整卷客观题不共用题号：整卷题目保持 en2-xx，三档为 en{模块}{档}{序号} 与 en{模块}m
+    expect(ENGLISH_QUESTIONS.every((q) => /^en2-\d{2}$/.test(q.id))).toBe(true);
+    for (const mod of en.modules) {
+      for (const tier of ['basic', 'improve', 'challenge'] as const) {
+        expect(mod.levels[tier].every((q) => q.id.startsWith(`en${mod.id}`) && !en.allQuestions[q.id].id.startsWith('en2-'))).toBe(true);
+      }
+    }
     expect(en.sourceNote).toContain('自编模拟卷');
     expect(en.sourceNote).toContain('主观题');
+    expect(en.sourceNote).toContain('最近发展区');
   });
 
   it('旧三科状态规范化时自动补齐空的 english 子状态，且保留已存的英语记录', () => {

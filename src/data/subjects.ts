@@ -3,6 +3,7 @@ import { DS_ALL_QUESTIONS, DS_MOCK, DS_MODULES } from './ds-course';
 import { DB_ALL_QUESTIONS, DB_MOCK, DB_MODULES } from './db-course';
 import { W2_ALL_QUESTIONS, W2_MODULES } from './network-w2';
 import { ENGLISH_ALL_QUESTIONS, ENGLISH_PAPER, ENGLISH_QUESTIONS, type EnglishPaper } from './english';
+import { EN_ALL_QUESTIONS, EN_MODULES } from './english-modules';
 import type { Question, TierId } from './types';
 
 export { LEVELS, TIER_ORDER, passLine };
@@ -21,7 +22,7 @@ export type SubjectMock = {
 
 export type Subject = {
   id: SubjectId;
-  /** tiers：知识点模块 + 三档练习；paper：整卷客观题（如学位英语模拟卷） */
+  /** tiers：知识点模块 + 三档练习（四科均含）；paper 字段仅标记另有整卷限时模考（学位英语） */
   kind: SubjectKind;
   short: string;
   name: string;
@@ -36,7 +37,7 @@ export type Subject = {
   paper?: EnglishPaper;
 };
 
-/** 三科专业课（知识点 + 三档练习）；学位英语为整卷客观题练习 */
+/** 三科专业课（官方 25 考纲点 + 三档练习）；学位英语同样为「知识点 + 三档练习」，另保留整卷限时模考 */
 export type TierSubjectId = 'network' | 'ds' | 'db';
 export const TIER_SUBJECTS: TierSubjectId[] = ['network', 'ds', 'db'];
 export const SUBJECT_ORDER: SubjectId[] = ['network', 'ds', 'db', 'english'];
@@ -86,14 +87,14 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
   },
   english: {
     id: 'english',
-    kind: 'paper',
+    kind: 'tiers',
     short: '学位英语',
     name: '学位英语',
     english: 'Degree English',
-    desc: '模拟卷（二）整卷限时模考 100 分 / 120 分钟：客观题 50 道 + 主观题 7 道（汉译英、英译汉、短文写作在线作答，由 AI 老师批改）',
+    desc: '按最近发展区编排 7 个知识点模块（词汇与搭配 → 语法基石 → 从句与句式 → 完形 → 阅读 → 翻译 → 写作与策略），每模块三档四选一练习；另保留模拟卷（二）整卷限时模考 100 分 / 120 分钟（50 客观 + 7 主观，主观题 AI 批改）',
     textbook: '《成人高等教育本科生学士学位英语水平考试大纲（非英语专业）第二版》',
-    modules: [],
-    allQuestions: ENGLISH_ALL_QUESTIONS,
+    modules: EN_MODULES,
+    allQuestions: { ...EN_ALL_QUESTIONS, ...ENGLISH_ALL_QUESTIONS },
     mock: {
       id: 'mock',
       name: '模拟卷（二）客观题限时模考',
@@ -103,7 +104,7 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     },
     paper: ENGLISH_PAPER,
     sourceNote:
-      '《学位英语全真模拟卷（二）》为自编模拟卷（非西北大学官方真题），题型按学位办确认结构（2026-11-08 用户提供）整理，难度参考 CET-4；整卷 100 分、标准考试时间 120 分钟：50 道客观题（满分 40 分）每题附解析并如实标注来源；Part IV 汉译英、Part V 英译汉、Part VI 短文写作共 7 道主观题（60 分）在整卷限时模考中在线作答，交卷后由 AI 老师按答案与解析的给分点批改，得分与点评在「限时模考」页回显。网站当前只保留整卷限时模考入口。',
+      '《学位英语全真模拟卷（二）》为自编模拟卷（非西北大学官方真题），题型按学位办确认结构（2026-11-08 用户提供）整理，难度参考 CET-4；整卷 100 分、标准考试时间 120 分钟：50 道客观题（满分 40 分）每题附解析并如实标注来源；Part IV 汉译英、Part V 英译汉、Part VI 短文写作共 7 道主观题（60 分）只在整卷限时模考中在线作答，交卷后由 AI 老师按答案与解析的给分点批改，得分与点评在「限时模考」页回显。知识点与三档练习（7 个模块 × 基础/提升/挑战 × 10 题 = 210 题，另每模块 1 道读后小练）依据学位英语考纲 28 个考点（en-02…en-29）按最近发展区编排，全部为自编模拟题（非官方真题），每题标注考点与来源；翻译、写作考点也以四选一客观题形式练习；三档练习不重复使用、不复用模拟卷（二）的题目。',
   },
 };
 

@@ -28,7 +28,7 @@ function essayWords(text: string) {
 export function MockPage() {
   const { state, commit, subject, user } = useStudy();
   const MOCK = subject.mock;
-  const isPaper = subject.kind === 'paper' && Boolean(subject.paper);
+  const isPaper = Boolean(subject.paper);
   const subjItems = isPaper ? ENGLISH_SUBJECTIVE : [];
   const [mode, setMode] = useState<Mode>('idle');
   const [index, setIndex] = useState(0);
@@ -201,7 +201,7 @@ export function MockPage() {
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="btn primary" onClick={start}>开始模考</button>
-            {!isPaper && <Link className="btn ghost" to="/practice">先去练专项</Link>}
+            <Link className="btn ghost" to="/practice">{isPaper ? '先去练三档专项' : '先去练专项'}</Link>
           </div>
           <div className="source-note" style={{ marginTop: 16 }}>
             {isPaper

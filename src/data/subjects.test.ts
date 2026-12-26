@@ -7,7 +7,7 @@ import { emptyModuleProgress, emptyRoot, emptyState, normalizeRoot } from '../st
 import { modulePreviewDone, previewDoneCount } from '../state/selectors';
 
 describe('multi-subject fixed question bank', () => {
-  it('has 3 tier subjects (network 10 modules W1+W2, ds/db 5 modules, three tiers, 20-question mock) plus English paper subject', () => {
+  it('has 3 tier subjects (network 10 modules W1+W2, ds/db 5 modules, three tiers, 20-question mock) plus English tiers subject (7 modules × 3 tiers + mock paper)', () => {
     expect(SUBJECT_ORDER).toEqual(['network', 'ds', 'db', 'english']);
     expect(TIER_SUBJECTS).toEqual(['network', 'ds', 'db']);
     // 「计网 W2」不再是独立科目/独立卡片
@@ -40,12 +40,17 @@ describe('multi-subject fixed question bank', () => {
         expect(q.explain.length).toBeGreaterThan(0);
       }
     }
-    // 学位英语：整卷型科目，无知识点模块，网站收录模拟卷（二）50 道客观题
+    // 学位英语：同样为「知识点 + 三档练习」（7 模块 × 3 档 × 10 题 + 每模块 1 道读后小练），另保留模拟卷（二）整卷限时模考 50 题
     const en = SUBJECTS.english;
-    expect(en.kind).toBe('paper');
-    expect(en.modules).toHaveLength(0);
+    expect(en.kind).toBe('tiers');
+    expect(en.modules).toHaveLength(7);
+    for (const mod of en.modules) {
+      for (const tier of TIER_ORDER) expect(mod.levels[tier]).toHaveLength(10);
+      expect(mod.mini.options).toHaveLength(4);
+      expect(mod.mini.source).toContain('非官方真题');
+    }
     expect(en.mock.questions).toHaveLength(50);
-    expect(Object.values(en.allQuestions)).toHaveLength(50);
+    expect(Object.values(en.allQuestions)).toHaveLength(7 * 30 + 7 + 50);
     expect(en.paper!.questionIds).toHaveLength(50);
     expect(en.paper!.parts.map((p) => p.questionIds.length)).toEqual([20, 20, 10]);
     for (const q of Object.values(en.allQuestions)) {

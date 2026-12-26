@@ -1,0 +1,335 @@
+{
+  "id": 7,
+  "no": "07",
+  "title": "短文写作与考场策略",
+  "sub": "短文结构、议论文与应用文要点、语言检查与考试时间分配",
+  "minutes": "6 分钟",
+  "preview": "basic",
+  "source": "学位英语考纲 第六部分·短文写作与考试说明；自编知识卡与例题（非官方真题）",
+  "content": "<h3>先接上你已经会的</h3><p>模块 06 我们练过把句子写正确：主谓一致、时态一致、冠词与名词单复数、词性搭配都能逐个检查。本模块把“句子正确”进一步组织成“篇章达标”：让一篇短文有开头、有展开、有收尾，在 120 词左右讲清观点；同时学会管好整场考试的时间，先易后难、到点上移。</p><h3>一、三段式结构（en-19）</h3><table><thead><tr><th>段落</th><th>主要任务</th><th>常用篇幅</th></tr></thead><tbody><tr><td>引言段</td><td>点题：亮明观点或说明话题</td><td>2—3 句</td></tr><tr><td>主体段（1—2 段）</td><td>2—3 个理由 + 例证展开，支撑主题句</td><td>4—5 句</td></tr><tr><td>结尾段</td><td>重申观点、给出建议或展望</td><td>1—2 句</td></tr></tbody></table><p>每段先写<b>主题句</b>（这一段说什么），再写<b>展开句</b>（理由、例子、细节）。主题句含糊，展开句再多也散。</p><h3>二、议论文写作（en-20）</h3><p>常用链条：<em>观点 → 理由 → 例证 → 让步反驳</em>。常用衔接词如下：</p><ul><li>列理由：<code>First of all</code> / <code>What's more</code> / <code>Besides</code></li><li>给例证：<code>For example</code> / <code>For instance</code></li><li>让步反驳：<code>Although some may say ..., ...</code></li><li>收尾：<code>In conclusion</code> / <code>In a word</code></li></ul><p>120 词左右的分配：引言约 30 词，主体约 70 词，结尾约 20 词。先在草稿上列要点提纲，再动笔，避免边写边改。</p><h3>三、应用文写作（en-21）</h3><p>书信、建议信、通知按四步走：称呼 → 正文（写信目的 + 具体内容）→ 礼貌结尾 → 落款。</p><ul><li>开头目的句：<code>I am writing to apply for ...</code> / <code>I am writing to suggest that ...</code></li><li>礼貌请求：<code>I would appreciate it if you could ...</code></li><li>称呼：<code>Dear Sir or Madam,</code>；落款：<code>Yours sincerely,</code></li><li>通知标题 <code>Notice</code> 顶格写，正文写清活动事由、时间、对象，末尾落单位名。</li></ul><h3>四、语言检查清单（交卷前过一遍）</h3><ul><li>主谓一致：<code>The teacher is ...</code>；全文时态前后一致。</li><li>名词单复数与冠词：<code>an English contest</code>、<code>too much soda</code>。</li><li>词性搭配：<code>do sports / play sports</code>（不说 sport 当动词）；<code>get enough sleep</code>（不说 keep enough sleep）；<code>too much</code> 后接不可数名词。</li><li><code>Only in this way</code> 位于句首时主句倒装：<code>Only in this way can we ...</code>。</li><li>句首大写、标点正确；词数 120 左右，题目给出的要点一个不漏。</li></ul><div class=\"note-box\">易错点：<code>We should sport</code>、<code>keep enough sleep</code>、<code>drink too soda</code>、<code>Only we keep healthy, we can ...</code> 都是基础搭配或语序错误；先把短语写对，再谈文采。</div><h3>五、考试时间分配（en-25，合计 120 分钟）</h3><table><thead><tr><th>部分</th><th>建议用时</th></tr></thead><tbody><tr><td>Part I 词汇与语法</td><td>18′</td></tr><tr><td>Part II 阅读理解</td><td>33′</td></tr><tr><td>Part III 完形填空</td><td>13′</td></tr><tr><td>Part IV 汉译英</td><td>14′</td></tr><tr><td>Part V 英译汉</td><td>20′</td></tr><tr><td>Part VI 短文写作</td><td>20′</td></tr><tr><td>复查</td><td>2′</td></tr></tbody></table><p>策略：先易后难；卡住的题先标记跳过，到点上移；作文不留白，先写主干拿部分分；最后留 2 分钟检查拼写、大写与要点。</p><details class=\"think\"><summary>想一想：如果写作只剩 15 分钟，先保什么？</summary><p>先保三段结构完整、主题句和要点齐全、词数达到 120 左右，再回头打磨个别句子；不要在一个词的拼写上卡住整段。</p></details><p>下一步：回到整卷限时模考（120 分钟）完整走一遍，再把错题本里的搭配、语法和篇章问题逐条复盘。</p>",
+  "tip": "先列三段提纲再动笔：引言点题、主体两条理由加例证、结尾重申建议；交卷前按清单检查搭配、单复数、时态与大写。",
+  "mini": {
+    "id": "en7m",
+    "topic": "短文写作与考场策略",
+    "q": "一篇 120 词左右的短文，主体段最核心的任务是？",
+    "options": ["围绕主题句给出 2—3 个理由并配例证展开", "重复题干与标题", "写书信称呼与落款", "安排整卷答题顺序"],
+    "answer": 0,
+    "source": "本节点知识卡·读后小练（自编，非官方真题）",
+    "explain": "主体段围绕主题句给出理由和例子，把观点说具体；重复标题、写书信格式或安排答题顺序都不是主体段的任务。",
+    "syllabusId": "en-19"
+  },
+  "levels": {
+    "basic": [
+      {
+        "id": "en7b01",
+        "topic": "短文写作与考场策略",
+        "q": "三段式短文的引言段（开头段）最主要的任务是？",
+        "options": ["点明话题并亮明自己的观点", "逐条罗列全部论据", "先铺垫背景故事，最后才点题", "直接给出结尾建议"],
+        "answer": 0,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "引言段负责点题：用一两句话说明话题、亮出观点；逐条罗列论据属于主体段，结尾建议属于收尾段；铺垫太久、最后才点题，会让开头段失去中心。",
+        "syllabusId": "en-19"
+      },
+      {
+        "id": "en7b02",
+        "topic": "短文写作与考场策略",
+        "q": "主体段中，紧跟主题句之后的展开句（理由、例子、细节）主要作用是？",
+        "options": ["引入一个与本段无关的新话题", "支撑主题句，把理由说具体", "代替主题句重复标题", "提出与本段完全相反的观点"],
+        "answer": 1,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "展开句围绕主题句补充理由、例证和细节，使观点站得住脚；另起话题、反着说或重复标题都属于段落跑偏。",
+        "syllabusId": "en-19"
+      },
+      {
+        "id": "en7b03",
+        "topic": "短文写作与考场策略",
+        "q": "议论文列举第二个理由时，下列衔接词最恰当的是？",
+        "options": ["For example", "In conclusion", "What's more", "Yours sincerely"],
+        "answer": 2,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "What's more 用于追加理由；For example 引出例证，In conclusion 用于结尾，Yours sincerely 是书信落款敬语，均不用于追加理由。",
+        "syllabusId": "en-20"
+      },
+      {
+        "id": "en7b04",
+        "topic": "短文写作与考场策略",
+        "q": "下列哪一句最适合作为议论文的结尾句（重申观点并给出建议）？",
+        "options": ["First of all, reading is cheap.", "Dear Mr. Smith,", "I am writing to invite you to a party.", "In conclusion, regular reading broadens the mind, and we should keep it as a daily habit."],
+        "answer": 3,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "结尾句用 In conclusion 重申阅读的好处并给出坚持阅读的建议；A 是理由句，B 是书信称呼，C 是应用文开头句，都不适合收尾。",
+        "syllabusId": "en-20"
+      },
+      {
+        "id": "en7b05",
+        "topic": "短文写作与考场策略",
+        "q": "一封写给陌生人的建议信/申请信，最常见的开头称呼是？",
+        "options": ["Yours sincerely,", "Dear Sir or Madam,", "Best wishes,", "Dear diary,"],
+        "answer": 1,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "不知收信人姓名时用 Dear Sir or Madam,；Yours sincerely 和 Best wishes 是落款敬语，Dear diary 是日记开头，不能用于正式书信。",
+        "syllabusId": "en-21"
+      },
+      {
+        "id": "en7b06",
+        "topic": "短文写作与考场策略",
+        "q": "书信正文结束后、署名之前，最常见的结尾敬语是？",
+        "options": ["Dear Sir,", "I would appreciate it if you could help me.", "Yours sincerely,", "For example,"],
+        "answer": 2,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "Yours sincerely, 是正文后、署名前的标准敬语；Dear Sir, 是开头称呼，B 是正文礼貌请求句，For example 是例证衔接词。",
+        "syllabusId": "en-21"
+      },
+      {
+        "id": "en7b07",
+        "topic": "短文写作与考场策略",
+        "q": "下列哪一句是应用文开头最常用的写信目的句？",
+        "options": ["I am writing to apply for the volunteer position.", "What's more, it saves money.", "In a word, practice makes perfect.", "However, some students disagree."],
+        "answer": 0,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "I am writing to ... 直接说明写信目的，是书信开头模板句；B 是追加理由，C 是收尾句，D 是转折句，都不承担开头功能。",
+        "syllabusId": "en-21"
+      },
+      {
+        "id": "en7b08",
+        "topic": "短文写作与考场策略",
+        "q": "整卷 120 分钟，Part VI 短文写作建议用时约为？",
+        "options": ["5 分钟", "10 分钟", "40 分钟", "20 分钟"],
+        "answer": 3,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "按考场节奏，短文写作约 20 分钟：列提纲、写三段、留 2 分钟检查；10 分钟以内难以成篇，40 分钟会挤压阅读和翻译。",
+        "syllabusId": "en-25"
+      },
+      {
+        "id": "en7b09",
+        "topic": "短文写作与考场策略",
+        "q": "考试中遇到一时想不出解法的题，最合适的做法是？",
+        "options": ["整道题留白不答", "死磕到想出来为止", "先标记跳过，先做会做的题，回头再补", "随便写一句后不再看"],
+        "answer": 2,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "先易后难：卡住的题先做记号跳过，把能拿的分先拿到，剩余时间再回头补；留白会丢分，死磕会拖垮后面题目，乱写不检查也容易失分。",
+        "syllabusId": "en-25"
+      },
+      {
+        "id": "en7b10",
+        "topic": "短文写作与考场策略",
+        "q": "一篇 120 词左右的短文，引言段最合理的篇幅是？",
+        "options": ["全文只写一段，引言与主体混在一起", "2—3 句点题", "引言写 5—6 句把背景铺满，主体只剩 1 句", "引言和结尾合计占一半词数，主体只有一句"],
+        "answer": 1,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "引言段 2—3 句点题即可，主体承担展开、结尾承担收束；全文一段到底没有层次，铺垫过长或把词数压在首尾，都会让主体段撑不起来。",
+        "syllabusId": "en-19"
+      }
+    ],
+    "improve": [
+      {
+        "id": "en7i01",
+        "topic": "短文写作与考场策略",
+        "q": "主体段写完第一条理由后，要引出第二条理由，最恰当的过渡是？",
+        "options": ["For example", "In conclusion", "What's more", "Dear Sir,"],
+        "answer": 2,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "What's more 承接上一条理由引出下一条；For example 只给例子，In conclusion 收尾，Dear Sir 是书信称呼，衔接位置都不对。",
+        "syllabusId": "en-19"
+      },
+      {
+        "id": "en7i02",
+        "topic": "短文写作与考场策略",
+        "q": "主题句是 “Online learning saves students much time.” 下列哪句是最贴切的支撑句？",
+        "options": ["Some students prefer traditional classrooms.", "They can replay lessons and review materials at any time without traveling to school.", "In conclusion, online learning is popular.", "Dear Mr. Wang,"],
+        "answer": 1,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "支撑句具体说明省时间的原因：可回放、不必往返学校；A 转向传统课堂，C 是结尾句，D 是称呼，都没有支撑主题句。",
+        "syllabusId": "en-19"
+      },
+      {
+        "id": "en7i03",
+        "topic": "短文写作与考场策略",
+        "q": "议论文中先承认对方一点、再反驳，下列哪句最合适？",
+        "options": ["Although some may say part-time jobs take study time, they teach skills books cannot.", "First of all, jobs are boring.", "For example, I have a pet dog.", "Yours sincerely,"],
+        "answer": 0,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "Although 引导让步，先承认兼职占用时间，再指出它能学到书本以外的技能，完成让步反驳；B 是单一负面理由，C 是不相关例子，D 是落款。",
+        "syllabusId": "en-20"
+      },
+      {
+        "id": "en7i04",
+        "topic": "短文写作与考场策略",
+        "q": "下列哪一句语言正确、搭配规范？",
+        "options": ["We should do more sport to keep healthy.", "Drink too soda is bad for our teeth.", "Only we keep healthy, we can study well.", "We should play sports and get enough sleep every day."],
+        "answer": 3,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "D 用 play sports、get enough sleep，搭配与主谓都正确；A 中 sport 在这里应当用复数形式 sports；B 中 soda 是不可数名词，应说 too much soda；C 是 Only if 引导的倒装结构，完整说法是 Only if we keep healthy can we ...，原句语序和连接词都不对。",
+        "syllabusId": "en-20"
+      },
+      {
+        "id": "en7i05",
+        "topic": "短文写作与考场策略",
+        "q": "理由段要举出具体例子，最自然的衔接是？",
+        "options": ["In conclusion", "For instance", "Yours sincerely", "However much"],
+        "answer": 1,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "For instance 引出具体例证；In conclusion 用于结尾，Yours sincerely 是落款敬语，However much 是让步结构，不用于引出例子。",
+        "syllabusId": "en-20"
+      },
+      {
+        "id": "en7i06",
+        "topic": "短文写作与考场策略",
+        "q": "建议信中礼貌地提出请求，下列哪句最得体？",
+        "options": ["Give me a reply now.", "I hate your plan.", "I would appreciate it if you could consider my suggestion.", "What's more, it rains."],
+        "answer": 2,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "I would appreciate it if you could ... 是礼貌请求句型；A 催促生硬，B 情绪对立，D 与建议内容无关，都不符合书信语体。",
+        "syllabusId": "en-21"
+      },
+      {
+        "id": "en7i07",
+        "topic": "短文写作与考场策略",
+        "q": "一则班级活动通知（notice）开头首先应写清的是？",
+        "options": ["通知对象与活动事由", "私人署名", "餐厅菜单", "一段笑话"],
+        "answer": 0,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "通知开头先交代活动是什么、面向谁，再补时间地点；署名放末尾，菜单和笑话不属于通知正文内容。",
+        "syllabusId": "en-21"
+      },
+      {
+        "id": "en7i08",
+        "topic": "短文写作与考场策略",
+        "q": "Part I 词汇与语法部分建议用时约为？",
+        "options": ["13 分钟", "20 分钟", "33 分钟", "18 分钟"],
+        "answer": 3,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "按时间方案，Part I 约 18 分钟；13 分钟偏紧，33 分钟是阅读 Part II 的时长，20 分钟写作是 Part VI 的时长。",
+        "syllabusId": "en-25"
+      },
+      {
+        "id": "en7i09",
+        "topic": "短文写作与考场策略",
+        "q": "Part II 阅读理解共 4 篇、建议 33 分钟，最合理的安排是？",
+        "options": ["每题平均约 8 分钟", "全部留到最后", "4 篇各约 8 分钟", "先写完作文再读阅读"],
+        "answer": 2,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "33 分钟分给 4 篇，每篇约 8 分钟，逐篇推进；按题平均计时意义不大，留到最后或先写作文都会挤占阅读时间。",
+        "syllabusId": "en-25"
+      },
+      {
+        "id": "en7i10",
+        "topic": "短文写作与考场策略",
+        "q": "开始写作文时只剩 12 分钟，最合理的做法是？",
+        "options": ["放弃写作交白卷", "先搭三段框架写主题句和要点，再补例证", "只写一句标题", "死抠一个词的拼写"],
+        "answer": 1,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "时间紧时先保结构：三段主题句和要点先落地，再补例子；白卷得不了分，只写标题、死抠拼写都会丢掉主体段落的分数。",
+        "syllabusId": "en-25"
+      }
+    ],
+    "challenge": [
+      {
+        "id": "en7c01",
+        "topic": "短文写作与考场策略",
+        "q": "题目为 “How to Spend Our Free Time”，下列哪组提纲最符合三段式要求？",
+        "options": ["引言：点明话题 / 主体：只列三条理由，每条不加例证 / 结尾：简单收尾", "引言：点明合理利用空闲时间很重要 / 主体：两条理由加例证（阅读、运动）/ 结尾：重申建议、呼吁合理安排", "引言：不点题，直接进入第一条理由 / 主体：两个理由合成一段 / 结尾：不写观点", "引言：提出建议 / 主体：说明为什么重要 / 结尾：没有重申观点，只写一句问候"],
+        "answer": 1,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "B 完整覆盖引言点题、主体理由+例证、结尾重申建议；A 有理由但缺例证，C 开头不点题、理由混段且结尾落空，D 有建议但结尾未重申观点，都不构成完整的三段式提纲。",
+        "syllabusId": "en-19"
+      },
+      {
+        "id": "en7c02",
+        "topic": "短文写作与考场策略",
+        "q": "对照三段式要求，这段学生习作最主要的问题是？",
+        "options": ["缺少明确主题句与支撑例证，只有零散短句", "结构完整，只需检查拼写", "缺少书信称呼与落款", "缺少考试时间分配说明"],
+        "answer": 0,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "passage": "Reading is good. I read books every day. Some books are interesting.",
+        "passageLabel": "Sample 1",
+        "explain": "三句只是零散陈述，没有围绕一个主题句展开理由或例子，属于主体段内容不足；题目是议论短文，不需要书信格式，时间分配也不写进作文里。",
+        "syllabusId": "en-19"
+      },
+      {
+        "id": "en7c03",
+        "topic": "短文写作与考场策略",
+        "q": "下列哪一句最好地修正了原句 “We should sport every day and keep enough sleep.” 的搭配问题？",
+        "options": ["We should sport every day and keep enough sleep.", "We should sports every day and sleep enough.", "We should do sports every day and get enough sleep.", "We should play sport and enough sleep."],
+        "answer": 2,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "passage": "We should sport every day and keep enough sleep.",
+        "passageLabel": "Sample 2",
+        "explain": "do sports / play sports 是正确搭配，get enough sleep 表示睡足；A 沿用错误搭配 sport 和 keep sleep；B 把 sports 当动词；D 后半句缺动词，结构不完整。",
+        "syllabusId": "en-20"
+      },
+      {
+        "id": "en7c04",
+        "topic": "短文写作与考场策略",
+        "q": "题目 “Is it good to take online courses?”，下列哪组要点最完整（观点+理由+例证+让步）？",
+        "options": ["只写 online courses 很便宜", "先抱怨网络卡顿，再讲天气", "观点反对一切线上课程，无论原因", "观点：线上课程方便；理由：节省时间；例证：课程可以回放；让步：但需要自律"],
+        "answer": 3,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "完整议论要点需要观点、理由、例证和让步缺一不可；只谈价格、抱怨天气、无理由地一概反对，都不构成完整论证。",
+        "syllabusId": "en-20"
+      },
+      {
+        "id": "en7c05",
+        "topic": "短文写作与考场策略",
+        "q": "给学校图书馆写一封建议信，下列段落安排最合理的是？",
+        "options": ["先提两条建议，写完正文后才补称呼，且没有落款", "称呼→说明写信目的并提两条具体建议（延长开放时间、增加新书）→礼貌感谢与期待回复→落款", "通篇用命令句提要求，既不写称呼也不落款", "先写落款和署名，再补问候称呼，正文放在最后"],
+        "answer": 1,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "规范书信顺序为称呼—目的与建议—礼貌收尾—落款；A 先写建议后补称呼且缺落款，C 只提要求、缺称呼和落款，D 把署名放到问候之前，格式顺序颠倒，都不符合书信规范。",
+        "syllabusId": "en-21"
+      },
+      {
+        "id": "en7c06",
+        "topic": "短文写作与考场策略",
+        "q": "这则通知草稿中，下列哪一处必须修改？",
+        "options": ["“Notice” 标题应删去", "落款应放在最前面", "“a English” 冠词错误，应为 “an English”", "“All students” 应改为 “No students”"],
+        "answer": 2,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "passage": "Notice\nWe are going to hold a English speech contest on Friday afternoon. All students are welcome.\nThe Student Union",
+        "passageLabel": "Sample 3",
+        "explain": "English 以元音音素开头，冠词用 an；Notice 标题应保留，落款放在末尾，All students 符合通知面向全体的原意，其余说法都不成立。",
+        "syllabusId": "en-21"
+      },
+      {
+        "id": "en7c07",
+        "topic": "短文写作与考场策略",
+        "q": "下列哪套整卷时间方案最合理（合计 120 分钟）？",
+        "options": ["Part I 18′、Part II 33′、Part III 13′、Part IV 14′、Part V 20′、Part VI 20′、复查 2′", "前面每一部分都超时，最后靠压缩复查时间补回来", "写作先写 50′，阅读最后留 5′", "所有题目平均分配，每题 17′"],
+        "answer": 0,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "A 各部分加总 120 分钟并留出 2 分钟复查；前面部分层层超时、挤掉复查时间，会让拼写和要点来不及检查；写作先写 50 分钟或按题平均分配，都会让阅读和翻译来不及做。",
+        "syllabusId": "en-25"
+      },
+      {
+        "id": "en7c08",
+        "topic": "短文写作与考场策略",
+        "q": "Part II 阅读已用 40 分钟、超出计划 7 分钟，最合理的调整是？",
+        "options": ["立即放弃阅读去写作文，后续不再看", "回到前一篇逐句重读", "等待监考老师提醒", "压缩后面阅读篇目的做题节奏，不再逐句纠结，把超出时间从可控部分补回，保证写作和复查有余量"],
+        "answer": 3,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "超时后应控制后续节奏、逐篇取舍，保住写作和复查时间；放弃阅读、回头逐句重读会继续扩大超时，被动等待提醒不解决问题。",
+        "syllabusId": "en-25"
+      },
+      {
+        "id": "en7c09",
+        "topic": "短文写作与考场策略",
+        "q": "写作只剩 15 分钟、只写了 50 词，最合理的处理是？",
+        "options": ["继续只逐句雕琢已写部分", "按三段框架补完主体第二条理由和结尾句，先保证结构完整与词数，留 2 分钟检查", "放弃后半段留白", "把已写句子反复抄写凑词"],
+        "answer": 1,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "优先保证三段完整、要点齐全、词数达标，再打磨句子；只雕琢已写部分会导致后半篇缺失，留白不得分，反复抄写凑词不增加有效内容。",
+        "syllabusId": "en-25"
+      },
+      {
+        "id": "en7c10",
+        "topic": "短文写作与考场策略",
+        "q": "一篇 120 词左右的议论文，下列篇幅与段落分配最合理的是？",
+        "options": ["引言与结尾各写 50 词，主体只有 1 句", "主体分 3 段，但每段只列 1 个理由、没有例证", "引言 1 句、主体 2 段共 4—5 句各带例证、结尾 1 句，合计约 120 词", "引言写 5—6 句铺背景，主体只列两个短语，结尾空缺"],
+        "answer": 2,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "C 头小身大尾短，主体承担展开、首尾点题收束；首尾过重、主体一句带过，或主体分段却只有理由没有例证，都不符合三段式要求。",
+        "syllabusId": "en-19"
+      }
+    ]
+  }
+}

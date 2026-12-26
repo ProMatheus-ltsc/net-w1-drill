@@ -1,0 +1,333 @@
+{
+  "id": 3,
+  "no": "03",
+  "title": "从句与特殊句式",
+  "sub": "定语从句、名词性从句、状语从句、虚拟语气、倒装与主谓一致",
+  "minutes": "8 分钟",
+  "preview": "basic",
+  "source": "学位英语考纲 第一部分·选择题（语法）；自编知识卡与例题（非官方真题）",
+  "content": "<h3>先接上你已经会的</h3>\n      <p>模块 02 里你已经把句子骨架拆开：认识了时态、被动语态和非谓语动词（to do / doing / done）。本模块在此基础上，把“一个句子装下另一个句子”的从句，以及倒装、强调、主谓一致这些特殊句式补齐。做题时先找主干（谁 + 做什么），再看从句在主干里充当什么角色。</p>\n      <h3>一、定语从句：关系词怎么选</h3>\n      <p>定语从句放在被修饰的名词（先行词）后面，关系词选择看先行词在从句里充当的成分：</p>\n      <table><thead><tr><th>先行词</th><th>作主语 / 宾语</th><th>作定语（所属）</th><th>作时间 / 地点状语</th></tr></thead><tbody>\n        <tr><td>人</td><td>who / whom / that</td><td>whose</td><td>—</td></tr>\n        <tr><td>物</td><td>which / that</td><td>whose</td><td>—</td></tr>\n        <tr><td>时间 / 地点</td><td>—</td><td>—</td><td>when / where（= 介词 + which）</td></tr>\n      </tbody></table>\n      <ul>\n        <li>例：The book <b>which</b> you borrowed yesterday is mine.（which 在从句里作 borrowed 的宾语）</li>\n        <li>例：This is the classroom <b>where</b> we have English class.（where = in which，作地点状语）</li>\n        <li>非限制性从句（逗号后）补充说明，只用 which / who，不用 that；介词后面用 which / whom，如 the house in which we live。</li>\n      </ul>\n      <h3>二、名词性从句：从句当名词用</h3>\n      <p>从句在主句里充当名词，可作宾语、主语、表语：</p>\n      <ul>\n        <li><b>宾语从句</b>必须用<b>陈述语序</b>：I don't know where he lives.（不说 where does he live）。</li>\n        <li>that 引导陈述句，本身不充当成分；what 充当从句里的主语或宾语；whether / if 表“是否”。</li>\n        <li>例：<b>What</b> he said at the meeting surprised everyone.（主语从句，what 作 said 的宾语）</li>\n        <li>例：The problem is <b>whether</b> we can finish it on time.（表语从句，whether 一般不能换成 if）</li>\n      </ul>\n      <h3>三、状语从句：连词辨析</h3>\n      <table><thead><tr><th>含义</th><th>连词</th><th>例</th></tr></thead><tbody>\n        <tr><td>除非 / 如果不</td><td>unless = if not</td><td>You'll be late unless you hurry.</td></tr>\n        <tr><td>虽然 / 尽管</td><td>although / though</td><td>Although it rained, we kept walking.</td></tr>\n        <tr><td>因为</td><td>because / since</td><td>He stayed home because he was tired.</td></tr>\n        <tr><td>以便 / 结果</td><td>so that</td><td>Speak louder so that everyone can hear.</td></tr>\n        <tr><td>一……就</td><td>as soon as</td><td>Call me as soon as you arrive.</td></tr>\n      </tbody></table>\n      <p>注意：although / though 与 but 不能在同一句里成对出现；because 与 so 也不能同时用。</p>\n      <h3>四、虚拟语气：说的不是事实</h3>\n      <ul>\n        <li>与现在事实相反：If I <b>were</b> you, I would take the chance. wish 后：I wish I <b>were</b> taller.</li>\n        <li>与过去事实相反：If he <b>had left</b> earlier, he wouldn't have missed the train. wish 后：I wish I <b>had studied</b> harder.</li>\n        <li>suggest / insist / demand / order 后面的宾语从句用 <b>should + 动词原形</b>，should 可省略：The teacher suggested that we (should) read aloud.</li>\n      </ul>\n      <h3>五、倒装与强调</h3>\n      <ul>\n        <li><b>Only + 状语</b>置句首，主句部分倒装：Only then <b>did I understand</b> the rule.（助动词提前）</li>\n        <li><b>Not only ... but also ...</b> 置于句首时前半句倒装：Not only <b>does he speak</b> English well, but he also writes it well.</li>\n        <li><b>强调句</b>：It is / was + 被强调部分 + that / who + 其余部分。去掉 It is...that 后句子仍然成立：It was yesterday <b>that</b> I met her.</li>\n      </ul>\n      <h3>六、主谓一致</h3>\n      <ul>\n        <li><b>就近原则</b>：neither...nor, not only...but also, either...or 谓语与最近的主语一致：Not only the students but also the teacher <b>is</b> here.</li>\n        <li>each / everyone / everybody / nobody / one of 作主语，谓语用单数。</li>\n        <li><b>the number of</b> + 复数名词，谓语单数；<b>a number of</b> + 复数名词，谓语复数：The number of books is large. A number of students are absent.</li>\n      </ul>\n      <div class=\"note-box\">易错点：定语从句看“先行词在从句里的成分”；宾语从句用陈述语序；although 不搭 but；虚拟语气先判断是与现在还是过去相反；Only / Not only 置句首要部分倒装；the number of 用单数、a number of 用复数。</div>\n      <details class=\"think\"><summary>想一想：“This is the house where I grew up.” 里 where 能换成 which 吗？</summary><p>不能直接换。where 在从句里作地点状语（= in which）；若用 which，需要补介词：the house in which I grew up。</p></details>\n      <p>下一步：掌握从句和特殊句式后，进入模块 04《完形填空：语境与搭配》——在完整语篇里同时看上下文逻辑、固定搭配和句式结构。</p>",
+  "tip": "先找主干再定从句角色：定语看先行词在从句里当主/宾/定/状；名词性从句看缺不缺成分；状语从句按句意选连词；虚拟语气看现在还是过去相反；Only/Not only 置句首部分倒装；the number of 单数、a number of 复数。",
+  "mini": {
+    "id": "en3m",
+    "topic": "从句与特殊句式",
+    "q": "The small village ______ we spent our summer holiday lies at the foot of a mountain.",
+    "options": ["where", "which", "who", "whose"],
+    "answer": 0,
+    "source": "本节点知识卡·读后小练（自编，非官方真题）",
+    "explain": "先行词 village 在从句里作地点状语（we spent our summer holiday there），用 where = in which；which 需在从句中作主语或宾语，这里不缺主、宾；who 指人；whose 表所属，均不符合句意与成分。",
+    "syllabusId": "en-11"
+  },
+  "levels": {
+    "basic": [
+      {
+        "id": "en3b01",
+        "topic": "从句与特殊句式",
+        "q": "The girl ______ is standing by the window is my cousin.",
+        "options": ["which", "who", "whom", "whose"],
+        "answer": 1,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "先行词 girl 指人，在从句中作主语，用主格 who；which 指物；whom 作宾语；whose 表所属，三者都不能在这个从句中充当主语。",
+        "syllabusId": "en-11"
+      },
+      {
+        "id": "en3b02",
+        "topic": "从句与特殊句式",
+        "q": "Could you tell me ______ the nearest subway station is?",
+        "options": ["where is", "where", "that where", "is where"],
+        "answer": 1,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "宾语从句必须用陈述语序，where 后接主语 + 谓语，故选 where；where is 是疑问语序；that where、is where 结构混乱，都不能构成宾语从句。",
+        "syllabusId": "en-12"
+      },
+      {
+        "id": "en3b03",
+        "topic": "从句与特殊句式",
+        "q": "You will miss the early bus ______ you get up at once.",
+        "options": ["because", "so that", "unless", "although"],
+        "answer": 2,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "unless = if not，句意“除非你马上起床，否则会错过早班车”，引导条件状语从句；because 表原因，so that 表目的，although 表让步，均不合句意。",
+        "syllabusId": "en-13"
+      },
+      {
+        "id": "en3b04",
+        "topic": "从句与特殊句式",
+        "q": "If I ______ you, I would accept the offer.",
+        "options": ["am", "will be", "be", "were"],
+        "answer": 3,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "与现在事实相反的 if 条件句，be 动词一律用 were；am、will be 是陈述语气，be 原形不能直接用于条件从句，都不符合虚拟语气的构成规则。",
+        "syllabusId": "en-14"
+      },
+      {
+        "id": "en3b05",
+        "topic": "从句与特殊句式",
+        "q": "Only after finishing the task ______ how tired I was.",
+        "options": ["I realized", "did I realize", "I did realize", "realized I"],
+        "answer": 1,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "Only + 状语置于句首，主句部分倒装，助动词 did 提前到主语之前，即 did I realize；I realized 未倒装；I did realize 是强调谓语而非倒装；realized I 语序错误。",
+        "syllabusId": "en-15"
+      },
+      {
+        "id": "en3b06",
+        "topic": "从句与特殊句式",
+        "q": "Neither the teacher nor the students ______ in the classroom now.",
+        "options": ["is", "was", "are", "has been"],
+        "answer": 2,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "neither...nor 遵循就近原则，谓语与最近的主语 the students（复数）一致，用 are；is、was、has been 都是单数形式，与就近原则不符。",
+        "syllabusId": "en-16"
+      },
+      {
+        "id": "en3b07",
+        "topic": "从句与特殊句式",
+        "q": "I know the boy ______ father is a doctor in the local hospital.",
+        "options": ["who", "which", "whose", "whom"],
+        "answer": 2,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "先行词 boy 与 father 是所属关系，用 whose（= the boy's father）；who、whom 指人作主格或宾格，which 指物，都不能表达“某人的”这一所属含义。",
+        "syllabusId": "en-11"
+      },
+      {
+        "id": "en3b08",
+        "topic": "从句与特殊句式",
+        "q": "______ he said at the interview made a deep impression on us.",
+        "options": ["What", "That", "Which", "Whether"],
+        "answer": 0,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "主语从句中 said 缺宾语，what 充当该宾语并引导从句；that 只起连接作用、不充当成分；which 表选择；whether 表是否，均不能在从句中作 said 的宾语。",
+        "syllabusId": "en-12"
+      },
+      {
+        "id": "en3b09",
+        "topic": "从句与特殊句式",
+        "q": "______ it was raining heavily, the delivery rider kept working.",
+        "options": ["Because", "Unless", "So that", "Although"],
+        "answer": 3,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "前后是让步关系，“尽管雨下得很大，骑手仍继续工作”，用 Although；because 表因果，unless 表条件，so that 表目的，都不表达让步含义。",
+        "syllabusId": "en-13"
+      },
+      {
+        "id": "en3b10",
+        "topic": "从句与特殊句式",
+        "q": "A number of visitors ______ from other cities this weekend.",
+        "options": ["are", "is", "has been", "was"],
+        "answer": 0,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "a number of + 复数名词表示“许多”，谓语用复数 are；the number of + 复数名词才用单数谓语，is、has been、was 均为单数形式。",
+        "syllabusId": "en-16"
+      }
+    ],
+    "improve": [
+      {
+        "id": "en3i01",
+        "topic": "从句与特殊句式",
+        "q": "This is the small town in ______ my grandparents have lived for thirty years.",
+        "options": ["which", "that", "where", "whom"],
+        "answer": 0,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "介词 in 后用 which 指物（the town in which = in the town）；that 不能紧跟在介词之后；where 是关系副词，前面不加介词；whom 指人，均不符合此处搭配。",
+        "syllabusId": "en-11"
+      },
+      {
+        "id": "en3i02",
+        "topic": "从句与特殊句式",
+        "q": "The real question is ______ we can raise enough money before the deadline.",
+        "options": ["that", "what", "whether", "which"],
+        "answer": 2,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "表语从句表达“是否”的含义，用 whether；that 引导陈述事实，what 在从句中作主、宾语，which 表选择，三者都不表达疑问意义。",
+        "syllabusId": "en-12"
+      },
+      {
+        "id": "en3i03",
+        "topic": "从句与特殊句式",
+        "q": "The coach spoke slowly and clearly ______ every player could follow the plan.",
+        "options": ["so that", "unless", "although", "because"],
+        "answer": 0,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "后半句是目的“以便每名队员都听懂计划”，so that 引导目的状语从句；unless 表条件，although 表让步，because 表原因，与句意不符。",
+        "syllabusId": "en-13"
+      },
+      {
+        "id": "en3i04",
+        "topic": "从句与特殊句式",
+        "q": "I wish I ______ harder when I was at high school, but it is too late now.",
+        "options": ["worked", "have worked", "work", "had worked"],
+        "answer": 3,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "wish 后对过去事实的虚拟用 had done，when I was at high school 表明是过去的事；worked、have worked、work 都不表示与过去事实相反的虚拟语气。",
+        "syllabusId": "en-14"
+      },
+      {
+        "id": "en3i05",
+        "topic": "从句与特殊句式",
+        "q": "Not only ______ the piano, but he also composes his own music.",
+        "options": ["he plays", "does he play", "he does play", "plays he"],
+        "answer": 1,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "Not only 置于句首时前半句部分倒装，助动词 does 提前到主语之前，即 does he play；he plays 未倒装；he does play 是强调谓语；plays he 语序不成立。",
+        "syllabusId": "en-15"
+      },
+      {
+        "id": "en3i06",
+        "topic": "从句与特殊句式",
+        "q": "Each of the students in this class ______ a copy of the workbook.",
+        "options": ["have", "has", "are having", "were having"],
+        "answer": 1,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "each of + 复数名词作主语，谓语用单数 has；have、are having、were having 为复数形式，与 each 要求的单数主谓一致规则不符。",
+        "syllabusId": "en-16"
+      },
+      {
+        "id": "en3i07",
+        "topic": "从句与特殊句式",
+        "q": "The old clock, ______ my grandfather bought fifty years ago, still keeps good time.",
+        "options": ["that", "which", "who", "whose"],
+        "answer": 1,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "逗号后是非限制性定语从句，补充说明钟表，指物用 which，不用 that；who 指人，whose 表所属，均不能指代这只钟表并在从句中作 bought 的宾语。",
+        "syllabusId": "en-11"
+      },
+      {
+        "id": "en3i08",
+        "topic": "从句与特殊句式",
+        "q": "Could you explain ______ made the online course so popular among beginners?",
+        "options": ["that what", "that", "what", "which was"],
+        "answer": 2,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "宾语从句中 made 缺主语，what 充当主语并引导从句；that 不在从句中充当成分；that what 连接词重复；which was 表选择且语序不符。",
+        "syllabusId": "en-12"
+      },
+      {
+        "id": "en3i09",
+        "topic": "从句与特殊句式",
+        "q": "Please send me the photos ______ you arrive at the conference hall.",
+        "options": ["as soon as", "unless", "although", "so that"],
+        "answer": 0,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "句意“一到会场就把照片发给我”，as soon as 引导时间状语从句；unless 表条件，although 表让步，so that 表目的，均不表示时间上的紧接。",
+        "syllabusId": "en-13"
+      },
+      {
+        "id": "en3i10",
+        "topic": "从句与特殊句式",
+        "q": "The number of international students in our college ______ steadily increasing.",
+        "options": ["are", "is", "have been", "were"],
+        "answer": 1,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "the number of + 复数名词作主语，谓语用单数 is；are、have been、were 为复数形式；只有 a number of 后才接复数谓语。",
+        "syllabusId": "en-16"
+      }
+    ],
+    "challenge": [
+      {
+        "id": "en3c01",
+        "topic": "从句与特殊句式",
+        "q": "The members of the club, most of ______ are working adults, meet once a week.",
+        "options": ["who", "whom", "which", "whose"],
+        "answer": 1,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "介词 most of 后指人用宾格 whom；who 是主格，不能作介词宾语；which 指物；whose 表所属，三者都不能与 most of 搭配指代这些成员。",
+        "passage": "Mr. Lin, who has lived in this neighborhood for twenty years, runs a small chess club on weekends. The members of the club, most of whom are working adults, meet once a week in a community center that used to be a small grocery store.",
+        "passageLabel": "Passage 1",
+        "syllabusId": "en-11"
+      },
+      {
+        "id": "en3c02",
+        "topic": "从句与特殊句式",
+        "q": "The community center ______ the club meets used to be a small grocery store.",
+        "options": ["which", "that", "where", "whose"],
+        "answer": 2,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "从句中 meets 缺地点状语（in the community center），用 where；which、that 需在从句中作主语或宾语，whose 表所属，均不能表示“在这家活动中心里”这一地点含义。",
+        "passage": "Mr. Lin, who has lived in this neighborhood for twenty years, runs a small chess club on weekends. The members of the club, most of whom are working adults, meet once a week in a community center that used to be a small grocery store.",
+        "passageLabel": "Passage 1",
+        "syllabusId": "en-11"
+      },
+      {
+        "id": "en3c03",
+        "topic": "从句与特殊句式",
+        "q": "______ the research team published last week has changed how we think about this topic.",
+        "options": ["That", "What", "Whether", "Which"],
+        "answer": 1,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "主语从句中 published 缺宾语，what 充当宾语并引导从句；that 只起连接作用、不充当成分；whether 表是否，which 表选择，均不能作 published 的宾语。",
+        "syllabusId": "en-12"
+      },
+      {
+        "id": "en3c04",
+        "topic": "从句与特殊句式",
+        "q": "______ the experiment had failed three times, the young scientist refused to give up.",
+        "options": ["Because", "Unless", "Although", "So that"],
+        "answer": 2,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "前后为让步关系“尽管失败了三次，科学家仍不肯放弃”；because 表因果，unless 表条件，so that 表目的，都不表达让步含义。",
+        "syllabusId": "en-13"
+      },
+      {
+        "id": "en3c05",
+        "topic": "从句与特殊句式",
+        "q": "The chairman insisted that every member ______ the written report before the meeting.",
+        "options": ["reads", "read", "reading", "has read"],
+        "answer": 1,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "insist 后的宾语从句用 (should) + 动词原形，read 为原形；reads 是第三人称单数，reading 是非谓语，has read 是完成时，均不符合该虚拟语气要求。",
+        "syllabusId": "en-14"
+      },
+      {
+        "id": "en3c06",
+        "topic": "从句与特殊句式",
+        "q": "It was in the school library ______ she found the rare reference book she needed.",
+        "options": ["where", "which", "that", "who"],
+        "answer": 2,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "强调句结构 It is/was + 被强调部分 + that + 其余；去掉 It was...that 后句子仍成立（She found the book in the library）；where、which、who 用于定语从句，不用于强调结构。",
+        "syllabusId": "en-15"
+      },
+      {
+        "id": "en3c07",
+        "topic": "从句与特殊句式",
+        "q": "Not only the textbook but also these online videos ______ helpful to first-year students.",
+        "options": ["is", "was", "are", "has been"],
+        "answer": 2,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "not only...but also 遵循就近原则，谓语与最近的 these online videos（复数）一致，用 are；is、was、has been 均为单数形式，与就近原则不符。",
+        "syllabusId": "en-16"
+      },
+      {
+        "id": "en3c08",
+        "topic": "从句与特殊句式",
+        "q": "I will never forget the day on ______ we first arrived at this campus.",
+        "options": ["which", "that", "when", "who"],
+        "answer": 0,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "介词 on 后用 which 指物（the day on which = on the day）；that 不能紧跟介词；when 是关系副词，前面不加介词；who 指人，均不符合此处搭配。",
+        "syllabusId": "en-11"
+      },
+      {
+        "id": "en3c09",
+        "topic": "从句与特殊句式",
+        "q": "The teacher asked the class ______ they had ever read such a story before.",
+        "options": ["that", "whether", "what", "which"],
+        "answer": 1,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "宾语从句表达“是否”的含义，用 whether；that 引导陈述事实，what、which 在从句中需作主、宾语，句意上不缺主、宾，故不符。",
+        "syllabusId": "en-12"
+      },
+      {
+        "id": "en3c10",
+        "topic": "从句与特殊句式",
+        "q": "You cannot solve the problem ______ you understand the rule behind it first.",
+        "options": ["so that", "although", "because", "unless"],
+        "answer": 3,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "unless = if not，“除非先理解背后的规则，否则解决不了这个问题”；so that 表目的，although 表让步，because 表原因，均不构成该条件关系。",
+        "syllabusId": "en-13"
+      }
+    ]
+  }
+}

@@ -1,0 +1,488 @@
+{
+  "id": 6,
+  "no": "06",
+  "title": "翻译：英译汉与汉译英",
+  "sub": "英译汉词义选择与句法转换；汉译英句子主干、时态语态与表达准确性",
+  "minutes": "8 分钟",
+  "preview": "basic",
+  "source": "学位英语考纲 第四部分·汉译英、第五部分·英译汉；自编知识卡与例题（非官方真题）",
+  "content": "<h3>先接上你已经会的</h3>\n<p>模块 02 学过时态、语态与非谓语，模块 03 学过定语从句、状语从句和特殊句式，模块 05 练过长难句找主干。本模块把这些“读懂”的能力转成“译对”：英译汉先选词义、再转换句法；汉译英先定主干、再补修饰。句子能看懂不代表译文准确，翻译要按汉语习惯重新组织，不能逐词对译。</p>\n<h3>英译汉：词义选择</h3>\n<p>同一个词在不同搭配里意思不同，要结合上下文和词组定词义，不能只取最常见的那个意思：</p>\n<table><thead><tr><th>英文搭配</th><th>常见误译</th><th>正确译法</th></tr></thead><tbody>\n<tr><td>give back to society</td><td>社会关系返回</td><td>回馈社会</td></tr>\n<tr><td>make a difference</td><td>消除差异</td><td>带来改变 / 起作用</td></tr>\n<tr><td>take ... for granted</td><td>拿过来原谅</td><td>视为理所当然</td></tr>\n<tr><td>in the long run</td><td>在长跑中</td><td>从长远看</td></tr>\n</tbody></table>\n<h3>英译汉：句法转换</h3>\n<ul>\n<li><b>定语从句后置拆分</b>：英语把修饰语放在名词后面，汉语习惯放在名词前面，如 the girl who sits by the window 译为“坐在窗边的女孩”。</li>\n<li><b>被动转主动</b>：英语多用被动，汉语硬说“被”字显得生硬，可转为主动或省主语，如 The match was put off 译为“比赛推迟了”。</li>\n<li><b>while 表对比</b>：while 连接两个并列对照项，译为“而、却”；不要译成“当……时”把对比变成时间。</li>\n<li><b>it 形式主语</b>：It is important to ... 中真正主语是后面的不定式，译为“……很重要”，不要把 it 译成“它”。</li>\n<li><b>not ... but ...</b>：译为“不是……而是……”，前后两项并列对应。</li>\n<li><b>长句断句找主干</b>：先抓主谓宾，再把定语、状语分别归位，长句可以断开成几句汉语。</li>\n</ul>\n<h3>汉译英四步法</h3>\n<ol>\n<li><b>定主干</b>：先找主语和谓语动词，把“谁做什么”写成最简英文句子。</li>\n<li><b>定时态语态</b>：看动作发生的时间（过去 / 现在 / 将来）和主被动；被动用 be + 过去分词。</li>\n<li><b>补修饰与搭配</b>：把定语、状语、介词搭配补进去，选地道词组，而不是逐词硬译。</li>\n<li><b>查清单</b>：主谓一致、名词单复数、连词（一句一个连词，because 与 so 不连用）、拼写与标点。</li>\n</ol>\n<div class=\"note-box\">高频错法：because 与 so 连用、though 与 but 连用；一句写两个连词；borrow 等非延续性动词与 for two weeks 连用；instead of 后接动词原形；It is said that 写成 It says；不要空题——宁可写一句简单正确的短句，也不要留空。</div>\n<h3>表达准确性</h3>\n<p>避免逐词硬译：汉语成语和搭配在英文里有固定说法，如“熟能生巧”是 Practice makes perfect，“临阵磨枪”是 last-minute cramming；选词要符合英语搭配习惯，如“沟通能力”用 communication skills。拿不准时，用自己有把握的简单句型表达同一个意思。</p>\n<details class=\"think\"><summary>想一想：汉译英遇到长句，先做哪一步？</summary><p>先定主干，不要从第一个汉字开始逐词对译。先把主语和谓语动词写成最简句，再补时态、语态和修饰，最后按清单检查连词、单复数和拼写。</p></details>\n<p><b>下一步：</b>模块 07「短文写作与考场策略」会把本模块的句子翻译能力扩展成整篇短文的结构、句式与时间安排。</p>",
+  "tip": "英译汉先选词义再转句法；汉译英先定主干、定时态语态、补搭配、查清单；because 与 so 不连用，拿不准就写简单正确句。",
+  "mini": {
+    "id": "en6m",
+    "topic": "翻译：英译汉与汉译英",
+    "q": "下列英文翻译最恰当的一项是（ ）：我们每天花半小时听英语录音。",
+    "options": [
+      "We spend half an hour listening to English recordings every day.",
+      "We cost half an hour listen English recording every day.",
+      "It takes we half an hour to listen English recordings daily.",
+      "We spend half hour to hear English recordings every day."
+    ],
+    "answer": 0,
+    "source": "本节点知识卡·读后小练（自编，非官方真题）",
+    "explain": "spend time doing sth. 是固定搭配，listen to 后接录音，录音用复数 recordings，A 结构与搭配正确。B 中 cost 主语应为事物且 listen 缺 to；C 中 takes 后应用宾格 us 且缺 to；D 中 half 后缺冠词，hear 强调听见，搭配不当。",
+    "syllabusId": "en-28"
+  },
+  "levels": {
+    "basic": [
+      {
+        "id": "en6b01",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确的一项是（ ）：It is not polite to point at others when you talk.",
+        "options": [
+          "谈话时指着别人是不礼貌的。",
+          "交谈时把别人指向自己是不礼貌的。",
+          "说话时把要点告诉别人是不礼貌的。",
+          "跟别人聊天时指出问题是不礼貌的。"
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "point at 表示“指着、指向”，整句主干是“……是不礼貌的”，A 准确。B 把指向对象译反；C 把 point 误作“点明要点”；D 混淆了 point at（指着）与 point out（指出）。",
+        "syllabusId": "en-17"
+      },
+      {
+        "id": "en6b02",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确的一项是（ ）：The old photo brought back many memories of my childhood.",
+        "options": [
+          "这张老照片买了许多童年纪念品。",
+          "这张老照片存着我童年的许多旧照片。",
+          "这张老照片唤起了我童年的许多回忆。",
+          "这张老照片把我童年带回了许多记忆里。"
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "bring back memories 是固定搭配，意为“唤起、勾起回忆”，C 准确。A 误取 buy 的义；B 误把 memories 当作照片；D 把 bring back 按字面硬译，汉语不通顺。",
+        "syllabusId": "en-17"
+      },
+      {
+        "id": "en6b03",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确的一项是（ ）：The teacher who taught us English last year will go abroad next month.",
+        "options": [
+          "去年教我们英语的那位老师下个月要出国。",
+          "那位老师去年教我们英语，我们下个月要出国。",
+          "去年我们教英语的老师下个月出国。",
+          "老师去年教我们英语，他明年才去国外。"
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "who 引导定语从句修饰 teacher，先行词是“老师”，从句“去年教我们英语”译在名词前；主句是“老师下个月出国”，A 正确。B 把主语换成了“我们”；C 主被动颠倒；D 把 next month 错译为明年。",
+        "syllabusId": "en-18"
+      },
+      {
+        "id": "en6b04",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确的一项是（ ）：It is important for us to get enough sleep every night.",
+        "options": [
+          "它对我们很重要，每晚都要睡够。",
+          "每晚睡足对我们来说很重要。",
+          "我们每晚必须得到充足而重要的睡眠。",
+          "睡眠对我们重要，每晚都要有它。"
+        ],
+        "answer": 1,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "it 是形式主语，真正主语是不定式 to get enough sleep，应译为“每晚睡足很重要”，B 正确。A、D 把形式主语 it 误译成“它”；C 把 important 错当形容词修饰睡眠。",
+        "syllabusId": "en-18"
+      },
+      {
+        "id": "en6b05",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确的一项是（ ）：Tom likes sports, while his brother prefers reading at home.",
+        "options": [
+          "当汤姆弟弟在家读书时，汤姆喜欢运动。",
+          "汤姆喜欢运动，同时他弟弟也喜欢在家运动。",
+          "汤姆喜欢运动，而他弟弟更喜欢在家看书。",
+          "汤姆喜欢运动，他弟弟却不喜欢在家读书。"
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "while 在此连接两项对比，译为“而”，前后形成对照，C 正确。A 把对比误作时间状语；B 把对比改成并列同向；D 把 prefers（更喜欢）译反成否定。",
+        "syllabusId": "en-18"
+      },
+      {
+        "id": "en6b06",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：每天早上读二十分钟英语对提高听力很有帮助。",
+        "options": [
+          "Reading English for twenty minutes every morning is very helpful for improving listening.",
+          "Read English twenty minutes every morning is very help to improve listening.",
+          "To reading English twenty minutes every morning is very helpful to improved listening.",
+          "Every morning read English twenty minute, it is very helpful improve listening."
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "动名词短语作主语，be helpful for doing 为地道搭配，A 结构完整、搭配正确。B 用动词原形作主语且 help 词性错；C 不定式形式错、to 后接过去分词；D 是句子碎片，minute 未复数且缺介词。",
+        "syllabusId": "en-28"
+      },
+      {
+        "id": "en6b07",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：这本书我已经借了两周了。",
+        "options": [
+          "I have borrowed this book for two weeks.",
+          "I have kept this book for two weeks.",
+          "I borrowed this book since two weeks.",
+          "This book has lent to me two weeks."
+        ],
+        "answer": 1,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "与 for two weeks 连用的必须是延续性动词；borrow 是瞬间动作，英语用 keep 表示“保留、借留”，B 正确。A 动词延续性不成立；C 时态与 since 搭配错误；D 被动语态结构残缺。",
+        "syllabusId": "en-28"
+      },
+      {
+        "id": "en6b08",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：我们应该互相帮助，而不是互相指责。",
+        "options": [
+          "We should help one another, but not point each other's fault.",
+          "We should mutually help, instead of mutually accuse.",
+          "We should help each other, instead of blame each other.",
+          "We should help each other instead of blaming each other."
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "instead of 后接动名词 blaming，help each other 为地道搭配，D 正确。A 搭配生硬且结构残缺；B 逐词硬译 mutual；C instead of 后用动词原形 blame，语法错误。",
+        "syllabusId": "en-29"
+      },
+      {
+        "id": "en6b09",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：在老师的鼓励下，他终于通过了考试。",
+        "options": [
+          "Under his teacher encourage, he finally passed exam.",
+          "With the teacher encourage, he past the exam at last.",
+          "With his teacher's encouragement, he finally passed the exam.",
+          "By teacher's encouragement, he finally pass the exam."
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "“在……鼓励下”用 with one's encouragement，通过考试用 pass the exam，过去动作用过去式 passed，C 正确。A 用错介词且 encourage 词性错；B 误取 past（经过）；D 介词不当且时态未用过去式。",
+        "syllabusId": "en-29"
+      },
+      {
+        "id": "en6b10",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：天气很冷，我们把窗户关上吧。",
+        "options": [
+          "The weather very cold, we close the window please.",
+          "It's cold very, let us closing the window.",
+          "Weather is very cold, let we close window.",
+          "It is very cold; let's close the window."
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "天气用 it 作主语，let's 后接动词原形 close，两句用分号连接，D 完整正确。A 缺谓语 be 动词；B 副词位置错且 let us 后应接原形；C 代词宾格错（let us）且缺冠词。",
+        "syllabusId": "en-28"
+      }
+    ],
+    "improve": [
+      {
+        "id": "en6i01",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确的一项是（ ）：Taking everything for granted will make you lose many chances.",
+        "options": [
+          "把所有东西都拿过来，会让你丢掉很多机会。",
+          "把一切都视为理所当然，会让你失去很多机会。",
+          "认为每件事都会被原谅，会使你错过许多机会。",
+          "理所当然地拿走一切，你会失去很多 chance。"
+        ],
+        "answer": 1,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "take ... for granted 固定搭配意为“视为理所当然”，B 准确。A 误把 take 字面理解为拿取；C 把 granted 误作“原谅”；D 硬译且夹杂英文单词。",
+        "syllabusId": "en-17"
+      },
+      {
+        "id": "en6i02",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确的一项是（ ）：In the long run, regular exercise does more good than harm.",
+        "options": [
+          "从长远来看，经常锻炼利大于弊。",
+          "在很长的跑步过程中，锻炼好处比坏处多。",
+          "长远地跑下去，锻炼带来的好处更多。",
+          "在长期跑步中，锻炼不会造成伤害。"
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "in the long run 是固定短语“从长远看”，more good than harm 意为“利大于弊”，A 正确。B、C、D 都把 run 误解为“跑步”。",
+        "syllabusId": "en-17"
+      },
+      {
+        "id": "en6i03",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确的一项是（ ）：The new shopping mall was built last year and is now crowded with customers every weekend.",
+        "options": [
+          "新商场去年被建造，现在每个周末被顾客挤满。",
+          "去年建造了新商场，现在顾客每个周末都拥挤。",
+          "这座新商场建于去年，现在每到周末都挤满顾客。",
+          "新商场去年建成，现在每周顾客都来这里购物。"
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "被动 was built 转为汉语“建于”，crowded with 译为“挤满”，符合汉语主动表达习惯，C 正确。A 保留“被”字生硬；B 主谓搭配不当；D 译文增加了原文没有的“来这里购物”。",
+        "syllabusId": "en-18"
+      },
+      {
+        "id": "en6i04",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确的一项是（ ）：The girl who sits by the window is our monitor, while the boy beside her is the new student.",
+        "options": [
+          "坐在窗边的女孩是我们班长，而她旁边的男孩是新生。",
+          "女孩坐在窗边，她是班长，当她旁边的男孩是新生时。",
+          "坐在窗边的那位女孩是班长，她旁边男孩也是新生。",
+          "窗边的女孩是班长，她旁边的男孩不是新生。"
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "定语从句译在名词前，while 表对比译为“而”，A 结构完整、对照清楚。B 把 while 译成时间状语且句子碎；C 把对比改成“也是”并列；D 把对比项译反为否定。",
+        "syllabusId": "en-18"
+      },
+      {
+        "id": "en6i05",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确的一项是（ ）：The purpose of the meeting is not to discuss the plan, but to solve the problem.",
+        "options": [
+          "会议目的不是讨论计划，并且要解决问题。",
+          "会议目的不在于讨论计划，却在于找出问题。",
+          "这个会议没有讨论计划，只是解决了问题。",
+          "这次会议的目的不是讨论计划，而是解决问题。"
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "not ... but ... 译为“不是……而是……”，前后动词短语并列对应，D 正确。A 把对照改成并列递进；B 把 solve 误作“找出”；C 把原文目的表述改成已发生的事实。",
+        "syllabusId": "en-18"
+      },
+      {
+        "id": "en6i06",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：因为这场大雨，比赛被推迟到下周。",
+        "options": [
+          "Because of the heavy rain, the match was put off until next week.",
+          "Because the heavy rain, so the match was delayed to next week.",
+          "Because of heavy rain, the match has delay to next week.",
+          "Because the rain was heavy, so the match postponed to next week."
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "because of 后接名词短语；被动“被推迟”用 was put off / was delayed，A 正确。B because 后接短语且与 so 连用；C 被动结构错（has delay）；D 与 so 连用且 postpone 缺助动词。",
+        "syllabusId": "en-28"
+      },
+      {
+        "id": "en6i07",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：据说这家工厂每天要回收大量废纸。",
+        "options": [
+          "It says that this factory recycle many waste paper every day.",
+          "It is said that the factory recycles a large amount of waste paper every day.",
+          "It is said this factory recover a lot of waste paper every day.",
+          "It said that the factory recycled a plenty waste paper daily."
+        ],
+        "answer": 1,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "“据说”用 It is said that ...；waste paper 不可数，用 a large amount of，谓语第三人称单数 recycles，B 正确。A 缺被动且 many 修饰不可数名词错；C 缺 that 且 recover 词义与单复数错；D 缺助动词且 a plenty of 搭配错误。",
+        "syllabusId": "en-28"
+      },
+      {
+        "id": "en6i08",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：只有坚持练习，你才能提高口语水平。",
+        "options": [
+          "Only if you keep practice, you can improve your oral English.",
+          "Only when you persist practice, can you improve speak English.",
+          "Only if you keep practicing, can you improve your spoken English.",
+          "If only you keep practicing, you can improve spoken English."
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "Only if（只有）引导条件状语位于句首时主句部分倒装 can you；keep doing、spoken English 为地道搭配，C 正确。A 未倒装且 keep practice 搭配错；B persist 用法与 speak English 搭配错；D If only 意为“但愿”，语义与结构均错。",
+        "syllabusId": "en-29"
+      },
+      {
+        "id": "en6i09",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：老师建议我们每天阅读两篇短文。",
+        "options": [
+          "The teacher suggest us reading two short passage every day.",
+          "Teacher advise us read two short articles every day.",
+          "The teacher recommends we to read two short passages daily.",
+          "The teacher advises us to read two short passages every day."
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "advise sb. to do sth. 为固定搭配，passage 用复数，D 正确。A 主谓一致错且 passage 未复数；B 缺冠词、advise 形式错；C recommend 后不接 sb. to do 结构。",
+        "syllabusId": "en-29"
+      },
+      {
+        "id": "en6i10",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：你遇到的困难越多，就越要保持冷静。",
+        "options": [
+          "The more difficulties you meet, you should more calm.",
+          "The more difficulties you meet, the calmer you should stay.",
+          "More difficulties you meet, calmer you should keep.",
+          "The more difficulty you meet, the more calm you should stay."
+        ],
+        "answer": 1,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "“the + 比较级..., the + 比较级...”结构前后都用比较级，stay calm 为搭配，B 正确。A 后半句结构残缺；C 缺 the；D difficulty 未复数且 calm 比较级应为 calmer。",
+        "syllabusId": "en-28"
+      }
+    ],
+    "challenge": [
+      {
+        "id": "en6c01",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确的一项是（ ）：A good reading habit can make up for your limited vocabulary, so keep reading even when you meet new words.",
+        "options": [
+          "良好的阅读习惯可以弥补词汇量的不足，因此即使遇到生词也要继续读下去。",
+          "好的阅读习惯可以组成有限的词汇，所以遇到新词就不要继续。",
+          "阅读习惯能制造你的词汇量，因此遇到生词就先停下。",
+          "好的阅读习惯可以补偿你有限的词汇，所以继续读下去就够了。"
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "make up for 意为“弥补”，limited vocabulary 意为“词汇量不足”，主句与结果分句对应准确，A 正确。B 把 make up for 误作“组成”并把结果译反；C 逐词硬译；D“补偿”搭配生硬，且后半句改变了原意。",
+        "syllabusId": "en-17"
+      },
+      {
+        "id": "en6c02",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确的一项是（ ）：The report published in last month's magazine shows that early reading habits have a lasting influence on children's growth.",
+        "options": [
+          "报告发表在上月杂志上，显示孩子成长受早期阅读习惯影响很长。",
+          "上月杂志发表了报告，早期阅读习惯显示对孩子成长有影响。",
+          "上个月杂志上发表的报告显示，早期阅读习惯对孩子的成长有长远影响。",
+          "报告在杂志出版，表明孩子早期阅读习惯对成长影响不大。"
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "先找主干 The report shows that ...；published in ... 是后置定语修饰 report，that 从句是宾语从句，C 断句归位正确。A 把 lasting influence 译成长度长；B 把定语变成独立分句；D 增加了原文没有的“不大”。",
+        "syllabusId": "en-18"
+      },
+      {
+        "id": "en6c03",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确的一项是（ ）：Most of the questions discussed in the interview were raised by students who had prepared carefully, while a few came from the teacher's notes.",
+        "options": [
+          "大多问题在访谈中被讨论，由学生提出，少数来自老师笔记。",
+          "访谈中讨论的问题大多由认真准备过的学生提出，少数来自老师的笔记。",
+          "访谈讨论的问题多数由学生提出，他们准备认真，少数来自教师笔记。",
+          "大多数问题被访谈讨论，学生准备认真，而笔记来自老师。"
+        ],
+        "answer": 1,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "discussed in the interview 作后置定语；who had prepared carefully 修饰 students；while 对照“大多数/少数”，B 归位准确。A 丢修饰成分；C 定语被拆成独立分句；D 把 a few 误解为笔记。",
+        "syllabusId": "en-18"
+      },
+      {
+        "id": "en6c04",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列对这段短文的译文最准确的一项是（ ）：",
+        "passage": "When the new rule was announced, most parents supported it. They believed that clear rules would help children form good habits, although some worried about the extra time it would take.",
+        "passageLabel": "Passage A · 英译汉",
+        "options": [
+          "当新规则被宣布，多数父母支持它。他们相信清楚规则帮助孩子好习惯，虽然一些担心额外时间。",
+          "新规定宣布时，家长大多支持；他们认为规则能让孩子习惯好，但是有人担心时间太多。",
+          "新规则被公布，多数家长支持；他们相信清晰规则会帮助孩子形成习惯，尽管有人担心额外花费。",
+          "新规定公布后，大多数家长表示支持。他们相信明确的规则有助于孩子养成好习惯，尽管也有人担心这会占用额外时间。"
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "被动 was announced 转主动“公布后”；although 译为“尽管”；the extra time it would take 指“占用的额外时间”，D 完整准确。A 逐词硬译、句子残缺；B 把 take 误解为“时间太多”；C 把 extra time 误作“额外花费”。",
+        "syllabusId": "en-18"
+      },
+      {
+        "id": "en6c05",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列译文最准确地传达了这段短文意思的一项是（ ）：",
+        "passage": "If you follow the advice below, you will not waste your precious review time. Small daily steps, repeated patiently, are often more useful than last-minute cramming.",
+        "passageLabel": "Passage B · 英译汉",
+        "options": [
+          "如果你按下面的建议去做，就不会浪费宝贵的复习时间。每天一小步、耐心重复，往往比临阵磨枪更有用。",
+          "如果你跟随建议，不会浪费珍贵的复习时间；每天小步子重复，比最后一分钟塞东西有用。",
+          "按下面建议走，你不会浪费复习时间；每日小步重复，通常比考前临时抱佛脚没那么有用。",
+          "遵循建议后，你将不浪费复习时间；小步骤耐心重复，经常比临时填塞更没用。"
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "follow the advice 译为“按建议去做”；last-minute cramming 指“临阵磨枪/考前突击”，more useful 是比较级“更有用”，A 正确。B 把 cramming 字面译成“塞东西”；C 把比较级译反；D 同样译反且“填塞”生硬。",
+        "syllabusId": "en-17"
+      },
+      {
+        "id": "en6c06",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：无论遇到什么困难，我们都应该保持冷静，先找出问题的原因。",
+        "options": [
+          "No matter what difficult we meet, we should keep calm and find reason problem first.",
+          "Whatever difficulties we meet, so we should stay calm and find the cause first.",
+          "Whatever difficulties we meet, we should stay calm and find out the cause of the problem first.",
+          "However difficulties we meet, we should keep calm and find out problem reason first."
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "whatever 引导让步状语从句，修饰名词 difficulties；主句独立，不加 so；find out the cause of the problem 为地道表达，C 正确。A difficult 词性错且搭配生硬；B 让步从句与 so 连用；D 用 however 修饰名词错误，且“problem reason”硬译。",
+        "syllabusId": "en-28"
+      },
+      {
+        "id": "en6c07",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：会议已经推迟了，因为大厅正在装修。",
+        "options": [
+          "The meeting has been put off because the hall is being decorated.",
+          "The meeting has delay because the hall is decorated.",
+          "The meeting was postponed, because the hall is being renovating.",
+          "Because the hall decorated, so the meeting has put off."
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "现在完成时被动 has been put off；“正在装修”用现在进行时被动 is being decorated，A 正确。B 被动结构残缺且 is decorated 表状态；C renovating 缺 being 且逗号后重复连词；D 与 so 连用且被动缺助动词。",
+        "syllabusId": "en-28"
+      },
+      {
+        "id": "en6c08",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：这份工作不仅要求经验，还要求良好的沟通能力。",
+        "options": [
+          "This work need not only experience, but also good communicate ability.",
+          "This job requires not only experience but also good communication skills.",
+          "The job requires not only experience, and also good communication skill.",
+          "This job not only requires experience, but good spoken ability."
+        ],
+        "answer": 1,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "not only ... but also ... 并列两个宾语；communication skills 为地道搭配，B 正确。A 主谓一致错且 communicate 词性错；C 用 and also 且 skill 未复数；D 缺 also 且 spoken ability 搭配不准。",
+        "syllabusId": "en-29"
+      },
+      {
+        "id": "en6c09",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：熟能生巧，因此每天坚持朗读十分钟比考前突击更有效。",
+        "options": [
+          "Skill comes from practice, therefore read aloud ten minute daily is better than exam cram.",
+          "Practice perfects, so reading aloud ten minutes every day is more effective than cramming before exam.",
+          "More practice, more skill; daily reading aloud ten minute works good than last-minute study.",
+          "Practice makes perfect, so reading aloud for ten minutes every day works better than last-minute cramming."
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "“熟能生巧”固定说法 Practice makes perfect；“考前突击”last-minute cramming；动名词短语作主语、比较级 better 搭配正确，D 正确。A 谚语硬译、minute 未复数；B“Practice perfects”不是惯用说法；C 比较级结构残缺且 good 未用比较级。",
+        "syllabusId": "en-29"
+      },
+      {
+        "id": "en6c10",
+        "topic": "翻译：英译汉与汉译英",
+        "q": "下列英文翻译最恰当的一项是（ ）：图书馆是学习的好地方。它安静又整洁，同学们在这里可以专心看书和写作业。",
+        "options": [
+          "Library is good place study. It quiet and clean, classmates can focus read and homework there.",
+          "The library is a good place to study. It is quiet and tidy, so students can read and do their homework there with full attention.",
+          "The library is a good place for study. It quiet and tidy, students can read and write homework here attentively.",
+          "A library is good studying place. It is quiet clean, so student can concentrate on books and homework."
+        ],
+        "answer": 1,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "两句都有完整主谓，place to study、do homework、with full attention 为地道表达，B 正确。A 缺谓语 be 动词且冠词缺失；C 第二句缺谓语；D 冠词、单复数与并列形容词均有缺失。",
+        "syllabusId": "en-28"
+      }
+    ]
+  }
+}

@@ -5,6 +5,7 @@ import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, emptyModuleProgress, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
 import { getModuleProgress, isPreviewTier, modulePassedCount, previewDoneCount, tierUnlocked } from '../state/selectors';
 import { TagChips } from '../components/TagChips';
+import { PassageBlock } from '../components/PassageBlock';
 
 type Round = {
   moduleId: number | null;
@@ -204,6 +205,7 @@ function TierPracticePage() {
           <span className="quiz-score">已答对 {round.correct} 题</span>
         </div>
         <div className="progress quiz-progress"><i style={{ width: `${percent(round.index + (answered ? 1 : 0), round.questions.length)}%` }} /></div>
+        {q.passage && <PassageBlock label={q.passageLabel} text={q.passage} />}
         <span className="q-topic">{q.topic}</span>
         <h2 className="q-title">{q.q}</h2>
         {q.figure && <div className="q-figure-note">原题含图：请对照 408 原卷题图作答（本站未附原图，可结合课堂讲义或问老师）</div>}
@@ -247,25 +249,39 @@ function PracticeOverview() {
   const wc = Object.keys(state.wrong).length;
   const preDone = previewDoneCount(state, modules);
   const totalQuestions = modules.reduce((n, m) => n + TIER_ORDER.reduce((s, t) => s + m.levels[t].length, 0), 0);
+  const isEnglish = subject.id === 'english';
+  const preLabel = isEnglish ? '起步必做' : '课前预习';
+  const postLabel = isEnglish ? '进阶巩固' : '课后巩固';
   return (
     <div className="page">
       <div className="topline">
         <div>
           <h2>{subject.name} · 专项练习 · 按知识点三档通关</h2>
-          <p>简单模块作为课前预习，要求基础、提升、挑战三档全部通关；复杂模块课前只要求完成基础关。每档按题量 80% 过关（如 10 题需答对 8 题），过关后解锁同知识点下一档。</p>
-          <p className="muted">基础关为教材同步练习；提升关为牛客网专项过渡题与知识卡补齐题；挑战关为 408、04735 历年真题、牛客真题难题及知识卡综合应用题，题源标注在每道题下方。</p>
+          {isEnglish ? (
+            <>
+              <p>按最近发展区编排：01 词汇辨析与词组搭配 → 02 语法基石 → 03 从句与句式 → 04 完形填空 → 05 阅读理解 → 06 翻译 → 07 短文写作与考场策略。起步模块要求三档全部通关；综合模块先过基础关，再按顺序挑战提升关与挑战关。每档按题量 80% 过关（10 题需答对 8 题），过关后解锁同知识点下一档。</p>
+              <p className="muted">三档共 {totalQuestions} 题，全部为四选一客观题，均为自编模拟题（非官方真题），每题下方如实标注来源与考点；翻译、写作考点也以四选一形式练习。整卷限时模考（含主观题）保留在「限时模考」。</p>
+            </>
+          ) : (
+            <>
+              <p>简单模块作为课前预习，要求基础、提升、挑战三档全部通关；复杂模块课前只要求完成基础关。每档按题量 80% 过关（如 10 题需答对 8 题），过关后解锁同知识点下一档。</p>
+              <p className="muted">基础关为教材同步练习；提升关为牛客网专项过渡题与知识卡补齐题；挑战关为 408、04735 历年真题、牛客真题难题及知识卡综合应用题，题源标注在每道题下方。</p>
+            </>
+          )}
         </div>
         <Link className="btn ghost small" to="/wrong">错题本 {wc ? `(${wc})` : ''}</Link>
       </div>
 
       <div className="preview-summary card">
         <div>
-          <b>课前预习达标 {preDone} / {modules.length} 个知识点</b>
-          <span>标“课前预习”的档位需要在课前完成；标“课后巩固”的档位放在上课之后练习，不占用课前预习任务。</span>
+          <b>{isEnglish ? '阶段要求达标' : '课前预习达标'} {preDone} / {modules.length} 个知识点</b>
+          <span>{isEnglish
+            ? '标“起步必做”的档位先完成；标“进阶巩固”的档位在起步档过关后继续挑战，不计入基础要求。'
+            : '标“课前预习”的档位需要在课前完成；标“课后巩固”的档位放在上课之后练习，不占用课前预习任务。'}</span>
         </div>
         <div className="preview-legend">
-          <span className="preview-badge on">课前预习</span>
-          <span className="preview-badge off">课后巩固</span>
+          <span className="preview-badge on">{preLabel}</span>
+          <span className="preview-badge off">{postLabel}</span>
         </div>
       </div>
 
@@ -283,7 +299,9 @@ function PracticeOverview() {
                 </div>
                 <div className="kp-badges">
                   <span className={`pill ${mod.preview === 'full' ? '' : 'gray'}`}>
-                    {mod.preview === 'full' ? '简单 · 三档全通关' : '复杂 · 基础关'}
+                    {isEnglish
+                      ? (mod.preview === 'full' ? '起步 · 三档全通关' : '综合 · 基础关必过')
+                      : (mod.preview === 'full' ? '简单 · 三档全通关' : '复杂 · 基础关')}
                   </span>
                   <span className={`pill ${done === 3 ? '' : 'gray'}`}>{done} / 3 档</span>
                 </div>
@@ -300,14 +318,14 @@ function PracticeOverview() {
                       <div className="kp-level-main">
                         <div className="kp-level-name">
                           <b>{level.name}</b>
-                          <span className={`preview-badge ${isPre ? 'on' : 'off'}`}>{isPre ? '课前预习' : '课后巩固'}</span>
+                          <span className={`preview-badge ${isPre ? 'on' : 'off'}`}>{isPre ? preLabel : postLabel}</span>
                           <span className={`tier-status ${ts.passed ? 'pass' : unlocked ? 'now' : ''}`}>{status}</span>
                         </div>
                         <small>{level.subtitle} · 答对 {passLine(mod.levels[tier].length)}/{mod.levels[tier].length} 过关 · 最高 {ts.best}/{mod.levels[tier].length} · 已练 {ts.attempts} 次</small>
                       </div>
                       {unlocked ? (
                         <Link className={`btn ${ts.passed ? 'ghost' : isPre ? 'accent' : 'ghost'} small`} to={`/practice/${mod.id}/${tier}`}>
-                          {ts.passed ? '再练' : isPre ? '开始预习' : '课后练习'}
+                          {ts.passed ? '再练' : isEnglish ? (isPre ? '开始练习' : '继续进阶') : (isPre ? '开始预习' : '课后练习')}
                         </Link>
                       ) : (
                         <button type="button" className="btn ghost small" disabled>先过上一档</button>
@@ -317,7 +335,7 @@ function PracticeOverview() {
                 })}
               </div>
               <div className="kp-foot">
-                <span className="kp-req">课前要求：{mod.preview === 'full' ? '三档全部通关' : '完成基础关'}</span>
+                <span className="kp-req">{isEnglish ? '本模块要求' : '课前要求'}：{mod.preview === 'full' ? '三档全部通关' : '完成基础关'}</span>
                 <Link to="/learn">回看本知识点知识卡 →</Link>
               </div>
             </article>
@@ -332,7 +350,7 @@ function PracticeOverview() {
         </div>
       )}
       <div className="source-note">
-        <b>固定题库：</b>{modules.length} 个知识点模块 × 3 档，共 {totalQuestions} 道；另设 {subject.mock.questions.length} 题限时模考。{subject.sourceNote}
+        <b>固定题库：</b>{modules.length} 个知识点模块 × 3 档，共 {totalQuestions} 道{isEnglish ? `，另设 ${subject.mock.questions.length} 道客观题整卷限时模考（含主观题）` : `；另设 ${subject.mock.questions.length} 题限时模考`}。{subject.sourceNote}
       </div>
     </div>
   );
@@ -384,6 +402,12 @@ function ResultView({ round, onRetry, onNext, nextTier }: {
               <div className="ri-q">{q.q}</div>
               <div className="ri-a">正确答案：{q.options[q.answer]}</div>
               <div className="ri-exp">{q.explain}</div>
+              {q.passage && (
+                <details className="ri-passage-wrap">
+                  <summary>查看材料</summary>
+                  <div className="ri-passage">{q.passage}</div>
+                </details>
+              )}
             </div>
           ))}
         </div>
@@ -408,7 +432,7 @@ function ResultView({ round, onRetry, onNext, nextTier }: {
   );
 }
 
-/** 专项练习仅供三科专业课使用；学位英语只保留整卷限时模考（/practice 在整卷型科目下重定向到 /mock） */
+/** 专项练习：四科通用（三档固定题库）；学位英语整卷模考保留在 /mock */
 export function PracticePage() {
   return <TierPracticePage />;
 }

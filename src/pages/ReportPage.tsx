@@ -122,9 +122,10 @@ function TierReportPage() {
   );
 }
 
-/** 整卷型科目（学位英语）报告：按题型统计客观题正确率；主观题由 AI 老师批改、结果在限时模考页回显 */
-function PaperReport() {
+/** 学位英语报告：知识点小练 + 三档专项 + 整卷限时模考统一统计（按知识点/题型）；主观题由 AI 老师批改、结果在限时模考页回显 */
+function EnglishReport() {
   const { state, subject, user } = useStudy();
+  const modules = subject.modules;
   const MOCK = subject.mock;
   const topics = weakTopics(state);
   const weak = topics.filter((t) => t.total >= 2 && t.acc < 0.8);
@@ -132,7 +133,8 @@ function PaperReport() {
   const maxWeek = Math.max(1, ...week.map((d) => d.count));
   const answered = topics.reduce((n, t) => n + t.total, 0);
   const correct = topics.reduce((n, t) => n + t.correct, 0);
-  const hasData = answered > 0 || state.attempts.length > 0;
+  const hasData = answered > 0 || state.attempts.length > 0 || learnedCount(state) > 0;
+  const tierTask = nextTask(state, modules);
   const [records, setRecords] = useState<EnglishSubmission[]>([]);
 
   // 历次模考记录：来自线上账号的提交（整卷总分、客观/主观分、用时、交卷时间）
@@ -150,9 +152,10 @@ function PaperReport() {
       <div className="topline">
         <div>
           <h2>{subject.name} · 学习报告 · 弱项诊断</h2>
-          <p>只统计你已经做过的客观题；数据来自整卷限时模考。主观题由 AI 老师批改，得分与点评在「限时模考」页回显。</p>
+          <p>只统计你已经做过的客观题；数据来自知识卡小练、三档专项、错题重练与整卷限时模考。主观题由 AI 老师批改，得分与点评在「限时模考」页回显。</p>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
+          <Link className="btn ghost small" to="/practice">去练习</Link>
           <Link className="btn primary small" to="/mock">去模考</Link>
         </div>
       </div>
@@ -160,20 +163,23 @@ function PaperReport() {
       {!hasData ? (
         <div className="empty card">
           <h3>还没有学习记录</h3>
-          <p>做一次整卷限时模考（{MOCK.minutes} 分钟，含主观题在线作答），这里就会生成分题型正确率和下一步建议。</p>
-          <Link className="btn primary" to="/mock">去整卷限时模考</Link>
+          <p>完成任意一张知识卡小练、一档三档专项，或做一次整卷限时模考（{MOCK.minutes} 分钟，含主观题在线作答），这里就会生成分知识点正确率和下一步建议。</p>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <Link className="btn primary" to="/learn">开始知识点学习</Link>
+            <Link className="btn ghost" to="/mock">去整卷限时模考</Link>
+          </div>
         </div>
       ) : (
         <>
           <div className="report-grid">
-            <div className="stat"><span>已答客观题</span><strong>{answered}<small>题次</small></strong></div>
+            <div className="stat"><span>知识卡</span><strong>{learnedCount(state)}<small>/ {modules.length}</small></strong></div>
+            <div className="stat"><span>关卡通过</span><strong>{passedCount(state, modules)}<small>/ {totalTiers(modules)} 档</small></strong></div>
             <div className="stat"><span>综合正确率</span><strong>{answered ? percent(correct / Math.max(1, answered), 1) : 0}<small>%</small></strong></div>
-            <div className="stat"><span>待复习错题</span><strong>{wrongCount(state)}<small>道</small></strong></div>
             <div className="stat"><span>模考最佳</span><strong>{state.mockBest}<small>/ {MOCK.questions.length}</small></strong></div>
           </div>
 
           <div className="report-card card">
-            <h3>分题型正确率</h3>
+            <h3>分知识点 / 题型正确率（待复习错题 {wrongCount(state)} 道）</h3>
             {topics.length === 0 ? (
               <p className="muted" style={{ fontSize: 12.5, margin: 0 }}>还没有按题型统计的作答；先做一轮练习。</p>
             ) : (
@@ -203,16 +209,16 @@ function PaperReport() {
           <div className="report-card card">
             <h3>下一步怎么练</h3>
             <div className="advice">
-              <b>{weak.length ? `优先补：${weak[0].name}` : state.mockBest < MOCK.pass ? '先去整卷限时模考' : '客观题已达目标线'}</b><br />
-              {weak.length
-                ? `优先补「${weak[0].name}」：到错题本回看对应错题解析，再用 ${MOCK.minutes} 分钟重新做一次整卷限时模考检验；主观题交卷后由 AI 老师批改。`
-                : state.mockBest < MOCK.pass
-                  ? `用 ${MOCK.minutes} 分钟做一次整卷限时模考（含主观题在线作答，标准考试时间 120 分钟），客观题目标 ${MOCK.pass}/${MOCK.questions.length}；错题进错题本后及时回看。`
-                  : `继续用整卷限时模考保持手感；主观题（汉译英、英译汉、短文写作）交卷后由 AI 老师批改，结果在「限时模考」页回显。`}
+              <b>{weak.length ? `优先补：${weak[0].name}` : tierTask ? `下一个知识点关卡：${tierTask.moduleTitle} · ${LEVELS[tierTask.tier].name}` : state.mockBest < MOCK.pass ? '先去整卷限时模考' : '三档与模考均已达标'}</b><br />
+              {nextAdvice(state, modules, MOCK)}
+              {weak.length > 0 && <><br />优先补「{weak[0].name}」：先回看对应知识卡，再做该知识点的三档专项；错题本还有 {wrongCount(state)} 道待复习。</>}
+              {!weak.length && <><br />错题本还有 {wrongCount(state)} 道待复习；主观题（汉译英、英译汉、短文写作）交卷后由 AI 老师批改，结果在「限时模考」页回显。</>}
               {weak.length > 1 && <><br />其他正确率偏低：{weak.slice(1).map((t) => t.name).join('、')}。</>}
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+              <Link className="btn ghost small" to="/learn">回看知识卡</Link>
               <Link className="btn ghost small" to="/wrong">看错题本</Link>
+              {tierTask && <Link className="btn ghost small" to={tierTask.to}>去练{LEVELS[tierTask.tier].name}</Link>}
               <Link className="btn ghost small" to="/mock">整卷限时模考</Link>
             </div>
           </div>
@@ -255,7 +261,7 @@ function PaperReport() {
       )}
 
       <div className="source-note">
-        <b>计分说明：</b>本卷为自编模拟卷（二），非官方真题；本报告统计 {MOCK.questions.length} 道客观题的正确率、错题与模考成绩（按正确题数计），主观题 60 分由 AI 老师在整卷模考提交后批改、并在「限时模考」页回显，两者不混算。报告仅反映本站已完成练习，不代表正式考试成绩。
+        <b>计分说明：</b>{modules.length} 个知识点各含基础关、提升关、挑战关，每档按题量 80% 过关（10 题需答对 8 题），同知识点逐档解锁；整卷限时模考为自编模拟卷（二），非官方真题：{MOCK.questions.length} 道客观题按正确题数计、每题附解析，主观题 60 分由 AI 老师在整卷模考提交后批改并在「限时模考」页回显，三档与整卷两者不混算。报告仅反映本站已完成练习，不代表正式考试成绩。
       </div>
     </div>
   );
@@ -263,6 +269,6 @@ function PaperReport() {
 
 export function ReportPage() {
   const { subject } = useStudy();
-  if (subject.kind === 'paper') return <PaperReport />;
+  if (subject.id === 'english') return <EnglishReport />;
   return <TierReportPage />;
 }

@@ -22,17 +22,8 @@ function SubjectBar() {
 
   const switchTo = (id: SubjectId) => {
     if (id === subjectId) return;
-    const nextIsPaper = SUBJECTS[id].kind === 'paper';
     setSubjectId(id);
-    // 保留当前页面；但学位英语只开放整卷限时模考，切到英语时把练习/知识点等路径落到 /mock
-    if (nextIsPaper && (location.pathname.startsWith('/practice') || location.pathname === '/learn' || location.pathname === '/subjective')) {
-      navigate('/mock', { replace: true });
-      return;
-    }
-    if (!nextIsPaper && location.pathname === '/subjective') {
-      navigate('/', { replace: true });
-      return;
-    }
+    // 保留当前页面；专项练习进行中（/practice/:moduleId/:level）切换科目时回到该科专项练习列表（模块编号只在本学科内有意义）
     if (location.pathname.startsWith('/practice/')) navigate('/practice', { replace: true });
   };
 
@@ -73,14 +64,11 @@ function Shell() {
     if (syncStatus === 'error') showToast('云端同步失败，学习记录仍保存在本机', 'warning', 2600);
   }, [syncStatus, showToast]);
 
-  const isPaper = SUBJECTS[subjectId].kind === 'paper';
-  // 学位英语只保留整卷限时模考入口（不提供按部分练习与独立主观题页，等后续安排）
+  // 四科均为「知识点 + 三档练习」；学位英语另保留整卷限时模考（/mock）
   const navItems = [
     { to: '/', icon: Home, label: '首页', end: true },
-    ...(isPaper ? [] : [
-      { to: '/learn', icon: BookOpen, label: '知识点' },
-      { to: '/practice', icon: ListChecks, label: '专项练习' },
-    ]),
+    { to: '/learn', icon: BookOpen, label: '知识点' },
+    { to: '/practice', icon: ListChecks, label: '专项练习' },
     { to: '/wrong', icon: RotateCcw, label: '错题本' },
     { to: '/mock', icon: Timer, label: '限时模考' },
     { to: '/report', icon: BarChart3, label: '学习报告' },
@@ -102,12 +90,12 @@ function Shell() {
           <SubjectBar />
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/learn" element={isPaper ? <Navigate to="/mock" replace /> : <LearnPage key={subjectId} />} />
-            <Route path="/practice" element={isPaper ? <Navigate to="/mock" replace /> : <PracticePage />} />
-            <Route path="/practice/wrong" element={isPaper ? <Navigate to="/wrong" replace /> : <PracticePage />} />
-            <Route path="/practice/:moduleId/:level" element={isPaper ? <Navigate to="/mock" replace /> : <PracticePage />} />
-            <Route path="/practice/:legacy" element={isPaper ? <Navigate to="/mock" replace /> : <PracticePage />} />
-            <Route path="/subjective" element={<Navigate to={isPaper ? '/mock' : '/'} replace />} />
+            <Route path="/learn" element={<LearnPage key={subjectId} />} />
+            <Route path="/practice" element={<PracticePage />} />
+            <Route path="/practice/wrong" element={<PracticePage />} />
+            <Route path="/practice/:moduleId/:level" element={<PracticePage />} />
+            <Route path="/practice/:legacy" element={<PracticePage />} />
+            <Route path="/subjective" element={<Navigate to="/" replace />} />
             <Route path="/wrong" element={<WrongPage />} />
             <Route path="/mock" element={<MockPage />} />
             <Route path="/report" element={<ReportPage />} />

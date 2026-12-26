@@ -21,8 +21,10 @@ function TierLearnPage() {
   const last = idx === modules.length - 1;
   // W1 计算机网络已按首讲 5 张知识卡重配：不再挂载后续课次的 25 个官方考纲点，
   // 只展示本模块知识卡，避免把数据链路层/网络层等后续章节内容混进首课预习。
-  const showSyllabus = subject.kind === 'tiers' && !(subject.id === 'network' && mod.id <= 5);
-  const points = showSyllabus ? moduleSyllabus(subject.id as 'network' | 'ds' | 'db', mod.id) : [];
+  // 学位英语 7 个模块已并入 28 个考纲考点（en-02…en-29），按模块展示对应考纲知识点。
+  const isEnglish = subject.id === 'english';
+  const showSyllabus = !(subject.id === 'network' && mod.id <= 5);
+  const points = showSyllabus ? moduleSyllabus(subject.id, mod.id) : [];
   const w2Kps = showSyllabus && points.length === 0 ? (W2_COVERAGE[String(mod.id)]?.kps ?? []) : [];
 
   const answerMini = (option: number) => {
@@ -57,7 +59,9 @@ function TierLearnPage() {
       <div className="topline">
         <div>
           <h2>{subject.name} · 知识点学习</h2>
-          <p>{subject.textbook} · 简单模块三档全过、复杂模块过基础关，即完成本模块课前预习</p>
+          <p>{isEnglish
+            ? `${subject.textbook} · 按最近发展区从词汇与搭配、句式，到完形阅读、翻译写作；起步模块三档全过、综合模块过基础关即完成本阶段学习`
+            : `${subject.textbook} · 简单模块三档全过、复杂模块过基础关，即完成本模块课前预习`}</p>
         </div>
         <div className="learn-progress">
           <small><span>学习进度</span><span>{state.learned.length} / {modules.length}</span></small>
@@ -83,7 +87,9 @@ function TierLearnPage() {
         <article className="lesson card">
           <div className="lesson-meta">
             <span className="pill">知识点 {mod.no} / {String(modules.length).padStart(2, '0')}</span>
-            <span className="pill">{mod.preview === 'full' ? '课前要求：三档全部通关' : '课前要求：完成基础关'}</span>
+            <span className="pill">{isEnglish
+              ? (mod.preview === 'full' ? '起步模块：三档全部通关' : '基础关必过 · 提升/挑战进阶')
+              : (mod.preview === 'full' ? '课前要求：三档全部通关' : '课前要求：完成基础关')}</span>
             <span className="pill orange">{mod.minutes}</span>
             <span className="pill gray">来源：{mod.source}</span>
           </div>
@@ -168,7 +174,7 @@ function TierLearnPage() {
   );
 }
 
-/** 知识点学习仅供三科专业课使用；学位英语只保留整卷限时模考（/learn 在整卷型科目下重定向到 /mock） */
+/** 知识点学习：四科通用（三科专业课 25 考纲点 + 学位英语 7 模块 / 28 考纲点）；学位英语整卷模考保留在 /mock */
 export function LearnPage() {
   return <TierLearnPage />;
 }

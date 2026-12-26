@@ -1,0 +1,504 @@
+{
+  "id": 2,
+  "no": "02",
+  "title": "语法基石：时态、语态与非谓语",
+  "sub": "时态判定、被动语态、非谓语动词与常见语法错误",
+  "minutes": "8 分钟",
+  "preview": "basic",
+  "source": "学位英语考纲 第一部分·选择题（语法）；自编知识卡与例题（非官方真题）",
+  "content": "<h3>先接上你已经会的</h3><p>模块 01 你已经能辨认一个词的词义和词性（名词、动词、形容词、副词等）。本模块在“选对词形”的基础上，再解决一个更靠后的问题：<b>句子里的动词形态是否正确</b>——是用现在时还是过去时、主动还是被动、该用谓语还是非谓语。这是选择题语法部分最常考的四块内容。</p><h3>一、时态：先找时间标志，再看动作先后</h3><table><thead><tr><th>时间标志 / 语境</th><th>时态</th><th>例句</th></tr></thead><tbody><tr><td>时刻表、课程表、已定好的将来安排</td><td>一般现在时</td><td>The train leaves at 8:20 tomorrow morning.</td></tr><tr><td>at the moment, now, right now</td><td>现在进行时</td><td>She is reading in the library at the moment.</td></tr><tr><td>for / since，从过去持续到现在</td><td>现在完成时</td><td>We have lived here for ten years. / We have lived here since 2015.</td></tr><tr><td>by the time 加过去动作，先发生的事</td><td>过去完成时</td><td>By the time we arrived, the film had begun.</td></tr><tr><td>if / when 引导的时间、条件从句，主句将来</td><td>主将从现</td><td>If it rains tomorrow, we will stay at home.</td></tr></tbody></table><p>口诀：<b>时刻表用现在时，now 用进行时；for/since 用完成时；by the time 过去先用过去完成；主将从现记在心。</b></p><h3>二、语态：主语是动作的承受者就用被动</h3><p>被动结构统一为 <code>be + 过去分词</code>，be 的时态随时间标志变化：</p><ul><li>现在进行被动：<code>is/are being + done</code> — The new library is being built near the park.</li><li>一般过去被动：<code>was/were + done</code> — The flight was delayed because of bad weather.</li><li>现在完成被动：<code>has/have been + done</code> — The work has been finished ahead of time.</li><li>一般将来被动：<code>will be + done</code> — The meeting will be held in the school hall.</li><li>情态动词被动：<code>情态动词 + be + done</code> — The homework must be handed in before Friday.</li></ul><h3>三、非谓语动词：一个简单句只能有一个谓语</h3><table><thead><tr><th>形式</th><th>含义 / 用法</th><th>例句</th></tr></thead><tbody><tr><td>现在分词 doing</td><td>主动、进行，常作状语</td><td>Walking slowly, he noticed a small garden.</td></tr><tr><td>过去分词 done</td><td>被动、完成，常作状语</td><td>Seen from the hill, the town looks very small.</td></tr><tr><td>不定式 to do</td><td>目的、将来动作，作状语或宾补</td><td>He came here to learn English.</td></tr><tr><td>动名词 doing</td><td>作主语或宾语</td><td>Swimming is good exercise. I enjoy reading.</td></tr></tbody></table><h3>四、常见语法错误</h3><ol><li><b>because 与 so 不同句连用</b>：原因连词和结果连词保留一个即可。正确：Because he was ill, he stayed at home. 错误：Because he was ill, so he stayed at home.</li><li><b>although 与 but 不同句连用</b>：正确：Although it was late, he kept working. 错误：Although it was late, but he kept working.</li><li><b>一句两个谓语</b>：简单句只能有一个谓语动词；两个动作要么用连词连接，要么把第二个改成非谓语。错误：He went to the shop bought a pen. 正确：He went to the shop and bought a pen.</li><li><b>时态 / 语态误用</b>：如 is delay 应为 was delayed（过去、被动）；短暂动词不能与 for/since 时间段直接连用。</li><li><b>词性误用</b>：修饰动词要用副词，不能用形容词；如 speak English fluent 错误，speak English fluently 正确。</li></ol><div class=\"note-box\">做题三步：先找主语，判断主语是动作的发出者还是承受者（定语态）；再找时间标志和动作先后（定时态）；最后看句子里是否已有谓语，缺动作再用非谓语。拿不准时，把每个选项代回句子通读一遍，有两个谓语、连词重复或词性不通顺的先排除。</div><details class=\"think\"><summary>想一想：下面这句话错在哪里？</summary><p>Although the exam was difficult, but most of the students passed it. 提示：让步状语从句已经由 although 引导，主句开头不能再用 but，删掉 but 即可。</p></details><p><b>下一步：</b>学完本模块，你已经能判断动词形态；模块 03《从句与特殊句式》将在此基础上处理定语从句、宾语从句、倒装和强调等更长的句子结构。</p>",
+  "tip": "做题先定语态（主语发出还是承受动作），再定时态（时间标志与动作先后），最后看已有谓语、用非谓语补位；because/so、although/but 不连用，一句只留一个谓语。",
+  "mini": {
+    "id": "en2m",
+    "topic": "语法基石：时态、语态与非谓语",
+    "q": "The morning flight ______ at 9:15, and we should arrive at the airport by 8:30.",
+    "options": [
+      "takes off",
+      "took off",
+      "has taken off",
+      "is taking off"
+    ],
+    "answer": 0,
+    "source": "本节点知识卡·读后小练（自编，非官方真题）",
+    "explain": "按时刻表的航班安排用一般现在时表将来，takes off 符合时刻表用法；took off 是过去时，has taken off 是现在完成时，表示已经离开，is taking off 是现在进行时，都不表示既定时刻表安排。",
+    "syllabusId": "en-08"
+  },
+  "levels": {
+    "basic": [
+      {
+        "id": "en2b01",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "The last bus ______ at 22:30, so we still have enough time to catch it.",
+        "options": [
+          "leaves",
+          "left",
+          "has left",
+          "is leaving"
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "按时刻表发车用一般现在时表将来，leaves 正确；left 是过去时，has left 是现在完成时表示已经离开，is leaving 是现在进行时，都不用于既定时刻表安排。",
+        "syllabusId": "en-08"
+      },
+      {
+        "id": "en2b02",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "Be quiet! The baby ______ in the next room at the moment.",
+        "options": [
+          "sleeps",
+          "is sleeping",
+          "slept",
+          "has slept"
+        ],
+        "answer": 1,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "at the moment 是现在进行时标志，用 is sleeping；sleeps 是一般现在时表习惯，slept 是一般过去时，has slept 是现在完成时，均与此刻正在进行的语境不符。",
+        "syllabusId": "en-08"
+      },
+      {
+        "id": "en2b03",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "I ______ in this city since I was born.",
+        "options": [
+          "live",
+          "am living",
+          "have lived",
+          "lived"
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "since 加过去起点，主句表示从过去持续到现在，用现在完成时 have lived；live 是一般现在时，am living 是现在进行时，lived 是一般过去时，都不能与 since 构成持续到现在的关系。",
+        "syllabusId": "en-08"
+      },
+      {
+        "id": "en2b04",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "The morning flight ______ because of heavy snow yesterday.",
+        "options": [
+          "delays",
+          "is delayed",
+          "has delayed",
+          "was delayed"
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "yesterday 提示一般过去时，flight 与 delay 是被动关系，用 was delayed；delays 是主动一般现在时，is delayed 是现在被动，has delayed 是主动现在完成时，时态或语态都不对。",
+        "syllabusId": "en-09"
+      },
+      {
+        "id": "en2b05",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "A new sports center ______ near the park now.",
+        "options": [
+          "builds",
+          "is being built",
+          "has built",
+          "is building"
+        ],
+        "answer": 1,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "now 提示现在进行时，center 与 build 是被动关系，用现在进行被动 is being built；builds 是主动一般现在时，has built 是主动完成时，is building 是主动进行时，均为主动语态。",
+        "syllabusId": "en-09"
+      },
+      {
+        "id": "en2b06",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "The annual meeting ______ in the school hall next Friday.",
+        "options": [
+          "will hold",
+          "is holding",
+          "will be held",
+          "holds"
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "next Friday 提示一般将来时，meeting 是被举办，用 will be held；will hold 和 is holding 是主动语态，holds 是一般现在时，均未体现被动与将来安排。",
+        "syllabusId": "en-09"
+      },
+      {
+        "id": "en2b07",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "______ the door, the guests walked into the hall.",
+        "options": [
+          "Opening",
+          "Opened",
+          "To open",
+          "Open"
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "guests 与 open 是主动且伴随的关系，用现在分词 Opening 作状语；Opened 表被动完成，To open 表目的，Open 是动词原形，不能直接作句首状语。",
+        "syllabusId": "en-10"
+      },
+      {
+        "id": "en2b08",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "______ from the top of the tower, the lake looks like a mirror.",
+        "options": [
+          "Seeing",
+          "To see",
+          "See",
+          "Seen"
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "lake 与 see 是被动关系，即“从塔顶被看到”，用过去分词 Seen；Seeing 是主动进行，To see 表目的，See 是动词原形，都不能表示被动状态。",
+        "syllabusId": "en-10"
+      },
+      {
+        "id": "en2b09",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "Which sentence is grammatically correct?",
+        "options": [
+          "Because he was ill, so he stayed at home.",
+          "Although it was late, but he kept working.",
+          "Because the rain was heavy, the match was put off.",
+          "Although he is young, but he knows a lot."
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "because 与 so、although 与 but 不能在同一句连用；C 只保留 because 引导原因状语，语法正确。A、B、D 都属于连词重复，需删掉 so 或 but 之一。",
+        "syllabusId": "en-22"
+      },
+      {
+        "id": "en2b10",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "Which sentence contains a double-predicate error?",
+        "options": [
+          "She enjoys reading novels in her spare time.",
+          "The boy is playing football on the playground.",
+          "They are planning a trip to the museum.",
+          "He went to the shop bought a notebook."
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·基础自测（自编，非官方真题）",
+        "explain": "简单句只能有一个谓语动词；D 中 went 与 bought 两个谓语并列却缺连词，应为 went to the shop and bought a notebook。其余各句谓语单一，enjoy 后接动名词、is playing、are planning 均为规范结构。",
+        "syllabusId": "en-22"
+      }
+    ],
+    "improve": [
+      {
+        "id": "en2i01",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "By the time the rescue team arrived, the old house ______ down in the storm.",
+        "options": [
+          "fell",
+          "has fallen",
+          "had fallen",
+          "falls"
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "by the time 加过去动作 arrived，房屋倒塌发生在救援队到达之前，是“过去的过去”，用过去完成时 had fallen；fell 是一般过去时，has fallen 是现在完成时，falls 是一般现在时，均未体现先于过去动作完成。",
+        "syllabusId": "en-08"
+      },
+      {
+        "id": "en2i02",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "If you ______ harder from now on, you will catch up with your classmates.",
+        "options": [
+          "study",
+          "will study",
+          "studied",
+          "have studied"
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "if 引导条件状语从句遵循“主将从现”，从句用一般现在时 study；will study 是将来时，studied 是过去时，have studied 是完成时，都不能用在主将从现的条件从句中。",
+        "syllabusId": "en-08"
+      },
+      {
+        "id": "en2i03",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "She ______ in this design team since she graduated from college.",
+        "options": [
+          "joined",
+          "has joined",
+          "has been in",
+          "joins"
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "join 是短暂动词，不能与 since 引导的时间段直接连用，需用延续性表达 has been in；joined 是一般过去时，has joined 含短暂动词，joins 是一般现在时，都无法表示持续到现在的状态。",
+        "syllabusId": "en-08"
+      },
+      {
+        "id": "en2i04",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "The damaged bridge ______ yet; it is still under repair.",
+        "options": [
+          "has not rebuilt",
+          "didn't rebuild",
+          "isn't rebuilding",
+          "hasn't been rebuilt"
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "yet 是现在完成时标志，bridge 与 rebuild 是被动关系，用现在完成被动 hasn't been rebuilt；has not rebuilt、didn't rebuild 是主动语态，isn't rebuilding 是主动进行时，均未体现被动。",
+        "syllabusId": "en-09"
+      },
+      {
+        "id": "en2i05",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "All the applications must ______ before Friday noon.",
+        "options": [
+          "be handed in",
+          "hand in",
+          "be handing in",
+          "handed in"
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "情态动词的被动结构为 情态动词 + be + 过去分词，applications 是被上交，用 be handed in；hand in 是主动原形，be handing in 是主动进行式，handed in 缺 be 动词，结构都不完整。",
+        "syllabusId": "en-09"
+      },
+      {
+        "id": "en2i06",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "The letters ______ to the wrong address yesterday.",
+        "options": [
+          "are sent",
+          "were sent",
+          "had sent",
+          "have been sent"
+        ],
+        "answer": 1,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "yesterday 提示一般过去时，letters 与 send 是被动关系，用 were sent；are sent 是现在被动，had sent 是主动过去完成，have been sent 是现在完成被动，时态均与 yesterday 不符。",
+        "syllabusId": "en-09"
+      },
+      {
+        "id": "en2i07",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "The manager asked the secretary ______ the report before lunch.",
+        "options": [
+          "typing",
+          "typed",
+          "to type",
+          "type"
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "ask sb to do sth 是固定搭配，不定式 to type 作宾语补足语；typing 是现在分词，typed 是过去分词，type 是动词原形，都不能用在 ask 后的宾补位置。",
+        "syllabusId": "en-10"
+      },
+      {
+        "id": "en2i08",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "______ enough sleep, he felt sleepy during the lecture.",
+        "options": [
+          "Not having had",
+          "Not having",
+          "Having not",
+          "Not had"
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "非谓语的否定词 not 要放在分词之前；“缺觉”先于“犯困”发生，用现在分词完成式 Having had，合为 Not having had；Having not 否定位置错误，Not having 缺完成含义，Not had 形式不成立。",
+        "syllabusId": "en-10"
+      },
+      {
+        "id": "en2i09",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "Although the task was difficult, ______.",
+        "options": [
+          "but he finished it on time",
+          "and he finished it on time",
+          "he finished it on time",
+          "so he finished it on time"
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "although 引导让步状语从句后，主句不能再用 but；选 C 直接陈述主句即可。A 重复 but，B 用 and 衔接并列不当，D 用 so 表结果，与 although 引导的让步逻辑冲突。",
+        "syllabusId": "en-22"
+      },
+      {
+        "id": "en2i10",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "Which sentence uses the correct part of speech?",
+        "options": [
+          "He speaks English very fluent.",
+          "He speaks fluent English very.",
+          "His English speaks fluent.",
+          "He speaks English very fluently."
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·过渡题（自编，非官方真题）",
+        "explain": "修饰动词 speaks 须用副词 fluently，very 作程度副词放在 fluently 前，D 正确。fluent 是形容词不能修饰动词，A 词性误用；B 把 very 放在句末不通；C 主语变成 English，语义与结构都错。",
+        "syllabusId": "en-22"
+      }
+    ],
+    "challenge": [
+      {
+        "id": "en2c01",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "By the time the fair opened, the projects ______ by teachers.",
+        "options": [
+          "were checked",
+          "have been checked",
+          "are checked",
+          "had been checked"
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "by the time 加过去动作 opened，检查先于开幕完成，用过去完成时；projects 与 check 是被动关系，合为过去完成被动 had been checked。were checked 是一般过去被动，have been checked 是现在完成被动，are checked 是一般现在被动，时态先后都不对。",
+        "syllabusId": "en-08",
+        "passage": "Last month, our school held its first science fair in the main hall. Students prepared small projects on clean energy and environmental protection, and teachers checked all the works carefully before the opening.",
+        "passageLabel": "Text 1"
+      },
+      {
+        "id": "en2c02",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "A new set of exhibits ______ to the fair next year.",
+        "options": [
+          "will add",
+          "will be added",
+          "is adding",
+          "has been added"
+        ],
+        "answer": 1,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "next year 提示一般将来时，exhibits 与 add 是被动关系，用 will be added；will add 是主动将来时，is adding 是主动进行时，has been added 是现在完成被动，语态或时间都不匹配。",
+        "syllabusId": "en-09",
+        "passage": "Last month, our school held its first science fair in the main hall. Students prepared small projects on clean energy and environmental protection, and teachers checked all the works carefully before the opening.",
+        "passageLabel": "Text 1"
+      },
+      {
+        "id": "en2c03",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "______ the projects carefully, the visitors asked many questions.",
+        "options": [
+          "Examining",
+          "Examined",
+          "To examine",
+          "Examine"
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "visitors 与 examine 是主动且伴随关系，用现在分词 Examining 作状语；Examined 表被动完成，To examine 表目的，Examine 是动词原形，均不能表示伴随的主动动作。",
+        "syllabusId": "en-10",
+        "passage": "Last month, our school held its first science fair in the main hall. Students prepared small projects on clean energy and environmental protection, and teachers checked all the works carefully before the opening.",
+        "passageLabel": "Text 1"
+      },
+      {
+        "id": "en2c04",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "The students came to the hall early ______ their displays before the guests arrived.",
+        "options": [
+          "arranging",
+          "arranged",
+          "to arrange",
+          "arrange"
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "提前到场的目的是布置展品，用不定式 to arrange 表目的；arranging 是现在分词表伴随，arranged 是过去分词表被动完成，arrange 是动词原形，都不能在句中作目的状语。",
+        "syllabusId": "en-10",
+        "passage": "Last month, our school held its first science fair in the main hall. Students prepared small projects on clean energy and environmental protection, and teachers checked all the works carefully before the opening.",
+        "passageLabel": "Text 1"
+      },
+      {
+        "id": "en2c05",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "Which sentence about the fair is correct?",
+        "options": [
+          "Because the fair was popular, so many visitors came.",
+          "Although the hall was crowded, but everyone enjoyed it.",
+          "The fair was popular, so many visitors came.",
+          "Although the fair was crowded, but everyone stayed."
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "because 与 so、although 与 but 不能同句连用；C 用 so 连接结果分句，语法正确。A 重复 because/so，B、D 重复 although/but，都属于连词叠加错误，需删去后者。",
+        "syllabusId": "en-22",
+        "passage": "Last month, our school held its first science fair in the main hall. Students prepared small projects on clean energy and environmental protection, and teachers checked all the works carefully before the opening.",
+        "passageLabel": "Text 1"
+      },
+      {
+        "id": "en2c06",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "The visitors spoke ______ about the interesting projects.",
+        "options": [
+          "enthusiastic",
+          "enthusiasm",
+          "enthusiast",
+          "enthusiastically"
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "修饰动词 spoke 必须用副词 enthusiastically；enthusiastic 是形容词，enthusiasm 是名词，enthusiast 是指“热衷者”的名词，均不能修饰动词，属于词性误用辨析。",
+        "syllabusId": "en-22",
+        "passage": "Last month, our school held its first science fair in the main hall. Students prepared small projects on clean energy and environmental protection, and teachers checked all the works carefully before the opening.",
+        "passageLabel": "Text 1"
+      },
+      {
+        "id": "en2c07",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "The students ______ their projects for weeks before the fair opened.",
+        "options": [
+          "prepared",
+          "have prepared",
+          "had prepared",
+          "prepare"
+        ],
+        "answer": 2,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "before the fair opened 是过去时间参照，准备工作在此之前持续进行，用过去完成时 had prepared；prepared 是一般过去时，have prepared 是现在完成时，prepare 是一般现在时，均未体现先于过去动作完成。",
+        "syllabusId": "en-08",
+        "passage": "Last month, our school held its first science fair in the main hall. Students prepared small projects on clean energy and environmental protection, and teachers checked all the works carefully before the opening.",
+        "passageLabel": "Text 1"
+      },
+      {
+        "id": "en2c08",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "A clear name card ______ next to each exhibit when the fair ended.",
+        "options": [
+          "was left",
+          "has left",
+          "leaves",
+          "left"
+        ],
+        "answer": 0,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "when the fair ended 提示一般过去时，name card 与 leave 是被动关系，即“被留在展品旁”，用 was left；has left 是主动现在完成，leaves 是一般现在时，left 是主动过去式，语态或时态不符。",
+        "syllabusId": "en-09",
+        "passage": "Last month, our school held its first science fair in the main hall. Students prepared small projects on clean energy and environmental protection, and teachers checked all the works carefully before the opening.",
+        "passageLabel": "Text 1"
+      },
+      {
+        "id": "en2c09",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "______ from a distance, the display of solar models looked like a small village.",
+        "options": [
+          "Seeing",
+          "Seen",
+          "To see",
+          "See"
+        ],
+        "answer": 1,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "display 与 see 是被动关系，即“从远处被观看”，用过去分词 Seen；Seeing 是主动进行，To see 表目的，See 是动词原形，不能表示被动状态。",
+        "syllabusId": "en-10",
+        "passage": "Last month, our school held its first science fair in the main hall. Students prepared small projects on clean energy and environmental protection, and teachers checked all the works carefully before the opening.",
+        "passageLabel": "Text 1"
+      },
+      {
+        "id": "en2c10",
+        "topic": "语法基石：时态、语态与非谓语",
+        "q": "Which sentence has a double-predicate problem?",
+        "options": [
+          "A group of students stood in front of the hall waiting for the judges.",
+          "Visitors wrote down their comments in the notebook.",
+          "The winners received a small prize at the closing ceremony.",
+          "The teachers walked around the room praised the good ideas."
+        ],
+        "answer": 3,
+        "source": "本节点知识卡·综合应用题（自编，非官方真题）",
+        "explain": "D 中 walked 与 praised 两个谓语并列却缺连词，属于一句双谓语，应改为 walked around the room and praised... 或把 praised 改为非谓语。A 中 waiting 是现在分词作伴随状语，B、C 各只有一个谓语，结构规范。",
+        "syllabusId": "en-22",
+        "passage": "Last month, our school held its first science fair in the main hall. Students prepared small projects on clean energy and environmental protection, and teachers checked all the works carefully before the opening.",
+        "passageLabel": "Text 1"
+      }
+    ]
+  }
+}

@@ -17,7 +17,7 @@ import {
 
 export function HomePage() {
   const { state, user, subject } = useStudy();
-  if (subject.kind === 'paper') return <EnglishHome />;
+  if (subject.id === 'english') return <EnglishHome />;
   const modules = subject.modules;
   const lc = learnedCount(state);
   const pc = passedCount(state, modules);
