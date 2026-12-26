@@ -11,9 +11,9 @@ import {
 import { ENGLISH_SYLLABUS } from './english-syllabus';
 import { ENGLISH_QUESTIONS } from './english';
 import { SUBJECTS, TIER_ORDER, passLine } from './subjects';
-import { emptyModuleProgress, emptyRoot, emptyState, normalizeEnglishState, normalizeRoot, normalizeState, todayKey } from '../state/study';
+import { EN_MODULES } from './english-modules';
+import { emptyModuleProgress, emptyRoot, emptyState, normalizeEnglishState, normalizeRoot, normalizeState } from '../state/study';
 import { modulePassedCount, nextTask, nodeCompleted, nodeUnlocked, tierUnlocked } from '../state/selectors';
-import { enCompletedCount, enProjectedFinish, enRecordCheckin, enRecordReview, enRemainingDays, enStreak, enTodayChecked, enTodayNode, enTotalCheckinDays } from '../state/english';
 
 // 7 大方法模块（方法总纲）顺序：词汇 → 语法 → 从句 → 完形 → 阅读 → 翻译 → 写作与策略
 const ZPD_ORDER = [
@@ -50,7 +50,7 @@ const chinese = (text: string) => (text.match(/[\u4e00-\u9fff]/g) ?? []).length;
 const norm = (s: string) => s.replace(/\s+/g, '').toLowerCase();
 
 describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1→60）', () => {
-  it('60 个节点按 1→60 连续排列，每节点标 gatePrev 阶梯解锁，并按 7 大方法模块（8/8/11/6/9/8/10）归属', () => {
+  it('60 个节点按 1→60 连续排列（数据保留 gatePrev 字段但站内不据此锁定），并按 7 大方法模块（8/8/11/6/9/8/10）归属', () => {
     expect(EN_NODE_COUNT).toBe(60);
     expect(EN_NODES).toHaveLength(60);
     expect(EN_NODES.map((n) => n.id)).toEqual(Array.from({ length: 60 }, (_, i) => i + 1));
@@ -194,8 +194,9 @@ describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1
     }
   });
 
-  it('英语科目与 60 节点：allQuestions 含 780 道节点题 + 50 道整卷客观题；阶梯解锁：前一节点三档全过才解锁下一节点', () => {
+  it('英语科目与 60 节点：EN_MODULES=EN_NODES 长度 60，allQuestions 含 780 道节点题 + 50 道整卷客观题；四科统一无锁定', () => {
     const en = SUBJECTS.english;
+    expect(EN_MODULES).toBe(EN_NODES);
     expect(en.modules).toBe(EN_NODES);
     expect(en.modules).toHaveLength(60);
     expect(en.allQuestions['en01b01']).toBe(EN_NODES[0].levels.basic[0]);
@@ -203,25 +204,33 @@ describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1
     expect(en.allQuestions['en2-01']).toBe(ENGLISH_QUESTIONS[0]);
     expect(Object.keys(en.allQuestions)).toHaveLength(60 * 13 + 50);
     expect(en.mock.questions).toHaveLength(50);
+    expect(en.mock.minutes).toBe(120);
     for (const node of en.modules) {
       for (const tier of TIER_ORDER) expect(node.levels[tier]).toHaveLength(4);
       expect(node.mini.options).toHaveLength(4);
       expect(node.mini.source).toContain('非官方真题');
     }
 
+    // 过关线：4 题答对 3 题、10 题答对 8 题
+    expect(passLine(4)).toBe(3);
+    expect(EN_TIER_PASS).toBe(3);
+    expect(passLine(10)).toBe(8);
+
     const base = emptyState();
-    // 第 1 个节点解锁；第 2 个节点需前一节点三档全过
     expect(nodeUnlocked(base, en.modules, 1)).toBe(true);
-    expect(nodeUnlocked(base, en.modules, 2)).toBe(false);
+    expect(nodeUnlocked(base, en.modules, 2)).toBe(true);
+    expect(nodeUnlocked(base, en.modules, 60)).toBe(true);
     expect(tierUnlocked(base, 1, 'basic')).toBe(true);
-    expect(tierUnlocked(base, 1, 'improve')).toBe(false);
+    expect(tierUnlocked(base, 1, 'improve')).toBe(true);
+    expect(tierUnlocked(base, 1, 'challenge')).toBe(true);
     expect(nextTask(base, en.modules)).toMatchObject({ moduleId: 1, tier: 'basic', to: '/practice/1/basic' });
 
     const afterBasic = { ...base, progress: { '1': { ...emptyModuleProgress(), basic: passTier('basic') } } };
     expect(tierUnlocked(afterBasic, 1, 'improve')).toBe(true);
-    expect(tierUnlocked(afterBasic, 1, 'challenge')).toBe(false);
+    expect(tierUnlocked(afterBasic, 1, 'challenge')).toBe(true);
     expect(modulePassedCount(afterBasic, 1)).toBe(1);
-    expect(nodeUnlocked(afterBasic, en.modules, 2)).toBe(false);
+    expect(nodeCompleted(afterBasic, 1)).toBe(false);
+    expect(nodeUnlocked(afterBasic, en.modules, 2)).toBe(true);
     expect(nextTask(afterBasic, en.modules)).toMatchObject({ moduleId: 1, tier: 'improve' });
 
     const afterAll = {
@@ -230,46 +239,7 @@ describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1
     };
     expect(nodeCompleted(afterAll, 1)).toBe(true);
     expect(nodeUnlocked(afterAll, en.modules, 2)).toBe(true);
-    expect(nodeUnlocked(afterAll, en.modules, 3)).toBe(false);
     expect(nextTask(afterAll, en.modules)).toMatchObject({ moduleId: 2, tier: 'basic', to: '/practice/2/basic' });
-  });
-
-  it('每日打卡：今日节点=第一个未三档全过的节点；三档全过写今日打卡，连续/累计/预计完成可算；可选错题重练只给今天补勾', () => {
-    const en = SUBJECTS.english;
-    const base = emptyState();
-    const day = todayKey();
-    const { node, isReview } = enTodayNode(base, en.modules);
-    expect(node.id).toBe(1);
-    expect(isReview).toBe(false);
-    expect(enTodayChecked(base, day)).toBeNull();
-    expect(enCompletedCount(base, en.modules)).toBe(0);
-    expect(enRemainingDays(base, en.modules)).toBe(60);
-    // 预计完成：今天 + 59 天
-    const finish = enProjectedFinish(base, en.modules, day);
-    expect(finish > day).toBe(true);
-    expect(enProjectedFinish(base, en.modules, day)).toBe(finish);
-
-    // 未打卡时错题重练不产生打卡记录
-    expect(enTotalCheckinDays(enRecordReview(base))).toBe(0);
-
-    const checked = enRecordCheckin(base, 1);
-    expect(enTodayChecked(checked, day)).toMatchObject({ nodeId: 1, review: false });
-    expect(enStreak(checked, day)).toBe(1);
-    expect(enTotalCheckinDays(checked)).toBe(1);
-    // 同一天重复打卡只记一次
-    expect(enRecordCheckin(checked, 1)).toBe(checked);
-    // 错题重练给今天补勾
-    const reviewed = enRecordReview(checked);
-    expect(enTodayChecked(reviewed, day)?.review).toBe(true);
-    expect(enTotalCheckinDays(reviewed)).toBe(1);
-    // 全部 60 节点三档全过后，今日节点进入复习态
-    const allDone = {
-      ...base,
-      progress: Object.fromEntries(en.modules.map((m) => [String(m.id), { basic: passTier('basic'), improve: passTier('improve'), challenge: passTier('challenge') }])),
-    };
-    expect(enTodayNode(allDone, en.modules).isReview).toBe(true);
-    expect(enCompletedCount(allDone, en.modules)).toBe(60);
-    expect(enRemainingDays(allDone, en.modules)).toBe(0);
   });
 
   it('旧 7 模块状态（无 nodeSchema）只重置节点进度，保留模考/打卡/统计；新 60 节点状态原样保留', () => {
@@ -298,11 +268,10 @@ describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1
     expect(fresh.subjects.english.nodeSchema).toBe(60);
     expect(normalizeState({ ...emptyState(), nodeSchema: 60, progress: { '60': emptyModuleProgress() } }).nodeSchema).toBe(60);
 
-    const day = todayKey();
-    const kept = normalizeEnglishState({ ...emptyState(), nodeSchema: 60, learned: [1, 2], progress: { '1': emptyModuleProgress() }, checkin: { [day]: { nodeId: 1, at: 1, review: false } } });
+    const kept = normalizeEnglishState({ ...emptyState(), nodeSchema: 60, learned: [1, 2], progress: { '1': emptyModuleProgress(), '60': emptyModuleProgress() } });
     expect(kept.learned).toEqual([1, 2]);
-    expect(Object.keys(kept.progress)).toEqual(['1']);
-    expect(Object.keys(kept.checkin)).toEqual([day]);
+    expect(Object.keys(kept.progress)).toEqual(['1', '60']);
+    expect(normalizeEnglishState(kept)).toEqual(kept);
   });
 });
 

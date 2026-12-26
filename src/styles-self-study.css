@@ -1,0 +1,54 @@
+/* 自习精讲面板（SelfStudyPanel）样式，前缀 ss- */
+.ss-panel { display: flex; flex-direction: column; gap: 14px; margin: 16px 0 8px; }
+.ss-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.ss-head h3 { margin: 6px 0 4px; font-size: 20px; }
+.ss-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #0f6f78, #14919b); }
+.ss-textbook { margin: 0; font-size: 13px; color: #6b7280; }
+.ss-back { font-size: 12px; color: #0f6f78; text-decoration: none; white-space: nowrap; padding-top: 6px; }
+.ss-empty { padding: 16px; color: #6b7280; font-size: 14px; }
+.ss-panel .card { padding: 16px 18px; border-radius: 14px; }
+.ss-panel h4 { margin: 0 0 10px; font-size: 15px; color: #0f3f44; }
+.ss-rich { font-size: 14px; line-height: 1.85; color: #1f2937; }
+.ss-rich p { margin: 0 0 10px; }
+.ss-rich p:last-child { margin-bottom: 0; }
+.ss-rich ul, .ss-rich ol { margin: 6px 0 10px; padding-left: 20px; }
+.ss-rich li { margin: 4px 0; }
+.ss-rich table, .ss-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.ss-rich table { display: block; overflow-x: auto; max-width: 100%; margin: 8px 0; }
+.ss-rich th, .ss-rich td, .ss-table th, .ss-table td { border: 1px solid #d5e3e5; padding: 6px 8px; text-align: left; vertical-align: top; }
+.ss-rich th, .ss-table th { background: #eef7f8; color: #0f3f44; white-space: nowrap; }
+.ss-rich code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+.ss-toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 24px; font-size: 13.5px; line-height: 1.9; }
+.ss-toc a { color: #0f6f78; text-decoration: none; }
+.ss-toc a:hover { text-decoration: underline; }
+.ss-step-list { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.85; }
+.ss-step-list li { margin: 4px 0; }
+.ss-svg-box { overflow-x: auto; }
+.ss-svg-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.ss-sections { display: flex; flex-direction: column; gap: 12px; }
+.ss-section h4 { display: flex; align-items: center; gap: 8px; font-size: 16px; }
+.ss-num { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center; font-size: 12px; color: #fff; background: #14919b; flex: none; }
+.ss-example { margin-top: 12px; border: 1px dashed #9ecfd3; background: #f4fbfb; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.8; }
+.ss-example b { display: inline-block; margin-right: 6px; color: #0f6f78; }
+.ss-example-q { font-weight: 600; color: #0f3f44; margin-bottom: 6px; }
+.ss-example-steps { margin: 4px 0 6px; padding-left: 20px; }
+.ss-example-steps li { margin: 3px 0; }
+.ss-example-answer { border-top: 1px dashed #bfe2e5; padding-top: 6px; color: #0b5d4b; }
+.ss-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ss-keypoints ul, .ss-formula ul { margin: 0; padding-left: 20px; font-size: 13.5px; line-height: 1.8; }
+.ss-keypoints li, .ss-formula li { margin: 4px 0; }
+.ss-pitfall-scroll { overflow-x: auto; }
+.ss-table { min-width: 420px; font-size: 13px; }
+.ss-table td.ss-wrong { color: #a03a2a; background: #fdf3f1; }
+.ss-table td.ss-right { color: #0b5d4b; }
+.ss-check { border: 1px solid #dbe8ea; border-radius: 10px; padding: 8px 12px; margin: 8px 0; background: #fbfefe; }
+.ss-check summary { cursor: pointer; font-size: 14px; font-weight: 600; color: #0f3f44; line-height: 1.6; }
+.ss-check-a { margin-top: 8px; font-size: 13.5px; line-height: 1.8; color: #1f2937; border-top: 1px dashed #bfe2e5; padding-top: 8px; }
+@media (max-width: 720px) {
+  .ss-toc ol { columns: 1; }
+  .ss-grid { grid-template-columns: 1fr; }
+  .ss-panel .card { padding: 12px 12px; }
+  .ss-panel h4 { font-size: 14.5px; }
+  .ss-rich { font-size: 13.5px; }
+  .ss-table { min-width: 360px; }
+}

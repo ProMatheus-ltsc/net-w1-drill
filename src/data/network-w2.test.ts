@@ -7,7 +7,7 @@ const TIERS = ['basic', 'improve', 'challenge'] as const;
 const norm = (s: string) => s.replace(/\s+/g, '');
 
 /** W2 五张知识卡已并入「计算机网络技术」，作为该科目模块 06—10（id 6—10，标题带「W2 ·」前缀）。 */
-const w2Modules = SUBJECTS.network.modules.filter((m) => m.id >= 6);
+const w2Modules = SUBJECTS.network.modules.filter((m) => m.id >= 6 && m.id <= 10);
 
 describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 2027-01-02 课前讲义 5 张知识卡）', () => {
   it('W2 不是独立科目：三科专业课不变，W2 作为计网模块 06—10 存在，W1 模块 01—05 原样保留', () => {
@@ -15,12 +15,14 @@ describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 202
     expect(SUBJECT_ORDER).toEqual(['network', 'ds', 'db', 'english']);
     expect((SUBJECTS as Record<string, unknown>).networkW2).toBeUndefined();
     const net = SUBJECTS.network;
-    expect(net.modules).toHaveLength(10);
-    expect(net.modules.map((m) => m.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    expect(net.modules).toHaveLength(18);
+    expect(net.modules.map((m) => m.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]);
     expect(net.modules.slice(0, 5).every((m) => !m.title.startsWith('W2'))).toBe(true);
     expect(net.modules.slice(0, 5).map((m) => m.no)).toEqual(['01', '02', '03', '04', '05']);
     expect(W2_MODULES.map((m) => m.id)).toEqual([6, 7, 8, 9, 10]);
     expect(w2Modules).toEqual(W2_MODULES);
+    // W3—W4 模块 11—18（W3 11—14、W4 15—18）单独挂在同一科目下，不改变 W1/W2 顺序
+    expect(net.modules.slice(10).map((m) => m.id)).toEqual([11, 12, 13, 14, 15, 16, 17, 18]);
   });
 
   it('对齐 W2 五张知识卡：模块 06—10 同序同名（W2 · 前缀），每模块三档各 10 题且都挂在计网科目下', () => {

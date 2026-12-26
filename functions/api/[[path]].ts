@@ -490,4 +490,109 @@ app.get("/english/submissions/latest", async (c) => {
   return c.json(ok({ submission: row ? serializeSubmission(row) : null }));
 });
 
+// ===== 三科专业课限时模考（40 客观题 40 分 + 3 综合应用题 60 分 = 100 分，60 分钟，目标 80 分） =====
+const mockSubmissionSchema = z.object({
+  paperId: z.enum(["network-mock", "ds-mock", "db-mock"]),
+  objective: z.object({
+    correct: z.number().int().min(0).max(50),
+    total: z.number().int().min(1).max(50),
+    score: z.number().min(0).max(100),
+    maxScore: z.number().min(0).max(100),
+    seconds: z.number().int().min(0).max(86400),
+    auto: z.boolean().optional(),
+  }),
+  /** 40 道客观题逐题作答：题号 -> 所选选项下标（0—3），未作答为 null */
+  objectiveAnswers: z.record(
+    z.string().regex(/^[A-Za-z0-9_-]{2,40}$/, "客观题编号不正确"),
+    z.number().int().min(0).max(3).nullable(),
+  ).optional(),
+  /** 3 道综合应用题作答：题号（net-essay-1…）-> 文本 */
+  essays: z.record(
+    z.string().regex(/^(net|ds|db)-essay-[1-3]$/, "综合题编号不正确"),
+    z.string().max(8000, "单题作答过长"),
+  ).default({}),
+});
+
+type MockSubmissionRow = {
+  id: string;
+  paperId: string;
+  objectiveJson: string;
+  objectiveAnswersJson: string | null;
+  essayAnswersJson: string;
+  status: string;
+  gradingJson: string | null;
+  submittedAt: string;
+  gradedAt: string | null;
+};
+
+const MOCK_COLUMNS = "id,paper_id AS paperId,objective_json AS objectiveJson,objective_answers_json AS objectiveAnswersJson,essay_answers_json AS essayAnswersJson,status,grading_json AS gradingJson,submitted_at AS submittedAt,graded_at AS gradedAt";
+
+function serializeMockSubmission(row: MockSubmissionRow) {
+  return {
+    id: row.id,
+    paperId: row.paperId,
+    objective: parseJsonSafe<Record<string, unknown>>(row.objectiveJson, {}),
+    objectiveAnswers: parseJsonSafe<Record<string, number | null> | null>(row.objectiveAnswersJson, null),
+    essays: parseJsonSafe<Record<string, string>>(row.essayAnswersJson, {}),
+    status: row.status,
+    grading: parseJsonSafe<Record<string, unknown> | null>(row.gradingJson, null),
+    submittedAt: row.submittedAt,
+    gradedAt: row.gradedAt,
+  };
+}
+
+app.post("/mock/submissions", async (c) => {
+  const body = await readJson(c.req.raw, mockSubmissionSchema);
+  const essays: Record<string, string> = {};
+  for (const [key, value] of Object.entries(body.essays ?? {})) {
+    const trimmed = value.trim();
+    if (trimmed) essays[key] = trimmed;
+  }
+  if (Object.keys(essays).length === 0) {
+    return c.json(fail("EMPTY_ANSWERS", "请先作答至少一道综合应用题"), 400);
+  }
+  const id = uuid("msub");
+  const now = iso();
+  const objective = { ...body.objective, auto: Boolean(body.objective.auto) };
+  const objectiveAnswers = body.objectiveAnswers && Object.keys(body.objectiveAnswers).length > 0 ? body.objectiveAnswers : null;
+  await c.env.DB.prepare(
+    "INSERT INTO mock_submissions(id,user_id,paper_id,objective_json,objective_answers_json,essay_answers_json,status,submitted_at) VALUES(?,?,?,?,?,?,?,?)",
+  ).bind(id, c.get("userId"), body.paperId, JSON.stringify(objective), objectiveAnswers ? JSON.stringify(objectiveAnswers) : null, JSON.stringify(essays), "pending", now).run();
+  return c.json(ok({
+    submission: {
+      id,
+      paperId: body.paperId,
+      objective,
+      objectiveAnswers,
+      essays,
+      status: "pending",
+      grading: null,
+      submittedAt: now,
+      gradedAt: null,
+    },
+  }), 201);
+});
+
+app.get("/mock/submissions", async (c) => {
+  const paperId = c.req.query("paperId");
+  const rows = paperId === "network-mock" || paperId === "ds-mock" || paperId === "db-mock"
+    ? await c.env.DB.prepare(`SELECT ${MOCK_COLUMNS} FROM mock_submissions WHERE user_id=? AND paper_id=? ORDER BY submitted_at DESC, rowid DESC LIMIT 20`)
+      .bind(c.get("userId"), paperId).all<MockSubmissionRow>()
+    : await c.env.DB.prepare(`SELECT ${MOCK_COLUMNS} FROM mock_submissions WHERE user_id=? ORDER BY submitted_at DESC, rowid DESC LIMIT 20`)
+      .bind(c.get("userId")).all<MockSubmissionRow>();
+  return c.json(ok({ submissions: (rows.results ?? []).map(serializeMockSubmission) }));
+});
+
+app.get("/mock/submissions/latest", async (c) => {
+  const paperId = c.req.query("paperId");
+  const row = paperId === "network-mock" || paperId === "ds-mock" || paperId === "db-mock"
+    ? await c.env.DB.prepare(`SELECT ${MOCK_COLUMNS} FROM mock_submissions WHERE user_id=? AND paper_id=? ORDER BY submitted_at DESC, rowid DESC LIMIT 1`)
+      .bind(c.get("userId"), paperId)
+      .first<MockSubmissionRow>()
+    : await c.env.DB.prepare(`SELECT ${MOCK_COLUMNS} FROM mock_submissions WHERE user_id=? ORDER BY submitted_at DESC, rowid DESC LIMIT 1`)
+      .bind(c.get("userId"))
+      .first<MockSubmissionRow>();
+  return c.json(ok({ submission: row ? serializeMockSubmission(row) : null }));
+});
+
 export const onRequest = handle(app);

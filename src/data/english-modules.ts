@@ -13657,6 +13657,8 @@ const RAW_NODES: RawEnglishNode[] = [
 ];
 
 export const EN_NODES: EnglishNode[] = RAW_NODES;
+/** 兼容别名：EN_MODULES 与 EN_NODES 指向同一 60 个单点节点数组 */
+export const EN_MODULES: EnglishNode[] = EN_NODES;
 
 export const EN_ALL_QUESTIONS: Record<string, Question> = {};
 for (const node of EN_NODES) {

@@ -18,8 +18,6 @@ export type Attempt = {
 export type MockLast = { score: number; total: number; seconds: number; at: number; auto: boolean };
 export type TierState = { best: number; passed: boolean; attempts: number };
 export type ModuleProgress = Record<TierId, TierState>;
-/** 学位英语每日打卡：YYYY-MM-DD → 当日完成的节点（当日节点三档全部过关自动写）与可选的错题重练完成标记 */
-export type CheckinDay = { nodeId: number; at: number; review: boolean };
 
 export type StudyState = {
   version: 4;
@@ -32,16 +30,33 @@ export type StudyState = {
   daily: Record<string, number>;
   mockBest: number;
   mockLast: MockLast | null;
-  checkin: Record<string, CheckinDay>;
-  /** 学位英语节点题库结构版本：60 = 60 个单点节点（每档 4 题）；旧版 7 模块（每档 10 题）加载时只重置节点进度 */
+  /** 学位英语节点题库结构版本：60 = 60 个单点节点（每档 4 题）；缺省为旧 7 模块，加载时只重置节点进度、保留模考与错题统计 */
   nodeSchema?: number;
 };
 
 export type SubjectId = 'network' | 'ds' | 'db' | 'english';
+/** 每日打卡记录：key 为计划目标日期（YYYY-MM-DD）。 */
+export type CheckinEntry = {
+  /** 打卡时间戳（毫秒） */
+  at: number;
+  /** 本次打卡覆盖的专业课节点 key：`${subject}:${moduleId}` */
+  nodes: string[];
+  /** 补卡时记录实际补卡日期（YYYY-MM-DD）；当天按时打卡时为空 */
+  makeupFrom?: string;
+  /** 专业课分组是否已打卡（旧版仅含 at/nodes 的记录视为两组均已打卡） */
+  csChecked?: boolean;
+  /** 学位英语分组是否已打卡 */
+  englishChecked?: boolean;
+  /** 手动确认的英语任务 key（如汉译英 2 句、作文等纸面任务「我已完成」） */
+  englishDone?: string[];
+};
+export type CheckinMap = Record<string, CheckinEntry>;
 export type RootState = {
   version: 4;
   activeSubject: SubjectId;
   subjects: Record<SubjectId, StudyState>;
+  /** 每日打卡记录（跨科目按日期统一记录），默认 {} 向后兼容 */
+  checkins: CheckinMap;
 };
 
 export const emptyTier = (): TierState => ({ best: 0, passed: false, attempts: 0 });
@@ -63,7 +78,6 @@ export function emptyState(): StudyState {
     daily: {},
     mockBest: 0,
     mockLast: null,
-    checkin: {},
   };
 }
 
@@ -71,13 +85,32 @@ export function emptyRoot(): RootState {
   return {
     version: 4,
     activeSubject: 'network',
-    subjects: {
-      network: emptyState(),
-      ds: emptyState(),
-      db: emptyState(),
-      english: { ...emptyState(), nodeSchema: 60 },
-    },
+    subjects: { network: emptyState(), ds: emptyState(), db: emptyState(), english: { ...emptyState(), nodeSchema: 60 } },
+    checkins: {},
   };
+}
+
+export function normalizeCheckins(value: unknown): CheckinMap {
+  const out: CheckinMap = {};
+  if (!value || typeof value !== 'object') return out;
+  for (const [date, raw] of Object.entries(value as Record<string, unknown>)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    if (!raw || typeof raw !== 'object') continue;
+    const r = raw as Partial<CheckinEntry>;
+    const at = Number(r.at);
+    if (!Number.isFinite(at) || at <= 0) continue;
+    const nodes = Array.isArray(r.nodes) ? r.nodes.filter((n): n is string => typeof n === 'string') : [];
+    const englishDone = Array.isArray(r.englishDone) ? r.englishDone.filter((n): n is string => typeof n === 'string') : [];
+    out[date] = {
+      at,
+      nodes,
+      ...(typeof r.makeupFrom === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.makeupFrom) ? { makeupFrom: r.makeupFrom } : {}),
+      ...(typeof r.csChecked === 'boolean' ? { csChecked: r.csChecked } : {}),
+      ...(typeof r.englishChecked === 'boolean' ? { englishChecked: r.englishChecked } : {}),
+      ...(r.englishDone !== undefined ? { englishDone: [...new Set(englishDone)] } : {}),
+    };
+  }
+  return out;
 }
 
 function normalizeModuleProgress(value: unknown): ModuleProgress {
@@ -89,20 +122,6 @@ function normalizeModuleProgress(value: unknown): ModuleProgress {
   };
 }
 
-function normalizeCheckin(value: unknown): Record<string, CheckinDay> {
-  const out: Record<string, CheckinDay> = {};
-  if (!value || typeof value !== 'object') return out;
-  for (const [day, raw] of Object.entries(value as Record<string, unknown>)) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
-    if (!raw || typeof raw !== 'object') continue;
-    const item = raw as Partial<CheckinDay>;
-    const nodeId = Number(item.nodeId);
-    if (!Number.isInteger(nodeId) || nodeId < 1 || nodeId > 60) continue;
-    out[day] = { nodeId, at: Number(item.at) || 0, review: Boolean(item.review) };
-  }
-  return out;
-}
-
 export function normalizeState(value: unknown): StudyState {
   const base = emptyState();
   if (!value || typeof value !== 'object') return base;
@@ -110,12 +129,10 @@ export function normalizeState(value: unknown): StudyState {
   const learned = Array.isArray(d.learned) ? d.learned.filter((n) => typeof n === 'number') : [];
   const mini = d.mini && typeof d.mini === 'object' ? d.mini : {};
   const daily = d.daily && typeof d.daily === 'object' ? d.daily : {};
-  const checkin = normalizeCheckin(d.checkin);
-  const schema = d.nodeSchema === 60 ? { nodeSchema: 60 } : {};
   // v2 是全局三档状态，题库已按“知识点 × 三档”重组；只保留学习卡与每日记录，避免旧题号错配。
-  // v3 为单科（计网）状态，按旧科目并入 network；v4 为当前多科目结构中的单科状态（计网含模块 1—10，W2 并入 6—10；学位英语 1—60 单点节点）。
+  // v3 为单科（计网）状态，按旧科目并入 network；v4 为当前多科目结构中的单科状态（计网 1—18、数据结构 1—22、数据库 1—20；学位英语 60 单点节点 1—60）。
   if (d.version !== 3 && d.version !== 4) {
-    return { ...base, learned, mini, daily, checkin };
+    return { ...base, learned, mini, daily };
   }
   const progress: Record<string, ModuleProgress> = {};
   if (d.progress && typeof d.progress === 'object') {
@@ -125,7 +142,7 @@ export function normalizeState(value: unknown): StudyState {
   }
   return {
     ...base,
-    ...schema,
+    ...(d.nodeSchema === 60 ? { nodeSchema: 60 } : {}),
     learned,
     mini,
     progress,
@@ -135,7 +152,6 @@ export function normalizeState(value: unknown): StudyState {
     daily,
     mockBest: Number(d.mockBest) || 0,
     mockLast: d.mockLast ?? null,
-    checkin,
   };
 }
 
@@ -216,10 +232,10 @@ export function mergeW2IntoNetwork(network: StudyState, w2: StudyState): StudySt
 }
 
 /**
- * 学位英语状态规范化：
- * - nodeSchema === 60：当前 60 个单点节点题库（每档 4 题），原样规范化保留。
- * - 旧版 7 模块题库（每档 10 题，无 nodeSchema）：节点编号与题号已全部换新，重置 learned / progress / mini（避免旧分数按新题量错算），
- *   但保留整卷模考成绩、打卡记录、错题与作答统计（旧题号在错题本里会因找不到题目自动略过）。
+ * 学位英语状态规范化（nodeSchema = 60）：
+ * - 已带 nodeSchema === 60：保留现有 60 单点节点的 learned / progress / mini（幂等，不反复清空）；
+ * - 旧版 7 模块（无 nodeSchema 或 nodeSchema !== 60）：节点编号与题号全部换新，重置 learned / progress / mini，
+ *   保留整卷模考成绩（mockBest/mockLast）、attempts、wrong、topicStats 与 daily。
  */
 export function normalizeEnglishState(value: unknown): StudyState {
   const raw = (value && typeof value === 'object' ? value : {}) as { nodeSchema?: unknown };
@@ -231,7 +247,7 @@ export function normalizeEnglishState(value: unknown): StudyState {
 export function normalizeRoot(value: unknown): RootState {
   const base = emptyRoot();
   if (!value || typeof value !== 'object') return base;
-  const d = value as { version?: number; activeSubject?: unknown; subjects?: Record<string, unknown> };
+  const d = value as { version?: number; activeSubject?: unknown; subjects?: Record<string, unknown>; checkins?: unknown };
   if (d.version === 4 && d.subjects && typeof d.subjects === 'object') {
     const subjects = d.subjects;
     const networkBase = normalizeState(subjects.network ?? emptyState());
@@ -247,8 +263,9 @@ export function normalizeRoot(value: unknown): RootState {
         network,
         ds: normalizeState(subjects.ds ?? emptyState()),
         db: normalizeState(subjects.db ?? emptyState()),
-        english: normalizeEnglishState(subjects.english),
+        english: normalizeEnglishState(subjects.english ?? { ...emptyState(), nodeSchema: 60 }),
       },
+      checkins: normalizeCheckins((d as { checkins?: unknown }).checkins),
     };
   }
   // 旧版 v3 单科状态迁移为计网科目。

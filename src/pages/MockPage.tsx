@@ -7,6 +7,7 @@ import { PassageBlock } from '../components/PassageBlock';
 import { GradingPanel } from '../components/GradingPanel';
 import { EnglishMockHistory } from '../components/EnglishMockHistory';
 import { listEnglishSubmissions, submitEnglishAnswers } from '../api/english';
+import { submitMockSubmission, type MockPaperId, type MockSubmission } from '../api/mock';
 import {
   ENGLISH_FULL_MINUTES,
   ENGLISH_FULL_SCORE,
@@ -30,6 +31,9 @@ export function MockPage() {
   const MOCK = subject.mock;
   const isPaper = Boolean(subject.paper);
   const subjItems = isPaper ? ENGLISH_SUBJECTIVE : [];
+  const essays = MOCK.essays ?? [];
+  const hasEssays = essays.length > 0;
+  const objectiveFull = MOCK.objectiveScore ?? MOCK.questions.length;
   const [mode, setMode] = useState<Mode>('idle');
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Array<number | null>>(new Array(MOCK.questions.length).fill(null));
@@ -37,12 +41,13 @@ export function MockPage() {
   const [secondsLeft, setSecondsLeft] = useState(MOCK.minutes * 60);
   const [usedSeconds, setUsedSeconds] = useState(0);
   const [submission, setSubmission] = useState<EnglishSubmission | null>(null);
+  const [mockSub, setMockSub] = useState<MockSubmission | null>(null);
   const [history, setHistory] = useState<EnglishSubmission[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const submitGuard = useRef(false);
 
-  const totalItems = MOCK.questions.length + subjItems.length;
+  const totalItems = MOCK.questions.length + (hasEssays ? essays.length : subjItems.length);
 
   // 学位英语只保留限时模考：进入页面时读取历次模考提交（最新在前），用于回显历次成绩、学生作答与批改结果
   useEffect(() => {
@@ -126,6 +131,44 @@ export function MockPage() {
         .catch((e) => setSubmitError(e instanceof Error ? e.message : '提交失败，请稍后再试'))
         .finally(() => setSubmitting(false));
     }
+
+    // 三科专业课：交卷后把 3 道综合应用题作答 + 40 道客观题逐题选择一起提交（需登录且至少作答一道综合题），供 AI 批改
+    if (hasEssays && !submitGuard.current) {
+      submitGuard.current = true;
+      const objectiveAnswers: Record<string, number | null> = {};
+      MOCK.questions.forEach((q, i) => { objectiveAnswers[q.id] = answers[i] ?? null; });
+      const filled: Record<string, string> = {};
+      essays.forEach((e) => {
+        const v = (texts[e.id] ?? '').trim();
+        if (v) filled[e.id] = v;
+      });
+      if (!user) {
+        setSubmitError('LOGIN_REQUIRED');
+        return;
+      }
+      if (Object.keys(filled).length === 0) {
+        setSubmitError('NO_ESSAY');
+        return;
+      }
+      setSubmitting(true);
+      setSubmitError('');
+      submitMockSubmission({
+        paperId: MOCK.id as MockPaperId,
+        objective: {
+          correct,
+          total: MOCK.questions.length,
+          score: correct,
+          maxScore: objectiveFull,
+          seconds: Math.max(1, used),
+          auto,
+        },
+        objectiveAnswers,
+        essays: filled,
+      })
+        .then((sub) => setMockSub(sub))
+        .catch((e) => setSubmitError(e instanceof Error ? e.message : '提交失败，请稍后再试'))
+        .finally(() => setSubmitting(false));
+    }
   };
 
   useEffect(() => {
@@ -138,6 +181,7 @@ export function MockPage() {
     setAnswers(new Array(MOCK.questions.length).fill(null));
     setTexts({});
     setSubmission(null);
+    setMockSub(null);
     setSubmitError('');
     setIndex(0);
     setSecondsLeft(MOCK.minutes * 60);
@@ -160,9 +204,11 @@ export function MockPage() {
 
   const answeredCount = useMemo(() => {
     const objective = answers.filter((a) => a !== null).length;
-    const subjective = subjItems.filter((item) => (texts[item.id] ?? '').trim().length > 0).length;
+    const subjective = isPaper
+      ? subjItems.filter((item) => (texts[item.id] ?? '').trim().length > 0).length
+      : essays.filter((e) => (texts[e.id] ?? '').trim().length > 0).length;
     return objective + subjective;
-  }, [answers, subjItems, texts]);
+  }, [answers, subjItems, essays, isPaper, texts]);
 
   const correct = useMemo(
     () => MOCK.questions.reduce((n, q, i) => n + (answers[i] === q.answer ? 1 : 0), 0),
@@ -188,15 +234,15 @@ export function MockPage() {
             </>
           ) : (
             <>
-              <p className="eyebrow">限时模考 · {MOCK.questions.length} 题</p>
-              <h2>{subject.name} · 综合模考</h2>
-              <p>覆盖 {subject.modules.length} 个知识点模块；限时 {MOCK.minutes} 分钟，交卷后显示分数、正确率、用时与错题解析。答错会进入错题本，建议先完成三档练习再模考。</p>
+              <p className="eyebrow">标准考试时长 · {MOCK.minutes} 分钟 · 满分 {MOCK.fullScore ?? 100} 分 · 目标 {MOCK.pass} 分</p>
+              <h2>{subject.name} · 标准限时模考</h2>
+              <p>按西北大学学士学位业务课笔试标准设计（每科 1 小时，三科连续 3 小时）：{MOCK.questions.length} 道客观题（每题 1 分，共 {objectiveFull} 分）+ {essays.length} 道综合应用题（每题 20 分，共 {MOCK.essayScore ?? 60} 分）= {MOCK.fullScore ?? 100} 分。覆盖 {subject.modules.length} 个知识点节点。交卷后客观题立即出分、显示逐题解析并自动回看综合题参考答案与评分点，答错会进入错题本；登录后综合题提交 AI 老师按评分点批改。建议先完成三档练习再模考。</p>
             </>
           )}
           <div className="mock-facts">
-            <div className="mock-fact"><span>题量</span><b>{isPaper ? `${totalItems} 题（客观 ${MOCK.questions.length} + 主观 ${subjItems.length}）` : `${MOCK.questions.length} 题`}</b></div>
-            <div className="mock-fact"><span>时限</span><b>{MOCK.minutes} 分钟{isPaper ? '（标准）' : ''}</b></div>
-            <div className="mock-fact"><span>{isPaper ? '满分' : '目标'}</span><b>{isPaper ? `${ENGLISH_FULL_SCORE} 分` : `${MOCK.pass}/${MOCK.questions.length}`}</b></div>
+            <div className="mock-fact"><span>题量</span><b>{isPaper ? `${totalItems} 题（客观 ${MOCK.questions.length} + 主观 ${subjItems.length}）` : `${totalItems} 题（客观 ${MOCK.questions.length} + 综合 ${essays.length}）`}</b></div>
+            <div className="mock-fact"><span>时限</span><b>{MOCK.minutes} 分钟（标准）</b></div>
+            <div className="mock-fact"><span>{isPaper ? '满分' : '满分 / 目标'}</span><b>{isPaper ? `${ENGLISH_FULL_SCORE} 分` : `${MOCK.fullScore ?? 100} 分 / ${MOCK.pass} 分`}</b></div>
             <div className="mock-fact"><span>最佳（客观）</span><b>{state.mockBest}/{MOCK.questions.length}</b></div>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -206,7 +252,7 @@ export function MockPage() {
           <div className="source-note" style={{ marginTop: 16 }}>
             {isPaper
               ? `题目为固定题库：自编模拟卷（二），非官方真题。整卷参考目标 ${ENGLISH_PASS_SCORE}/${ENGLISH_FULL_SCORE}（合格线以正式通知为准）；客观题答题后统一显示解析，主观题交卷后由 AI 老师批改。`
-              : '题目为固定题库，来源同三档练习；这里不再标出处，答题后统一显示解析。'}
+              : `题目为固定题库，来源同三档练习；答题后统一显示解析。时限按官方 2027 年学位业务课笔试每科 1 小时设置；整卷 100 分 = 客观 40 分 + 综合应用 3 题 × 20 分，目标线 80 分（客观题参考线 ${MOCK.objectivePass ?? 32}/40）。综合应用题为原创自编、严格限教材范围，不是官方真题。`}
           </div>
           {isPaper && history.length > 0 && <EnglishMockHistory submissions={history} />}
         </div>
@@ -217,7 +263,8 @@ export function MockPage() {
   if (mode === 'running') {
     const isSubjective = index >= MOCK.questions.length;
     const q = isSubjective ? null : MOCK.questions[index];
-    const item = isSubjective ? subjItems[index - MOCK.questions.length] : null;
+    const item = isSubjective && isPaper ? subjItems[index - MOCK.questions.length] : null;
+    const essay = isSubjective && hasEssays ? essays[index - MOCK.questions.length] : null;
     const picked = q ? answers[index] : null;
     const answered = picked !== null;
     const warn = secondsLeft <= (MOCK.minutes >= 60 ? 300 : 60);
@@ -231,7 +278,7 @@ export function MockPage() {
         <div className="mock-quiz card">
           <div className="mock-bar">
             <span className="quiz-info">
-              模考 · 第 {index + 1} / {totalItems} 题{isPaper ? (isSubjective ? ' · 主观题' : ' · 客观题') : ''}
+              模考 · 第 {index + 1} / {totalItems} 题{isPaper ? (isSubjective ? ' · 主观题' : ' · 客观题') : (essay ? ' · 综合应用题' : ' · 客观题')}
             </span>
             <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
               <span className={`timer ${warn ? 'warn' : ''}`}>{Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, '0')}</span>
@@ -258,6 +305,28 @@ export function MockPage() {
                   <p>模考中不显示对错；点其他选项即可改选（以最后一次选择为准），交卷后统一看解析。</p>
                 </div>
               )}
+            </>
+          )}
+          {essay && (
+            <>
+              <span className="q-topic">第 {essay.no} 题 · 综合应用题 · {essay.points} 分</span>
+              <h2 className="q-title">{essay.title}</h2>
+              <div className="essay-stem">{essay.stem}</div>
+              <ol className="essay-subqs">
+                {essay.subQuestions.map((sq, i) => <li key={i}>{sq}</li>)}
+              </ol>
+              <textarea
+                className="subj-textarea"
+                aria-label={`第 ${essay.no} 题综合应用作答`}
+                rows={10}
+                placeholder="按小问分点作答，写出关键步骤、公式与结论…（可只写要点，交卷后可对照参考答案与评分点）"
+                value={texts[essay.id] ?? ''}
+                onChange={(e) => setText(essay.id, e.target.value)}
+              />
+              <div className="subj-meta">
+                <span>{(texts[essay.id] ?? '').trim().length} 字符</span>
+                <span className="muted">模考中不显示参考答案；交卷后可看参考答案与评分点，登录后提交 AI 老师批改。</span>
+              </div>
             </>
           )}
           {item && (
@@ -295,7 +364,7 @@ export function MockPage() {
             {MOCK.questions.map((qItem, i) => (
               <button key={qItem.id} type="button" className={`${answers[i] !== null ? 'answered' : ''} ${i === index ? 'current' : ''}`} onClick={() => setIndex(i)}>{i + 1}</button>
             ))}
-            {subjItems.map((sItem, i) => {
+            {isPaper && subjItems.map((sItem, i) => {
               const sheetIndex = MOCK.questions.length + i;
               return (
                 <button
@@ -308,13 +377,29 @@ export function MockPage() {
                 </button>
               );
             })}
+            {hasEssays && essays.map((eItem, i) => {
+              const sheetIndex = MOCK.questions.length + i;
+              return (
+                <button
+                  key={eItem.id}
+                  type="button"
+                  className={`${(texts[eItem.id] ?? '').trim() ? 'answered' : ''} ${sheetIndex === index ? 'current' : ''}`}
+                  onClick={() => setIndex(sheetIndex)}
+                >
+                  综{i + 1}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
     );
   }
 
-  const pass = correct >= MOCK.pass;
+  const objectivePass = MOCK.objectivePass ?? MOCK.pass;
+  const pass = correct >= objectivePass;
+  const essayScore = mockSub?.grading?.essayScore ?? null;
+  const totalScore = essayScore != null ? correct + essayScore : null;
   const wrongItems = MOCK.questions.map((q, i) => ({ q, selected: answers[i], i })).filter((x) => x.selected !== x.q.answer);
   const textsHaveContent = subjItems.some((item) => (texts[item.id] ?? '').trim().length > 0);
 
@@ -340,14 +425,15 @@ export function MockPage() {
         ) : (
           <>
             <div className="result-head">
-              <div className="result-score">{correct}<small> / {MOCK.questions.length}</small></div>
-              <h2>{pass ? '模考达标' : '还没到目标线'}</h2>
-              <p>{pass
-                ? `达到 ${MOCK.pass}/${MOCK.questions.length} 目标线；继续看错题解析，把薄弱点补上。`
-                : `目标是 ${MOCK.pass}/${MOCK.questions.length}；先看错题回看，再回对应知识点复习后重考。`}</p>
+              <div className="result-score">{correct}<small> / {MOCK.questions.length} 客观</small></div>
+              <h2>{totalScore != null ? (totalScore >= MOCK.pass ? '整卷达标' : '整卷还没到目标线') : (pass ? '客观题达到参考线' : '客观题还没到参考线')}</h2>
+              <p>整卷 {MOCK.fullScore ?? 100} 分 = 客观 {objectiveFull} 分 + 综合 {MOCK.essayScore ?? 60} 分，目标 {MOCK.pass} 分；客观题参考线 {objectivePass}/{MOCK.questions.length}。{pass
+                ? ' 客观题已达到参考线，综合题请对照参考答案补齐评分点。'
+                : ' 客观题还没到参考线，先看错题回看，再回对应知识点复习后重考。'}{totalScore != null ? ` 本次 AI 批改综合题 ${essayScore} 分，整卷 ${totalScore}/${MOCK.fullScore ?? 100} 分。` : (mockSub ? ' 综合题已提交，等待 AI 老师批改（批改后刷新本页查看）。' : '')}</p>
             </div>
             <div className="result-stats">
-              <div className="result-stat"><span>正确率</span><b>{percent(correct, MOCK.questions.length)}%</b></div>
+              <div className="result-stat"><span>客观题得分</span><b>{correct} / {objectiveFull}</b></div>
+              <div className="result-stat"><span>综合题得分</span><b>{essayScore != null ? `${essayScore} / ${MOCK.essayScore ?? 60}` : `待批改（满 ${MOCK.essayScore ?? 60}）`}</b></div>
               <div className="result-stat"><span>用时</span><b>{formatSeconds(usedSeconds)}</b></div>
               <div className="result-stat"><span>错题</span><b>{wrongItems.length} 道</b></div>
             </div>
@@ -387,7 +473,65 @@ export function MockPage() {
           </div>
         )}
 
-        <div className="note-box"><b>今日完成：</b>{isPaper ? `整卷模考客观题 ${objectiveScore}/${ENGLISH_OBJECTIVE_SCORE} 分（答对 ${correct}/${MOCK.questions.length} 题）` : `模考成绩 ${correct}/${MOCK.questions.length}`}；错题已加入错题本，弱项诊断可在“学习报告”查看。</div>
+        {hasEssays && (
+          <div className="mock-essay-result">
+            {submitting && <div className="note-box">正在提交综合题作答…</div>}
+            {!submitting && mockSub?.grading && (
+              <div className="note-box">
+                <b>AI 批改结果：</b>综合题 {mockSub.grading.essayScore}/{mockSub.grading.essayMax} 分，整卷 {mockSub.grading.total} 分。{mockSub.grading.summary ?? ''}
+                {mockSub.grading.items?.map((it) => {
+                  const e = essays.find((x) => x.id === it.questionId);
+                  return (
+                    <div key={it.questionId} className="essay-grade-item">
+                      <b>{e ? `第 ${e.no} 题 · ${e.title}` : it.questionId}：{it.score}/{it.max} 分</b>
+                      <p>{it.comment}</p>
+                      {it.hitPoints?.length ? <p className="ok">命中：{it.hitPoints.join('；')}</p> : null}
+                      {it.missedPoints?.length ? <p className="miss">遗漏：{it.missedPoints.join('；')}</p> : null}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+            {!submitting && !mockSub && submitError === 'LOGIN_REQUIRED' && (
+              <div className="note-box">
+                <b>综合题未提交：</b>当前未登录，作答只保存在本次页面中。登录后重新开始模考，即可提交 AI 老师批改；下方仍可查看参考答案与评分点。
+                <Link className="btn ghost small" to="/login" style={{ marginLeft: 8 }}>去登录</Link>
+              </div>
+            )}
+            {!submitting && !mockSub && submitError === 'NO_ESSAY' && (
+              <div className="note-box">本次没有作答任何综合题，未提交 AI 批改；下方可查看参考答案与评分点。</div>
+            )}
+            {!submitting && !mockSub && submitError && submitError !== 'LOGIN_REQUIRED' && submitError !== 'NO_ESSAY' && (
+              <div className="note-box"><b>综合题提交失败：</b>{submitError}。可重新模考后再提交。</div>
+            )}
+            {!submitting && mockSub?.status === 'pending' && (
+              <div className="note-box">综合题已提交，等待 AI 老师批改；批改完成后刷新「限时模考」页查看得分与点评。</div>
+            )}
+            <h3 style={{ fontSize: 14, color: 'var(--navy)', margin: '14px 0 7px' }}>综合应用题 · 本次作答与参考答案</h3>
+            {essays.map((e) => (
+              <details key={e.id} className="essay-ref" open>
+                <summary>第 {e.no} 题 · {e.title}（{e.points} 分）</summary>
+                <div className="essay-ref-body">
+                  <div className="essay-stem">{e.stem}</div>
+                  <ol className="essay-subqs">
+                    {e.subQuestions.map((sq, i) => <li key={i}>{sq}</li>)}
+                  </ol>
+                  <div className="note-box"><b>我的作答：</b><pre>{((mockSub?.essays?.[e.id] ?? texts[e.id] ?? '') as string).trim() || '（未作答）'}</pre></div>
+                  <div className="essay-answer"><b>参考答案：</b><pre>{e.referenceAnswer}</pre></div>
+                  <div className="essay-points">
+                    <b>评分点（共 {e.points} 分）：</b>
+                    <ul>
+                      {e.scoringPoints.map((sp, i) => <li key={i}>{sp.point}（{sp.score} 分）</li>)}
+                    </ul>
+                  </div>
+                  <div className="source-note">{e.note}</div>
+                </div>
+              </details>
+            ))}
+          </div>
+        )}
+
+        <div className="note-box"><b>今日完成：</b>{isPaper ? `整卷模考客观题 ${objectiveScore}/${ENGLISH_OBJECTIVE_SCORE} 分（答对 ${correct}/${MOCK.questions.length} 题）` : hasEssays ? `模考客观题 ${correct}/${MOCK.questions.length} 分${totalScore != null ? `，综合题 ${essayScore} 分，整卷 ${totalScore}/${MOCK.fullScore ?? 100} 分` : '（综合题待批改）'}` : `模考成绩 ${correct}/${MOCK.questions.length}`}；错题已加入错题本，弱项诊断可在“学习报告”查看。</div>
         <h3 style={{ fontSize: 14, color: 'var(--navy)', margin: '0 0 7px' }}>错题回看</h3>
         {wrongItems.length > 0 ? (
           <div className="review-list">

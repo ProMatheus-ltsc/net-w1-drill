@@ -1,239 +1,527 @@
-import { Link } from 'react-router-dom';
-import { CalendarCheck, CheckCircle2, Circle, Clock, Lock, RotateCcw } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { CalendarCheck, AlertTriangle, CheckCircle2, Clock3, BookOpen, ListChecks, RotateCcw, GraduationCap, Globe } from 'lucide-react';
 import { useStudy } from '../state/StudyContext';
-import { LEVELS, TIER_ORDER } from '../data/subjects';
-import { getModuleProgress, modulePassedCount, nodeUnlocked } from '../state/selectors';
-import { todayKey } from '../state/study';
+import { useToast } from '@shared/core/hooks/useToast';
 import {
-  EN_CHECKIN_START,
-  EN_DAILY_MINUTES,
-  enCompletedCount,
-  enDaysToExam,
-  enProjectedFinish,
-  enRecentDays,
-  enRemainingDays,
-  enStreak,
-  enTodayChecked,
-  enTodayNode,
-  enTotalCheckinDays,
-} from '../state/english';
+  PLAN_DAYS,
+  PLAN_END,
+  PLAN_START,
+  PLAN_TOTAL_DAYS,
+  PLAN_SUBJECT_NAMES,
+  SPRINT_START,
+  SPRINT_END,
+  allDayStates,
+  canCheckin,
+  canGroupCheckin,
+  dateKeyOf,
+  dayStateFor,
+  isEnglishTaskMet,
+  isNodeRequirementMet,
+  lookupFromStudyStates,
+  makeFullCheckinEntry,
+  makeGroupCheckinEntry,
+  missedItems,
+  planProgress,
+  weekendMakeupList,
+  withManualEnglishDone,
+  type CheckinGroup,
+  type DayState,
+  type DayStatus,
+  type PlanEnglishTask,
+  type PlanNode,
+  type ProgressLookup,
+} from '../data/daily-plan';
+import type { CheckinMap } from '../state/study';
+import type { TierId } from '../data/subjects';
 
-type EnglishNode = import('../data/course').Module & {
-  moduleId: number;
-  moduleNo: string;
-  moduleTitle: string;
-  syllabusId: string;
-  syllabusName: string;
+const STATUS_LABEL: Record<DayStatus, string> = {
+  done: '已完成',
+  makeup: '已补卡',
+  missed: '缺卡',
+  today: '进行中',
+  upcoming: '未来',
+  rest: '复盘日',
 };
 
-/**
- * 今日打卡（学位英语）：每天 1 个新单点知识点（按 1→60 顺序推进）。
- * - 今日节点 = 第一个还没三档全过的节点；当日把它基础/提升/挑战三档全部过关（每档 4 题，答对 3 题过关）→ 自动记为今日已打卡；
- * - 可选任务：回看昨天（上一节点知识卡）或错题重练（完成一次错题重练即勾上）；
- * - 打卡记录（连续天数、累计天数、已完成节点 x/60、最近 28 天日历与逐日记录）存在 StudyState.checkin，随账号 / 本机 localStorage 同步。
- */
-export function CheckinPage() {
-  const { subject, subjectId, setSubjectId, state } = useStudy();
+const WEEK_NAMES = ['日', '一', '二', '三', '四', '五', '六'];
 
-  if (subjectId !== 'english') {
+function getToday(): string {
+  return dateKeyOf(new Date());
+}
+
+/** 把 60 天按自然周（周一到周日）分组，方便按周查看日历 */
+function groupWeeks(days: DayState[]): DayState[][] {
+  const weeks: DayState[][] = [];
+  let current: DayState[] = [];
+  for (const d of days) {
+    if (current.length > 0 && d.day.weekday === 1) {
+      weeks.push(current);
+      current = [];
+    }
+    current.push(d);
+  }
+  if (current.length) weeks.push(current);
+  return weeks;
+}
+
+export function CheckinPage() {
+  const { subjectStates, checkins, patchCheckins, setSubjectId } = useStudy();
+  const { showToast } = useToast();
+  const navigate = useNavigate();
+  const today = useMemo(() => getToday(), []);
+  const [selected, setSelected] = useState<string>(today);
+  const [weekOpen, setWeekOpen] = useState(true);
+  const [missedOpen, setMissedOpen] = useState(true);
+
+  // 始终汇总全部四科进度，不按当前选中科目过滤
+  const lookup = useMemo(() => lookupFromStudyStates(subjectStates), [subjectStates]);
+  const states = useMemo(() => allDayStates(today, checkins, lookup), [today, checkins, lookup]);
+  const progress = useMemo(() => planProgress(today, checkins, lookup), [today, checkins, lookup]);
+  const makeup = useMemo(() => weekendMakeupList(today, checkins, lookup), [today, checkins, lookup]);
+  const missed = useMemo(() => missedItems(today, checkins, lookup), [today, checkins, lookup]);
+
+  const todayState = today >= PLAN_START && today <= PLAN_END ? dayStateFor(today, today, checkins, lookup) : null;
+  const selectedState = selected >= PLAN_START && selected <= PLAN_END ? dayStateFor(selected, today, checkins, lookup) : null;
+  const weeks = useMemo(() => groupWeeks(states), [states]);
+  const missedStates = states.filter((s) => s.status === 'missed');
+  const doneDays = states.filter((s) => s.status === 'done').length;
+  const makeupStates = states.filter((s) => s.status === 'makeup');
+
+  const csPct = Math.min(100, Math.round((progress.completedNodes / PLAN_NODES_TOTAL) * 100));
+  const enPct = Math.min(100, Math.round((progress.totalEnglishPlanned ? progress.completedEnglish / progress.totalEnglishPlanned : 0) * 100));
+  const planPct = Math.min(100, Math.round((progress.plannedNodes / PLAN_NODES_TOTAL) * 100));
+
+  const doFullCheckin = (date: string) => {
+    if (!canCheckin(date, today, checkins, lookup)) {
+      showToast('专业课与英语任务需全部达标/确认后才能全日打卡（也可先分组打卡）', 'warning', 2800);
+      return;
+    }
+    patchCheckins((prev) => ({ ...prev, [date]: makeFullCheckinEntry(date, today, prev, lookup) }));
+    showToast(date === today ? '全日打卡成功，专业课和英语任务都完成啦！' : `已为 ${date.slice(5)} 补卡`, 'success', 2200);
+  };
+
+  const doGroupCheckin = (group: CheckinGroup, date: string) => {
+    if (!canGroupCheckin(group, date, today, checkins, lookup)) {
+      showToast(group === 'cs' ? '该组专业课节点尚未全部达标（或已打卡）' : '该组英语任务尚未全部达标/确认（或已打卡）', 'warning', 2600);
+      return;
+    }
+    patchCheckins((prev) => ({ ...prev, [date]: makeGroupCheckinEntry(group, date, today, prev) }));
+    showToast(date < today ? '补卡成功，该组已标记完成' : '分组打卡成功！', 'success', 2000);
+  };
+
+  const toggleEnglishManual = (date: string, task: PlanEnglishTask, done: boolean) => {
+    patchCheckins((prev: CheckinMap) => withManualEnglishDone(prev, date, task.key, done));
+    showToast(done ? '已标记「我已完成」，再点分组或全日打卡即可生效' : '已撤销完成确认', done ? 'success' : 'info', 2200);
+  };
+
+  const gotoLearn = (subject: PlanNode['subject'] | 'english', moduleId: number) => {
+    setSubjectId(subject);
+    navigate(`/learn?module=${moduleId}`);
+  };
+
+  const gotoPractice = (subject: PlanNode['subject'] | 'english', moduleId: number, tier: TierId) => {
+    setSubjectId(subject);
+    navigate(`/practice/${moduleId}/${tier}?subject=${subject}`);
+  };
+
+  const renderNodeRow = (node: PlanNode, key: string, date?: string) => {
+    const met = isNodeRequirementMet(node, lookup);
+    const targetDate = date ?? selected;
+    const isMakeup = targetDate < today && !dayStateFor(targetDate, today, checkins, lookup)?.csChecked;
     return (
-      <div className="page">
-        <div className="topline">
-          <div>
-            <h2>今日打卡</h2>
-            <p>每日打卡是学位英语的 60 个单点知识点打卡计划（每天 1 个知识点，约 {EN_DAILY_MINUTES}）。</p>
+      <div className="ck-node" key={key}>
+        <div className="ck-node-main">
+          <div className="ck-node-tags">
+            <span className={`ck-sub ck-sub-${node.subject}`}>{PLAN_SUBJECT_NAMES[node.subject]}</span>
+            <span className={`ck-mini-status ${met ? 'ok' : 'warn'}`}>{met ? '已达标' : '未达标'}</span>
+            {isMakeup && met && <span className="ck-mini-status pending">待点打卡</span>}
           </div>
+          <b>{node.no} · {node.title}</b>
+          <small>{node.source} · 预计 {node.minutes} 分钟 · 达标标准：{node.preview === 'full' ? '重点模块建议三档全部过关' : '基础关通过（8/10）'}</small>
         </div>
-        <div className="empty card">
-          <h3>当前科目是「{subject.name}」</h3>
-          <p>今日打卡只统计学位英语的 60 个单点知识点；其它三科进度不受影响。</p>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="button" className="btn primary" onClick={() => setSubjectId('english')}>切换到学位英语，开始今日打卡</button>
-            <Link className="btn ghost" to="/">回首页</Link>
-          </div>
+        <div className="ck-node-acts">
+          <button type="button" className="btn ghost small" onClick={() => gotoLearn(node.subject, node.moduleId)}>
+            <BookOpen size={14} /> 知识卡
+          </button>
+          <button type="button" className="btn ghost small" onClick={() => gotoPractice(node.subject, node.moduleId, 'basic')}>
+            <ListChecks size={14} /> 去练习
+          </button>
         </div>
       </div>
     );
-  }
+  };
 
-  const nodes = subject.modules as unknown as EnglishNode[];
-  const total = nodes.length;
-  const today = todayKey();
-  const { node: todayNodeRaw, isReview: isReviewRaw } = enTodayNode(state, nodes);
-  const checkedToday = enTodayChecked(state, today);
-  // 今日已打卡：页面仍停在今天完成的那一个节点（而不是立刻跳到下一个），并提示明天学哪个节点
-  const checkedNode = checkedToday ? (nodes.find((n) => n.id === checkedToday.nodeId) ?? null) : null;
-  const todayNode = (checkedNode ?? todayNodeRaw) as unknown as EnglishNode;
-  const nextNode = checkedToday ? (nodes.find((n) => n.id === checkedToday.nodeId + 1) ?? null) : null;
-  const isReview = isReviewRaw && !checkedNode;
-  const streak = enStreak(state, today);
-  const totalDays = enTotalCheckinDays(state);
-  const doneCount = enCompletedCount(state, nodes);
-  const remaining = enRemainingDays(state, nodes);
-  const finishDay = enProjectedFinish(state, nodes, today);
-  const daysToExam = enDaysToExam(today);
-  const recent = enRecentDays(28, today);
-  const mp = getModuleProgress(state, todayNode.id);
-  const unlockedToday = nodeUnlocked(state, nodes, todayNode.id);
-  const yesterday = nodes.find((n) => n.id === todayNode.id - 1) ?? null;
-  const records = Object.entries(state.checkin ?? {})
-    .sort((a, b) => (a[0] < b[0] ? 1 : -1))
-    .slice(0, 12);
+  const renderEnglishRow = (task: PlanEnglishTask, date: string, key: string) => {
+    const entry = checkins[date];
+    const confirmed = Boolean(entry?.englishDone?.includes(task.key));
+    const met = isEnglishTaskMet(task, lookup, entry);
+    const tierLabel = task.tier === 'all' ? '三档全部过关（每档 4 题，各答对 3/4）' : task.tier === 'improve' ? '提升关 8/10 过关' : task.tier === 'basic' ? '基础关 8/10 过关' : '纸面完成后手动确认';
+    return (
+      <div className="ck-node ck-en-node" key={key}>
+        <div className="ck-node-main">
+          <div className="ck-node-tags">
+            <span className="ck-sub ck-sub-english">学位英语</span>
+            <span className="ck-mini-status info">{task.mode === 'station' ? '站内练习' : '纸面/口练'}</span>
+            <span className={`ck-mini-status ${met ? 'ok' : 'warn'}`}>{met ? '已完成/达标' : task.mode === 'manual' ? '待我确认' : '未达标'}</span>
+          </div>
+          <b>{task.no} · {task.title}</b>
+          <small>{task.source} · 预计 {task.minutes} 分钟 · 判定：{tierLabel}</small>
+          <small className="ck-standard">验收标准：{task.standard}</small>
+          {task.suggestion && <small className="ck-suggestion">📌 {task.suggestion}</small>}
+        </div>
+        <div className="ck-node-acts">
+          <button type="button" className="btn ghost small" onClick={() => gotoLearn('english', task.moduleId)}>
+            <BookOpen size={14} /> 知识卡
+          </button>
+          <button
+            type="button"
+            className="btn ghost small"
+            onClick={() => { setSubjectId('english'); navigate(`/practice?subject=english&module=${task.moduleId}`); }}
+          >
+            <ListChecks size={14} /> 去练习
+          </button>
+          <span className="ck-tier-links">
+            {(['basic', 'improve', 'challenge'] as const).map((t) => (
+              <button key={t} type="button" className="ck-tier-link" onClick={() => gotoPractice('english', task.moduleId, t)}>
+                {t === 'basic' ? '基础' : t === 'improve' ? '提升' : '挑战'}
+              </button>
+            ))}
+          </span>
+          {task.mode === 'manual' && date <= today && (
+            confirmed
+              ? <button type="button" className="btn ghost small" onClick={() => toggleEnglishManual(date, task, false)}>撤销确认</button>
+              : <button type="button" className="btn accent small" onClick={() => toggleEnglishManual(date, task, true)}>我已完成</button>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  const renderTwoGroups = (st: DayState) => {
+    const date = st.date;
+    const csCan = canGroupCheckin('cs', date, today, checkins, lookup);
+    const enCan = canGroupCheckin('english', date, today, checkins, lookup);
+    const fullCan = canCheckin(date, today, checkins, lookup);
+    const showCsGroup = st.day.nodes.length > 0 || st.day.kind === 'review';
+    return (
+      <div className="ck-groups">
+        {/* 第一组：专业课任务 */}
+        {showCsGroup && (
+          <div className="ck-group-block">
+            <div className="ck-group-head">
+              <div className="ck-group-title">
+                <GraduationCap size={16} />
+                <b>专业课任务</b>
+                <span className="ck-sub ck-sub-network">计算机网络技术</span>
+                <span className="ck-sub ck-sub-ds">数据结构</span>
+                <span className="ck-sub ck-sub-db">数据库原理</span>
+              </div>
+              <span className={`ck-mini-status ${st.csChecked ? 'ok' : 'warn'}`}>{st.day.nodes.length === 0 ? '专业课复盘缓冲（无新节点）' : st.csChecked ? '专业课已打卡' : '专业课未打卡'}</span>
+            </div>
+            {st.day.nodes.length > 0 ? (
+              <div className="ck-nodes">{st.day.nodes.map((n) => renderNodeRow(n, `${date}-${n.key}`, date))}</div>
+            ) : (
+              <p className="ck-muted">周日为专业课复盘/补卡缓冲日：不排新专业课节点，可复习本周错题与薄弱点（下方英语组仍按每日 1 个单点节点排期）。</p>
+            )}
+            {date <= today && !st.csChecked && (
+              <div className="ck-group-foot">
+                {!st.allMet && <small className="ck-muted">还有 {st.nodeCount - st.metCount} 个节点未达标，可先学后打卡。</small>}
+                <button type="button" className="btn ghost small" disabled={!csCan} onClick={() => doGroupCheckin('cs', date)}>
+                  {date < today ? '专业课补卡' : '专业课打卡'}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* 第二组：学位英语任务 */}
+        <div className="ck-group-block en">
+          <div className="ck-group-head">
+            <div className="ck-group-title">
+              <Globe size={16} />
+              <b>学位英语任务</b>
+              <span className="ck-sub ck-sub-english">学位英语</span>
+            </div>
+            <span className={`ck-mini-status ${st.englishChecked ? 'ok' : 'warn'}`}>{st.englishChecked ? '英语已打卡' : '英语未打卡'}</span>
+          </div>
+          {st.day.englishTasks.length > 0 ? (
+            <>
+              <p className="ck-muted">今日英语任务 {st.englishMetCount}/{st.englishCount} 已达标/确认，预计 {st.day.englishMinutes} 分钟；周日不排新英语任务。</p>
+              <div className="ck-nodes">{st.day.englishTasks.map((t) => renderEnglishRow(t, date, `${date}-${t.key}`))}</div>
+            </>
+          ) : (
+            <p className="ck-muted">今日无英语节点任务，可复习错题保持手感。</p>
+          )}
+          {date <= today && !st.englishChecked && (
+            <div className="ck-group-foot">
+              {st.day.englishTasks.length > 0 && !st.englishAllMet && <small className="ck-muted">完成该英语节点三档（各答对 3/4）后即可打卡英语组。</small>}
+              <button type="button" className="btn ghost small" disabled={!enCan} onClick={() => doGroupCheckin('english', date)}>
+                {date < today ? '英语补卡' : '英语打卡'}
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* 全日总打卡 */}
+        <div className="ck-today-foot">
+          {st.checked ? (
+            <span className="ck-done-note">
+              <CheckCircle2 size={15} /> {st.status === 'makeup' ? `已补卡（${st.makeupFrom} 补卡，保留缺卡记录）` : `全日已打卡（${formatTime(st.checkedAt)}）`}
+            </span>
+          ) : (
+            <>
+              <span className="ck-muted">
+                {!fullCan && date <= today ? '两组全部完成（达标/确认并分别或一次性打卡）后状态变为已完成。' : ''}
+              </span>
+              <button type="button" className="btn primary small" disabled={!fullCan} onClick={() => doFullCheckin(date)}>
+                {date < today ? `全日补卡（${date.slice(5)}）` : '完成今日全日打卡'}
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  const renderMissedEntryDetail = (item: (typeof missed)[number], keyPrefix: string) => (
+    <div className={`ck-makeup-item ${item.onWeekend ? 'prio' : ''}`} key={`${keyPrefix}-${item.date}`}>
+      <div className="ck-makeup-date">
+        <b>来源日期：{item.date.slice(5)} 周{WEEK_NAMES[item.day.weekday]}</b>
+        <small>待补 {item.unmetNodes.length} 个专业课节点 + {item.pendingEnglish.length} 项英语任务 · 约 {item.minutes} 分钟</small>
+        <button type="button" className="btn ghost small" onClick={() => { setSelected(item.date); }}>查看该日 →</button>
+      </div>
+      {item.unmetNodes.map((n) => renderNodeRow(n, `${keyPrefix}-${item.date}-${n.key}`, item.date))}
+      {item.pendingEnglish.map((t) => renderEnglishRow(t, item.date, `${keyPrefix}-${item.date}-${t.key}`))}
+    </div>
+  );
 
   return (
-    <div className="page">
+    <div className="page ck-page">
       <div className="topline">
         <div>
-          <h2>学位英语 · 今日打卡</h2>
-          <p>每天 1 个新单点知识点（按 1→{total} 顺序推进，前一节点三档全过才解锁下一个）：看 1 张单点知识卡 → 做 3 档小练（每档 4 题，答对 3 题过关）→ 当日节点三档全过即自动打卡。每日最低约 {EN_DAILY_MINUTES}。</p>
+          <h2>每日打卡 · 专业课与学位英语</h2>
+          <p>独立跨科目总览页（不受顶部科目切换影响）。计划周期 {PLAN_START} 至 {PLAN_END}（共 60 天）：专业课 60 节点（计网 18 + 数据结构 22 + 数据库 20）+ 学位英语 60 个单点节点（每天 1 个、moduleId 1→60 与 60 天一一对应，含周日；周日同时是专业课复盘/补卡缓冲日，另附选做纸面周作业建议）。昨天及更早两组未打卡完成即算缺卡；{SPRINT_START} 至 {SPRINT_END} 为考前冲刺期。</p>
         </div>
-        <Link className="btn ghost small" to="/learn">看 60 个知识点</Link>
       </div>
 
-      <div className="checkin-grid">
-        <section className="card checkin-today">
-          <div className="ci-head">
-            <div>
-              <div className="kicker">今天是 {today} · 打卡起点 {EN_CHECKIN_START}</div>
-              <h2>{isReview ? '60 个知识点已全部学完：今天是复习日' : `今天第 ${todayNode.id} / ${total} 个知识点`}</h2>
-              <p className="ci-title">{todayNode.no} · {todayNode.title}</p>
-              <p className="muted">{todayNode.moduleTitle} · {todayNode.syllabusId} {todayNode.syllabusName}</p>
-              {nextNode && (
-                <p className="muted">今日已打卡 🎉 明天继续：第 {nextNode.id} / {total} 个知识点「{nextNode.title}」（今天想多学也可以去「专项练习」提前解锁）。</p>
+      {/* 醒目缺卡警示横幅：列出具体缺了哪些知识点 / 英语任务 */}
+      {missed.length > 0 && (
+        <section className="ck-missed-banner" role="alert">
+          <div className="ck-missed-banner-head">
+            <div className="ck-missed-banner-title">
+              <AlertTriangle size={22} />
+              <div>
+                <h3>缺卡提醒：你有 {missed.length} 天计划未完整打卡，共 {makeup.totalItems} 项任务待补（专业课 {makeup.totalNodes} 项 · 英语 {makeup.totalEnglish} 项）</h3>
+                <p>
+                  {makeup.isWeekendNow
+                    ? `本周末需补齐（${makeup.weekend.saturday.slice(5)} 周六 / ${makeup.weekend.sunday.slice(5)} 周日）！以下缺卡已全部进入下方「周末补卡清单」。`
+                    : `待补卡清单平日持续保留，已自动汇入周末补卡清单（${makeup.weekend.saturday.slice(5)} 周六 / ${makeup.weekend.sunday.slice(5)} 周日），请在周末补齐。`}
+                  补完后状态自动变为「已补卡」并保留补卡日期（makeupFrom）记录。
+                </p>
+              </div>
+            </div>
+            <button type="button" className="btn ghost small" onClick={() => setMissedOpen((v) => !v)}>{missedOpen ? '收起明细' : '展开明细'}</button>
+          </div>
+          {missedOpen && (
+            <div className="ck-missed-banner-list">
+              {missed.map((item) => (
+                <div className="ck-missed-day" key={`banner-${item.date}`}>
+                  <b className="ck-missed-day-date">{item.date}（周{WEEK_NAMES[item.day.weekday]}）</b>
+                  <ul>
+                    {item.unmetNodes.map((n) => (
+                      <li key={`b-${n.key}`}>
+                        <span className={`ck-sub ck-sub-${n.subject}`}>{PLAN_SUBJECT_NAMES[n.subject]}</span>
+                        <span>【专业课】{n.title} — {isNodeRequirementMet(n, lookup) ? '已达过关标准但未点专业课打卡（待补卡）' : nodeGapReason(n, lookup)}</span>
+                      </li>
+                    ))}
+                    {item.pendingEnglish.map((t) => (
+                      <li key={`b-${t.key}`}>
+                        <span className="ck-sub ck-sub-english">学位英语</span>
+                        <span>【英语】{t.title} — {englishGapReason(t, lookup, checkins[item.date])}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* 总进度 */}
+      <section className="card ck-progress">
+        <div className="ck-progress-top">
+          <div>
+            <span className="ck-kicker">第 {progress.dayNumber > 0 && progress.dayNumber <= PLAN_TOTAL_DAYS ? progress.dayNumber : (progress.dayNumber === 0 ? 0 : PLAN_TOTAL_DAYS)} / {PLAN_TOTAL_DAYS} 天</span>
+            <h3>专业课 60 节点：已完成 {progress.completedNodes}/60 · 英语任务：已达标 {progress.completedEnglish}/{progress.totalEnglishPlanned} 项</h3>
+            <p className="ck-muted">
+              专业课计划进度：应完成 {progress.plannedNodes} 个 · 实际完成 {progress.completedNodes} 个 ·{' '}
+              {progress.delta > 0 ? <b className="ck-ahead">超前 {progress.delta} 个</b> : progress.delta < 0 ? <b className="ck-behind">落后 {Math.abs(progress.delta)} 个</b> : <b>与计划同步</b>}
+            </p>
+            <p className="ck-muted">
+              英语计划进度（截至今天）：应完成 {progress.plannedEnglish} 项 · 已达标 {progress.completedEnglish} 项 ·{' '}
+              {progress.englishDelta > 0 ? <b className="ck-ahead">超前 {progress.englishDelta} 项</b> : progress.englishDelta < 0 ? <b className="ck-behind">落后 {Math.abs(progress.englishDelta)} 项</b> : <b>与计划同步</b>}
+            </p>
+            <p className="ck-muted">
+              已按时打卡 {doneDays} 天 · 已补卡 {makeupStates.length} 天（{PLAN_DAYS.length - missedStates.length - doneDays - makeupStates.length} 天未计） · 当前待补缺卡 <b className="ck-behind">{missedStates.length}</b> 天（待补 {makeup.totalItems} 项，约 {makeup.totalMinutes} 分钟）
+            </p>
+          </div>
+          <div className="ck-rings">
+            <div className="ck-ring" style={{ background: `conic-gradient(#14919b ${csPct * 3.6}deg, #e2eef0 0)` }}>
+              <div className="ck-ring-inner"><b>{csPct}%</b><small>专业课节点</small></div>
+            </div>
+            <div className="ck-ring" style={{ background: `conic-gradient(#7c5cbf ${enPct * 3.6}deg, #eee9f8 0)` }}>
+              <div className="ck-ring-inner"><b>{enPct}%</b><small>英语任务</small></div>
+            </div>
+          </div>
+        </div>
+        <div className="ck-progress-bars">
+          <div className="ck-bar-row"><span>专业课节点完成</span><div className="ck-bar"><i style={{ width: `${csPct}%` }} /></div><b>{progress.completedNodes}/60</b></div>
+          <div className="ck-bar-row"><span>英语任务完成</span><div className="ck-bar en"><i style={{ width: `${enPct}%` }} /></div><b>{progress.completedEnglish}/{progress.totalEnglishPlanned}</b></div>
+          <div className="ck-bar-row"><span>专业课计划应完成</span><div className="ck-bar plan"><i style={{ width: `${planPct}%` }} /></div><b>{progress.plannedNodes}/60</b></div>
+        </div>
+      </section>
+
+      <div className="ck-cols">
+        <div className="ck-col-main">
+          {/* 今日目标 */}
+          <section className="card ck-today">
+            <div className="ck-sec-head">
+              <h3><CalendarCheck size={18} /> 今日目标（{today} 周{WEEK_NAMES[new Date(today.replaceAll('-', '/')).getDay()]}）</h3>
+              {todayState && (
+                <span className={`ck-tag ck-tag-${todayState.status}`}>{STATUS_LABEL[todayState.status]}</span>
               )}
             </div>
-            <div className={`checkin-badge ${checkedToday ? 'ok' : ''}`}>
-              {checkedToday ? <CheckCircle2 size={18} /> : <Circle size={18} />}
-              <span>{checkedToday ? '今日已打卡' : '今日未打卡'}</span>
+            {!todayState && (
+              <p className="ck-muted">
+                {today < PLAN_START ? `计划将于 ${PLAN_START} 开始。` : `60 天计划已于 ${PLAN_END} 结束，现在进入考前冲刺与整卷模拟期（${SPRINT_START} 至 ${SPRINT_END}）。`}
+              </p>
+            )}
+            {todayState && (
+              <>
+                <p className="ck-muted">今日总负荷：专业课 {todayState.day.minutes} 分钟 + 英语 {todayState.day.englishMinutes} 分钟 ≈ {todayState.day.totalMinutes} 分钟。{todayState.day.note}</p>
+                {renderTwoGroups(todayState)}
+              </>
+            )}
+          </section>
+
+          {/* 周末补卡清单 */}
+          <section className="card ck-makeup">
+            <div className="ck-sec-head">
+              <h3><RotateCcw size={18} /> 周末补卡清单（{makeup.weekend.saturday.slice(5)} 周六 / {makeup.weekend.sunday.slice(5)} 周日）</h3>
+              <button type="button" className="btn ghost small" onClick={() => setWeekOpen((v) => !v)}>{weekOpen ? '收起' : '展开'}</button>
             </div>
-          </div>
-
-          <ol className="checkin-steps">
-            <li>
-              <div><b>① 看单点知识卡</b><small>一句话方法 + 正例/反例 + 判据自问（约 3 分钟）</small></div>
-              <Link className="btn ghost small" to={`/learn?module=${todayNode.id}`}>去学习</Link>
-            </li>
-            {TIER_ORDER.map((tier, i) => {
-              const ts = mp[tier];
-              const unlocked = unlockedToday && (tier === 'basic' || mp[TIER_ORDER[i - 1]].passed);
-              return (
-                <li key={tier}>
-                  <div>
-                    <b>{i === 0 ? '②' : i === 1 ? '③' : '④'} {LEVELS[tier].name} 4 题</b>
-                    <small>{ts.passed ? `已过关（最高 ${ts.best} / ${todayNode.levels[tier].length}）` : unlocked ? '答对 3 题过关' : '先过上一档 / 先完成前一节点'}</small>
+            {makeup.items.length === 0 ? (
+              <p className="ck-muted"><CheckCircle2 size={15} /> 没有待补卡的缺卡内容（专业课和英语任务都已按规则完成），保持住！</p>
+            ) : (
+              <>
+                <p className="ck-muted">
+                  待补 {makeup.items.length} 个缺卡日 · 专业课 {makeup.totalNodes} 个节点 + 英语 {makeup.totalEnglish} 项任务 · 约 {makeup.totalMinutes} 分钟
+                  {makeup.isWeekendNow && <b className="ck-urgent"> · 本周末需补齐，现在就是周末！</b>}
+                </p>
+                {weekOpen && (
+                  <div className="ck-makeup-list">
+                    {makeup.items.map((item) => renderMissedEntryDetail(item, 'mk'))}
                   </div>
-                  {unlocked ? (
-                    <Link className={`btn ${ts.passed ? 'ghost' : 'primary'} small`} to={`/practice/${todayNode.id}/${tier}`}>{ts.passed ? '再练' : '开始'}</Link>
-                  ) : (
-                    <button type="button" className="btn ghost small" disabled>未解锁</button>
-                  )}
-                </li>
-              );
-            })}
-            <li className="optional">
-              <div>
-                <b>可选：回看昨天 / 错题重练</b>
-                <small>
-                  {yesterday ? `回看第 ${yesterday.id} 个知识点「${yesterday.title}」` : '今天是第 1 个知识点，无昨天内容'}
-                  {' · '}
-                  {checkedToday?.review ? '今日错题重练已完成 ✓' : '完成一次错题重练即勾上'}
-                </small>
+                )}
+              </>
+            )}
+            {makeupStates.length > 0 && (
+              <div className="ck-makeup-history">
+                <b>已补卡记录（保留 makeupFrom 补卡日期）：</b>
+                <div className="ck-makeup-tags">
+                  {makeupStates.map((s) => <span key={s.date} className="ck-tag ck-tag-makeup">{s.date.slice(5)} · {s.makeupFrom?.slice(5)} 补卡</span>)}
+                </div>
               </div>
-              <div className="ci-opt-actions">
-                {yesterday && <Link className="btn ghost small" to={`/learn?module=${yesterday.id}`}>回看昨天</Link>}
-                <Link className="btn ghost small" to="/practice/wrong"><RotateCcw size={13} /> 错题重练</Link>
-              </div>
-            </li>
-          </ol>
+            )}
+          </section>
+        </div>
 
-          <div className="note-box">
-            <b>打卡规则：</b>当日把上面第 {todayNode.id} 个知识点的基础关、提升关、挑战关三档都过关（每档 4 题，答对 3 题过关；逐档解锁）= 自动记为今日已打卡，同一天只记一次。三档已全过的节点 = 该单点知识点学完，同时解锁下一个节点。
-            {!unlockedToday && ' 当前节点尚未解锁：先把前一节点的三档全部过关。'}
-          </div>
-        </section>
-
-        <aside className="checkin-side">
-          <div className="stat-row checkin-stats">
-            <div className="stat"><span>连续打卡</span><strong>{streak}<small>天</small></strong></div>
-            <div className="stat"><span>累计打卡</span><strong>{totalDays}<small>天</small></strong></div>
-            <div className="stat"><span>已完成节点</span><strong>{doneCount}<small>/ {total}</small></strong></div>
-            <div className="stat"><span>预计完成</span><strong style={{ fontSize: 15 }}>{finishDay}</strong></div>
-          </div>
-
-          <div className="card checkin-progress">
-            <div className="progress"><i style={{ width: `${Math.round((doneCount / total) * 100)}%` }} /></div>
-            <p>
-              <b>预计进度：</b>按每天 1 个新知识点，还剩 {remaining} 个节点（约 {remaining} 天），预计 <b>{finishDay}</b> 学完第 {total} 个知识点。
-            </p>
-            <p>
-              <b>距考试天数：</b>{daysToExam == null ? '官方考试日期尚未通知，以正式通知为准（通知后这里自动显示剩余天数）。' : `距考试日还有 ${daysToExam} 天。`}
-            </p>
-            <p className="muted"><Clock size={12} /> 每天最低约 {EN_DAILY_MINUTES}：1 张单点知识卡 + 1 道读后小练 + 3 档 12 题；时间紧时优先「今日节点」。</p>
-          </div>
-
-          <div className="card checkin-calendar">
-            <h3>最近 28 天打卡</h3>
-            <div className="day-grid">
-              {recent.map((d) => {
-                const rec = state.checkin?.[d];
-                const isToday = d === today;
-                return (
-                  <div key={d} className={`day-cell ${rec ? 'done' : ''} ${isToday ? 'today' : ''}`} title={`${d}${rec ? ` · 节点 ${rec.nodeId}${rec.review ? ' · 错题重练 ✓' : ''}` : ' · 未打卡'}`}>
-                    <span>{Number(d.slice(8))}</span>
-                    <small>{rec ? '✓' : ''}</small>
-                  </div>
-                );
-              })}
+        {/* 60 天日历 */}
+        <div className="ck-col-side">
+          <section className="card ck-calendar">
+            <div className="ck-sec-head">
+              <h3><Clock3 size={18} /> 60 天日历</h3>
             </div>
-            <div className="day-legend"><span><i className="lg done" /> 已打卡</span><span><i className="lg today" /> 今天</span><span><i className="lg" /> 未打卡</span></div>
-          </div>
-        </aside>
-      </div>
+            <div className="ck-legend">
+              <span><i className="ck-dot done" />已完成</span>
+              <span><i className="ck-dot makeup" />已补卡</span>
+              <span><i className="ck-dot missed" />缺卡</span>
+              <span><i className="ck-dot today" />进行中</span>
+              <span><i className="ck-dot upcoming" />未来</span>
+              <span><i className="ck-dot rest" />复盘日</span>
+            </div>
+            <div className="ck-cal">
+              <div className="ck-cal-head">
+                {['一', '二', '三', '四', '五', '六', '日'].map((w) => <span key={w}>周{w}</span>)}
+              </div>
+              {weeks.map((week, wi) => (
+                <div className="ck-cal-week" key={wi}>
+                  {padWeek(week).map((cell, ci) => cell ? (
+                    <button
+                      type="button"
+                      key={cell.date}
+                      className={`ck-cell ck-cell-${cell.status} ${selected === cell.date ? 'sel' : ''}`}
+                      title={`${cell.date} · ${STATUS_LABEL[cell.status]} · 专业课 ${cell.metCount}/${cell.nodeCount} · 英语 ${cell.englishMetCount}/${cell.englishCount}`}
+                      onClick={() => setSelected(cell.date)}
+                    >
+                      <span className="ck-cell-date">{Number(cell.date.slice(5, 7))}/{Number(cell.date.slice(8))}</span>
+                      <span className="ck-cell-meta">{cell.day.kind === 'review' ? '复盘' : `${cell.metCount}/${cell.nodeCount}·英${cell.englishMetCount}`}</span>
+                    </button>
+                  ) : <span key={`empty-${wi}-${ci}`} className="ck-cell ck-cell-empty" />)}
+                </div>
+              ))}
+            </div>
+          </section>
 
-      <div className="card checkin-records">
-        <h3><CalendarCheck size={15} /> 打卡记录（最近 12 条）</h3>
-        {records.length === 0 ? (
-          <p className="muted">还没有打卡记录。完成今天第 {todayNode.id} 个知识点的三档小练，这里就会出现第一条记录。</p>
-        ) : (
-          <ul className="checkin-list">
-            {records.map(([day, rec]) => {
-              const n = nodes.find((m) => m.id === rec.nodeId);
-              return (
-                <li key={day}>
-                  <b>{day}</b>
-                  <span>第 {rec.nodeId} 个知识点{n ? ` · ${n.title}` : ''}</span>
-                  {rec.review && <em>错题重练 ✓</em>}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
-
-      <div className="card checkin-nodes">
-        <h3>60 个单点知识点 · 阶梯进度（1→{total}）</h3>
-        <div className="node-grid">
-          {nodes.map((m) => {
-            const passed = modulePassedCount(state, m.id);
-            const done = passed === TIER_ORDER.length;
-            const unlocked = nodeUnlocked(state, nodes, m.id);
-            const isToday = m.id === todayNode.id && !isReview;
-            return (
-              <Link
-                key={m.id}
-                to={unlocked ? `/learn?module=${m.id}` : '/checkin'}
-                className={`node-cell ${done ? 'done' : ''} ${isToday ? 'today' : ''} ${unlocked ? '' : 'locked'}`}
-                onClick={(e) => { if (!unlocked) e.preventDefault(); }}
-                title={`${m.no} ${m.title} · ${m.syllabusId} ${m.syllabusName}`}
-              >
-                <span className="nc-no">{done ? '✓' : m.no}</span>
-                <span className="nc-title">{m.title}</span>
-                <small>{done ? '已学完' : unlocked ? (isToday ? '今日' : `已过 ${passed}/3 档`) : <><Lock size={10} /> 未解锁</>}</small>
-              </Link>
-            );
-          })}
+          {selectedState && (
+            <section className="card ck-detail">
+              <div className="ck-sec-head">
+                <h3>选中日详情：{selectedState.date}（第 {selectedState.day.index} 天 · 周{WEEK_NAMES[selectedState.day.weekday]}）</h3>
+                <span className={`ck-tag ck-tag-${selectedState.status}`}>{STATUS_LABEL[selectedState.status]}</span>
+              </div>
+              <p className="ck-muted">
+                专业课节点达标 {selectedState.metCount}/{selectedState.nodeCount}（预计 {selectedState.day.minutes} 分钟） · 英语任务达标 {selectedState.englishMetCount}/{selectedState.englishCount}（预计 {selectedState.day.englishMinutes} 分钟）
+              </p>
+              {selectedState.makeupFrom && <p className="ck-muted">补卡记录：{selectedState.makeupFrom} 补卡，保留曾缺卡痕迹。</p>}
+              {renderTwoGroups(selectedState)}
+            </section>
+          )}
         </div>
       </div>
     </div>
   );
 }
+
+const PLAN_NODES_TOTAL = 60;
+
+function nodeGapReason(node: PlanNode, lookup: ProgressLookup): string {
+  return node.preview === 'full' ? '三档未全部过关（未达标）' : '基础关未通过 8/10（未达标）';
+}
+
+function englishGapReason(task: PlanEnglishTask, lookup: ProgressLookup, entry?: CheckinMap[string]): string {
+  if (isEnglishTaskMet(task, lookup, entry)) return '已达标/已确认但英语组尚未打卡';
+  if (task.mode === 'manual') return '纸面任务未点「我已完成」确认';
+  if (task.tier === 'all') return '三档未全部过关（每档需答对 3/4）';
+  return `${task.tier === 'improve' ? '提升关' : '基础关'}尚未达到 8/10 过关`;
+}
+
+/** 把自然周前面空出的工作日/周末补成空格子，使同一周对齐到周一列 */
+function padWeek(week: DayState[]): (DayState | null)[] {
+  const first = week[0]?.day.weekday ?? 1;
+  const offset = first === 0 ? 6 : first - 1;
+  const cells: (DayState | null)[] = [];
+  for (let i = 0; i < offset; i += 1) cells.push(null);
+  cells.push(...week);
+  return cells;
+}
+
+function formatTime(ts?: number): string {
+  if (!ts) return '';
+  const d = new Date(ts);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getMonth() + 1}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+export default CheckinPage;

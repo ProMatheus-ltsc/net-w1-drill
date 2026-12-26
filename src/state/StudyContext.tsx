@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { api, ApiError } from '../api/client';
 import { SUBJECTS, type Subject, type SubjectId } from '../data/subjects';
-import { emptyRoot, normalizeRoot, normalizeState, type RootState, type StudyState } from './study';
+import { emptyRoot, normalizeCheckins, normalizeRoot, normalizeState, type CheckinMap, type RootState, type StudyState } from './study';
 
 export type User = { id: string; nickname: string; email: string };
 export type SyncStatus = 'idle' | 'local' | 'saving' | 'saved' | 'error';
@@ -16,6 +16,10 @@ type StudyContextValue = {
   setSubjectId: (id: SubjectId) => void;
   state: StudyState;
   commit: (updater: (prev: StudyState) => StudyState) => void;
+  /** 跨科目每日打卡记录与更新入口（写入后走同一份本地/云端 /state 同步） */
+  checkins: CheckinMap;
+  patchCheckins: (updater: (prev: CheckinMap) => CheckinMap) => void;
+  subjectStatesSnapshot: () => Record<SubjectId, StudyState>;
   login: (email: string, password: string) => Promise<User>;
   sendRegisterCode: (email: string) => Promise<{ sent: boolean; expiresIn: number; devCode?: string }>;
   register: (email: string, password: string, code: string, nickname?: string) => Promise<User>;
@@ -80,6 +84,17 @@ export function StudyProvider({ children }: { children: ReactNode }) {
       }
     }, 500);
   }, []);
+
+  const patchCheckins = useCallback(
+    (updater: (prev: CheckinMap) => CheckinMap) => {
+      const current = rootRef.current;
+      const nextRoot: RootState = { ...current, checkins: normalizeCheckins(updater(current.checkins ?? {})) };
+      rootRef.current = nextRoot;
+      setRoot(nextRoot);
+      persist(nextRoot, user);
+    },
+    [persist, user],
+  );
 
   const commit = useCallback(
     (updater: (prev: StudyState) => StudyState) => {
@@ -218,6 +233,9 @@ export function StudyProvider({ children }: { children: ReactNode }) {
         setSubjectId,
         state,
         commit,
+        checkins: root.checkins ?? {},
+        patchCheckins,
+        subjectStatesSnapshot: () => rootRef.current.subjects,
         login,
         sendRegisterCode,
         register,

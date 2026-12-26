@@ -1,5 +1,5 @@
-import { MODULE_QUESTIONS, MOCK_IDS } from './question-bank';
-import { mergeSyllabusSupplements } from './syllabus-supplements';
+import { MODULE_QUESTIONS } from './question-bank';
+import { buildMockQuestions } from './mock-build';
 import type { Question, TierId } from './types';
 
 export type { Question, TierId } from './types';
@@ -18,7 +18,7 @@ export type Module = {
   mini: Question;
   levels: Record<TierId, Question[]>;
   preview: PreviewMode;
-  /** 阶梯解锁（学位英语 60 个单点节点）：需前一节点三档全部过关，本节点的三档才解锁 */
+  /** 数据字段兼容（学位英语 60 单点源数据标记）；站内不据此锁定或置灰 */
   gatePrev?: boolean;
 };
 
@@ -48,11 +48,7 @@ export const LEVELS: Record<TierId, { id: TierId; name: string; subtitle: string
   },
 };
 
-/**
- * 每档过关线（向上取整）：
- * - 三科专业课（每档 10—11 题）沿用原 80%：10 题需答对 8 题、11 题需答对 9 题，与原行为完全一致；
- * - 学位英语 60 个单点节点每档 4 题小练：按约 3/4 取 3 题（4 × 0.8 = 3.2 会变 4 题全对，因此 4 题档单独用 75%）。
- */
+/** 每档过关线：4 题小练答对 3 题过关（75%），10 题及以上按 80% 向上取整（10 题答对 8 题）。 */
 export function passLine(total: number): number {
   if (total <= 4) return Math.max(1, Math.ceil(total * 0.75));
   return Math.max(1, Math.ceil(total * 0.8));
@@ -60,124 +56,186 @@ export function passLine(total: number): number {
 
 export const MODULES: Module[] = [
   {
-    id: 1, no: '01', title: 'W1 · 网络基础与物理层', preview: 'basic', sub: '定义、组成、协议与物理层传输介质', minutes: '5 分钟', source: '教材第1章1.2、1.3节；第2章2.1、2.2节',
+    id: 1, no: '01', title: 'W1 · 网络概念与协议', preview: 'full', sub: '定义、组成、功能与协议三要素', minutes: '3 分钟', source: '教材第1章1.2节（1.2.1 定义、1.2.4 组成）、1.3.1节（功能）；第3章3.1.2.1节（协议）',
     content: `
-      <h3>先抓住三个关键词</h3>
-      <p>计算机网络：多台具有独立功能的计算机，通过通信设备和线路连接，在协议控制下实现资源共享和信息传递。</p>
+      <h3>先打个比方</h3>
+      <p>把计算机网络想成“几个人用对讲机聊天”：每个人都能自己说话（<b>独立的计算机</b>），中间要有对讲机和信号（<b>通信设备和线路</b>），还要约好“谁先说、说什么、怎么回”（<b>协议</b>）。三样缺一不可，所以“能上网、能打开网页”不等于网络的定义。</p>
+      <h3>网络由什么组成</h3>
+      <p>从逻辑上看，网络 = <b>通信子网</b> + <b>资源子网</b> + <b>通信协议</b>：</p>
       <ul>
-        <li><b>独立计算机</b>：每台计算机都有自己的处理能力，不是一台主机的多个终端。</li>
-        <li><b>通信设备和线路</b>：网卡、交换机、路由器、光纤或双绞线等，负责把数据送过去。</li>
-        <li><b>协议</b>：通信双方共同遵守的规则，没有协议就无法交换信息。</li>
+        <li><b>通信子网</b>：负责“把数据送到地方”，由网络节点（交换机、路由器等）和通信链路组成。</li>
+        <li><b>资源子网</b>：负责“处理和共享”，包括主机、终端、共享外设（如打印机）以及软件和数据。</li>
       </ul>
-      <h3>逻辑组成</h3>
-      <p><b>通信子网</b>负责数据传输与交换；<b>资源子网</b>负责数据处理、资源共享。</p>
-      <h3>协议三要素</h3>
-      <table><thead><tr><th>要素</th><th>回答的问题</th><th>例子</th></tr></thead><tbody>
-        <tr><td><b>语义</b></td><td>交流什么</td><td>报文里的字段表示请求还是响应</td></tr>
-        <tr><td><b>语法</b></td><td>如何交流</td><td>数据的格式、编码和排列方式</td></tr>
-        <tr><td><b>时序</b></td><td>何时交流</td><td>先发什么、后发什么，速度如何匹配</td></tr>
+      <p>网络能做的事就两类：<b>数据通信</b> + <b>资源共享</b>（共享硬件、软件、数据）。</p>
+      <h3>协议三要素：语义、语法、时序</h3>
+      <table><thead><tr><th>要素</th><th>大白话</th><th>例子</th></tr></thead><tbody>
+        <tr><td><b>语义</b></td><td>“说的事是什么”</td><td>这条消息是请求还是响应</td></tr>
+        <tr><td><b>语法</b></td><td>“话怎么排格式”</td><td>数据怎么编码、字段怎么排</td></tr>
+        <tr><td><b>时序</b></td><td>“先后顺序和快慢”</td><td>先发哪句、后发哪句，双方速度怎么配</td></tr>
       </tbody></table>
-      <details class="think"><summary>想一想：为什么“能上网”不等于“网络”的定义？</summary><p>“能上网”只是现象。定义强调多台独立计算机、通信设备和线路、协议三个要素；网页和浏览器只是网络之上的应用，不是网络的完整定义。</p></details>`,
-    tip: '看到“协议”先想三问：交流什么（语义）？怎么交流（语法）？什么时候交流（时序）？',
-    mini: { id: 'm1', topic: 'W1 · 网络基础与物理层', q: 'TCP/IP 协议是 Internet 中计算机之间通信所必须共同遵循的一种（ ）。', options: ['信息资源', '通信规定', '软件', '硬件'], answer: 1, source: '牛客博客《计算机网络试题库》1.77', explain: 'TCP/IP 是通信双方共同遵守的协议集合，属于通信规定，不是软件或硬件。' },
+      <div class="note-box">协议既不是软件也不是硬件，而是双方共同遵守的<b>规则</b>；联网也不要求所有电脑装同一个操作系统。</div>
+      `,
+    tip: '判断网络定义先找三样：独立电脑、连线和设备、协议；记住协议三问：说什么（语义）、怎么说（语法）、什么时候说（时序）。',
+    mini: { id: 'm1', topic: 'W1 · 网络概念与协议', q: 'TCP/IP 协议是 Internet 中计算机之间通信所必须共同遵循的一种（ ）。', options: ['信息资源', '通信规定', '软件', '硬件'], answer: 1, source: '牛客博客《计算机网络试题库》1.77', explain: 'TCP/IP 是通信双方共同遵守的协议集合，属于通信规定，不是软件或硬件。' },
     levels: MODULE_QUESTIONS[1],
   },
   {
-    id: 2, no: '02', title: 'W1 · 网络分类、拓扑与数据链路层', preview: 'basic', sub: 'LAN/MAN/WAN、拓扑、成帧、以太网、VLAN 与无线局域网', minutes: '8 分钟', source: '教材第1章1.2.2.1节、1.4节；第3章；第8章',
+    id: 2, no: '02', title: 'W1 · 网络分类与拓扑', preview: 'basic', sub: 'LAN / MAN / WAN、其他分类与四种常见拓扑', minutes: '3 分钟', source: '教材第1章1.2.2节（按覆盖范围、传输介质、传输技术、使用对象分类）、1.4节',
     content: `
-      <h3>按覆盖范围分类</h3>
-      <table><thead><tr><th>类型</th><th>覆盖范围</th><th>典型场景</th></tr></thead><tbody>
-        <tr><td><b>LAN 局域网</b></td><td>10—1000 m</td><td>教室、校园、家庭</td></tr>
-        <tr><td><b>MAN 城域网</b></td><td>5—10 km</td><td>城市政务网、城市宽带</td></tr>
-        <tr><td><b>WAN 广域网</b></td><td>100 km 以上</td><td>跨省或国家骨干网</td></tr>
+      <h3>按覆盖范围分：从小到大</h3>
+      <p>按“能覆盖多大地方”从小到大排：<b>局域网 LAN &lt; 城域网 MAN &lt; 广域网 WAN</b>（反过来就是从大到小）。</p>
+      <table><thead><tr><th>类型</th><th>大概范围</th><th>生活里像什么</th></tr></thead><tbody>
+        <tr><td><b>LAN 局域网</b></td><td>10—1000 m</td><td>一间教室、一栋楼、一个校园</td></tr>
+        <tr><td><b>MAN 城域网</b></td><td>5—10 km</td><td>一座城市（城市政务网、城市宽带）</td></tr>
+        <tr><td><b>WAN 广域网</b></td><td>100 km 以上</td><td>跨省、跨国家的骨干网</td></tr>
       </tbody></table>
-      <p>按覆盖范围从小到大：<b>LAN &lt; MAN &lt; WAN</b>；从大到小反之。</p>
-      <h3>常见拓扑结构</h3>
+      <h3>其他分类：按介质、技术、使用对象</h3>
+      <ul>
+        <li><b>按传输介质</b>：<b>有线网</b>（网线、光纤）、<b>无线网</b>（无线电波）。</li>
+        <li><b>按传输技术</b>：<b>广播式网络</b>（大家共用一条“大喇叭”信道）、<b>点到点式网络</b>（每条线路只连一对机器）。</li>
+        <li><b>按使用对象</b>：<b>公用网</b>（面向全社会提供服务）、<b>专用网</b>（只给单位自己用）。</li>
+      </ul>
+      <h3>四种常见拓扑：看线怎么连</h3>
       <div class="topo-grid">
-        <div class="topo"><b>总线型</b><span>一根总线共享，常用 CSMA/CD；总线故障影响范围大。</span></div>
-        <div class="topo"><b>星型</b><span>中心节点连接各站；单条支路故障影响小，中心节点故障影响全网。</span></div>
-        <div class="topo"><b>环型</b><span>闭合环路；单节点故障可能中断环路。</span></div>
-        <div class="topo"><b>树型</b><span>星型的扩展，分层管理、便于扩展。</span></div>
+        <div class="topo">
+          <svg viewBox="0 0 64 40" aria-hidden="true"><line x1="5" y1="22" x2="59" y2="22" stroke="#2c6e7a" stroke-width="2.4"/><line x1="5" y1="17" x2="5" y2="27" stroke="#2c6e7a" stroke-width="2.4"/><line x1="59" y1="17" x2="59" y2="27" stroke="#2c6e7a" stroke-width="2.4"/><line x1="16" y1="22" x2="16" y2="12" stroke="#2c6e7a" stroke-width="1.8"/><circle cx="16" cy="9" r="3.5" fill="#e58a4a"/><line x1="32" y1="22" x2="32" y2="31" stroke="#2c6e7a" stroke-width="1.8"/><circle cx="32" cy="34" r="3.5" fill="#e58a4a"/><line x1="48" y1="22" x2="48" y2="12" stroke="#2c6e7a" stroke-width="1.8"/><circle cx="48" cy="9" r="3.5" fill="#e58a4a"/></svg>
+          <div><b>总线型</b><span>所有站点共用一根总线（早期以太网用 CSMA/CD）；总线故障影响大。</span></div>
+        </div>
+        <div class="topo">
+          <svg viewBox="0 0 64 40" aria-hidden="true"><line x1="32" y1="20" x2="10" y2="8" stroke="#2c6e7a" stroke-width="1.8"/><line x1="32" y1="20" x2="54" y2="8" stroke="#2c6e7a" stroke-width="1.8"/><line x1="32" y1="20" x2="8" y2="32" stroke="#2c6e7a" stroke-width="1.8"/><line x1="32" y1="20" x2="56" y2="32" stroke="#2c6e7a" stroke-width="1.8"/><line x1="32" y1="20" x2="32" y2="35" stroke="#2c6e7a" stroke-width="1.8"/><rect x="25" y="14" width="14" height="12" rx="3" fill="#2c6e7a"/><circle cx="10" cy="8" r="3.5" fill="#e58a4a"/><circle cx="54" cy="8" r="3.5" fill="#e58a4a"/><circle cx="8" cy="32" r="3.5" fill="#e58a4a"/><circle cx="56" cy="32" r="3.5" fill="#e58a4a"/><circle cx="32" cy="35" r="3.5" fill="#e58a4a"/></svg>
+          <div><b>星型</b><span>所有站点连到中心节点；坏支路只影响一台，坏中心全网断。</span></div>
+        </div>
+        <div class="topo">
+          <svg viewBox="0 0 64 40" aria-hidden="true"><circle cx="32" cy="20" r="12" fill="none" stroke="#2c6e7a" stroke-width="2.2"/><circle cx="32" cy="8" r="3.3" fill="#e58a4a"/><circle cx="42.4" cy="14" r="3.3" fill="#e58a4a"/><circle cx="42.4" cy="26" r="3.3" fill="#e58a4a"/><circle cx="32" cy="32" r="3.3" fill="#e58a4a"/><circle cx="21.6" cy="26" r="3.3" fill="#e58a4a"/><circle cx="21.6" cy="14" r="3.3" fill="#e58a4a"/></svg>
+          <div><b>环型</b><span>站点首尾连成一个环；单节点故障可能断环。</span></div>
+        </div>
+        <div class="topo">
+          <svg viewBox="0 0 64 40" aria-hidden="true"><line x1="32" y1="10" x2="18" y2="20" stroke="#2c6e7a" stroke-width="1.8"/><line x1="32" y1="10" x2="46" y2="20" stroke="#2c6e7a" stroke-width="1.8"/><line x1="18" y1="23" x2="10" y2="33" stroke="#2c6e7a" stroke-width="1.8"/><line x1="18" y1="23" x2="26" y2="33" stroke="#2c6e7a" stroke-width="1.8"/><line x1="46" y1="23" x2="38" y2="33" stroke="#2c6e7a" stroke-width="1.8"/><line x1="46" y1="23" x2="54" y2="33" stroke="#2c6e7a" stroke-width="1.8"/><circle cx="32" cy="7" r="4" fill="#2c6e7a"/><circle cx="18" cy="20" r="3.5" fill="#e58a4a"/><circle cx="46" cy="20" r="3.5" fill="#e58a4a"/><circle cx="10" cy="34" r="3.2" fill="#e58a4a"/><circle cx="26" cy="34" r="3.2" fill="#e58a4a"/><circle cx="38" cy="34" r="3.2" fill="#e58a4a"/><circle cx="54" cy="34" r="3.2" fill="#e58a4a"/></svg>
+          <div><b>树型</b><span>星型的扩展，分层管理、便于扩展。</span></div>
+        </div>
       </div>
-      <div class="note-box">易错：星型拓扑中“支路故障”和“中心节点故障”不是一回事。题目问中心节点，就要选“影响全网”。</div>
-      <details class="think"><summary>想一想：为什么网络不能按“接入计算机多少”分类？</summary><p>网络的分类标准可以按覆盖范围、拓扑、传输介质等；“接入计算机多少”不是教材的划分依据。按覆盖范围分为 LAN、MAN、WAN 是本章重点。</p></details>`,
-    tip: '先记覆盖范围排序，再用“中心节点/单条支路”区分星型故障；看到闭合环路就想到环型。',
-    mini: { id: 'm2', topic: 'W1 · 网络分类、拓扑与数据链路层', q: '一座大楼内的一个计算机网络系统，属于（ ）。', options: ['PAN', 'LAN', 'MAN', 'WAN'], answer: 1, source: '牛客博客《计算机网络试题库》1.39', explain: '一栋楼、校园等范围通常属于局域网（LAN）。' },
+      <div class="note-box">星型“中心节点故障”影响全网，“单条支路故障”只影响该支路；教材也不按“接入计算机多少”分类。</div>
+      `,
+    tip: '先记 LAN < MAN < WAN；再看拓扑像什么：星型像插线板，坏中心全网瘫，坏一条支路只伤一台。',
+    mini: { id: 'm2', topic: 'W1 · 网络分类与拓扑', q: '一座大楼内的一个计算机网络系统，属于（ ）。', options: ['PAN', 'LAN', 'MAN', 'WAN'], answer: 1, source: '牛客博客《计算机网络试题库》1.39', explain: '一栋楼、校园等范围通常属于局域网（LAN）。' },
     levels: MODULE_QUESTIONS[2],
   },
   {
-    id: 3, no: '03', title: 'W1 · 性能计算与网络层路由', preview: 'basic', sub: '带宽时延、IPv4、子网、ARP/ICMP 与路由协议', minutes: '12 分钟', source: '教材第1章1.5节；第4章',
+    id: 3, no: '03', title: 'W1 · 性能指标与计算', preview: 'basic', sub: '带宽、发送时延、传播时延', minutes: '4 分钟', source: '教材第1章1.5.1—1.5.3节',
     content: `
-      <h3>带宽与传输速率</h3>
-      <p><b>带宽</b>（数字信道）表示每秒能传输的二进制位数，单位 bit/s 或 bps。<b>100 Mbps</b> 表示每秒传输 100×10⁶ bit，不是 100 MB。</p>
-      <div class="formula">1 B = 8 bit（1 字节 = 8 比特）</div>
-      <h3>两个时延公式</h3>
+      <h3>先分清“带宽”和“文件大小”</h3>
+      <p><b>带宽（发送速率）</b>是每秒能发多少个二进制位，单位 bit/s（也叫 bps）。<b>100 Mbps</b> = 每秒发 100×10⁶ bit，不是每秒 100 MB。</p>
+      <div class="formula">1 B（字节）= 8 bit（比特）　｜　1 Mbps = 10⁶ bit/s　｜　1 s = 1000 ms</div>
+      <h3>两个时延：一个像“装车”，一个像“路上跑”</h3>
+      <p><b>发送时延</b>：把数据“推上线”要多久，像把货物装上车。<br>公式：发送时延 = 数据量 ÷ 发送速率（文件越大、网速越慢，越久）。</p>
       <div class="formula">发送时延 = 数据量 ÷ 发送速率</div>
+      <p><b>传播时延</b>：信号在线上“跑过去”要多久，像货车在路上开。<br>公式：传播时延 = 信道长度 ÷ 传播速度（只看距离和信号速度，和带宽无关）。</p>
       <div class="formula">传播时延 = 信道长度 ÷ 传播速度</div>
-      <p>总时延约为发送时延、传播时延和处理时延之和；做题时要看清题目给的是“发送时延”还是“总时延”。</p>
-      <h3>例题：100 Mbps 发送 20 MB</h3>
-      <ol><li>先把字节换成比特：20 MB = 20 × 8 Mbit = 160 Mbit；</li><li>再除以发送速率：160 ÷ 100 = 1.6 s。</li></ol>
-      <div class="note-box">高频错法：直接用 20 ÷ 100 = 0.2 s，忘记 MB 与 Mbit 的 8 倍换算。先换单位，再代公式。</div>
-      <details class="think"><summary>想一想：发送时延和传播时延，哪个和“距离”直接相关？</summary><p>传播时延 = 信道长度 ÷ 传播速度，和距离直接相关；发送时延 = 数据量 ÷ 发送速率，和文件大小、带宽有关。</p></details>`,
-    tip: '计算题固定两步：MB → Mbit（乘 8），再用“数据量 ÷ 速率”。单位写全，别把 MB 当 Mbit。',
-    mini: { id: 'm3', topic: 'W1 · 性能计算与网络层路由', q: '传播时延的计算公式是（ ）。', options: ['数据量 ÷ 发送速率', '信道长度 ÷ 传播速度', '数据量 × 发送速率', '信道长度 × 传播速度'], answer: 1, source: '教材第1章1.5.2节', explain: '传播时延 = 信道长度 ÷ 传播速度；发送时延 = 数据量 ÷ 发送速率。' },
+      <p>总时延 ≈ 发送时延 + 传播时延 + 处理时延。题目问“总时延”就相加；只问某一种时，别把别的也加进去。</p>
+      <h3>例题：100 Mbps 发 20 MB 要多久？</h3>
+      <ol><li>先统一单位：20 MB = 20 × 8 Mbit = 160 Mbit；</li><li>再算发送时延：160 Mbit ÷ 100 Mbps = 1.6 s。</li></ol>
+      <div class="note-box">高频错法：直接列 20 ÷ 100 = 0.2 s（把 MB 当成了 Mbit，漏乘 8）。固定三步：<b>先换单位 → 再代公式 → 写清单位</b>。</div>
+      `,
+    tip: '做题两步走：MB 先乘 8 变 Mbit，再除以 Mbps；发送时延看“文件和网速”，传播时延只看“距离”。',
+    mini: { id: 'm3', topic: 'W1 · 性能指标与计算', q: '传播时延的计算公式是（ ）。', options: ['数据量 ÷ 发送速率', '信道长度 ÷ 传播速度', '数据量 × 发送速率', '信道长度 × 传播速度'], answer: 1, source: '教材第1章1.5.2节', explain: '传播时延 = 信道长度 ÷ 传播速度；发送时延 = 数据量 ÷ 发送速率。' },
     levels: MODULE_QUESTIONS[3],
   },
   {
-    id: 4, no: '04', title: 'W1 · OSI/TCP-IP 与传输层', preview: 'basic', sub: 'OSI/TCP-IP、端口复用、TCP 三次握手/四次挥手/拥塞控制与 UDP', minutes: '10 分钟', source: '教材第3章3.1、3.3、3.4节；第5章',
+    id: 4, no: '04', title: 'W1 · OSI 七层与 TCP/IP 四层', preview: 'full', sub: '层名、顺序、职责与对应关系', minutes: '4 分钟', source: '教材第3章3.1.1、3.1.3节（体系结构）、3.2.3节、3.3节、3.4节',
     content: `
       <h3>OSI 七层（从下到上）</h3>
       <div class="osi">
-        <div class="osi-row app"><span class="lvl">7</span><span class="name">应用层</span><span class="fn">面向应用，提供网络服务（HTTP、DNS 等）</span></div>
-        <div class="osi-row app"><span class="lvl">6</span><span class="name">表示层</span><span class="fn">数据格式转换、加密解密、压缩</span></div>
-        <div class="osi-row app"><span class="lvl">5</span><span class="name">会话层</span><span class="fn">建立、管理和终止会话</span></div>
-        <div class="osi-row"><span class="lvl">4</span><span class="name">传输层</span><span class="fn">端到端传输；TCP/UDP 在这一层</span></div>
-        <div class="osi-row net"><span class="lvl">3</span><span class="name">网络层</span><span class="fn">寻址与路由选择；IP、ICMP 在这一层</span></div>
-        <div class="osi-row"><span class="lvl">2</span><span class="name">数据链路层</span><span class="fn">成帧、相邻节点传输；交换机、MAC 在这一层</span></div>
-        <div class="osi-row"><span class="lvl">1</span><span class="name">物理层</span><span class="fn">比特流传输；集线器、中继器在这一层</span></div>
+        <div class="osi-row app"><span class="lvl">7</span><span class="name">应用层</span><span class="fn">直接给软件用（HTTP、DNS 等）</span></div>
+        <div class="osi-row app"><span class="lvl">6</span><span class="name">表示层</span><span class="fn">像翻译官：转格式、加解密、压缩</span></div>
+        <div class="osi-row app"><span class="lvl">5</span><span class="name">会话层</span><span class="fn">开会、管会、散会：建立/管理/结束会话</span></div>
+        <div class="osi-row"><span class="lvl">4</span><span class="name">传输层</span><span class="fn">把数据端到端交给应用进程（TCP/UDP）</span></div>
+        <div class="osi-row net"><span class="lvl">3</span><span class="name">网络层</span><span class="fn">看 IP 找路、转发分组（IP、ICMP）</span></div>
+        <div class="osi-row"><span class="lvl">2</span><span class="name">数据链路层</span><span class="fn">相邻节点间传帧、认 MAC（交换机）</span></div>
+        <div class="osi-row"><span class="lvl">1</span><span class="name">物理层</span><span class="fn">只传比特流（集线器、中继器）</span></div>
       </div>
-      <p><b>口诀：物数网传会表应</b>（从下到上：物理、数据链路、网络、传输、会话、表示、应用）。</p>
+      <p><b>口诀：物数网传会表应</b>；物理层四特性：<b>机械</b>（接口）、<b>电气</b>（电平）、<b>功能</b>（引脚）、<b>规程</b>（顺序）。</p>
       <h3>TCP/IP 四层与 OSI 对应</h3>
-      <table><thead><tr><th>TCP/IP 四层</th><th>对应 OSI</th></tr></thead><tbody>
-        <tr><td><b>应用层</b></td><td>会话层 + 表示层 + 应用层</td></tr>
-        <tr><td><b>传输层</b></td><td>传输层</td></tr>
-        <tr><td><b>网际层</b></td><td>网络层</td></tr>
-        <tr><td><b>网络接口层</b></td><td>物理层 + 数据链路层</td></tr>
-      </tbody></table>
-      <details class="think"><summary>想一想：TCP/IP 的网络接口层为什么对应 OSI 的两层？</summary><p>TCP/IP 把 OSI 的物理层和数据链路层合并为网络接口层，所以它对应的是“物理层 + 数据链路层”，不是只对应物理层。</p></details>`,
-    tip: '先背“物数网传会表应”，再记 TCP/IP 的合并关系：上面三层并应用，下面两层并接口。',
-    mini: { id: 'm4', topic: 'W1 · OSI/TCP-IP 与传输层', q: '中继器处于 OSI 的（ ）。', options: ['物理层', '数据链路层', '网络层', '高层'], answer: 0, source: '牛客博客《计算机网络试题库》1.41', explain: '中继器在物理层对信号进行再生和放大。' },
+      <div class="fig stack-map" role="img" aria-label="OSI 七层与 TCP/IP 四层对应图">
+        <svg viewBox="0 0 520 110">
+          <title>OSI 七层与 TCP/IP 四层对应图</title>
+          <g font-family="sans-serif" font-size="10.2" fill="#17324d">
+            <rect x="4" y="1" width="206" height="13" rx="3" fill="#f7f5fb" stroke="#d6cfe4"/><text x="12" y="10.7">7  应用层</text>
+            <rect x="4" y="16.5" width="206" height="13" rx="3" fill="#f7f5fb" stroke="#d6cfe4"/><text x="12" y="26.2">6  表示层</text>
+            <rect x="4" y="32" width="206" height="13" rx="3" fill="#f7f5fb" stroke="#d6cfe4"/><text x="12" y="41.7">5  会话层</text>
+            <rect x="4" y="47.5" width="206" height="13" rx="3" fill="#fbfdfc" stroke="#d9e5e2"/><text x="12" y="57.2">4  传输层</text>
+            <rect x="4" y="63" width="206" height="13" rx="3" fill="#f2f8f7" stroke="#cfe0dc"/><text x="12" y="72.7">3  网络层</text>
+            <rect x="4" y="78.5" width="206" height="13" rx="3" fill="#fbfdfc" stroke="#d9e5e2"/><text x="12" y="88.2">2  数据链路层</text>
+            <rect x="4" y="94" width="206" height="13" rx="3" fill="#fbfdfc" stroke="#d9e5e2"/><text x="12" y="103.7">1  物理层</text>
+
+            <path d="M214 7.5 L270 7.5 L270 38.5 L214 38.5" fill="none" stroke="#c47a47" stroke-width="1.5"/>
+            <path d="M270 23 L310 23" fill="none" stroke="#c47a47" stroke-width="1.5"/>
+            <path d="M214 54 L310 54" fill="none" stroke="#2c6e7a" stroke-width="1.5"/>
+            <path d="M214 69.5 L310 69.5" fill="none" stroke="#2c6e7a" stroke-width="1.5"/>
+            <path d="M214 85 L270 85 L270 100.5 L214 100.5" fill="none" stroke="#c47a47" stroke-width="1.5"/>
+            <path d="M270 92.75 L310 92.75" fill="none" stroke="#c47a47" stroke-width="1.5"/>
+
+            <rect x="310" y="1" width="204" height="44" rx="4" fill="#f7f5fb" stroke="#b9a8d6"/>
+            <text x="320" y="19">应用层</text><text x="320" y="34" font-size="9">会话层 + 表示层 + 应用层</text>
+            <rect x="310" y="47.5" width="204" height="13" rx="4" fill="#fbfdfc" stroke="#cfe0dc"/>
+            <text x="320" y="57.2">传输层</text>
+            <rect x="310" y="63" width="204" height="13" rx="4" fill="#f2f8f7" stroke="#b8d6ce"/>
+            <text x="320" y="72.7">网际层</text>
+            <rect x="310" y="78.5" width="204" height="28.5" rx="4" fill="#fbfdfc" stroke="#cfe0dc"/>
+            <text x="320" y="90">网络接口层</text><text x="320" y="102" font-size="9">物理层 + 数据链路层</text>
+          </g>
+        </svg>
+      </div>
+      <p><b>网络体系结构</b>=层次+各层协议+层间接口/服务，只管做什么、不管内部实现；分层为拆小复杂问题，<b>层次不是越多越好</b>。</p>
+      `,
+    tip: '先背物数网传会表应；上三层并应用、下两层并接口；体系结构=层次+协议+层间接口。',
+    mini: { id: 'm4', topic: 'W1 · OSI 七层与 TCP/IP 四层', q: '中继器处于 OSI 的（ ）。', options: ['物理层', '数据链路层', '网络层', '高层'], answer: 0, source: '牛客博客《计算机网络试题库》1.41', explain: '中继器在物理层对信号进行再生和放大。' },
     levels: MODULE_QUESTIONS[4],
   },
   {
-    id: 5, no: '05', title: 'W1 · 封装、应用层、安全与排障', preview: 'basic', sub: '封装归层、DNS/HTTP/邮件、网络安全与故障排查', minutes: '10 分钟', source: '教材第3章3.1、3.3、3.4节；第6章；第7章；第9章',
+    id: 5, no: '05', title: 'W1 · 封装与设备归层', preview: 'basic', sub: '封装顺序、设备归层三步', minutes: '3 分钟', source: '教材第3章3.3节、3.4节；牛客题库设备题',
     content: `
-      <h3>封装顺序</h3>
-      <div class="flow"><span>报文</span><i>→</i><span>报文段</span><i>→</i><span>分组</span><i>→</i><span>帧</span><i>→</i><span>比特</span></div>
-      <p>发送时逐层加首部（数据链路层还加帧尾）；接收时逐层去掉首部，交给上层。</p>
-      <h3>归层三步</h3>
+      <h3>封装：发快递前一层层套袋子</h3>
+      <div class="fig encap-fig" role="img" aria-label="封装示意：报文、报文段、分组、帧逐层增加首部">
+        <svg viewBox="0 0 520 42">
+          <title>封装示意：报文、报文段、分组、帧逐层增加首部</title>
+          <g font-family="sans-serif">
+            <text x="6" y="9" font-size="9.2" font-weight="700" fill="#17324d">报文</text>
+            <text x="140" y="9" font-size="9.2" font-weight="700" fill="#17324d">报文段（+TCP首部）</text>
+            <text x="274" y="9" font-size="9.2" font-weight="700" fill="#17324d">分组（+IP首部）</text>
+            <text x="408" y="9" font-size="9.2" font-weight="700" fill="#17324d">帧（+帧首、帧尾）</text>
+            <g stroke="#2c6e7a" stroke-width="1">
+              <rect x="6" y="14" width="104" height="18" rx="2" fill="#dff1ec"/><text x="48" y="26.5" font-size="9" fill="#17324d">数据</text>
+              <rect x="140" y="14" width="28" height="18" rx="2" fill="#f6d7c2" stroke="#c47a47"/><rect x="168" y="14" width="76" height="18" rx="2" fill="#dff1ec"/><text x="196" y="26.5" font-size="9" fill="#17324d">数据</text>
+              <rect x="274" y="14" width="24" height="18" rx="2" fill="#f6d7c2" stroke="#c47a47"/><rect x="298" y="14" width="24" height="18" rx="2" fill="#f6d7c2" stroke="#c47a47"/><rect x="322" y="14" width="56" height="18" rx="2" fill="#dff1ec"/><text x="343" y="26.5" font-size="9" fill="#17324d">数据</text>
+              <rect x="408" y="14" width="16" height="18" rx="2" fill="#f6d7c2" stroke="#c47a47"/><rect x="424" y="14" width="18" height="18" rx="2" fill="#f6d7c2" stroke="#c47a47"/><rect x="442" y="14" width="18" height="18" rx="2" fill="#f6d7c2" stroke="#c47a47"/><rect x="460" y="14" width="36" height="18" rx="2" fill="#dff1ec"/><rect x="496" y="14" width="14" height="18" rx="2" fill="#f6d7c2" stroke="#c47a47"/>
+            </g>
+            <g font-size="10" fill="#c47a47" font-weight="700"><text x="128" y="27">›</text><text x="262" y="27">›</text><text x="396" y="27">›</text></g>
+            <g font-size="7.2" fill="#7a4a2a"><text x="143" y="26.5">TCP</text><text x="276" y="26.5">IP</text><text x="297" y="26.5">TCP</text></g>
+          </g>
+        </svg>
+      </div>
+      <p>发送时从高层往下逐层加“说明”（<b>首部</b>；数据链路层还加<b>帧尾</b>），像装进信封再套快递袋；接收时反过来一层层拆掉，叫<b>解封装</b>。物理层只送比特，<b>不加首部</b>。</p>
+      <p><b>传输效率</b> = 应用层真正有用的数据 ÷ 封装后的总长度；首部、帧尾都算额外开销。</p>
+      <h3>给设备/协议找“所属层”：三步</h3>
       <ul>
-        <li><b>看对象</b>：是协议、设备、地址，还是数据单位？</li>
-        <li><b>找职责</b>：传比特、成帧、寻址选路、端到端，还是面向应用？</li>
-        <li><b>落到层</b>：先落 OSI，再映射到 TCP/IP 四层。</li>
+        <li><b>看它处理什么</b>：只碰比特→物理层；认 MAC→数据链路层；认 IP→网络层；端到端→传输层；直接服务应用→应用层。</li>
+        <li><b>找职责、对号入座</b>：看下表，先定 OSI 层，再映射到 TCP/IP 四层（如网络层→网际层）。</li>
       </ul>
-      <h3>常见对象归层</h3>
       <table><thead><tr><th>对象</th><th>所在层</th><th>一句话理由</th></tr></thead><tbody>
-        <tr><td>集线器、中继器</td><td>物理层</td><td>只对比特信号做再生、放大</td></tr>
+        <tr><td>集线器、中继器</td><td>物理层</td><td>只对信号做再生、放大</td></tr>
         <tr><td>交换机、网桥</td><td>数据链路层</td><td>按 MAC 地址转发帧</td></tr>
         <tr><td>路由器</td><td>网络层</td><td>按 IP 地址选路、转发分组</td></tr>
         <tr><td>TCP / UDP</td><td>传输层</td><td>端到端传输</td></tr>
         <tr><td>DNS、HTTP</td><td>应用层</td><td>直接为应用服务</td></tr>
       </tbody></table>
-      <div class="note-box">常见错法：把交换机说成网络层设备。交换机主要看 MAC 地址（数据链路层）；按 IP 地址选路的是路由器。</div>
-      <details class="think"><summary>想一想：为什么“物理层不参与数据封装”？</summary><p>物理层只把比特流送到传输介质上，不添加协议首部；封装首部发生在数据链路层、网络层、传输层等上层。</p></details>`,
-    tip: '做题先问“它看什么地址/负责什么”：看比特是物理层，看 MAC 是数据链路层，看 IP 是网络层。',
-    mini: { id: 'm5', topic: 'W1 · 封装、应用层、安全与排障', q: '数据链路层封装得到的数据单位是（ ）。', options: ['比特', '帧', '分组', '报文段'], answer: 1, source: '教材第3章3.3节', explain: '数据链路层把比特流组织成帧，在相邻节点间传输；网络层是分组，传输层是报文段。' },
+      <div class="note-box">交换机认 MAC 地址，属<b>数据链路层</b>；按 IP 选路的是路由器。记住：<b>看比特→物理层，看 MAC→数据链路层，看 IP→网络层</b>。</div>
+      `,
+    tip: '看比特是物理层，看 MAC 是数据链路层，看 IP 是网络层；物理层只送比特不加首部，传输效率=有效数据÷封装后总长度。',
+    mini: { id: 'm5', topic: 'W1 · 封装与设备归层', q: '数据链路层封装得到的数据单位是（ ）。', options: ['比特', '帧', '分组', '报文段'], answer: 1, source: '教材第3章3.3节', explain: '数据链路层把比特流组织成帧，在相邻节点间传输；网络层是分组，传输层是报文段。' },
     levels: MODULE_QUESTIONS[5],
   },
 ];
 
-mergeSyllabusSupplements('network', MODULES);
 
 export const ALL_QUESTIONS: Record<string, Question> = {};
 for (const mod of MODULES) {
@@ -190,9 +248,9 @@ for (const mod of MODULES) {
 export const MOCK = {
   id: 'mock',
   name: '限时模考',
-  pass: 16,
-  minutes: 20,
-  questions: MOCK_IDS.map((id) => ALL_QUESTIONS[id]),
+  pass: 48,
+  minutes: 60,
+  questions: buildMockQuestions(MODULES, 60),
 };
 
 export type ModuleId = number;

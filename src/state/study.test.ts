@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { emptyState, normalizeRoot, type Attempt, type StudyState } from './study';
+import { passLine } from '../data/course';
+import { emptyRoot, emptyModuleProgress, emptyState, normalizeRoot, normalizeState, type Attempt, type StudyState } from './study';
 
 const tier = (best: number, passed: boolean, attempts: number) => ({ best, passed, attempts });
 const emptyTier = tier(0, false, 0);
@@ -103,5 +104,123 @@ describe('旧版独立「计网W2」状态一次性迁移到 network 模块 06�
     expect(Object.keys(root.subjects).sort()).toEqual(['db', 'ds', 'english', 'network']);
     // 旧 activeSubject 值无效（如历史遗留）时回落到计网
     expect(normalizeRoot({ version: 4, activeSubject: 'unknown', subjects: {} }).activeSubject).toBe('network');
+  });
+});
+
+describe('模块进度 1—60 与每日打卡 checkins 的规范化', () => {
+  it('normalizeState 保留模块 id 1—60 的三档进度（兼容 CS 1—22 与英语 1—60），超出范围或非法键丢弃', () => {
+    const raw = {
+      ...emptyState(),
+      progress: {
+        '1': w1Progress,
+        '10': w1Progress,
+        '11': w2Progress1,
+        '22': w2Progress1,
+        '30': w2Progress1,
+        '60': w2Progress1,
+        '61': w2Progress1,
+        '0': w2Progress1,
+        'x': w2Progress1,
+      },
+    };
+    const st = normalizeState(raw);
+    expect(Object.keys(st.progress).sort((a, b) => Number(a) - Number(b))).toEqual(['1', '10', '11', '22', '30', '60']);
+    expect(st.progress['11']).toEqual(w2Progress1);
+    expect(st.progress['22']).toEqual(w2Progress1);
+    expect(st.progress['30']).toEqual(w2Progress1);
+  });
+
+  it('checkins 缺省为 {}（向后兼容旧数据），合法记录保留、非法记录过滤', () => {
+    expect(emptyRoot().checkins).toEqual({});
+    const legacy = normalizeRoot({ version: 4, activeSubject: 'ds', subjects: { network: emptyState(), ds: emptyState(), db: emptyState() } });
+    expect(legacy.checkins).toEqual({});
+
+    const root = normalizeRoot({
+      version: 4,
+      activeSubject: 'network',
+      subjects: { network: emptyState(), ds: emptyState(), db: emptyState(), english: emptyState() },
+      checkins: {
+        '2026-12-26': { at: 1000, nodes: ['network:1', 'ds:2'] },
+        '2026-12-27': { at: 2000, nodes: ['ds:3'], makeupFrom: '2026-12-28' },
+        'bad-key': { at: 1000, nodes: [] },
+        '2026-12-29': { at: 0, nodes: ['ds:4'] },
+        '2026-12-30': { at: 3000, nodes: 'oops' },
+      },
+    });
+    expect(Object.keys(root.checkins).sort()).toEqual(['2026-12-26', '2026-12-27', '2026-12-30']);
+    expect(root.checkins['2026-12-26']).toEqual({ at: 1000, nodes: ['network:1', 'ds:2'] });
+    expect(root.checkins['2026-12-27']).toEqual({ at: 2000, nodes: ['ds:3'], makeupFrom: '2026-12-28' });
+    expect(root.checkins['2026-12-30']).toEqual({ at: 3000, nodes: [] });
+    // 幂等
+    expect(normalizeRoot(root)).toEqual(root);
+  });
+});
+
+describe('checkins 分组与英语确认字段持久化', () => {
+  it('保留 csChecked/englishChecked/englishDone，同时兼容旧版 {at,nodes}', () => {
+    const root = normalizeRoot({
+      version: 4,
+      subjects: {},
+      checkins: {
+        '2026-12-28': { at: 123, nodes: ['network:1'], csChecked: true, englishChecked: false, englishDone: ['english:2026-12-28', 'english:2026-12-28', 42] },
+        '2026-12-29': { at: 124, nodes: ['ds:2'], makeupFrom: '2027-01-02' },
+      },
+    });
+    expect(root.checkins['2026-12-28']).toEqual({
+      at: 123,
+      nodes: ['network:1'],
+      csChecked: true,
+      englishChecked: false,
+      englishDone: ['english:2026-12-28'],
+    });
+    expect(root.checkins['2026-12-29']).toEqual({ at: 124, nodes: ['ds:2'], makeupFrom: '2027-01-02' });
+  });
+});
+
+describe('学位英语 nodeSchema=60 迁移与 passLine', () => {
+  it('旧 7 模块 progress/learned/mini 迁移时清理，mockBest/wrong/attempts 保留；已带 nodeSchema:60 的进度二次 normalize 不清空', () => {
+    const legacyEn = {
+      version: 4,
+      learned: [1, 2, 3],
+      progress: { '1': { basic: { best: 9, passed: true, attempts: 1 } } },
+      mini: { en1m: { selected: 0, correct: true } },
+      wrong: { 'en2-01': { count: 1, streak: 0, due: 1000, last: 1000, tag: '' } },
+      attempts: [{ type: 'mock', score: 33, total: 50, seconds: 100, at: 1000 }],
+      mockBest: 33,
+    };
+    const root1 = normalizeRoot({ version: 4, activeSubject: 'english', subjects: { network: emptyState(), ds: emptyState(), db: emptyState(), english: legacyEn } });
+    expect(root1.subjects.english.nodeSchema).toBe(60);
+    expect(root1.subjects.english.progress).toEqual({});
+    expect(root1.subjects.english.learned).toEqual([]);
+    expect(root1.subjects.english.mini).toEqual({});
+    expect(root1.subjects.english.mockBest).toBe(33);
+    expect(root1.subjects.english.wrong['en2-01'].count).toBe(1);
+
+    // 写入 60 单点节点的进度（含 CS 范围重叠的 22 与英语特有的 35/60），再次 normalize 不能被清空
+    const saved = {
+      ...root1,
+      subjects: {
+        ...root1.subjects,
+        english: {
+          ...root1.subjects.english,
+          learned: [35],
+          progress: {
+            ...root1.subjects.english.progress,
+            '35': { ...emptyModuleProgress(), basic: { ...emptyModuleProgress().basic, best: 3, passed: true, attempts: 2 } },
+            '60': { ...emptyModuleProgress(), challenge: { ...emptyModuleProgress().challenge, best: 4, passed: true, attempts: 1 } },
+          },
+          mini: { en35m: { selected: 1, correct: true } },
+        },
+      },
+    };
+    const root2 = normalizeRoot(saved);
+    expect(root2).toEqual(saved);
+    expect(normalizeRoot(root2)).toEqual(root2);
+    expect(Object.keys(root2.subjects.english.progress).sort()).toEqual(['35', '60']);
+  });
+
+  it('passLine：4 题答对 3 题过关，10 题答对 8 题过关', () => {
+    expect(passLine(4)).toBe(3);
+    expect(passLine(10)).toBe(8);
   });
 });

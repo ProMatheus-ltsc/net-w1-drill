@@ -8,7 +8,7 @@ export interface RebuiltModuleCoverage {
   tiers: { basic: string[]; improve: string[]; challenge: string[] };
   questionKps: Record<string, string[]>;
   /** 非复用题（教材同步新补 / 卡内自编过渡题）的题 ID，已如实标注来源 */
-  authored: { basic: string[]; improve: string[] };
+  authored: { basic: string[]; improve: string[]; challenge?: string[] };
   /** 挑战关题目 evidenceUrl（真题/牛客题原帖链接） */
   evidence: Record<string, string>;
 }
@@ -767,8 +767,8 @@ export const REBUILT_COVERAGE: {
         "challenge": ["cn1c01", "cn1c02", "cn1c03", "cn1c04", "cn1c05", "cn1c06", "cn1c07", "cn1c08", "cn1c09", "cn1c10"]
       },
       "questionKps": {
-        "cn1c01": ["K3"],
-        "cn1c02": ["K9"],
+        "cn1c01": ["K4", "K5", "K6"],
+        "cn1c02": ["K6"],
         "cn1c03": ["K6"],
         "cn1c04": ["K9"],
         "cn1c05": ["K1", "K2"],
@@ -800,11 +800,11 @@ export const REBUILT_COVERAGE: {
       },
       "authored": {
         "basic": ["q1b11", "q1b12"],
-        "improve": ["cn1i11", "cn1i12", "cn1i13", "cn1i14", "cn1i15", "cn1i16", "cn1i17", "cn1i18", "cn1i19", "cn1i20"]
+        "improve": ["cn1i11", "cn1i12", "cn1i13", "cn1i14", "cn1i15", "cn1i16", "cn1i17", "cn1i18", "cn1i19", "cn1i20"],
+        "challenge": ["cn1c01", "cn1c02"]
       },
       "evidence": {
-        "cn1c01": "https://csgraduates.com/study_methods/408quiz/2018/",
-        "cn1c02": "https://csgraduates.com/study_methods/408quiz/2012/",
+        
         "cn1c03": "https://www.nowcoder.com/questionTerminal/13011c9404c841d3ac553209aa31b09c",
         "cn1c04": "https://www.nowcoder.com/questionTerminal/51cdbc7f09ae44978405a463602e9b02",
         "cn1c05": "https://m.nowcoder.com/discuss/353149588402020352",
@@ -828,7 +828,10 @@ export const REBUILT_COVERAGE: {
         { "id": "K7", "name": "环型拓扑：闭合环路；单节点故障可能中断环路" },
         { "id": "K8", "name": "树型拓扑：星型的扩展，分层管理、便于扩展" },
         { "id": "K9", "name": "星型故障辨析：单条支路故障影响小，中心节点故障影响全网" },
-        { "id": "K10", "name": "网络分类标准：可按覆盖范围、拓扑、传输介质等划分；“接入计算机多少”不是教材划分依据" }
+        { "id": "K10", "name": "网络分类标准：可按覆盖范围、拓扑、传输介质等划分；“接入计算机多少”不是教材划分依据" },
+        { "id": "K11", "name": "按传输介质分类：按通信介质分为有线网和无线网" },
+        { "id": "K12", "name": "按传输技术分类：分为广播式网络和点到点式网络" },
+        { "id": "K13", "name": "按使用对象分类：分为公用网和专用网" },
       ],
       "tiers": {
         "basic": ["q2b01", "q2b02", "q2b03", "q2b04", "q2b05", "q2b06", "q2b07", "q2b08", "q2b09", "q2b10"],
@@ -836,17 +839,17 @@ export const REBUILT_COVERAGE: {
         "challenge": ["cn2c01", "cn2c02", "cn2c03", "cn2c04", "cn2c05", "cn2c06", "cn2c07", "cn2c08", "cn2c09", "cn2c10"]
       },
       "questionKps": {
-        "cn2c01": ["K5"],
-        "cn2c02": ["K5"],
-        "cn2c03": ["K6"],
-        "cn2c04": ["K5"],
-        "cn2c05": ["K6"],
-        "cn2c06": ["K5"],
-        "cn2c07": ["K6"],
+        "cn2c01": ["K2"],
+        "cn2c02": ["K3"],
+        "cn2c03": ["K4"],
+        "cn2c04": ["K12"],
+        "cn2c05": ["K12"],
+        "cn2c06": ["K6", "K9"],
+        "cn2c07": ["K7"],
         "cn2c08": ["K5"],
-        "cn2c09": ["K6"],
-        "cn2c10": ["K6"],
-        "cn2i01": ["K5"],
+        "cn2c09": ["K8"],
+        "cn2c10": ["K9", "K13", "K10"],
+        "cn2i01": ["K13"],
         "cn2i03": ["K5"],
         "cn2i10": ["K7"],
         "cn2i11": ["K6"],
@@ -863,26 +866,16 @@ export const REBUILT_COVERAGE: {
         "q2b05": ["K1"],
         "q2b06": ["K2"],
         "q2b07": ["K3"],
-        "q2b08": ["K10"],
-        "q2b09": ["K10"],
-        "q2b10": ["K10"]
+        "q2b08": ["K11"],
+        "q2b09": ["K12"],
+        "q2b10": ["K13"]
       },
       "authored": {
         "basic": [],
-        "improve": ["cn2i11", "cn2i12", "cn2i13", "cn2i14", "cn2i15", "cn2i16", "cn2i17"]
+        "improve": ["cn2i11", "cn2i12", "cn2i13", "cn2i14", "cn2i15", "cn2i16", "cn2i17"],
+        "challenge": ["cn2c01", "cn2c02", "cn2c03", "cn2c04", "cn2c05", "cn2c06", "cn2c07", "cn2c08", "cn2c09", "cn2c10"]
       },
-      "evidence": {
-        "cn2c01": "https://csgraduates.com/study_methods/408quiz/2018/",
-        "cn2c02": "https://csgraduates.com/study_methods/408quiz/2019/",
-        "cn2c03": "https://csgraduates.com/study_methods/408quiz/2020/",
-        "cn2c04": "https://csgraduates.com/study_methods/408quiz/2023/",
-        "cn2c05": "https://csgraduates.com/study_methods/408quiz/2024/",
-        "cn2c06": "https://csgraduates.com/study_methods/408quiz/2025/",
-        "cn2c07": "https://csgraduates.com/study_methods/408quiz/2026/",
-        "cn2c08": "https://csgraduates.com/study_methods/408quiz/2009/",
-        "cn2c09": "https://csgraduates.com/study_methods/408quiz/2014/",
-        "cn2c10": "https://csgraduates.com/study_methods/408quiz/2015/"
-      }
+      "evidence": {}
     },
       "3": {
       "title": "性能指标与计算",
@@ -904,16 +897,16 @@ export const REBUILT_COVERAGE: {
         "challenge": ["cn3c01", "cn3c02", "cn3c03", "cn3c04", "cn3c05", "cn3c06", "cn3c07", "cn3c08", "cn3c09", "cn3c10"]
       },
       "questionKps": {
-        "cn3c01": ["K8"],
-        "cn3c02": ["K1"],
-        "cn3c03": ["K8"],
-        "cn3c04": ["K8"],
-        "cn3c05": ["K8"],
-        "cn3c06": ["K1"],
-        "cn3c07": ["K8"],
-        "cn3c08": ["K1"],
-        "cn3c09": ["K1"],
-        "cn3c10": ["K8"],
+        "cn3c01": ["K4", "K8"],
+        "cn3c02": ["K5"],
+        "cn3c03": ["K2", "K4", "K8"],
+        "cn3c04": ["K6"],
+        "cn3c05": ["K5"],
+        "cn3c06": ["K3", "K4", "K8"],
+        "cn3c07": ["K3", "K4", "K8"],
+        "cn3c08": ["K4", "K5", "K7"],
+        "cn3c09": ["K3", "K4", "K8", "K9"],
+        "cn3c10": ["K4", "K5", "K6"],
         "cn3i11": ["K3", "K4", "K8"],
         "cn3i12": ["K3", "K8", "K9"],
         "cn3i13": ["K4", "K5", "K6"],
@@ -937,20 +930,10 @@ export const REBUILT_COVERAGE: {
       },
       "authored": {
         "basic": [],
-        "improve": ["cn3i11", "cn3i12", "cn3i13", "cn3i14", "cn3i15", "cn3i16", "cn3i17", "cn3i18", "cn3i19", "cn3i20"]
+        "improve": ["cn3i11", "cn3i12", "cn3i13", "cn3i14", "cn3i15", "cn3i16", "cn3i17", "cn3i18", "cn3i19", "cn3i20"],
+        "challenge": ["cn3c01", "cn3c02", "cn3c03", "cn3c04", "cn3c05", "cn3c06", "cn3c07", "cn3c08", "cn3c09", "cn3c10"]
       },
-      "evidence": {
-        "cn3c01": "https://csgraduates.com/study_methods/408quiz/2017/",
-        "cn3c02": "https://csgraduates.com/study_methods/408quiz/2021/",
-        "cn3c03": "https://csgraduates.com/study_methods/408quiz/2022/",
-        "cn3c04": "https://csgraduates.com/study_methods/408quiz/2022/",
-        "cn3c05": "https://csgraduates.com/study_methods/408quiz/2023/",
-        "cn3c06": "https://csgraduates.com/study_methods/408quiz/2026/",
-        "cn3c07": "https://csgraduates.com/study_methods/408quiz/2026/",
-        "cn3c08": "https://csgraduates.com/study_methods/408quiz/2010/",
-        "cn3c09": "https://csgraduates.com/study_methods/408quiz/2012/",
-        "cn3c10": "https://csgraduates.com/study_methods/408quiz/2015/"
-      }
+      "evidence": {}
     },
       "4": {
       "title": "OSI 七层与 TCP/IP 四层",
@@ -968,7 +951,9 @@ export const REBUILT_COVERAGE: {
         { "id": "K10", "name": "TCP/IP 应用层 ↔ OSI 会话层 + 表示层 + 应用层（上三层合并）" },
         { "id": "K11", "name": "TCP/IP 传输层 ↔ OSI 传输层（一一对应）" },
         { "id": "K12", "name": "TCP/IP 网际层 ↔ OSI 网络层" },
-        { "id": "K13", "name": "TCP/IP 网络接口层 ↔ OSI 物理层 + 数据链路层（下两层合并，非仅物理层）" }
+        { "id": "K13", "name": "TCP/IP 网络接口层 ↔ OSI 物理层 + 数据链路层（下两层合并，非仅物理层）" },
+        { "id": "K14", "name": "物理层接口四特性：机械（接口形状/引脚）、电气（电平/速率）、功能（引脚功能）、规程/过程（事件发生顺序）" },
+        { "id": "K15", "name": "网络体系结构与分层：体系结构=层次+各层协议+层间接口/服务，不含协议内部实现细节；分层目的是降低设计复杂性，层次不是越多越好" },
       ],
       "tiers": {
         "basic": ["q4b01", "q4b02", "q4b03", "q4b04", "q4b05", "q4b06", "q4b07", "q4b08", "q4b09", "q4b10"],
@@ -976,16 +961,16 @@ export const REBUILT_COVERAGE: {
         "challenge": ["cn4c01", "cn4c02", "cn4c03", "cn4c04", "cn4c05", "cn4c06", "cn4c07", "cn4c08", "cn4c09", "cn4c10"]
       },
       "questionKps": {
-        "cn4c01": ["K5"],
-        "cn4c02": ["K5"],
-        "cn4c03": ["K5"],
-        "cn4c04": ["K5"],
-        "cn4c05": ["K4", "K12"],
-        "cn4c06": ["K5"],
+        "cn4c01": ["K14"],
+        "cn4c02": ["K14"],
+        "cn4c03": ["K6"],
+        "cn4c04": ["K12"],
+        "cn4c05": ["K15"],
+        "cn4c06": ["K15"],
         "cn4c07": ["K5"],
-        "cn4c08": ["K5"],
-        "cn4c09": ["K5"],
-        "cn4c10": ["K1", "K6"],
+        "cn4c08": ["K11"],
+        "cn4c09": ["K10"],
+        "cn4c10": ["K15"],
         "cn4i01": ["K4"],
         "cn4i02": ["K4", "K12"],
         "cn4i04": ["K9"],
@@ -1009,18 +994,17 @@ export const REBUILT_COVERAGE: {
       },
       "authored": {
         "basic": [],
-        "improve": ["cn4i11", "cn4i12", "cn4i13", "cn4i14"]
+        "improve": ["cn4i11", "cn4i12", "cn4i13", "cn4i14"],
+        "challenge": ["cn4c07", "cn4c08", "cn4c09", "cn4c10"]
       },
       "evidence": {
+        
         "cn4c01": "https://csgraduates.com/study_methods/408quiz/2017/",
         "cn4c02": "https://csgraduates.com/study_methods/408quiz/2018/",
         "cn4c03": "https://csgraduates.com/study_methods/408quiz/2019/",
         "cn4c04": "https://csgraduates.com/study_methods/408quiz/2019/",
         "cn4c05": "https://csgraduates.com/study_methods/408quiz/2021/",
-        "cn4c06": "https://csgraduates.com/study_methods/408quiz/2022/",
-        "cn4c07": "https://csgraduates.com/study_methods/408quiz/2022/",
-        "cn4c08": "https://csgraduates.com/study_methods/408quiz/2025/",
-        "cn4c09": "https://csgraduates.com/study_methods/408quiz/2013/"
+        "cn4c06": "https://csgraduates.com/study_methods/408quiz/2022/"
       }
     },
       "5": {
@@ -1037,7 +1021,8 @@ export const REBUILT_COVERAGE: {
         { "id": "K8", "name": "应用层协议：DNS、HTTP，直接为应用服务" },
         { "id": "K9", "name": "易错辨析：交换机按 MAC 地址工作属数据链路层，不能误判为网络层；按 IP 地址选路的是路由器" },
         { "id": "K10", "name": "物理层不参与封装：只把比特流送上传输介质，不添加协议首部；封装首部发生在链路层、网络层、传输层等上层" },
-        { "id": "K11", "name": "归层地址判据（tip）：看比特→物理层，看 MAC→数据链路层，看 IP→网络层" }
+        { "id": "K11", "name": "归层地址判据（tip）：看比特→物理层，看 MAC→数据链路层，看 IP→网络层" },
+        { "id": "K12", "name": "封装开销与传输效率：除物理层外逐层封装加首部，数据链路层还加帧尾；传输效率=应用层数据÷封装后总长度" },
       ],
       "tiers": {
         "basic": ["q5b01", "q5b02", "q5b03", "q5b04", "q5b05", "q5b06", "q5b07", "q5b08", "q5b09", "q5b11"],
@@ -1045,16 +1030,16 @@ export const REBUILT_COVERAGE: {
         "challenge": ["cn5c01", "cn5c02", "cn5c03", "cn5c04", "cn5c05", "cn5c06", "cn5c07", "cn5c08", "cn5c09", "cn5c10"]
       },
       "questionKps": {
-        "cn5c01": ["K1", "K2"],
-        "cn5c02": ["K8"],
-        "cn5c03": ["K8"],
-        "cn5c04": ["K8"],
-        "cn5c05": ["K8"],
-        "cn5c06": ["K8"],
-        "cn5c07": ["K8"],
-        "cn5c08": ["K8"],
-        "cn5c09": ["K8"],
-        "cn5c10": ["K8"],
+        "cn5c01": ["K12"],
+        "cn5c02": ["K1"],
+        "cn5c03": ["K2"],
+        "cn5c04": ["K5"],
+        "cn5c05": ["K6"],
+        "cn5c06": ["K4"],
+        "cn5c07": ["K6", "K7", "K8"],
+        "cn5c08": ["K2", "K10"],
+        "cn5c09": ["K1"],
+        "cn5c10": ["K4"],
         "cn5i01": ["K4"],
         "cn5i02": ["K5", "K11"],
         "cn5i09": ["K10"],
@@ -1078,19 +1063,12 @@ export const REBUILT_COVERAGE: {
       },
       "authored": {
         "basic": ["q5b07", "q5b08", "q5b11"],
-        "improve": ["cn5i11", "cn5i12", "cn5i13", "cn5i14", "cn5i15", "cn5i16", "cn5i17"]
+        "improve": ["cn5i11", "cn5i12", "cn5i13", "cn5i14", "cn5i15", "cn5i16", "cn5i17"],
+        "challenge": ["cn5c02", "cn5c03", "cn5c04", "cn5c05", "cn5c06", "cn5c07", "cn5c08", "cn5c09", "cn5c10"]
       },
       "evidence": {
-        "cn5c01": "https://csgraduates.com/study_methods/408quiz/2017/",
-        "cn5c02": "https://csgraduates.com/study_methods/408quiz/2018/",
-        "cn5c03": "https://csgraduates.com/study_methods/408quiz/2018/",
-        "cn5c04": "https://csgraduates.com/study_methods/408quiz/2025/",
-        "cn5c05": "https://csgraduates.com/study_methods/408quiz/2026/",
-        "cn5c06": "https://csgraduates.com/study_methods/408quiz/2010/",
-        "cn5c07": "https://csgraduates.com/study_methods/408quiz/2012/",
-        "cn5c08": "https://csgraduates.com/study_methods/408quiz/2013/",
-        "cn5c09": "https://csgraduates.com/study_methods/408quiz/2015/",
-        "cn5c10": "https://csgraduates.com/study_methods/408quiz/2016/"
+        
+        "cn5c01": "https://csgraduates.com/study_methods/408quiz/2017/"
       }
     }
     },
