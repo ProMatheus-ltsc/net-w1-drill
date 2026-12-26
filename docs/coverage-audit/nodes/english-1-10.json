@@ -1,0 +1,1241 @@
+[
+  {
+    "subject": "english",
+    "moduleId": 1,
+    "title": "词性先行排除法",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "冠词 a/an/the 后需可数名词单数或定语，先据冠词定空格词性"
+      },
+      {
+        "key": "P2",
+        "text": "介词后接名词或动名词"
+      },
+      {
+        "key": "P3",
+        "text": "系动词 be 后用形容词作表语"
+      },
+      {
+        "key": "P4",
+        "text": "修饰动词/过去分词需用副词，区分形容词与副词"
+      },
+      {
+        "key": "P5",
+        "text": "keep+宾语+形容词 的宾补结构"
+      }
+    ],
+    "partialCriterion": "仅在干扰项出现某词性、或题干只带名词/副词线索而未做词性判别，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en01b01",
+          "en01i03",
+          "en01i04",
+          "en01c02"
+        ],
+        "P2": [
+          "en01i02",
+          "en01c03"
+        ],
+        "P3": [
+          "en01b03",
+          "en01c04"
+        ],
+        "P4": [
+          "en01b02",
+          "en01i01",
+          "en01c01"
+        ],
+        "P5": [
+          "en01b04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en01c01",
+        "en01c03"
+      ],
+      "notes": "before 两题答案索引与解析推出的正确词错位：c01 answer=2 指向名词 heaviness，解析却选副词 heavily；c03 answer=3 指向复数 difficulties，解析却选单数 difficulty。其余各题词性判别、结构与答案一致，无超纲串章。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en01b01",
+          "en01i03",
+          "en01i04",
+          "en01c02"
+        ],
+        "P2": [
+          "en01i02",
+          "en01c03"
+        ],
+        "P3": [
+          "en01b03",
+          "en01c04"
+        ],
+        "P4": [
+          "en01b02",
+          "en01i01",
+          "en01c01"
+        ],
+        "P5": [
+          "en01b04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "保留每题原 answer 下标，仅调整选项顺序使正确词落位：c01 重排为 heavy/heaviness/heavily/heavier（answer 2=heavily），c03 重排为 difficult/difficultly/difficulties/difficulty（answer 3=difficulty）。逐句复读确认冠词/介词/系动词/宾补位置与词性成立，解析步骤与答案一致。"
+    },
+    "repairs": [
+      {
+        "questionId": "en01c01",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "答案索引与解析错位：解析推得副词 heavily，answer 却指向名词 heaviness",
+        "oldSummary": "Although most rooms were ___ booked by the evening class（选项 heavy/heavily/heaviness/heavier）",
+        "newSummary": "同句保留，选项重排使 heavily 位于原 answer=2 位置"
+      },
+      {
+        "questionId": "en01c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "答案索引与解析错位：解析推得单数 difficulty，answer 却指向复数 difficulties",
+        "oldSummary": "follow the lecture without ___（选项 difficult/difficultly/difficulty/difficulties）",
+        "newSummary": "同句保留，选项重排使 difficulty 位于原 answer=3 位置"
+      }
+    ],
+    "methodGroup": 1
+  },
+  {
+    "subject": "english",
+    "moduleId": 2,
+    "title": "近义动词三维对比",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "搭配对象是人/物、抽象/具体（beat 接对手、win 接比赛奖品）"
+      },
+      {
+        "key": "P2",
+        "text": "语义轻重与语气强弱（glance 短暂/stare 持久；refuse/reject 语气差异）"
+      },
+      {
+        "key": "P3",
+        "text": "及物不及物与介词搭配（rise/raise、adjust to、charge sb money、inform sb of）"
+      },
+      {
+        "key": "P4",
+        "text": "动作方向与近义动词辨析（lend/borrow 借出借入、arouse/arise/raise/rose）"
+      }
+    ],
+    "partialCriterion": "只认共同中文释义、未比较搭配对象或语气即选答，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en02b01",
+          "en02i01"
+        ],
+        "P2": [
+          "en02b04",
+          "en02c02",
+          "en02c04"
+        ],
+        "P3": [
+          "en02b02",
+          "en02i02",
+          "en02i03",
+          "en02i04",
+          "en02c03"
+        ],
+        "P4": [
+          "en02b03",
+          "en02c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en02i04",
+        "en02c01"
+      ],
+      "notes": "before 两题答案错位：i04 answer=1 指向 promised，解析推得 inform sb of sth 的 informed；c01 answer=2 指向 raised，解析推得及物动词 aroused。其余三维对比（搭配/轻重/及物）题目与答案一致。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en02b01",
+          "en02i01"
+        ],
+        "P2": [
+          "en02b04",
+          "en02c02",
+          "en02c04"
+        ],
+        "P3": [
+          "en02b02",
+          "en02i02",
+          "en02i03",
+          "en02i04",
+          "en02c03"
+        ],
+        "P4": [
+          "en02b03",
+          "en02c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "保留原 answer 下标并调整选项顺序：i04 重排 promised/informed/warned/demanded（answer 1=informed），c01 重排 arose/raised/aroused/rose（answer 2=aroused）。逐题核对宾语性质、方向与及物性，解析与答案一致。"
+    },
+    "repairs": [
+      {
+        "questionId": "en02i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "答案索引与解析错位：inform sb of sth 搭配成立，answer 却指向 promised",
+        "oldSummary": "The two sisters ___ each other of their plans（选项 informed/promised/warned/demanded）",
+        "newSummary": "同句保留，选项重排使 informed 位于原 answer=1 位置"
+      },
+      {
+        "questionId": "en02c01",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "答案索引与解析错位：arouse interest 及物搭配成立，answer 却指向 raised",
+        "oldSummary": "the speaker gradually ___ the audience's interest（选项 arose/aroused/raised/rose）",
+        "newSummary": "同句保留，选项重排使 aroused 位于原 answer=2 位置"
+      }
+    ],
+    "methodGroup": 1
+  },
+  {
+    "subject": "english",
+    "moduleId": 3,
+    "title": "形近词成对辨析",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "affect(v.)/effect(n.) 按词性分别归位"
+      },
+      {
+        "key": "P2",
+        "text": "adapt 适应 与 adopt 采纳 的词义及 to 搭配区分"
+      },
+      {
+        "key": "P3",
+        "text": "principal 主要的/校长 与 principle 原则 的区分"
+      },
+      {
+        "key": "P4",
+        "text": "先圈出差异字母，再回语境验证词性与义项"
+      }
+    ],
+    "partialCriterion": "只凭读音/拼写相近选义、未核对词性与语境，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en03i01",
+          "en03c01",
+          "en03c04"
+        ],
+        "P2": [
+          "en03b01",
+          "en03b02",
+          "en03i02",
+          "en03c02"
+        ],
+        "P3": [
+          "en03b03",
+          "en03b04",
+          "en03i03",
+          "en03i04",
+          "en03c03"
+        ],
+        "P4": [
+          "en03b01",
+          "en03b02",
+          "en03b03",
+          "en03b04",
+          "en03i01",
+          "en03i02",
+          "en03i03",
+          "en03i04",
+          "en03c01",
+          "en03c02",
+          "en03c03",
+          "en03c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "before 三组成对词（affect/effect、adapt/adopt、principal/principle）均有直接考查，答案索引与解析一致，无超纲串章与重复题干。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en03i01",
+          "en03c01",
+          "en03c04"
+        ],
+        "P2": [
+          "en03b01",
+          "en03b02",
+          "en03i02",
+          "en03c02"
+        ],
+        "P3": [
+          "en03b03",
+          "en03b04",
+          "en03i03",
+          "en03i04",
+          "en03c03"
+        ],
+        "P4": [
+          "en03b01",
+          "en03b02",
+          "en03b03",
+          "en03b04",
+          "en03i01",
+          "en03i02",
+          "en03i03",
+          "en03i04",
+          "en03c01",
+          "en03c02",
+          "en03c03",
+          "en03c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复核未发现答案或解析疑点，题目与知识点对应关系保持原样，无需替换。"
+    },
+    "repairs": [],
+    "methodGroup": 1
+  },
+  {
+    "subject": "english",
+    "moduleId": 4,
+    "title": "语境褒贬定词",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "but/though/yet 转折后方向相反"
+      },
+      {
+        "key": "P2",
+        "text": "because/so/since 因果方向相同"
+      },
+      {
+        "key": "P3",
+        "text": "由结果分句反推空格褒贬色彩"
+      },
+      {
+        "key": "P4",
+        "text": "让步线索词与主句态度综合判断"
+      }
+    ],
+    "partialCriterion": "不读全句、只看空格附近单词定褒贬，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en04b01",
+          "en04i03",
+          "en04i04",
+          "en04c01",
+          "en04c04"
+        ],
+        "P2": [
+          "en04b02",
+          "en04b04",
+          "en04i02",
+          "en04c02"
+        ],
+        "P3": [
+          "en04b03",
+          "en04c03"
+        ],
+        "P4": [
+          "en04i01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en04b04"
+      ],
+      "notes": "before b04 answer=2 指向正面词 polished，解析按 so 因果推得贬义 messy，答案错位；其余转折/因果/结果反推题目方向与答案一致。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en04b01",
+          "en04i03",
+          "en04i04",
+          "en04c01",
+          "en04c04"
+        ],
+        "P2": [
+          "en04b02",
+          "en04b04",
+          "en04i02",
+          "en04c02"
+        ],
+        "P3": [
+          "en04b03",
+          "en04c03"
+        ],
+        "P4": [
+          "en04i01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "保留 answer=2，b04 选项重排 organized/polished/messy/fluent（answer 2=messy）。逐题核对 but/though/because/so/yet 线索方向与所选褒贬一致。"
+    },
+    "repairs": [
+      {
+        "questionId": "en04b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "答案索引与解析错位：so 因果推得贬义 messy，answer 却指向正面词 polished",
+        "oldSummary": "The first draft was ___, so the tutor asked Mary to reorganize（选项 organized/messy/polished/fluent）",
+        "newSummary": "同句保留，选项重排使 messy 位于原 answer=2 位置"
+      }
+    ],
+    "methodGroup": 1
+  },
+  {
+    "subject": "english",
+    "moduleId": 5,
+    "title": "构词法猜生词",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "前缀定方向（un-/in-/ir-/mis-/re-/dis- 表否定、重复、错误、相反）"
+      },
+      {
+        "key": "P2",
+        "text": "后缀定词性（-tion 名词、-able/-ful 形容词、-ly 副词、-ify 动词、-ed 形容词/分词）"
+      },
+      {
+        "key": "P3",
+        "text": "词根定核心大意并回句确认"
+      },
+      {
+        "key": "P4",
+        "text": "构词反例词（如 invaluable）：否定前缀不能直译为「不」，须回语境核实"
+      }
+    ],
+    "partialCriterion": "只拆词缀不回语境、猜偏义项，或仅考词根未结合句子，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en05b01",
+          "en05b02",
+          "en05i01",
+          "en05i02",
+          "en05i04",
+          "en05c01"
+        ],
+        "P2": [
+          "en05b03",
+          "en05b04",
+          "en05i03",
+          "en05c02",
+          "en05c03",
+          "en05c04"
+        ],
+        "P3": [],
+        "P4": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [
+        "P4"
+      ],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en05c01"
+      ],
+      "notes": "before 前缀/后缀两条主线考查充分；词根定大意仅在 mini 出现，三档题多围绕词缀；反例词 invaluable 规则未设题。c01 answer=2 指向「每周重复」干扰项，解析推得「无固定时间」的正确义项，答案错位。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en05b01",
+          "en05b02",
+          "en05i01",
+          "en05i02",
+          "en05i04",
+          "en05c01"
+        ],
+        "P2": [
+          "en05b04",
+          "en05i03",
+          "en05c02",
+          "en05c03",
+          "en05c04"
+        ],
+        "P3": [
+          "en05b02",
+          "en05b03",
+          "en05i02",
+          "en05c03"
+        ],
+        "P4": [
+          "en05b03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "c01 保留 answer=2，选项重排使「has no fixed order or time」落位；b03 由 effect 词性题改为 invaluable 反例词猜词，同时覆盖词根 value 与语境核实（P3/P4）。新编题嵌入论文批改情境，解析分步说明 in- 不可简单直译。"
+    },
+    "repairs": [
+      {
+        "questionId": "en05c01",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "答案索引与解析错位：irregular 义为无固定时间，answer 却指向「每周重复」干扰项",
+        "oldSummary": "the word 'irregular' most probably describes a schedule that ___（选项 follows a fixed timetable/has no fixed order or time/is repeated every week/is neatly organized）",
+        "newSummary": "同句保留，选项重排使正确义项位于原 answer=2 位置"
+      },
+      {
+        "questionId": "en05b03",
+        "tier": "basic",
+        "kind": "replace-missing-point",
+        "reason": "原题为 effect/effective 词性辨析，与节点 1 重叠；且 P4 反例词规则、P3 词根+语境核实缺少三档题",
+        "oldSummary": "The ___ of the new teaching method could be seen in higher quiz scores（effect/effectively/effecting/effect）",
+        "newSummary": "invaluable 猜词：The tutor's note was invaluable to Lila when she rewrote the essay，考 in- 反例与词根 value 回句确认"
+      }
+    ],
+    "methodGroup": 1
+  },
+  {
+    "subject": "english",
+    "moduleId": 6,
+    "title": "动词+介词固定搭配",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "look 系列短语辨析（look up 查阅/after 照看/into 调查/through 浏览/for 寻找）"
+      },
+      {
+        "key": "P2",
+        "text": "take off 多义按宾语区分（起飞/脱下衣物）"
+      },
+      {
+        "key": "P3",
+        "text": "其它短语动词按本义+小品词方向（put off、give up、pick up、go over、get back、call off）"
+      },
+      {
+        "key": "P4",
+        "text": "不及物动词+介词固定搭配（reply to）"
+      }
+    ],
+    "partialCriterion": "只按中文释义选动词、忽略小品词与搭配对象，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en06b04",
+          "en06i04",
+          "en06c04"
+        ],
+        "P2": [
+          "en06b01",
+          "en06i03"
+        ],
+        "P3": [
+          "en06b02",
+          "en06b03",
+          "en06i01",
+          "en06i02",
+          "en06c01",
+          "en06c03"
+        ],
+        "P4": [
+          "en06c02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [
+        [
+          "en06b03",
+          "en06c03"
+        ]
+      ],
+      "suspectAnswerIds": [],
+      "notes": "before give up 在 b03（戒烟）与 c03（放弃计划）重复出现，短语动词角度雷同；其余 look/take off/reply to 搭配与答案一致。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en06b04",
+          "en06i04",
+          "en06c04"
+        ],
+        "P2": [
+          "en06b01",
+          "en06i03"
+        ],
+        "P3": [
+          "en06b02",
+          "en06b03",
+          "en06i01",
+          "en06i02",
+          "en06c01",
+          "en06c03"
+        ],
+        "P4": [
+          "en06c02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "c03 由重复的 give up 改为 call off（取消活动/计划），保留 answer=2，替换后 P3 短语覆盖面更宽，与 b03 不再雷同。"
+    },
+    "repairs": [
+      {
+        "questionId": "en06c03",
+        "tier": "challenge",
+        "kind": "dedupe",
+        "reason": "与 b03 同考 give up，短语角度重复",
+        "oldSummary": "The team decided to ___ the abandoned plan after the budget was cut（give away/give in/give up/give out）",
+        "newSummary": "暴雨淹没操场后 committee decided to ___ the outdoor sports day（give away/give in/call off/give out）"
+      }
+    ],
+    "methodGroup": 1
+  },
+  {
+    "subject": "english",
+    "moduleId": 7,
+    "title": "形容词与名词+介词词块",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "be responsible for sth 与 responsible to sb 的对象区分"
+      },
+      {
+        "key": "P2",
+        "text": "grateful to sb / grateful for sth 的介词分工"
+      },
+      {
+        "key": "P3",
+        "text": "形容词+介词词块（proud of/interested in/fond of/keen on/cautious about）"
+      },
+      {
+        "key": "P4",
+        "text": "名词+介词词块（take care of、reason for、capable of、satisfaction with）"
+      },
+      {
+        "key": "P5",
+        "text": "be ready to do：to 为不定式符号，后接动词原形"
+      }
+    ],
+    "partialCriterion": "按中文「对…」硬套 to、未区分后接人还是物，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en07b01",
+          "en07i02"
+        ],
+        "P2": [
+          "en07b02"
+        ],
+        "P3": [
+          "en07b04",
+          "en07i01",
+          "en07i03",
+          "en07i04"
+        ],
+        "P4": [
+          "en07b03",
+          "en07c02",
+          "en07c03",
+          "en07c04"
+        ],
+        "P5": [
+          "en07c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [
+        "P2"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en07b04"
+      ],
+      "notes": "before b04 answer=3 指向 with，解析按 be proud of 推得 of，答案错位；grateful for sth 未单独设题，仅在 b02 解析中对比 to/for 对象。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en07b01",
+          "en07i02"
+        ],
+        "P2": [
+          "en07b02"
+        ],
+        "P3": [
+          "en07b04",
+          "en07i01",
+          "en07i03",
+          "en07i04"
+        ],
+        "P4": [
+          "en07b03",
+          "en07c02",
+          "en07c03",
+          "en07c04"
+        ],
+        "P5": [
+          "en07c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [
+        "P2"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "b04 保留 answer=3，选项重排 for/about/with/of（answer 3=of）。P2 中 grateful for sth 属边角词块，三档题未单独设题，已在 grateful 题解析中说明 to 接人、for 接事由的分工。"
+    },
+    "repairs": [
+      {
+        "questionId": "en07b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "答案索引与解析错位：be proud of 成立，answer 却指向 with",
+        "oldSummary": "The team felt very proud ___ their debate victory（for/of/about/with）",
+        "newSummary": "同句保留，选项重排使 of 位于原 answer=3 位置"
+      }
+    ],
+    "methodGroup": 1
+  },
+  {
+    "subject": "english",
+    "moduleId": 8,
+    "title": "介词短语与连词搭配",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "in spite of/because of/instead of 后接名词短语，按句意方向选"
+      },
+      {
+        "key": "P2",
+        "text": "although 不与 but 并用、because 不与 so 并用"
+      },
+      {
+        "key": "P3",
+        "text": "look forward to / instead of 中的 to、of 为介词，后接动名词"
+      },
+      {
+        "key": "P4",
+        "text": "连词选择（although 让步、but 转折、so 因果）"
+      }
+    ],
+    "partialCriterion": "只记短语中文意思、不看后接短语还是句子，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en08b01",
+          "en08b02",
+          "en08b03",
+          "en08c01",
+          "en08c02"
+        ],
+        "P2": [],
+        "P3": [
+          "en08b04",
+          "en08i04",
+          "en08c03"
+        ],
+        "P4": [
+          "en08i01",
+          "en08i02",
+          "en08i03",
+          "en08c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [
+        "P2"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [
+        [
+          "en08b03",
+          "en08c01"
+        ],
+        [
+          "en08b03",
+          "en08c02"
+        ]
+      ],
+      "suspectAnswerIds": [],
+      "notes": "before in spite of 在 b03/c01/c02 三题角度重复；连词不并用规则仅在 i03 解析提及，无直接辨析题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en08b01",
+          "en08b02",
+          "en08b03",
+          "en08c01"
+        ],
+        "P2": [
+          "en08c02"
+        ],
+        "P3": [
+          "en08b04",
+          "en08i04",
+          "en08c03"
+        ],
+        "P4": [
+          "en08i01",
+          "en08i02",
+          "en08i03",
+          "en08c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "c02 由第二道 in spite of 改为「选语法正确句子」客观题：although+but、because+so、although of 三类错误作干扰，直接考查连词不并用规则（P2）；保留 answer=1。改写后 in spite of 仅保留两题，重复角度消除。"
+    },
+    "repairs": [
+      {
+        "questionId": "en08c02",
+        "tier": "challenge",
+        "kind": "replace-missing-point",
+        "reason": "原题为第二道 in spite of，与 b03/c01 角度重复；且 P2 连词不并用规则缺少直接考查题",
+        "oldSummary": "The essay was accepted ___ a few minor spelling mistakes（because of/in spite of/instead of/apart）",
+        "newSummary": "Choose the sentence that uses the conjunctions correctly：辨析 although-but、because-so 是否并用及 although of 搭配错误"
+      }
+    ],
+    "methodGroup": 1
+  },
+  {
+    "subject": "english",
+    "moduleId": 9,
+    "title": "时间状语定时态",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "every 等频率标志 → 一般现在时（反复习惯）"
+      },
+      {
+        "key": "P2",
+        "text": "yesterday/last night/last month 明确过去点 → 一般过去时"
+      },
+      {
+        "key": "P3",
+        "text": "now/right now/祈使句提示此刻进行 → 现在进行时"
+      },
+      {
+        "key": "P4",
+        "text": "时刻表既定安排用一般现在表将来；tomorrow/next May/天气预报 → 一般将来时"
+      },
+      {
+        "key": "P5",
+        "text": "过去某点正在进行的背景动作 → 过去进行时"
+      }
+    ],
+    "partialCriterion": "见到 now 仍选一般现在、或把过去点配成完成时，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en09b04",
+          "en09c03"
+        ],
+        "P2": [
+          "en09b01",
+          "en09i02",
+          "en09c02"
+        ],
+        "P3": [
+          "en09b02",
+          "en09i03"
+        ],
+        "P4": [
+          "en09b03",
+          "en09i01",
+          "en09i04",
+          "en09c04"
+        ],
+        "P5": [
+          "en09c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en09b03"
+      ],
+      "notes": "before b03 answer=2 指向将来式 will open，解析按时刻表惯例推得一般现在 opens，答案错位；其余时间标志与时态匹配、答案一致。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en09b04",
+          "en09c03"
+        ],
+        "P2": [
+          "en09b01",
+          "en09i02",
+          "en09c02"
+        ],
+        "P3": [
+          "en09b02",
+          "en09i03"
+        ],
+        "P4": [
+          "en09b03",
+          "en09i01",
+          "en09i04",
+          "en09c04"
+        ],
+        "P5": [
+          "en09c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "b03 保留 answer=2，选项重排 opened/will open/opens/has opened（answer 2=opens）。逐题核对时间基准（现在/过去/将来）与动作状态（习惯/进行/安排）同时吻合。"
+    },
+    "repairs": [
+      {
+        "questionId": "en09b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "答案索引与解析错位：既定时刻表用一般现在 opens，answer 却指向 will open",
+        "oldSummary": "The workshop ___ on Friday morning, so we will hand in the draft before that（opened/opens/will open/has opened）",
+        "newSummary": "同句保留，选项重排使 opens 位于原 answer=2 位置"
+      }
+    ],
+    "methodGroup": 2
+  },
+  {
+    "subject": "english",
+    "moduleId": 10,
+    "title": "完成时定先后",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "for/since/already/yet 关联现在 → 现在完成时"
+      },
+      {
+        "key": "P2",
+        "text": "过去的过去 / by the time+过去动作 → 过去完成时"
+      },
+      {
+        "key": "P3",
+        "text": "by the end of last/next term 参照时间定完成时（含将来完成）"
+      },
+      {
+        "key": "P4",
+        "text": "明确过去点（yesterday）不配现在完成（反例）"
+      }
+    ],
+    "partialCriterion": "无先后对比滥用过去完成、或 for/since 后误用一般过去，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en10b01",
+          "en10b02",
+          "en10b04",
+          "en10i02",
+          "en10i04",
+          "en10c04"
+        ],
+        "P2": [
+          "en10b03",
+          "en10i01",
+          "en10i03",
+          "en10c01",
+          "en10c02",
+          "en10c03"
+        ],
+        "P3": [
+          "en10i01"
+        ],
+        "P4": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [
+        "P4"
+      ],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en10i02"
+      ],
+      "notes": "before i02 answer=1 指向纯过去式 reviewed，解析按 this week 关联现在推得现在完成 has reviewed，答案错位；将来完成（by next term）与「yesterday 不配现在完成」反例未单独设题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en10b01",
+          "en10b02",
+          "en10b04",
+          "en10i02",
+          "en10i04",
+          "en10c04"
+        ],
+        "P2": [
+          "en10b03",
+          "en10i01",
+          "en10i03",
+          "en10c01",
+          "en10c02",
+          "en10c03"
+        ],
+        "P3": [
+          "en10i01"
+        ],
+        "P4": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [
+        "P4"
+      ],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "i02 保留 answer=1，选项重排 reviewed/has reviewed/reviews/will review（answer 1=has reviewed）。P3 将来完成、P4 明确过去点反例属边角用法，三档题未单独设题，规则已在知识卡与相关题解析中说明。"
+    },
+    "repairs": [
+      {
+        "questionId": "en10i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "答案索引与解析错位：this week 关联现在用现在完成 has reviewed，answer 却指向 reviewed",
+        "oldSummary": "She ___ the vocabulary list twice this week, but still mixes up some words（has reviewed/reviewed/reviews/will review）",
+        "newSummary": "同句保留，选项重排使 has reviewed 位于原 answer=1 位置"
+      }
+    ],
+    "methodGroup": 2
+  }
+]

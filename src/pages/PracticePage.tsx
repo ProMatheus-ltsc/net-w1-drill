@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { LEVELS, SUBJECT_ORDER, TIER_ORDER, passLine, type Module, type Question, type SubjectId, type TierId } from '../data/subjects';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, emptyModuleProgress, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
-import { getModuleProgress, isPreviewTier, modulePassedCount, previewDoneCount } from '../state/selectors';
+import { getModuleProgress, isPreviewTier, modulePassedCount, nodeUnlocked, previewDoneCount, unmetPrereqs } from '../state/selectors';
 import { TagChips } from '../components/TagChips';
 import { PassageBlock } from '../components/PassageBlock';
 import { CheckinReminderBar } from '../components/CheckinReminderBar';
@@ -50,6 +50,7 @@ function TierPracticePage() {
   const isRoundRoute = Boolean(mod && level && (level === 'basic' || level === 'improve' || level === 'challenge'));
 
   const beginRound = (targetModule: Module, tier: TierId) => {
+    if (!nodeUnlocked(state, modules, targetModule.id)) return;
     const questions = targetModule.levels[tier].slice();
     setRound({
       moduleId: targetModule.id,
@@ -172,6 +173,26 @@ function TierPracticePage() {
   };
 
   if (!isWrongRoute && !isRoundRoute) return <PracticeOverview />;
+  if (isRoundRoute && mod && !nodeUnlocked(state, modules, mod.id)) {
+    const unmet = unmetPrereqs(state, modules, mod);
+    return (
+      <div className="page">
+        <CheckinReminderBar />
+        <div className="card lock-banner">
+          <h3 style={{ marginTop: 0 }}>🔒 本知识点暂未解锁</h3>
+          <p>《{mod.title}》需先过：{unmet.map((u) => `《${u.title}》`).join('、')}</p>
+          <small>前置预习达标条件：{unmet.map((u) => `《${u.title}》${u.preview === 'full' ? '三档全通关' : '基础关必过'}`).join('；')}。知识点之间的前置未达标前锁定，同一知识点内部三档均可直接练习。</small>
+          <div className="result-actions">
+            {unmet.map((u) => (
+              <Link key={u.id} className="btn ghost small" to={`/practice/${u.id}/basic?subject=${subject.id}`}>去练前置：{u.title}</Link>
+            ))}
+            <Link className="btn primary small" to={`/learn?module=${mod.id}`}>阅读本知识卡预习</Link>
+            <Link className="btn ghost small" to={`/practice?subject=${subject.id}`}>返回专项练习</Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
   if (!round) return <div className="page"><div className="empty card">正在准备题目…</div></div>;
 
   if (round.done) {
@@ -268,8 +289,11 @@ function PracticeOverview() {
     const mp = getModuleProgress(state, mod.id);
     const done = modulePassedCount(state, mod.id);
     const mm = isEnglish ? (mod as unknown as { moduleNo: string; moduleTitle: string }) : null;
+    const unlocked = nodeUnlocked(state, modules, mod.id);
+    const unmet = unmetPrereqs(state, modules, mod);
+    const unmetShort = unmet.slice(0, 2).map((u) => u.title).join('、') + (unmet.length > 2 ? ` 等${unmet.length}项` : '');
     return (
-      <article key={mod.id} id={`kp-card-${mod.id}`} className={`kp-card card ${focusMod?.id === mod.id ? 'focused-card' : ''}`}>
+      <article key={mod.id} id={`kp-card-${mod.id}`} className={`kp-card card ${!unlocked ? 'locked' : ''} ${focusMod?.id === mod.id ? 'focused-card' : ''}`}>
         <div className="kp-head">
           <div className="module-icon">{mod.no}</div>
           <div className="kp-title">
@@ -277,6 +301,7 @@ function PracticeOverview() {
             <p>{mod.sub}</p>
           </div>
           <div className="kp-badges">
+            {!unlocked && <span className="pill lock-badge">🔒 未解锁 · 需先过：{unmetShort}</span>}
             {mm && <span className="pill gray">方法 {mm.moduleNo}</span>}
             <span className={`pill ${mod.preview === 'full' ? '' : 'gray'}`}>
               {mod.preview === 'full' ? '重点 · 三档全通关' : '基础 · 基础关必过'}
@@ -292,18 +317,22 @@ function PracticeOverview() {
             const status = ts.passed ? '已过关' : ts.attempts ? '进行中' : '未练';
             const line = passLine(mod.levels[tier].length);
             return (
-              <div key={tier} className="kp-level-row">
+              <div key={tier} className={`kp-level-row ${unlocked ? '' : 'locked'}`}>
                 <div className="kp-level-main">
                   <div className="kp-level-name">
                     <b>{level.name}</b>
                     <span className={`preview-badge ${isPre ? 'on' : 'off'}`}>{isPre ? (mod.preview === 'full' ? '三档全通关' : '基础关必过') : '建议先练基础关'}</span>
-                    <span className={`tier-status ${ts.passed ? 'pass' : 'now'}`}>{status}</span>
+                    <span className={`tier-status ${ts.passed ? 'pass' : 'now'}`}>{unlocked ? status : '未解锁'}</span>
                   </div>
-                  <small>{level.subtitle} · 答对 {line}/{mod.levels[tier].length} 过关 · 最高 {ts.best}/{mod.levels[tier].length} · 已练 {ts.attempts} 次</small>
+                  <small>{unlocked ? `${level.subtitle} · 答对 ${line}/${mod.levels[tier].length} 过关` : '需先完成前置知识点'} · 最高 {ts.best}/{mod.levels[tier].length} · 已练 {ts.attempts} 次</small>
                 </div>
-                <Link className={`btn ${ts.passed ? 'ghost' : isPre ? 'accent' : 'ghost'} small`} to={`/practice/${mod.id}/${tier}?subject=${subject.id}`}>
-                  {ts.passed ? '再练' : ts.attempts ? '继续练习' : '开始练习'}
-                </Link>
+                {unlocked ? (
+                  <Link className={`btn ${ts.passed ? 'ghost' : isPre ? 'accent' : 'ghost'} small`} to={`/practice/${mod.id}/${tier}?subject=${subject.id}`}>
+                    {ts.passed ? '再练' : ts.attempts ? '继续练习' : '开始练习'}
+                  </Link>
+                ) : (
+                  <button type="button" className="btn ghost small" disabled>先完成前置</button>
+                )}
               </div>
             );
           })}
@@ -322,9 +351,9 @@ function PracticeOverview() {
       <div className="topline">
         <div>
           <h2>{subject.name} · 专项练习 · 按知识点三档通关</h2>
-          <p>共 {modules.length} 个模块，每模块基础、提升、挑战三档练习；每档过关线按本档题量计算（10 题需答对 8 题，4 题小练需答对 3 题）。各知识点之间与三档之间均无前置顺序、全部可直接进入（「建议先练基础关」只是软建议），不存在前置锁定。</p>
+          <p>共 {modules.length} 个模块，每模块基础、提升、挑战三档练习；每档过关线按本档题量计算（10 题需答对 8 题，4 题小练需答对 3 题）。同一知识点内部三档均可直接练习；知识点之间按前置关系解锁：有前置且前置未达标的知识点锁定置灰并标明「需先过」哪些前置，无前置或前置已达标的知识点不置灰、可直接进入。</p>
           <p className="muted">「重点 · 三档全通关」模块建议三档全部完成，「基础 · 基础关必过」模块基础关必过，提升/挑战档可按需随时加练。{isEnglish
-            ? `60 个单点节点按 7 大方法模块分组、建议按 1→60 顺序学习（可随时任选）；三档共 ${totalQuestions} 题（另有 60 道知识卡 mini 小练，合计 780 题）均为四选一客观题，每题附来源与考点；整卷限时模考（含主观题在线作答与 AI 批改）在「限时模考」。`
+            ? `60 个单点节点按 7 大方法模块分组、按 1→60 前置顺序逐级解锁（第 1 个节点直接开放，其余需前一节点达标）；三档共 ${totalQuestions} 题（另有 60 道知识卡 mini 小练，合计 780 题）均为四选一客观题，每题附来源与考点；整卷限时模考（含主观题在线作答与 AI 批改）在「限时模考」。`
             : `三档共 ${totalQuestions} 题：基础关为教材同步练习，提升关为牛客网专项过渡题与知识卡补齐题，挑战关为 408、04735 历年真题与综合应用题，题源标注在每道题下方。`}</p>
           {isEnglish && <div style={{ marginTop: 8 }}><Link className="btn ghost small" to="/method">查看 7 大方法总览</Link></div>}
         </div>

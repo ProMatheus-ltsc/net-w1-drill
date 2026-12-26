@@ -311,8 +311,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "Although most rooms on the third floor were ______ booked by the evening class, a small reading corner remained free until nine.",
           "options": [
             "heavy",
-            "heavily",
             "heaviness",
+            "heavily",
             "heavier"
           ],
           "answer": 2,
@@ -342,8 +342,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "options": [
             "difficult",
             "difficultly",
-            "difficulty",
-            "difficulties"
+            "difficulties",
+            "difficulty"
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
@@ -382,7 +382,7 @@ const RAW_NODES: RawEnglishNode[] = [
     "sub": "搭配对象、语义轻重、及物不及物分开近义动词",
     "minutes": "4 分钟",
     "source": "依据学位英语考纲 en-24 词汇 2000 运用与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
-    "content": "<h3>一句话方法</h3><p>四个动词中文释义接近时，分三步比：先看搭配对象是人还是物、抽象还是具体，再看语义轻重是否与句中状语匹配，最后分清及物还是不及物。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> Tom <em>glanced</em> at his watch for a second, then kept listening to the talk. → 宾语是「一眼」的短暂动作，glance 表快速瞥一眼，程度与 for a second 吻合。</li><li><b>反例 ❌</b> 换成 stare：stare 是长时间盯着看，程度与 for a second 冲突；glimpse 多作名词或及物动词，不与 at 这样搭配。</li></ul><h3>判据（做完自问三句）</h3><ol><li>本句要的动作是短暂还是持续、轻度还是强烈？</li><li>宾语是人、物还是抽象概念，动词接不接这个对象？</li><li>该动词及物吗，后面要不要介词？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 只认词典共同释义就互换，不看宾语性质；② 忽略程度状语（a second、for long、completely），把轻动词选成重动词；③ 及物不及物混用，漏接介词或多接宾语。</div><details><summary>想一想</summary><p>句中 She refused / rejected the offer. 两个词都译「拒绝」，搭配对象和语气有何不同？提示：refuse 更常用在请求、邀请，reject 强调当面驳回。</p></details><h3>下一步</h3><p>接着学第 3 个节点「形近词成对辨析」：拼写长得像的词，先盯住差异字母再回语境选义。</p>",
+    "content": "<h3>一句话方法</h3><p>四个动词中文释义接近时，分三步比：先看搭配对象是人还是物、抽象还是具体，再看语义轻重是否与句中状语匹配，最后分清及物还是不及物。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> Tom <em>glanced</em> at his watch for a second, then kept listening to the talk. → 宾语是「一眼」的短暂动作，glance 表快速瞥一眼，程度与 for a second 吻合。</li><li><b>反例 ❌</b> 换成 stare：stare 是长时间盯着看，程度与 for a second 冲突；glimpse 多作名词或及物动词，不与 at 这样搭配。</li></ul><h3>判据（做完自问三句）</h3><ol><li>本句要的动作是短暂还是持续、轻度还是强烈？</li><li>宾语是人、物还是抽象概念，动词接不接这个对象？</li><li>该动词及物吗，后面要不要介词？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 只认词典共同释义就互换，不看宾语性质；② 忽略程度状语（a second、for long、completely），把轻动词选成重动词；③ 及物不及物混用，漏接介词或多接宾语。</div><details><summary>想一想</summary><p>句中 She refused / rejected the offer. 两个词都译「拒绝」，搭配对象和语气有何不同？提示：refuse 更常用在请求、邀请，reject 强调当面驳回。</p></details><p><b>运用自评：</b>选词时先自查词性形式、动宾或形介搭配完整，且自己能拼对、搭配合乎习惯；写作端也只用有把握的词，不为凑复杂表达出错。</p>\n<h3>下一步</h3><p>接着学第 3 个节点「形近词成对辨析」：拼写长得像的词，先盯住差异字母再回语境选义。</p>",
     "tip": "先定本句义项，再比搭配对象、轻重和及物，代入复读不勉强。",
     "mini": {
       "id": "en02m",
@@ -513,8 +513,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "近义动词三维对比",
           "q": "The two sisters ______ each other of their plans before the family reunion, so nobody felt surprised by the decision.",
           "options": [
-            "informed",
             "promised",
+            "informed",
             "warned",
             "demanded"
           ],
@@ -531,8 +531,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "Although the lecture was dull at first, the speaker gradually ______ the audience's interest with a series of real campus stories.",
           "options": [
             "arose",
-            "aroused",
             "raised",
+            "aroused",
             "rose"
           ],
           "answer": 2,
@@ -822,7 +822,7 @@ const RAW_NODES: RawEnglishNode[] = [
     "sub": "借逻辑线索定正面/负面方向",
     "minutes": "4 分钟",
     "source": "依据学位英语考纲 en-06 词汇辨析与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
-    "content": "<h3>一句话方法</h3><p>读句子先划 but、though、because、so 等逻辑词：转折后方向相反，因果或并列方向相同；按线索确定空格是褒义还是贬义，再到选项里匹配。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> The first draft was full of ideas, <em>but</em> its grammar was so <em>messy</em> that the tutor marked every paragraph. → but 提示前后对比，前句褒义，后句取贬义 messy。</li><li><b>反例 ❌</b> 顺着前句选 fluent 或 precise：忽略 but 的反向作用，褒贬方向选反。</li></ul><h3>判据（做完自问三句）</h3><ol><li>句中有没有 but、though、because、so、while 这类线索词？</li><li>空格与前文是同向承接还是反向转折？</li><li>所选词的褒贬色彩和方向与线索一致吗？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 不读全句，只看空格附近单词选褒义；② 把 but 当并列，方向判断成同向；③ 因果句里把结果方向选反。</div><details><summary>想一想</summary><p>句中 Though the method was new, most students found it ______ and easy to follow. 空格取正面还是负面？提示：though 引导让步，主句与从句方向相反。</p></details><h3>下一步</h3><p>接着学第 5 个节点「构词法猜生词」：用词缀和词根拆解长词，预判词性与大意。</p>",
+    "content": "<h3>一句话方法</h3><p>读句子先划 but、though、because、so 等逻辑词：转折后方向相反，因果或并列方向相同；按线索确定空格是褒义还是贬义，再到选项里匹配。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> The first draft was full of ideas, <em>but</em> its grammar was so <em>messy</em> that the tutor marked every paragraph. → but 提示前后对比，前句褒义，后句取贬义 messy。</li><li><b>反例 ❌</b> 顺着前句选 fluent 或 precise：忽略 but 的反向作用，褒贬方向选反。</li></ul><h3>判据（做完自问三句）</h3><ol><li>句中有没有 but、though、because、so、while 这类线索词？</li><li>空格与前文是同向承接还是反向转折？</li><li>所选词的褒贬色彩和方向与线索一致吗？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 不读全句，只看空格附近单词选褒义；② 把 but 当并列，方向判断成同向；③ 因果句里把结果方向选反。</div><details><summary>想一想</summary><p>句中 Though the method was new, most students found it ______ and easy to follow. 空格取正面还是负面？提示：though 引导让步，主句与从句方向相反。</p></details><p><b>补充维度：</b>再留意语域（正式书面与口语色彩）的差别；近义词还可按「结果是否成立」与「能力是否胜任」区分，如 effective 表有效、efficient 表高效。</p>\n<h3>下一步</h3><p>接着学第 5 个节点「构词法猜生词」：用词缀和词根拆解长词，预判词性与大意。</p>",
     "tip": "先划 but/though/because/so，定空格同向还是反向，再选褒贬一致的词。",
     "mini": {
       "id": "en04m",
@@ -892,8 +892,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "The first draft was ______, so the tutor asked Mary to reorganize the paragraphs and check every example.",
           "options": [
             "organized",
-            "messy",
             "polished",
+            "messy",
             "fluent"
           ],
           "answer": 2,
@@ -1094,16 +1094,16 @@ const RAW_NODES: RawEnglishNode[] = [
         {
           "id": "en05b03",
           "topic": "构词法猜生词",
-          "q": "The ______ of the new teaching method could be seen in the students' higher quiz scores.",
+          "q": "In the sentence 'The tutor's note was invaluable to Lila when she rewrote the essay,' the word 'invaluable' most probably means ______.",
           "options": [
-            "effective",
-            "effectively",
-            "effecting",
-            "effect"
+            "having no value at all",
+            "very hard to understand",
+            "easy to forget",
+            "extremely valuable and helpful"
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 空格在定冠词 the 与介词 of 之间，语法上需要名词作主语 → ② effect 是名词「效果、影响」，the effect of the method 结构完整 → ③ effective 是形容词、effectively 是副词、effecting 是现在分词，词性都不能作 the 后面的主语 → ④ 选 effect。",
+          "explain": "① 先拆词：in- 看似否定前缀，但 invaluable 是构词反例词，不能直译成「没价值」→ ② 结合语境「重写论文时帮了大忙」，回句确认意为极宝贵、很有帮助 → ③ 第一项误把 in- 当简单否定，第二、三项与词根 value 和语境都不符 → ④ 选 extremely valuable and helpful。",
           "syllabusId": "en-23"
         },
         {
@@ -1191,8 +1191,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "In the passage, the word 'irregular' most probably describes a test schedule that ______.",
           "options": [
             "follows a fixed timetable",
-            "has no fixed order or time",
             "is repeated every week",
+            "has no fixed order or time",
             "is neatly organized"
           ],
           "answer": 2,
@@ -1438,16 +1438,16 @@ const RAW_NODES: RawEnglishNode[] = [
         {
           "id": "en06c03",
           "topic": "动词+介词固定搭配",
-          "q": "The team decided to ______ the abandoned plan after the budget was cut.",
+          "q": "The committee decided to ______ the outdoor sports day after the sudden storm flooded the playground.",
           "options": [
             "give away",
             "give in",
-            "give up",
+            "call off",
             "give out"
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 预算削减后放弃原计划 → ② give up 表放弃计划或尝试 → ③ give away 是赠送、give in 是让步屈服、give out 是分发耗尽，语义不符 → ④ 选 give up。",
+          "explain": "① 先读语境：暴雨淹没操场，原定运动会只能取消 → ② call off 表「取消（活动、计划）」，搭配 sports day 成立 → ③ give away 赠送或泄露、give in 屈服让步、give out 分发耗尽，均不表取消活动 → ④ 选 call off。",
           "syllabusId": "en-07"
         },
         {
@@ -1552,9 +1552,9 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "The team felt very proud ______ their debate victory.",
           "options": [
             "for",
-            "of",
             "about",
-            "with"
+            "with",
+            "of"
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
@@ -1863,16 +1863,16 @@ const RAW_NODES: RawEnglishNode[] = [
         {
           "id": "en08c02",
           "topic": "介词短语与连词搭配",
-          "q": "The essay was accepted ______ a few minor spelling mistakes.",
+          "q": "Choose the sentence that uses the conjunctions correctly.",
           "options": [
-            "because of",
-            "in spite of",
-            "instead of",
-            "apart"
+            "Although the storm was heavy, but the training session continued indoors.",
+            "Although the storm was heavy, the training session continued indoors.",
+            "Because the hall was full, so the rehearsal was moved to another room.",
+            "The rehearsal continued although of the heavy rain outside."
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 有拼写小错仍被接受，让步关系 → ② in spite of 表尽管有 → ③ because of 表因为、instead of 表代替、apart 是形容词不能接短语，搭配错 → ④ 选 in spite of。",
+          "explain": "① 先判连词规则：although 不与 but 并用，because 不与 so 并用 → ② 第二项 although 引导让步从句，主句未再加 but，结构与句意都正确 → ③ 第一项 although 与 but 重复、第三项 because 与 so 重复、第四项 although of 搭配错误 → ④ 选第二项。",
           "syllabusId": "en-07"
         },
         {
@@ -1977,8 +1977,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "The workshop ______ on Friday morning, so we will hand in the draft before that.",
           "options": [
             "opened",
-            "opens",
             "will open",
+            "opens",
             "has opened"
           ],
           "answer": 2,
@@ -2243,8 +2243,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "完成时定先后",
           "q": "She ______ the vocabulary list twice this week, but still mixes up some words.",
           "options": [
-            "has reviewed",
             "reviewed",
+            "has reviewed",
             "reviews",
             "will review"
           ],
@@ -2519,7 +2519,7 @@ const RAW_NODES: RawEnglishNode[] = [
           "source": "本节点·挑战小练（自编，非官方真题）",
           "explain": "① 主句 told 为过去时，从句花园在来年春季建成 → ② 过去将来被动 would be built → ③ will be built 未退档，is built 一般现在被动，has been built 现在完成被动，呼应都不对 → ④ 选 A。",
           "syllabusId": "en-08",
-          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that rainwater ______ down whenever it rained. A few students asked whether they could help, and she said they ______ the tools at the gate.",
+          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that green plants ______ sunlight to grow. A few students asked whether they could help, and she said they ______ the tools at the gate.",
           "passageLabel": "Passage · 节点 11"
         },
         {
@@ -2536,24 +2536,24 @@ const RAW_NODES: RawEnglishNode[] = [
           "source": "本节点·挑战小练（自编，非官方真题）",
           "explain": "① 主句 added 为过去时，批准计划在前一个月 → ② 过去的过去用过去完成 had approved → ③ approve 一般现在、approve now 仍是现在语境、will approve 将来时，都未呼应过去主句 → ④ 选 B。",
           "syllabusId": "en-08",
-          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that rainwater ______ down whenever it rained. A few students asked whether they could help, and she said they ______ the tools at the gate.",
+          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that green plants ______ sunlight to grow. A few students asked whether they could help, and she said they ______ the tools at the gate.",
           "passageLabel": "Passage · 节点 11"
         },
         {
           "id": "en11c03",
           "topic": "时态呼应：主从一致",
-          "q": "the director explained that rainwater ______ down whenever it rained.",
+          "q": "the director explained that green plants ______ sunlight to grow.",
           "options": [
-            "ran",
-            "has run",
-            "runs",
-            "will run"
+            "absorbed",
+            "have absorbed",
+            "absorb",
+            "will absorb"
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 从句讲雨水流淌的自然规律，属客观事实 → ② 真理例外保留一般现在 runs → ③ ran 一般过去、has run 现在完成、will run 将来时，都误随过去主句改时态 → ④ 选 C。",
+          "explain": "① 主句 explained 虽是过去时，但从句讲植物生长的自然规律，属客观事实 → ② 真理例外保留一般现在 absorb → ③ absorbed 一般过去、have absorbed 现在完成、will absorb 将来时，都误随过去主句改时态 → ④ 选 C。",
           "syllabusId": "en-08",
-          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that rainwater ______ down whenever it rained. A few students asked whether they could help, and she said they ______ the tools at the gate.",
+          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that green plants ______ sunlight to grow. A few students asked whether they could help, and she said they ______ the tools at the gate.",
           "passageLabel": "Passage · 节点 11"
         },
         {
@@ -2570,7 +2570,7 @@ const RAW_NODES: RawEnglishNode[] = [
           "source": "本节点·挑战小练（自编，非官方真题）",
           "explain": "① 主句 said 为过去时，从句表过去语境下的许可 → ② 过去呼应 could collect → ③ collect 一般现在、collected 一般过去未体现许可语气、have collected 现在完成，均不符 → ④ 选 D。",
           "syllabusId": "en-08",
-          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that rainwater ______ down whenever it rained. A few students asked whether they could help, and she said they ______ the tools at the gate.",
+          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that green plants ______ sunlight to grow. A few students asked whether they could help, and she said they ______ the tools at the gate.",
           "passageLabel": "Passage · 节点 11"
         }
       ]
@@ -2855,16 +2855,16 @@ const RAW_NODES: RawEnglishNode[] = [
         {
           "id": "en13b02",
           "topic": "非谓语三步判形式",
-          "q": "The report ______ by the research team will be published next month.",
+          "q": "The report ______ by the research team at present will be published next month.",
           "options": [
-            "writing",
-            "written",
-            "writes",
-            "write"
+            "compiling",
+            "being compiled",
+            "compiles",
+            "compile"
           ],
           "answer": 1,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 先找句中已有谓语 will be published，空格不再作谓语 → ② report 与 write 是被动关系，用过去分词 written 作定语 → ③ writing 是主动分词，writes/write 是谓语形式，主被动方向或词性不符 → ④ 选 B。",
+          "explain": "① 句中已有谓语 will be published，空格前无连词，先判定为非谓语 → ② report 与 compile 是被动关系，且 at present 表正在进行，用 being compiled → ③ compiling 是主动进行，compiles/compile 是谓语形式，主被动方向或词性不符 → ④ 选 B。",
           "syllabusId": "en-10"
         },
         {
@@ -3274,7 +3274,7 @@ const RAW_NODES: RawEnglishNode[] = [
     "sub": "情态后原形，each/every/everyone 谓语用单数",
     "minutes": "4 分钟",
     "source": "依据学位英语考纲 en-22 常见语法错误与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
-    "content": "<h3>一句话方法</h3><p>挑错时先保证简单句只有一个谓语；情态动词后必须接动词原形；each/every/everyone 类主语谓语用单数。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>Each</em> participant <em>receives</em> a handout before the lecture. → each 作主语视为单数，谓语加 -s；情态 can/must 后接原形。</li><li><b>反例 ❌</b> Everybody <em>have</em> to sign the form, and you must <em>finishing</em> it before noon. → everybody 是单数应用 has；must 后应接原形 finish。</li></ul><h3>判据（做完自问三句）</h3><ol><li>简单句里是不是只留了一个谓语动词，没有两个动词并排？</li><li>情态动词（can/must/should/have to）后面是不是动词原形？</li><li>主语是 each/every/everyone/everybody/nobody/one of 这类单数概念吗？谓语是否一致用单数？</li></ol><div class=\"note-box\"><b>常见错因：</b>被复数插入语迷惑，或把 everybody 当成复数；情态后误加 -s、-ing 或 to。</div><details><summary>想一想</summary><p>One of the reports ______ (need) to be checked again. 谓语用单数还是复数？提示：真正主语是 one。</p></details><h3>下一步</h3><p>接着学第 16 个节点「改错②：连词不并用与平行结构」，再查连词成对与并列成分形式一致。</p>",
+    "content": "<h3>一句话方法</h3><p>挑错时先保证简单句只有一个谓语；情态动词后必须接动词原形；each/every/everyone 类主语谓语用单数。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>Each</em> participant <em>receives</em> a handout before the lecture. → each 作主语视为单数，谓语加 -s；情态 can/must 后接原形。</li><li><b>反例 ❌</b> Everybody <em>have</em> to sign the form, and you must <em>finishing</em> it before noon. → everybody 是单数应用 has；must 后应接原形 finish。</li></ul><h3>判据（做完自问三句）</h3><ol><li>简单句里是不是只留了一个谓语动词，没有两个动词并排？</li><li>情态动词（can/must/should/have to）后面是不是动词原形？</li><li>主语是 each/every/everyone/everybody/nobody/one of 这类单数概念吗？谓语是否一致用单数？</li></ol><div class=\"note-box\"><b>常见错因：</b>被复数插入语迷惑，或把 everybody 当成复数；情态后误加 -s、-ing 或 to。</div><details><summary>想一想</summary><p>One of the reports ______ (need) to be checked again. 谓语用单数还是复数？提示：真正主语是 one。</p></details><p><b>挑错清单再补三项：</b>从句时态与主句一致、被动结构 be 与过去分词齐全、非谓语与逻辑主语一致，逐条扫过再定答案。</p>\n<h3>下一步</h3><p>接着学第 16 个节点「改错②：连词不并用与平行结构」，再查连词成对与并列成分形式一致。</p>",
     "tip": "情态后接原形，each/every/everyone 谓语用单数。",
     "mini": {
       "id": "en15m",
@@ -4382,7 +4382,7 @@ const RAW_NODES: RawEnglishNode[] = [
     "sub": "完整事实用 that，是否用 whether/if",
     "minutes": "4 分钟",
     "source": "依据学位英语考纲 en-12 名词性从句与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
-    "content": "<h3>一句话方法</h3><p>先抄出从句看成分：完整且陈述事实用 that；意思是「是否」用 whether/if，句首、介词后、跟 or not 时只用 whether。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>The tutor believes that practice matters more than talent.</em> 从句完整，that 陈述事实；<em>Whether the exchange trip will take place depends on the final approval.</em> 句首主语从句用 whether；<em>We are discussing whether to hold the presentation online.</em> discuss 后用 whether。</li><li><b>反例 ❌</b> <em>We talked about if we should join the contest.</em> 介词 about 后应用 whether，不能用 if；<em>If the interview will be online or not has not been announced.</em> 句首且与 or not 连用，只能用 whether。</li></ul><h3>判据（做完自问三句）</h3><ol><li>从句主谓宾是否完整？</li><li>句意是陈述事实还是「是否」？</li><li>从句是否在句首、介词后或与 or not 连用？</li></ol><div class=\"note-box\"><b>常见错因：</b>见名词性从句就填 that，忽略「是否」含义；介词后误用 if；句首误用 if。</div><details><summary>想一想</summary><p><em>______ the scholarship interview will be held online has not been announced.</em> 空里用 if 还是 whether？提示：从句在句首作主语。</p></details><h3>下一步</h3><p>接着学第 21 个节点「名词性从句②：what 缺成分与陈述语序」，处理从句缺主宾与语序问题。</p>",
+    "content": "<h3>一句话方法</h3><p>先抄出从句看成分：完整且陈述事实用 that；意思是「是否」用 whether/if，句首、介词后、跟 or not 时只用 whether。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>The tutor believes that practice matters more than talent.</em> 从句完整，that 陈述事实；<em>Whether the exchange trip will take place depends on the final approval.</em> 句首主语从句用 whether；<em>We are discussing whether to hold the presentation online.</em> discuss 后用 whether。</li><li><b>反例 ❌</b> <em>We talked about if we should join the contest.</em> 介词 about 后应用 whether，不能用 if；<em>If the interview will be online or not has not been announced.</em> 句首且与 or not 连用，只能用 whether。</li></ul><h3>判据（做完自问三句）</h3><ol><li>从句主谓宾是否完整？</li><li>句意是陈述事实还是「是否」？</li><li>从句是否在句首、介词后或与 or not 连用？</li></ol><div class=\"note-box\"><b>常见错因：</b>见名词性从句就填 that，忽略「是否」含义；介词后误用 if；句首误用 if。</div><details><summary>想一想</summary><p><em>______ the scholarship interview will be held online has not been announced.</em> 空里用 if 还是 whether？提示：从句在句首作主语。</p></details><p><b>位置与连接副词：</b>先按位置分清主语、宾语、表语、同位语从句；从句缺状语时用 when/where/why/how 等连接副词。</p>\n<h3>下一步</h3><p>接着学第 21 个节点「名词性从句②：what 缺成分与陈述语序」，处理从句缺主宾与语序问题。</p>",
     "tip": "记住这一句：完整事实用 that，是否用 whether，句首介词后 or not 不用 if。",
     "mini": {
       "id": "en20m",
@@ -4701,7 +4701,7 @@ const RAW_NODES: RawEnglishNode[] = [
         {
           "id": "en21i02",
           "topic": "名词性从句②：what 缺成分与陈述语序",
-          "q": "The remaining question is ______ the audience liked most in the short film.",
+          "q": "The remaining question is ______ the audience enjoyed the short film enough to recommend it to friends.",
           "options": [
             "that",
             "whether",
@@ -4710,7 +4710,7 @@ const RAW_NODES: RawEnglishNode[] = [
           ],
           "answer": 1,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 表语从句 liked 后缺宾语；② 用 what 指观众最喜欢的部分；③ that 不作成分，whether 表是否，where 作地点状语，均不能补宾语；④ 选 what。",
+          "explain": "① 先抽出表语从句 the audience enjoyed the film enough…，结构完整，不缺主语或宾语；② 句意是「观众是否喜欢到愿意推荐」，用 whether 表是否；③ that 只连接不译、what 需补出宾语、where 表地点，均与本句结构不符；④ 选 whether。",
           "syllabusId": "en-12"
         },
         {
@@ -4822,7 +4822,7 @@ const RAW_NODES: RawEnglishNode[] = [
     "sub": "时间条件连词选逻辑，主将从现、unless=if not",
     "minutes": "4 分钟",
     "source": "依据学位英语考纲 en-13 状语从句与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
-    "content": "<h3>一句话方法</h3>\n<p>先拆出主从句译出逻辑，再选时间或条件连词；时间、条件从句遵循主将从现，unless 等于 if not。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n  <li><b>正例 ✅</b> You will miss the drill unless you hurry. = If you don't hurry, you will miss the drill；As soon as the bell rings, we start the review.</li>\n  <li><b>反例 ❌</b> If it will rain tomorrow, we stay home. → 条件从句误用将来时，应改 rains；unless 句中再叠 not，双重否定语义反而乱。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>两分句是时间先后还是条件关系？</li><li>从句动作发生在主句之后，从句用一般现在还是将来时？</li><li>unless 是否可以改写成 if not，语义是否一致？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① 条件从句误用一般将来时；② 见到否定就用 unless，忽略 unless 本身已含否定，不再叠 not。</div>\n<details><summary>想一想</summary><p>\"I will call you when the parcel arrives.\" 里 arrives 能否换成 will arrive？提示：时间从句用现在时表将来。</p></details>\n<h3>下一步</h3><p>接着学第 23 个节点「状语从句②：让步/原因/结果」，继续处理另外三类状语连词。</p>",
+    "content": "<h3>一句话方法</h3>\n<p>先拆出主从句译出逻辑，再选时间或条件连词；时间、条件从句遵循主将从现，unless 等于 if not。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n  <li><b>正例 ✅</b> You will miss the drill unless you hurry. = If you don't hurry, you will miss the drill；As soon as the bell rings, we start the review.</li>\n  <li><b>反例 ❌</b> If it will rain tomorrow, we stay home. → 条件从句误用将来时，应改 rains；unless 句中再叠 not，双重否定语义反而乱。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>两分句是时间先后还是条件关系？</li><li>从句动作发生在主句之后，从句用一般现在还是将来时？</li><li>unless 是否可以改写成 if not，语义是否一致？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① 条件从句误用一般将来时；② 见到否定就用 unless，忽略 unless 本身已含否定，不再叠 not。</div>\n<details><summary>想一想</summary><p>\"I will call you when the parcel arrives.\" 里 arrives 能否换成 will arrive？提示：时间从句用现在时表将来。</p></details>\n<p><b>目的从句：</b>目的状语从句用 so that / in order that，从句常带 can/may；按目的逻辑匹配连词，不与结果从句混选。</p>\n<h3>下一步</h3><p>接着学第 23 个节点「状语从句②：让步/原因/结果」，继续处理另外三类状语连词。</p>",
     "tip": "先译主从句定时间或条件；时间条件从句用现在时表将来；unless 本身含否定，等于 if not，不再叠 not。",
     "mini": {
       "id": "en22m",
@@ -4868,7 +4868,7 @@ const RAW_NODES: RawEnglishNode[] = [
           ],
           "answer": 1,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 句意为「直到最后铃响操场才不空」，条件关系用 unless；② unless 等于 if not；③ if 代入语义反了，because 原因、while 同时均不符；④ 选 unless。",
+          "explain": "① 句意为「如果最后铃不响，操场就一直空着」，是条件关系，用 unless；② unless 等于 if not，代入后语义一致；③ if 代入语义相反，because 原因、while 同时均不符；④ 选 unless。",
           "syllabusId": "en-13"
         },
         {
@@ -5702,7 +5702,7 @@ const RAW_NODES: RawEnglishNode[] = [
     "sub": "否定词/only 句首触发倒装，强调句去框架还原",
     "minutes": "4 分钟",
     "source": "依据学位英语考纲 en-15 倒装与强调与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
-    "content": "<h3>一句话方法</h3><p>看到否定词或 only+状语位于句首，先触发部分倒装：把助动词或 be 动词提到主语前；看到 It is/was…that 框架，先去掉框架还原句子。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> Never <em>had he received</em> such a warm welcome before the ceremony. → Never 置句首，助动词 had 提前到主语 he 前。</li><li><b>反例 ❌</b> Never he had received such a warm welcome. → 否定词置句首却没倒装，助动词仍留在主语后，结构错误。</li></ul><h3>判据（做完自问三句）</h3><ol><li>句首是否为否定词、only+状语或 so/such 引发的倒装触发语？</li><li>触发后是否把助动词/be/情态动词提到了主语前面？</li><li>强调句去掉 It is/was 和 that 后，句子是否仍成分完整？</li></ol><div class=\"note-box\"><b>常见错因：</b>把部分倒装写成全倒装；only 修饰主语时误倒装；强调句误选 which/where。</div><details><summary>想一想</summary><p>Only after the rehearsal ___ how difficult the solo was. 提示：先找 only 修饰的是状语还是主语。</p></details><h3>下一步</h3><p>接着学第 27 个节点「主谓一致」，练习先划插入语、再看齐主语单复数。</p>",
+    "content": "<h3>一句话方法</h3><p>看到否定词或 only+状语位于句首，先触发部分倒装：把助动词或 be 动词提到主语前；看到 It is/was…that 框架，先去掉框架还原句子。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> Never <em>had he received</em> such a warm welcome before the ceremony. → Never 置句首，助动词 had 提前到主语 he 前。</li><li><b>反例 ❌</b> Never he had received such a warm welcome. → 否定词置句首却没倒装，助动词仍留在主语后，结构错误。</li></ul><h3>判据（做完自问三句）</h3><ol><li>句首是否为否定词、only+状语或 so/such 引发的倒装触发语？</li><li>触发后是否把助动词/be/情态动词提到了主语前面？</li><li>强调句去掉 It is/was 和 that 后，句子是否仍成分完整？</li></ol><div class=\"note-box\"><b>常见错因：</b>把部分倒装写成全倒装；only 修饰主语时误倒装；强调句误选 which/where。</div><details><summary>想一想</summary><p>Only after the rehearsal ___ how difficult the solo was. 提示：先找 only 修饰的是状语还是主语。</p></details><p><b>其余触发与强调连词：</b>so/neither/nor 置于句首表「也 / 也不」时同样部分倒装；强调句强调时间或地点状语后仍用 that，不用 when/where。</p>\n<h3>下一步</h3><p>接着学第 27 个节点「主谓一致」，练习先划插入语、再看齐主语单复数。</p>",
     "tip": "否定词句首助动词提前；强调句去框架后句子仍完整。",
     "mini": {
       "id": "en26m",
@@ -5922,7 +5922,7 @@ const RAW_NODES: RawEnglishNode[] = [
     "sub": "划掉插入语，并列连词就近看齐主语",
     "minutes": "4 分钟",
     "source": "依据学位英语考纲 en-16 主谓一致与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
-    "content": "<h3>一句话方法</h3><p>先划掉 with/as well as/together with 等插入短语找真主语；并列连词就近时看齐紧邻主语；记住 the number of 用单数、a number of 用复数。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> Tom, as well as his roommates, <em>gets</em> up early on Saturday. → 划掉 as well as 短语，真主语 Tom 单数，谓语用 gets。</li><li><b>反例 ❌</b> Tom, as well as his roommates, <em>get</em> up early. → 被插入短语里的复数名词带偏，谓语没有跟真主语一致。</li></ul><h3>判据（做完自问三句）</h3><ol><li>主语后有没有 with/as well as/together with 插入短语，是否已划掉？</li><li>neither…nor / either…or 下是否按就近原则看齐紧邻主语？</li><li>the number of 与 a number of 是否分别用单数、复数？</li></ol><div class=\"note-box\"><b>常见错因：</b>被插入短语中的复数名词带偏；就近原则看成就远；把 a number of 误当单数。</div><details><summary>想一想</summary><p>Neither the coach nor the players ___ allowed to leave early. 提示：空格前最近的主语是哪一个？</p></details><h3>下一步</h3><p>接着学第 28 个节点「首句定主题抓基调」，进入完形填空：先读首句定话题与褒贬方向。</p>",
+    "content": "<h3>一句话方法</h3><p>先划掉 with/as well as/together with 等插入短语找真主语；并列连词就近时看齐紧邻主语；记住 the number of 用单数、a number of 用复数。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> Tom, as well as his roommates, <em>gets</em> up early on Saturday. → 划掉 as well as 短语，真主语 Tom 单数，谓语用 gets。</li><li><b>反例 ❌</b> Tom, as well as his roommates, <em>get</em> up early. → 被插入短语里的复数名词带偏，谓语没有跟真主语一致。</li></ul><h3>判据（做完自问三句）</h3><ol><li>主语后有没有 with/as well as/together with 插入短语，是否已划掉？</li><li>neither…nor / either…or 下是否按就近原则看齐紧邻主语？</li><li>the number of 与 a number of 是否分别用单数、复数？</li></ol><div class=\"note-box\"><b>常见错因：</b>被插入短语中的复数名词带偏；就近原则看成就远；把 a number of 误当单数。</div><details><summary>想一想</summary><p>Neither the coach nor the players ___ allowed to leave early. 提示：空格前最近的主语是哪一个？</p></details><p><b>非谓语与从句作主语：</b>动名词、不定式或从句作主语时谓语用单数；there be 按就近原则随后面紧邻主语，not only…but also 同样看齐紧邻项。</p>\n<h3>下一步</h3><p>接着学第 28 个节点「首句定主题抓基调」，进入完形填空：先读首句定话题与褒贬方向。</p>",
     "tip": "插入语先划掉；并列连词就近；the number of 单、a number of 复。",
     "mini": {
       "id": "en27m",
@@ -6039,13 +6039,13 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "Neither the teacher nor the textbooks ___ mention that irregular verb form.",
           "options": [
             "does",
-            "do",
             "has",
-            "was"
+            "was",
+            "do"
           ],
           "answer": 3,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① neither…nor 就近看齐紧邻主语 the textbooks；② textbooks 为复数，助动词用复数 do；③ A、C、D 都是单数形式，错按 the teacher 判定；④ 选 do（D）。",
+          "explain": "① neither…nor 结构按就近原则，看齐紧邻主语 the textbooks；② textbooks 为复数，助动词用复数 do；③ does、has、was 都是单数形式，错按前面的 the teacher 判定；④ 选 do（D）。",
           "syllabusId": "en-16"
         },
         {
@@ -6212,9 +6212,9 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "The first sentence: \"The old wooden bridge had stood over the river for nearly a hundred years.\" The topic is most likely ___.",
           "options": [
             "a modern shopping mall",
-            "a worn-out local landmark",
             "an international airport",
-            "a sports stadium"
+            "a sports stadium",
+            "a worn-out local landmark"
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
@@ -6228,9 +6228,9 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "首句定主题抓基调",
           "q": "A cloze opens: \"On the first day of the computer class, the sixty-year-old learner wrote every step in a small notebook.\" Which word best fits the overall mood?",
           "options": [
-            "careful and earnest",
             "careless and rushed",
             "nervous and hostile",
+            "careful and earnest",
             "proud and dismissive"
           ],
           "answer": 2,
@@ -7080,12 +7080,12 @@ const RAW_NODES: RawEnglishNode[] = [
           "options": [
             "provided",
             "offered",
-            "supplied",
+            "repaid",
             "afforded"
           ],
           "answer": 0,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 看搭配框架：空格后是 visitors with a map；② provide sb with sth 是标准搭配，语义是活动中心给游客提供地图；③ offer 后接双宾语不接 with，supply 多用于供货，afford 表示负担得起，搭配对象不符；④ 因此选 provided。",
+          "explain": "① 看搭配框架：空格后是 visitors with a map；② provide sb with sth 是标准搭配，语义是活动中心给游客提供地图；③ offer 后接双宾语不接 with，repay 后接 for 表示偿还，afford 表示负担得起，搭配框架均不符；④ 因此选 provided。",
           "syllabusId": "en-27"
         },
         {
@@ -7236,14 +7236,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "完形近义词按语境定",
           "q": "Choose the best word for blank 3.",
           "options": [
-            "supplied",
+            "fetched",
             "offered",
             "presented",
             "provided"
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 定位框架：shop ______ a bookmark to every guest；② offer sth to sb 表示主动向某人提供某物；③ supply/provide 多用于供货且搭配 with/for，present 侧重颁发正式礼物，搭配对象与语境不符；④ 因此选 offered。",
+          "explain": "① 定位框架：shop ______ a bookmark to every guest；② offer sth to sb 表示主动向某人提供某物；③ fetch 表示去取来，搭配 for，provide 搭配 with/for，present 侧重颁发正式礼物，框架与语境不符；④ 因此选 offered。",
           "syllabusId": "en-27",
           "passage": "Last summer, a group of twelve students visited an old textile museum in the town center. The guide ____1__ them around the weaving rooms and explained how cotton cloth was spun, dyed and woven into shirts and scarves. Most visitors felt ____2__ by the quiet displays, although a few children grew restless after the first hour and asked to leave earlier. At the exit, the museum shop ____3__ a free bookmark to every guest as a small souvenir. The students said the trip was ____4__ for anyone who wants to know how everyday clothes are made.",
           "passageLabel": "Cloze · 节点 32"
@@ -7415,8 +7415,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "options": [
             "A pronoun that refers to a clear noun",
             "A verb agreeing with a plural subject",
-            "A past-tense verb in a present-tense story",
-            "A repeated topic word in the first sentence"
+            "A repeated topic word in the first sentence",
+            "A past-tense verb in a present-tense story"
           ],
           "answer": 3,
           "source": "本节点·提升小练（自编，非官方真题）",
@@ -8974,7 +8974,7 @@ const RAW_NODES: RawEnglishNode[] = [
     "sub": "抓转折后褒贬词，分清作者立场与他人观点",
     "minutes": "4 分钟",
     "source": "依据学位英语考纲 en-04 阅读理解推断题与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
-    "content": "<h3>一句话方法</h3><p>态度题盯 but、however 后的褒贬形容词和副词，分清是作者立场还是文中他人观点，再判断写作目的。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> 前文承认小路安全，however 后指出窄桥、湿滑等问题，作者态度是「有保留的肯定」，而非全盘否定。</li><li><b>反例 ❌</b> 把文中家长、顾客或老评论者的抱怨当成作者本人的态度，或忽略转折后评价，只按首段褒贬词下结论。</li></ul><h3>判据（做完自问三句）</h3><ol><li>褒贬形容词、副词出现在哪一句？but、however 之后作者真正倾向什么？</li><li>这句话是作者在评价，还是在转述老师、家长、顾客等人的看法？</li><li>作者目的是赞扬、批评、提建议，还是中立陈述双方观点？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 混淆作者立场与文中他人观点；② 只看首段基调，漏看转折后的真实态度；③ 把中立陈述误判为强烈支持或反对。</div><details><summary>想一想</summary><p>段落里「一位家长抱怨颜色显汗渍」，作者接着说自己暂不下结论，作者态度是否等于这位家长？提示：分清转述与表态。</p></details><h3>下一步</h3><p>接着学第 41 个节点「词义猜测：上下文线索」，把阅读推断能力用到生词释义上。</p>",
+    "content": "<h3>一句话方法</h3><p>态度题盯 but、however 后的褒贬形容词和副词，分清是作者立场还是文中他人观点，再判断写作目的。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> 前文承认小路安全，however 后指出窄桥、湿滑等问题，作者态度是「有保留的肯定」，而非全盘否定。</li><li><b>反例 ❌</b> 把文中家长、顾客或老评论者的抱怨当成作者本人的态度，或忽略转折后评价，只按首段褒贬词下结论。</li></ul><h3>判据（做完自问三句）</h3><ol><li>褒贬形容词、副词出现在哪一句？but、however 之后作者真正倾向什么？</li><li>这句话是作者在评价，还是在转述老师、家长、顾客等人的看法？</li><li>作者目的是赞扬、批评、提建议，还是中立陈述双方观点？</li></ol><div class=\"note-box\"><b>常见错因：</b>① 混淆作者立场与文中他人观点；② 只看首段基调，漏看转折后的真实态度；③ 把中立陈述误判为强烈支持或反对。</div><details><summary>想一想</summary><p>段落里「一位家长抱怨颜色显汗渍」，作者接着说自己暂不下结论，作者态度是否等于这位家长？提示：分清转述与表态。</p></details><p><b>中立项排除：</b>若原文褒贬明确，排除 indifferent、neutral 这类中立或无倾向的选项。</p>\n<h3>下一步</h3><p>接着学第 41 个节点「词义猜测：上下文线索」，把阅读推断能力用到生词释义上。</p>",
     "tip": "盯转折后褒贬词，区分作者与他人观点；再判断作者是赞扬、批评、建议还是中立陈述。",
     "mini": {
       "id": "en40m",
@@ -9320,13 +9320,13 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "The online course received scant praise from the reviewers: only one short sentence mentioned its design, and most comments criticized the exercises. 'Scant' probably means ___.",
           "options": [
             "大量充分的",
-            "几乎没有的、稀少的",
             "公开热烈的",
+            "几乎没有的、稀少的",
             "勉强及格的"
           ],
           "answer": 2,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① scant 修饰 praise，冒号后是补充证据 → ② “only one short sentence”说明赞誉很少，criticized 为主流 → ③ 按程度线索选“稀少” → ④ 选 2。干扰项 0 与 only 相反；1 无“热烈”依据；3 把评价对象错当成评分，原文未谈及格与否。",
+          "explain": "① 先定位 scant 修饰 praise → ② 冒号后 only one short sentence 与 most comments criticized 说明赞誉很少 → ③ 按程度线索应取“稀少”，代入后通顺、褒贬一致 → ④ 选 2。干扰项 0 与 only 相反；1 误取“热烈”义；3 把评价对象错当成评分，原文未谈及格与否。",
           "syllabusId": "en-05"
         },
         {
@@ -9477,7 +9477,7 @@ const RAW_NODES: RawEnglishNode[] = [
           ],
           "answer": 0,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 找谓语 have been returned，主语是 the books → ② borrowed by the evening class 是过去分词作后置定语，先剥离 → ③ 主干为“书已归还” → ④ 选 0。干扰项 1 把分词定语当成谓语；2、3 偷换主语与宾语；4 原文无购买动作。",
+          "explain": "① 找谓语 have been returned，主语是 the books → ② borrowed by the evening class 是过去分词作后置定语，先剥离 → ③ 主干为“书已归还” → ④ 选 0。干扰项 1 把分词定语当成谓语；2 偷换主语；3 原文无购买动作。",
           "syllabusId": "en-05"
         },
         {
@@ -9492,7 +9492,7 @@ const RAW_NODES: RawEnglishNode[] = [
           ],
           "answer": 1,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 阅读顺序应先略读建地图，再带题定位 → ② 时间紧张时先做定位明确的题，卡住的题标记后回填 → ③ 逐词通读、逐个查词都会耗尽时间 → ④ 选 1。干扰项 0、3、4 都是把时间花在通读和推敲上，不符合先题后文、限时定位的策略。",
+          "explain": "① 阅读顺序应先略读建地图，再带题定位 → ② 时间紧张时先做定位明确的题，卡住的题标记后回填 → ③ 逐词通读、逐个查词都会耗尽时间 → ④ 选 1。干扰项 0、2、3 都是把时间花在通读、推敲和查词上，不符合先题后文、限时定位的策略。",
           "syllabusId": "en-05"
         },
         {
@@ -9507,7 +9507,7 @@ const RAW_NODES: RawEnglishNode[] = [
           ],
           "answer": 2,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 主句谓语是 noticed，主语 Tom → ② 句首现在分词短语交代背景时间，不是谓语 → ③ 主干为“汤姆注意到一张通知” → ④ 选 2。干扰项 0 把分词当谓语；1、4 误判为从句或并列句，句中没有连词和从句引导词。",
+          "explain": "① 主句谓语是 noticed，主语 Tom → ② 句首现在分词短语交代背景时间，不是谓语 → ③ 主干为“汤姆注意到一张通知” → ④ 选 2。干扰项 0 把分词当谓语；1、3 误判为从句或并列句，句中没有连词和从句引导词。",
           "syllabusId": "en-05"
         },
         {
@@ -9569,7 +9569,7 @@ const RAW_NODES: RawEnglishNode[] = [
           ],
           "answer": 2,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 阅读四篇建议约 33 分钟，单篇 9—10 分钟 → ② 单题超时先标记跳过，最后回填，不留白 → ③ 写作需另留 25—30 分钟，不能挤占阅读 → ④ 选 2。干扰项 0 厚此薄彼；1 顺序颠倒；4 追求零生词会超时。",
+          "explain": "① 阅读四篇建议约 33 分钟，单篇 9—10 分钟 → ② 单题超时先标记跳过，最后回填，不留白 → ③ 写作需另留 25—30 分钟，不能挤占阅读 → ④ 选 2。干扰项 0 厚此薄彼；1 顺序颠倒；3 追求零生词会超时。",
           "syllabusId": "en-05"
         },
         {
@@ -9812,7 +9812,7 @@ const RAW_NODES: RawEnglishNode[] = [
           ],
           "answer": 0,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 主干：主语 platform，谓语 will be tested，by 短语给出执行者 → ② before 引导时间状语从句 → ③ 被动转主动“由志愿者试用”，时间从句前置 → ④ 选 0。干扰项 1 把被动施受译反；2、3 把 volunteers 误作被测试对象；4 宾语错乱。",
+          "explain": "① 主干：主语 platform，谓语 will be tested，by 短语给出执行者 → ② before 引导时间状语从句 → ③ 被动转主动“由志愿者试用”，时间从句前置 → ④ 选 0。干扰项 1 把被动施受译反；2、3 把 volunteers 误作被测试对象，宾语错乱。",
           "syllabusId": "en-18"
         }
       ],
@@ -9822,7 +9822,7 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉①：先拆句子找主干",
           "q": "下列译文最准确的一项是（ ）：The suggestions collected from last month's survey, which covered both morning classes and evening classes, were discussed at the monthly meeting held in the community center.",
           "options": [
-            "上月问卷收集到的建议覆盖了晨课与晚课，已在社区中心召开的月会上讨论。",
+            "上月那份覆盖晨课与晚课的问卷所收集到的建议，已在社区中心召开的月会上讨论。",
             "上月的调查被收集，早晚课在社区中心被讨论，建议在月会上被收集。",
             "社区中心的月度会议讨论了如何安排晨课和晚课。",
             "上个月调查建议早晚课都去社区中心开会。"
@@ -10057,14 +10057,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉②：词义随搭配与上下文",
           "q": "下列译文最准确的一项是（ ）：Halfway through the paper, the student realized she had run out of time and hurried to finish the last passage.",
           "options": [
-            "试卷做了一半，学生意识到时间不够了，急忙做完最后一篇。",
-            "学生把时间用完跑掉了，最后一篇被匆匆写完。",
+            "试卷做了一半，学生把时间跑完了，便匆匆冲出考场。",
             "半张试卷跑完后，学生冲出时间，匆忙结束最后一段。",
+            "学生用完时间后跑掉了，最后一篇由别人匆匆写完。",
             "做卷中途，学生发现自己没时间了，便加快速度做完最后一篇。"
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 短语 run out of time 意为“时间用完、时间不够” → ② hurried to finish 是结果动作 → ③ run out 不取“跑掉、冲出” → ④ 选 3。干扰项 0 虽接近但未点出 run out 的短语义；1 取跑掉义；2 逐词硬译“冲出时间”。",
+          "explain": "① 短语 run out of time 意为“时间用完、时间不够” → ② hurried to finish 是结果动作，最后一篇指最后一篇阅读 → ③ run out 不取“跑掉、冲出”字面义 → ④ 选 3。干扰项 0、1、2 均把 run out 按奔跑义硬译，或把 finish 曲解为离开考场。",
           "syllabusId": "en-17"
         },
         {
@@ -10094,7 +10094,7 @@ const RAW_NODES: RawEnglishNode[] = [
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 固定搭配 make a difference 意为“有影响、起作用” → ② how much… 是 to 的宾语从句 → ③ make 不取“制造” → ④ 选 1。干扰项 0、3、4 均按 make/ difference 字面直译，“制造差异”汉语不通且改变原意。",
+          "explain": "① 固定搭配 make a difference 意为“有影响、起作用” → ② how much… 是 to 的宾语从句 → ③ make 不取“制造” → ④ 选 1。干扰项 0、2、3 均按 make/difference 字面直译，“制造差异”汉语不通且改变原意。",
           "syllabusId": "en-17"
         }
       ]
@@ -10184,13 +10184,13 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "下列译文最通顺的一项是（ ）：The rapid growth of the reading corner surprised the organizers.",
           "options": [
             "阅读角落生长很快，组织者很吃惊。",
-            "阅读角发展迅速，让组织者感到意外。",
-            "组织者被阅读角落的快速生长吓到。",
-            "阅读角的迅速发展出乎组织者意料。"
+            "阅读角的快速生长吓到了组织者。",
+            "组织者被阅读角落的生长速度吓到了。",
+            "阅读角发展得很快，组织者对此感到意外。"
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 名词 growth 在此转译为“发展”，避免“生长”的字面义 → ② rapid 修饰 growth，译为“迅速” → ③ surprised 转译为“出乎意料” → ④ 选 3。干扰项 0 把 growth 误作生长；1 虽接近但“发展迅速”未落实名词转换；2 被动直译且“吓到”改变原意。",
+          "explain": "① 名词 growth 在此转译为动词“发展得很快”，避免“生长”字面义 → ② rapid 转为补语“很快” → ③ surprised 译为“感到意外”，修饰对象不译错 → ④ 选 3。干扰项 0、1、2 保留名词直译“生长”，且把 surprised 曲解为吓到。",
           "syllabusId": "en-17"
         }
       ],
@@ -10201,13 +10201,13 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "下列译文最通顺的一项是（ ）：The writer's description of the village brought back memories for many residents.",
           "options": [
             "作家对村庄的描述让许多居民回忆起往事。",
-            "作家描述村庄，被居民带回了记忆。",
+            "作家描写了村庄，唤起了许多居民的回忆。",
             "村庄被作家描写，回忆带回给居民。",
             "许多居民的记忆被作家描述得很生动。"
           ],
           "answer": 1,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 名词 description 转成动词“描述（村庄）” → ② brought back memories 译为“唤起回忆” → ③ 主干主语为作家，从句顺译 → ④ 选 1。干扰项 0 保留名词“描述”偏生硬；2、3 被动直译，施受关系错乱；4 把 memories 误作被描述对象。",
+          "explain": "① 名词 description 转成动词“描写（村庄）” → ② brought back memories 译为“唤起回忆” → ③ 主干主语为作家，从句顺译 → ④ 选 1。干扰项 0 保留名词“描述”偏生硬；2、3 被动直译，施受关系错乱。",
           "syllabusId": "en-17"
         },
         {
@@ -10262,14 +10262,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉③：词性转换",
           "q": "下列译文最通顺的一项是（ ）：The steady improvement of her listening skills gave her confidence in speaking English in public.",
           "options": [
-            "她听力稳步提高，这让她有信心当众说英语。",
+            "她听力稳定改进，给了她公开说英语的信心。",
             "听力技能的稳定改进给了她公开说英语的信心。",
             "她的听力水平稳步提升，使她敢于当众开口说英语。",
             "她在公开场合说英语的信心来自听力的稳定改进。"
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 名词 improvement 转成动词“提升、提高” → ② 形容词 steady 转为状语“稳步” → ③ confidence 译为“有信心、敢于” → ④ 选 2。干扰项 0 接近但未落实名词转动词；1 保留名词“改进、信心”堆砌；3 把主宾关系倒置。",
+          "explain": "① 名词 improvement 转成动词“提升、提高” → ② 形容词 steady 转为状语“稳步” → ③ confidence 译为“敢于有信心” → ④ 选 2。干扰项 0、1 保留名词“改进、信心”堆砌；3 把主宾关系倒置。",
           "syllabusId": "en-17"
         },
         {
@@ -10278,13 +10278,13 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "下列译文最通顺的一项是（ ）：The coach's encouragement to keep practicing was the main reason for the team's rapid progress.",
           "options": [
             "教练的鼓励被团队快速进步的主要原因。",
-            "团队进步很快，主要因为教练鼓励他们坚持练习。",
-            "教练鼓励继续练习，这是团队进步迅速的主要原因。",
-            "团队的快速进步主要来自教练的鼓励坚持练习。"
+            "团队进步很快，主要因为被教练要求坚持练习。",
+            "教练继续练习，这是团队进步迅速的主要原因。",
+            "教练鼓励队员坚持练习，这是团队快速进步的主要原因。"
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 名词 encouragement 转成动词“鼓励（坚持练习）” → ② to keep practicing 是鼓励内容 → ③ rapid progress 译为“进步迅速” → ④ 选 3。干扰项 0 缺谓语、被动不通；1 把 encouragement 保留为名词且因果语序错位；2 接近但“鼓励坚持练习”未完成词性转换。",
+          "explain": "① 名词 encouragement 转成动词“鼓励（坚持练习）” → ② to keep practicing 是鼓励内容 → ③ rapid progress 译为“进步迅速” → ④ 选 3。干扰项 0 缺谓语、被动不通；1 把 encouragement 误作要求；2 漏译鼓励、因果残缺。",
           "syllabusId": "en-17"
         },
         {
@@ -10307,14 +10307,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉③：词性转换",
           "q": "下列译文最通顺的一项是（ ）：His refusal to give up the difficult task showed his determination to finish the course on time.",
           "options": [
-            "他拒绝放弃这项困难任务，体现出他决心按时修完这门课程。",
+            "他对这项困难任务的拒绝放弃，展示了他准时完成课程的决心。",
             "他不肯放弃这项难题，说明他下定决心按时修完课程。",
             "困难任务被他放弃，决心按时完成课程。",
-            "他对困难任务的拒绝放弃展示了他准时完成课程的决心。"
+            "他拒绝放弃这项难题，准时完成课程的决心被展示出来。"
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 名词 refusal 转成动词“不肯放弃” → ② determination 转译为“下定决心” → ③ on time 译为“按时” → ④ 选 1。干扰项 0 接近但“拒绝放弃”偏生硬；2 被动译反，与原意相反；3 保留名词“拒绝放弃、决心”堆砌。",
+          "explain": "① 名词 refusal 转成动词“不肯放弃” → ② determination 转译为“下定决心” → ③ on time 译为“按时” → ④ 选 1。干扰项 0、3 保留名词“拒绝放弃、决心”堆砌；2 被动译反，与原意相反。",
           "syllabusId": "en-17"
         }
       ]
@@ -10373,14 +10373,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉④：被动转主动与长定语拆分",
           "q": "下列译文最恰当的一项是（ ）：The old clock which was made in France a century ago has been kept by the museum.",
           "options": [
-            "博物馆保存着那台百年前法国制造的老钟。",
             "老钟被博物馆被保存，它一百年前在法国做。",
+            "博物馆保存着那台百年前法国制造的老钟。",
             "法国制造的老钟一百年前被博物馆做出来了。",
             "博物馆被老钟保存，它是法国一百年前的。"
           ],
           "answer": 1,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 主干 the old clock has been kept，by the museum 是施动者 → ② which 从句较短，前置为“百年前法国制造的”；被动转主动以博物馆作主语 → ③ kept 译为“保存”，不能误作制造 → ④ 选 1。干扰项 0 双被动堆叠；2 把 kept 误作 made，语义错；3 主被动颠倒，博物馆被老钟保存。",
+          "explain": "① 先找被动结构与 by 后的施动者 → ② 施动者提为汉语主语、被动转主动，定语与时间状语按汉语习惯前置 → ③ 对照选项，只有一项主干、施受关系与语序准确，其余存在“被”字堆叠、主被动颠倒或定语错位 → ④ 选 1。",
           "syllabusId": "en-18"
         },
         {
@@ -10388,14 +10388,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉④：被动转主动与长定语拆分",
           "q": "下列译文最恰当的一项是（ ）：The materials for the workshop will be prepared by the teaching group tomorrow.",
           "options": [
-            "教学小组明天会准备好工作坊的材料。",
             "工作坊的材料明天被教学小组准备，准备者是教学组。",
             "教学组将被工作坊材料准备好，在明天。",
+            "教学小组明天会准备好工作坊的材料。",
             "明天材料被准备好，教学小组准备工作坊。"
           ],
           "answer": 2,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 被动 will be prepared，施动者是 the teaching group → ② 转主动，以教学小组作主语；for the workshop 译为“工作坊的” → ③ tomorrow 译为“明天”，prepare 译为“准备好” → ④ 选 2。干扰项 0 被动腔重并重复施动者；1 主被动颠倒，教学组被材料准备；3 信息残缺，丢了材料与准备关系。",
+          "explain": "① 先找被动结构与 by 后的施动者 → ② 施动者提为汉语主语、被动转主动，定语与时间状语按汉语习惯前置 → ③ 对照选项，只有一项主干、施受关系与语序准确，其余存在“被”字堆叠、主被动颠倒或定语错位 → ④ 选 2。",
           "syllabusId": "en-18"
         },
         {
@@ -10403,14 +10403,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉④：被动转主动与长定语拆分",
           "q": "下列译文最恰当的一项是（ ）：The notice posted on the bulletin board was read by every student in the hall.",
           "options": [
-            "大厅里每个学生都读了公告栏上张贴的通知。",
             "公告栏上的通知被大厅里每个学生被读了一遍。",
             "每个学生被通知读，贴在公告栏上。",
-            "通知张贴在公告板，学生在大厅被读通知。"
+            "通知张贴在公告板，学生在大厅被读通知。",
+            "大厅里每个学生都读了公告栏上张贴的通知。"
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 被动 was read，施动者是 every student in the hall → ② posted on the bulletin board 是后置定语，前置为“公告栏上张贴的通知”；被动转主动 → ③ 地点 in the hall 译为“大厅里” → ④ 选 3。干扰项 0 双被动堆叠；1 主被动颠倒，学生被通知读；2 语序割裂，读通知的关系错位。",
+          "explain": "① 先找被动结构与 by 后的施动者 → ② 施动者提为汉语主语、被动转主动，定语与时间状语按汉语习惯前置 → ③ 对照选项，只有一项主干、施受关系与语序准确，其余存在“被”字堆叠、主被动颠倒或定语错位 → ④ 选 3。",
           "syllabusId": "en-18"
         }
       ],
@@ -10435,14 +10435,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉④：被动转主动与长定语拆分",
           "q": "下列译文最恰当的一项是（ ）：The proposal, which had been drafted by the young engineer after three rounds of discussion, was approved at yesterday's meeting.",
           "options": [
-            "昨天会议上批准了那份由年轻工程师经过三轮讨论起草的提案。",
             "提案被年轻工程师起草了三轮讨论，昨天会议被批准。",
             "年轻工程师被提案批准，经过三轮讨论，在昨天会上。",
+            "昨天会议上批准了那份由年轻工程师经过三轮讨论起草的提案。",
             "三轮讨论后的提案被工程师批准，会议昨天起草了它。"
           ],
           "answer": 2,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 主干 the proposal was approved，which 从句是较长定语 → ② 从句按汉语拆成“由年轻工程师经过三轮讨论起草的”，先定语后主句；at yesterday's meeting 译为“昨天会议上” → ③ approved 译为“批准”，drafted 译为“起草” → ④ 选 2。干扰项 0 被动堆砌；1 主被动颠倒，工程师被提案批准；3 起草与批准的对象错位。",
+          "explain": "① 先找被动结构与 by 后的施动者 → ② 施动者提为汉语主语、被动转主动，定语与时间状语按汉语习惯前置 → ③ 对照选项，只有一项主干、施受关系与语序准确，其余存在“被”字堆叠、主被动颠倒或定语错位 → ④ 选 2。",
           "syllabusId": "en-18"
         },
         {
@@ -10450,14 +10450,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉④：被动转主动与长定语拆分",
           "q": "下列译文最恰当的一项是（ ）：The letters sent to the applicants last Friday will be answered by the office early next week.",
           "options": [
-            "办公室将在下周初答复上周五寄给申请者的那些信件。",
             "上周五被寄给申请者的信被办公室回答，在下周初。",
             "申请者被信件寄到上周五，办公室回答了申请者。",
-            "办公室寄信给申请者，下周初被答复的是信件。"
+            "办公室寄信给申请者，下周初被答复的是信件。",
+            "办公室将在下周初答复上周五寄给申请者的那些信件。"
           ],
           "answer": 3,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 被动 will be answered，施动者是 the office → ② sent to the applicants last Friday 是后置定语，前置为“上周五寄给申请者的那些信件”；转主动以办公室作主语 → ③ early next week 译为“下周初”，answered 译为“答复” → ④ 选 3。干扰项 0 双被动堆叠；1 主被动颠倒，申请者被信件寄到；2 把寄出与答复的对象搞反。",
+          "explain": "① 先找被动结构与 by 后的施动者 → ② 施动者提为汉语主语、被动转主动，定语与时间状语按汉语习惯前置 → ③ 对照选项，只有一项主干、施受关系与语序准确，其余存在“被”字堆叠、主被动颠倒或定语错位 → ④ 选 3。",
           "syllabusId": "en-18"
         },
         {
@@ -10465,14 +10465,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉④：被动转主动与长定语拆分",
           "q": "下列译文最恰当的一项是（ ）：The program designed for new trainees is now being watched by learners in twelve city centers.",
           "options": [
-            "为新学员设计的项目目前正在十二家城市中心供学员观看。",
             "新学员被设计了项目，十二家中心的学习者正被观看。",
+            "为新学员设计的项目目前正在十二家城市中心供学员观看。",
             "项目被设计给新学员，观看者是十二家中心的学习者。",
             "十二家城市中心被项目观看，学习者设计新项目。"
           ],
           "answer": 1,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 被动 is now being watched，施动者是 learners in twelve city centers → ② designed for new trainees 前置为“为新学员设计的项目”；现在进行被动按汉语译为“正在……供观看” → ③ twelve city centers 译为“十二家城市中心” → ④ 选 1。干扰项 0 主被动颠倒，新学员被设计项目；2 被动腔重、观看者重复；3 中心被项目观看，语义全反。",
+          "explain": "① 先找被动结构与 by 后的施动者 → ② 施动者提为汉语主语、被动转主动，定语与时间状语按汉语习惯前置 → ③ 对照选项，只有一项主干、施受关系与语序准确，其余存在“被”字堆叠、主被动颠倒或定语错位 → ④ 选 1。",
           "syllabusId": "en-18"
         }
       ],
@@ -10497,14 +10497,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉④：被动转主动与长定语拆分",
           "q": "下列译文最恰当的一项是（ ）：The system developed by the IT department after a month of trial has been adopted by three branches, and its user manual will be printed next month.",
           "options": [
-            "信息技术部门试运行一个月后开发的系统已被三家分公司采用，使用手册将于下月印制。",
+            "信息技术部门试运行一个月后开发的系统已被三家分公司采用，手册下个月被部门打印。",
             "信息技术部门试运行一个月后开发的系统已被三家分公司采用，下月还将印制使用手册。",
             "三家分公司被系统开发，试运行一个月后采用了手册，下月印制。",
             "系统被部门开发一个月，三家分公司采用它，手册被部门打印下个月。"
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 主干 the system has been adopted by three branches；developed by... 是后置定语 → ② 定语前置为“信息技术部门试运行一个月后开发的系统”；后半句 its user manual 转主动表述“下月还将印制使用手册” → ③ printed 译为“印制”，next month 译为“下月” → ④ 选 1。干扰项 0 后半句保留被动腔；2 主被动颠倒，分公司被系统开发；3 双被动堆叠且语序混乱。",
+          "explain": "① 主干 the system has been adopted by three branches；developed by... 是后置定语 → ② 定语前置为“信息技术部门试运行一个月后开发的系统”；后半句 its user manual 转主动表述“下月还将印制使用手册” → ③ printed 译为“印制”，next month 译为“下月” → ④ 选 1。干扰项 0 后半句被动腔重且语序乱；2 主被动颠倒；3 双被动堆叠且语序混乱。",
           "syllabusId": "en-18"
         },
         {
@@ -10512,14 +10512,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉④：被动转主动与长定语拆分",
           "q": "下列译文最恰当的一项是（ ）：The workers who were trained at the local center last winter are now responsible for the machines that will be moved to the new workshop next month.",
           "options": [
-            "去年冬天在本地培训中心受训的工人，现在负责那些下月将搬到新车间的机器。",
             "工人们被去年冬天中心培训，机器将被搬到新车间，工人被机器负责。",
             "本地中心培训了工人，新车间下月被搬走机器，机器负责工人。",
+            "去年冬天在本地培训中心受训的工人，现在负责那些下月将搬到新车间的机器。",
             "工人去年冬天被培训，机器将搬到新车间，工人负责被移动的车间。"
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① who 从句修饰 workers，that 从句修饰 machines，分别判断长短 → ② 两个从句都较短，前置为“去年冬天在本地培训中心受训的工人”“下月将搬到新车间的机器” → ③ are responsible for 译为“负责”，new workshop 译为“新车间” → ④ 选 2。干扰项 0 被动腔重且工人被机器负责；1 主被动颠倒，车间被搬走机器；3 把车间误作被移动对象，指代错位。",
+          "explain": "① 先找被动结构与 by 后的施动者 → ② 施动者提为汉语主语、被动转主动，定语与时间状语按汉语习惯前置 → ③ 对照选项，只有一项主干、施受关系与语序准确，其余存在“被”字堆叠、主被动颠倒或定语错位 → ④ 选 2。",
           "syllabusId": "en-18"
         },
         {
@@ -10527,14 +10527,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉④：被动转主动与长定语拆分",
           "q": "下列译文最恰当的一项是（ ）：When the reading corner was set up in the dormitory last term, books donated by graduates were placed on the shelves, and rules about borrowing were posted on the wall by the student union.",
           "options": [
-            "上学期宿舍阅读角设立时，毕业生捐赠的图书摆上了书架，借阅规则由学生会贴在了墙上。",
             "阅读角被设立在宿舍，毕业生被捐书，书架被放上书，学生会被规则张贴。",
             "上学期学生会设立阅读角，毕业生捐赠书架，图书贴在墙上。",
-            "宿舍阅读角被上学期设立，规则被学生借出，毕业生捐书上墙。"
+            "宿舍阅读角被上学期设立，规则被学生借出，毕业生捐书上墙。",
+            "上学期宿舍阅读角设立时，毕业生捐赠的图书摆上了书架，借阅规则由学生会贴在了墙上。"
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 三个被动结构分别找施动者：set up 无明确施动用无主句，placed 的施动者泛指，posted by the student union 转主动 → ② donated by graduates 前置为“毕业生捐赠的图书”；last term 译为“上学期” → ③ rules about borrowing 译为“借阅规则”，student union 译为“学生会” → ④ 选 3。干扰项 0 全句被动堆砌；1 信息错位，学生会与规则关系颠倒；2 把 books 误作书架、posted 误作借出。",
+          "explain": "① 先找被动结构与 by 后的施动者 → ② 施动者提为汉语主语、被动转主动，定语与时间状语按汉语习惯前置 → ③ 对照选项，只有一项主干、施受关系与语序准确，其余存在“被”字堆叠、主被动颠倒或定语错位 → ④ 选 3。",
           "syllabusId": "en-18"
         }
       ]
@@ -10593,14 +10593,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉⑤：代词指代与省略补充",
           "q": "下列译文最恰当的一项是（ ）：Maria finished her chemistry homework and left it on the desk before going out.",
           "options": [
-            "玛丽亚做完化学作业，出门前把它放在了书桌上。",
             "玛丽亚做完作业，把化学留在桌上，然后出去了。",
+            "玛丽亚做完化学作业，出门前把它放在了书桌上。",
             "化学作业被玛丽亚做完，它被放在桌子上出门前。",
             "玛丽亚离开作业，把桌子留在出门前。"
           ],
           "answer": 1,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① it 回读指代 her chemistry homework，是“化学作业” → ② left it on the desk 译为“把它放在书桌上”，before going out 译为“出门前” → ③ 后半句省略主语按汉语补出 → ④ 选 1。干扰项 0 把 it 误代成“化学”，作业被丢掉；2 被动堆砌；3 leave 误作“离开”，桌子被留下，语义全反。",
+          "explain": "① 先回读上文，落实代词 it/one/them 等的具体所指 → ② 英文省略成分按汉语补出，指代前后一致不悬空 → ③ 对照选项，只有一项所指明确、译文通顺，其余存在代词悬空、照译“它/他”或主宾颠倒 → ④ 选 1。",
           "syllabusId": "en-18"
         },
         {
@@ -10608,14 +10608,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉⑤：代词指代与省略补充",
           "q": "下列译文最恰当的一项是（ ）：This is the reason why the workshop was moved to the larger room.",
           "options": [
-            "这就是工作坊搬到更大房间的原因。",
             "这是工作坊被搬到大房间，理由是这。",
             "工作坊被大房间搬走，这是理由。",
+            "这就是工作坊搬到更大房间的原因。",
             "更大房间移动了工作坊，这就是原因。"
           ],
           "answer": 2,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① This 在句首指上文提到的情况，译“这”即可，不悬空 → ② the reason why... 译为“……的原因”；was moved to 译为“搬到” → ③ the larger room 译为“更大房间”，workshop 译为“工作坊” → ④ 选 2。干扰项 0 This 重复成“理由是这”，指代拖沓；1 主被动颠倒，工作坊被房间搬走；3 move 误作“移动了”，主宾关系错。",
+          "explain": "① 先回读上文，落实代词 it/one/them 等的具体所指 → ② 英文省略成分按汉语补出，指代前后一致不悬空 → ③ 对照选项，只有一项所指明确、译文通顺，其余存在代词悬空、照译“它/他”或主宾颠倒 → ④ 选 2。",
           "syllabusId": "en-18"
         },
         {
@@ -10623,14 +10623,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉⑤：代词指代与省略补充",
           "q": "下列译文最恰当的一项是（ ）：The old photo reminded Lily of her childhood; she kept it for over twenty years.",
           "options": [
-            "那张旧照片让莉莉想起童年，她已经保存了它二十多年。",
             "旧照片提醒莉莉童年，它被她保存了二十年以上。",
             "莉莉想起照片，童年被保存了二十多年。",
-            "童年让莉莉记起旧照片，她保留了二十多年。"
+            "童年让莉莉记起旧照片，她保留了二十多年。",
+            "那张旧照片让莉莉想起童年，她已经保存了它二十多年。"
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① it 回读指代 the old photo，是“那张旧照片” → ② remind sb. of sth. 译为“让某人想起某事”，不直译“提醒”；kept 译为“保存” → ③ over twenty years 译为“二十多年” → ④ 选 3。干扰项 0 remind 误译且被动堆砌；1 it 误代成童年；2 主宾颠倒，童年被照片记起。",
+          "explain": "① 先回读上文，落实代词 it/one/them 等的具体所指 → ② 英文省略成分按汉语补出，指代前后一致不悬空 → ③ 对照选项，只有一项所指明确、译文通顺，其余存在代词悬空、照译“它/他”或主宾颠倒 → ④ 选 3。",
           "syllabusId": "en-18"
         }
       ],
@@ -10655,14 +10655,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉⑤：代词指代与省略补充",
           "q": "下列译文最恰当的一项是（ ）：Between the two reading rooms, the smaller one is often used for group discussion; it has four round tables.",
           "options": [
-            "两间阅览室中，较小的那间常用来小组讨论，里面有四张圆桌。",
             "两间阅览室中，小的那个常被讨论，它有四张圆桌。",
             "圆桌被较小阅览室使用，讨论有四张桌子。",
+            "两间阅览室中，较小的那间常用来小组讨论，里面有四张圆桌。",
             "小阅览室用于小组讨论，它们有四张圆桌。"
           ],
           "answer": 2,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① one 指代 the reading room，it 同样回读这间较小的阅览室 → ② is often used for 译为“常用来”；group discussion 译为“小组讨论” → ③ four round tables 译为“四张圆桌”，it 转译为“里面”更自然 → ④ 选 2。干扰项 0 used for 误作“被讨论”；1 主被动颠倒，圆桌被阅览室使用；2 it 误作复数“它们”。",
+          "explain": "① 先回读上文，落实代词 it/one/them 等的具体所指 → ② 英文省略成分按汉语补出，指代前后一致不悬空 → ③ 对照选项，只有一项所指明确、译文通顺，其余存在代词悬空、照译“它/他”或主宾颠倒 → ④ 选 2。",
           "syllabusId": "en-18"
         },
         {
@@ -10670,14 +10670,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉⑤：代词指代与省略补充",
           "q": "下列译文最恰当的一项是（ ）：Tom missed the morning lecture, so the tutor lent him the notes taken in class.",
           "options": [
-            "汤姆错过了上午的课，于是辅导老师把课堂笔记借给了他。",
             "汤姆错过讲座，辅导老师把笔记借给了课堂。",
             "上午讲座被汤姆错过，他把笔记借给老师。",
-            "笔记被辅导老师借出，汤姆错过了课堂，他借了老师。"
+            "笔记被辅导老师借出，汤姆错过了课堂，他借了老师。",
+            "汤姆错过了上午的课，于是辅导老师把课堂笔记借给了他。"
           ],
           "answer": 3,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① him 回读指代 Tom，是“汤姆”；the notes taken in class 是“课堂笔记” → ② lent him 译为“借给他”，so 译为“于是” → ③ missed the morning lecture 译为“错过了上午的课” → ④ 选 3。干扰项 0 him 误代成课堂；1 主被动颠倒，汤姆把笔记借给老师；2 笔记被借出且他借了老师，指代全乱。",
+          "explain": "① 先回读上文，落实代词 it/one/them 等的具体所指 → ② 英文省略成分按汉语补出，指代前后一致不悬空 → ③ 对照选项，只有一项所指明确、译文通顺，其余存在代词悬空、照译“它/他”或主宾颠倒 → ④ 选 3。",
           "syllabusId": "en-18"
         },
         {
@@ -10685,14 +10685,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉⑤：代词指代与省略补充",
           "q": "下列译文最恰当的一项是（ ）：The two dictionaries on the shelf are both useful; this one covers everyday words, and that one focuses on technical terms.",
           "options": [
-            "架子上两本词典都有用：这本收录日常词汇，那本侧重专业术语。",
             "架子上两本词典都有用，这个覆盖日常词，那个集中技术条款。",
+            "架子上两本词典都有用：这本收录日常词汇，那本侧重专业术语。",
             "词典被放在架子上，它们有用，这本是技术词。",
             "日常词汇被这本词典收录，技术术语被那本覆盖，两本有用。"
           ],
           "answer": 1,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① this one / that one 分别回读两本词典，近指“这本”、远指“那本” → ② covers 译为“收录”，focuses on 译为“侧重”；everyday words 译为“日常词汇” → ③ technical terms 译为“专业术语”，不直译“技术条款” → ④ 选 1。干扰项 0 that one 误作“那个”、terms 误作条款；1 被动堆砌；2 后半句被动腔且术语被覆盖。",
+          "explain": "① 先回读上文，落实代词 it/one/them 等的具体所指 → ② 英文省略成分按汉语补出，指代前后一致不悬空 → ③ 对照选项，只有一项所指明确、译文通顺，其余存在代词悬空、照译“它/他”或主宾颠倒 → ④ 选 1。",
           "syllabusId": "en-18"
         }
       ],
@@ -10717,14 +10717,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉⑤：代词指代与省略补充",
           "q": "下列译文最恰当的一项是（ ）：The garden behind the office looks neat because volunteers take care of it; they water the flowers and pull the weeds every weekend.",
           "options": [
-            "办公室后面的花园很整洁，是志愿者在打理：他们每个周末浇水、拔草。",
             "办公室后花园被志愿者照顾，它整齐；他们浇花拔草每个周末。",
             "志愿者被花园照顾，花被他们浇水，周末拔草的是办公室。",
-            "花园在办公室后面，它被浇水拔草，志愿者周末打理它。"
+            "花园在办公室后面，它被浇水拔草，志愿者周末打理它。",
+            "办公室后面的花园很整洁，是志愿者在打理：他们每个周末浇水、拔草。"
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① it 回读 the garden，they 指代 volunteers → ② take care of 译为“打理”，water the flowers 译为“浇水”，pull the weeds 译为“拔草” → ③ every weekend 译为“每个周末”，behind the office 译为“办公室后面” → ④ 选 3。干扰项 0 被动腔重；1 主被动颠倒，志愿者被花园照顾；2 it 误作花园被浇水拔草，语序被动堆砌。",
+          "explain": "① 先回读上文，落实代词 it/one/them 等的具体所指 → ② 英文省略成分按汉语补出，指代前后一致不悬空 → ③ 对照选项，只有一项所指明确、译文通顺，其余存在代词悬空、照译“它/他”或主宾颠倒 → ④ 选 3。",
           "syllabusId": "en-18"
         },
         {
@@ -10732,14 +10732,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉⑤：代词指代与省略补充",
           "q": "下列译文最恰当的一项是（ ）：The agreement between the two sides was signed last Monday; it means that the workshop will open next spring.",
           "options": [
-            "双方上周一签署了协议，这意味着工作坊将于明年春天开张。",
             "协议被双方上周一签署，它意味着工作坊将打开明年春天。",
             "双方被协议签署，工作坊明年春天被打开，它意味着协议。",
+            "双方上周一签署了协议，这意味着工作坊将于明年春天开张。",
             "上周一协议签署，工作坊被双方打开，这意味着春天。"
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① it 回读 the agreement，指“协议”这件事，译为“这” → ② was signed 转主动“签署了”；means 译为“意味着” → ③ open 此处指工作坊开张，next spring 译为“明年春天” → ④ 选 2。干扰项 0 被动腔重且 open 直译“打开”；1 主被动颠倒，双方被协议签署；2 信息残缺，协议被春天取代。",
+          "explain": "① 先回读上文，落实代词 it/one/them 等的具体所指 → ② 英文省略成分按汉语补出，指代前后一致不悬空 → ③ 对照选项，只有一项所指明确、译文通顺，其余存在代词悬空、照译“它/他”或主宾颠倒 → ④ 选 2。",
           "syllabusId": "en-18"
         },
         {
@@ -10747,14 +10747,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "英译汉⑤：代词指代与省略补充",
           "q": "下列译文最恰当的一项是（ ）：Lily borrowed a novel from the community library last week. She found it so engaging that she recommended it to her deskmate, who promised to return it by the end of the month.",
           "options": [
-            "莉莉上周从社区图书馆借了一本小说，她觉得很精彩，就推荐给了同桌，同桌答应月底前归还。",
             "莉莉从图书馆借了小说，她发现它迷人，推荐它给同桌，他承诺月底还它。",
+            "莉莉上周从社区图书馆借了一本小说，她觉得很精彩，就推荐给了同桌，同桌答应月底前归还。",
             "小说被莉莉借出，同桌被推荐，它被承诺月底归还。",
             "社区图书馆借给莉莉小说，同桌归还了它，月底承诺推荐。"
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 三个 it 都回读 a novel，who 指代 her deskmate → ② found it engaging 译为“觉得很精彩”，recommended it to 译为“推荐给”；return it 译为“归还” → ③ by the end of the month 译为“月底前”，community library 译为“社区图书馆” → ④ 选 1。干扰项 0 代词照译“它”且性别指代混淆；2 被动堆砌，同桌被推荐；3 主宾颠倒，图书馆借给莉莉、同桌归还小说。",
+          "explain": "① 先回读上文，落实代词 it/one/them 等的具体所指 → ② 英文省略成分按汉语补出，指代前后一致不悬空 → ③ 对照选项，只有一项所指明确、译文通顺，其余存在代词悬空、照译“它/他”或主宾颠倒 → ④ 选 1。",
           "syllabusId": "en-18"
         }
       ]
@@ -10813,14 +10813,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英①：四步成句",
           "q": "下列英文翻译最恰当的一项是（ ）：学生们正在阅览室里整理上周收集的练习册。",
           "options": [
-            "The students are sorting the exercise books collected last week in the reading room.",
             "The students sort exercise book collect last week in reading room.",
+            "The students are sorting the exercise books collected last week in the reading room.",
             "Exercise books are sorted by students, collect last week in reading room.",
             "The reading room sorts exercise books for students last week."
           ],
           "answer": 1,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 定主干：学生们（主语）＋整理（谓语）＋练习册（宾语），“正在”提示现在进行时 → ② “上周收集的”用过去分词 collected last week 作后置定语；exercise books 用复数 → ③ 地点 in the reading room，核对冠词与单复数 → ④ 选 1。干扰项 0 时态、单复数、冠词全缺；2 被动与原意偏且结构残缺；3 主宾颠倒，阅览室整理练习册。",
+          "explain": "① 先定主谓宾主干，再定时态语态 → ② 补定语状语、冠词介词，核对主谓一致与单复数 → ③ 对照选项，只有一项句型完整、被动与时态正确，其余缺被动助动词、主宾颠倒或单复数介词残缺 → ④ 选 1。",
           "syllabusId": "en-28"
         },
         {
@@ -10828,14 +10828,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英①：四步成句",
           "q": "下列英文翻译最恰当的一项是（ ）：这家书店每天早上八点开门，周末顾客更多。",
           "options": [
-            "The bookstore opens at eight every morning, and it has more customers on weekends.",
             "The bookstore open at eight every morning, it have more customer on weekend.",
             "Every morning eight opens the bookstore, customers more in weekend.",
+            "The bookstore opens at eight every morning, and it has more customers on weekends.",
             "Bookstore is opened at eight daily, more customers on weekend."
           ],
           "answer": 2,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 定主干：书店（主语）＋开门（谓语），“每天”提示一般现在时，第三人称单数 opens → ② 两句用 and 连接，it 指代书店；customers 用复数，on weekends 为固定介词搭配 → ③ 核对主谓一致、单复数与冠词 → ④ 选 2。干扰项 0 主谓不一致、逗号粘连、customer 未复数；1 语序颠倒且缺冠词；3 误用被动 daily，书店主动开门。",
+          "explain": "① 先定主谓宾主干，再定时态语态 → ② 补定语状语、冠词介词，核对主谓一致与单复数 → ③ 对照选项，只有一项句型完整、被动与时态正确，其余缺被动助动词、主宾颠倒或单复数介词残缺 → ④ 选 2。",
           "syllabusId": "en-28"
         },
         {
@@ -10843,14 +10843,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英①：四步成句",
           "q": "下列英文翻译最恰当的一项是（ ）：报告已经发给负责人了，他们明天会反馈意见。",
           "options": [
-            "The report has been sent to the person in charge, who will give feedback tomorrow.",
             "The report has sent to responsible person, they will feedback tomorrow.",
             "The person in charge has sent the report, feedback will be given tomorrow.",
-            "Report already sent to charge, they feedback tomorrow."
+            "Report already sent to charge, they feedback tomorrow.",
+            "The report has been sent to the person in charge, who will give feedback tomorrow."
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 定主干：报告被发出，用现在完成被动 has been sent → ② “负责人” the person in charge；后半句用 who 引导从句，give feedback 译为“反馈意见” → ③ 核对被动助动词、冠词与 tomorrow 对应将来时 → ④ 选 3。干扰项 0 缺被动、主谓一致错；1 主被动颠倒，负责人发报告；2 缺被动助动词、charge 用词错、结构残缺。",
+          "explain": "① 先定主谓宾主干，再定时态语态 → ② 补定语状语、冠词介词，核对主谓一致与单复数 → ③ 对照选项，只有一项句型完整、被动与时态正确，其余缺被动助动词、主宾颠倒或单复数介词残缺 → ④ 选 3。",
           "syllabusId": "en-28"
         }
       ],
@@ -10875,14 +10875,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英①：四步成句",
           "q": "下列英文翻译最恰当的一项是（ ）：这套旧设备虽然外观陈旧，但仍可用于课堂演示。",
           "options": [
-            "Although this old equipment looks worn, it can still be used for classroom demonstrations.",
             "Although this old equipment looks old, but it still can use for class show.",
             "This old equipment looks worn, however it can still use for demonstrate in class.",
+            "Although this old equipment looks worn, it can still be used for classroom demonstrations.",
             "Although old equipment looks old, still it use for classroom demonstration."
           ],
           "answer": 2,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 定主干：设备（主语）＋可用于（谓语），设备是被使用，用被动 be used for → ② “虽然”用 Although，不与 but 叠用；“课堂演示” classroom demonstrations 用复数 → ③ 核对被动结构、冠词与连词 → ④ 选 2。干扰项 0 Although 与 but 叠用且缺被动；1 however 结构错、缺被动；2 缺冠词、主谓一致错、被动缺失。",
+          "explain": "① 先定主谓宾主干，再定时态语态 → ② 补定语状语、冠词介词，核对主谓一致与单复数 → ③ 对照选项，只有一项句型完整、被动与时态正确，其余缺被动助动词、主宾颠倒或单复数介词残缺 → ④ 选 2。",
           "syllabusId": "en-28"
         },
         {
@@ -10890,14 +10890,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英①：四步成句",
           "q": "下列英文翻译最恰当的一项是（ ）：通知贴在公告栏上之后，报名人数在一周内增加了一倍。",
           "options": [
-            "After the notice was posted on the bulletin board, the number of sign-ups doubled within a week.",
             "After notice posted on bulletin board, sign-up number increase double in one week.",
             "The bulletin board posted notice, number of students doubled after a week.",
-            "After the notice posting on board, sign-ups doubled in a week time."
+            "After the notice posting on board, sign-ups doubled in a week time.",
+            "After the notice was posted on the bulletin board, the number of sign-ups doubled within a week."
           ],
           "answer": 3,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 定主干：通知被张贴，用被动 was posted；“报名人数” the number of sign-ups → ② “增加了一倍” doubled；“一周内” within a week，after 引导时间从句 → ③ 核对被动助动词、冠词与时态 → ④ 选 3。干扰项 0 缺被动助动词、时态与单复数错；1 主被动颠倒，公告栏贴通知；2 分词结构错、week 形式错。",
+          "explain": "① 先定主谓宾主干，再定时态语态 → ② 补定语状语、冠词介词，核对主谓一致与单复数 → ③ 对照选项，只有一项句型完整、被动与时态正确，其余缺被动助动词、主宾颠倒或单复数介词残缺 → ④ 选 3。",
           "syllabusId": "en-28"
         },
         {
@@ -10905,14 +10905,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英①：四步成句",
           "q": "下列英文翻译最恰当的一项是（ ）：教练建议队员在比赛前保证睡眠，不要连续加练。",
           "options": [
-            "The coach advises the players to get enough sleep before the match and not to keep training on end.",
             "The coach suggest players sleep enough before match, don't train extra.",
+            "The coach advises the players to get enough sleep before the match and not to keep training on end.",
             "The coach advises players enough sleep before match, not training continuously.",
             "The coach recommends players get sleep, don't keep train before match."
           ],
           "answer": 1,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 定主干：教练（主语）＋建议（谓语）＋队员（宾语）；advise sb. to do sth. 为固定搭配 → ② 否定并列用 and not to do；“比赛前” before the match，“连续加练” keep training on end → ③ 核对主谓一致、不定式结构与冠词 → ④ 选 1。干扰项 0 主谓一致错、结构残缺；2 advise 后缺不定式、搭配错；3 recommend 不接 sb. to do、train 形式错。",
+          "explain": "① 先定主谓宾主干，再定时态语态 → ② 补定语状语、冠词介词，核对主谓一致与单复数 → ③ 对照选项，只有一项句型完整、被动与时态正确，其余缺被动助动词、主宾颠倒或单复数介词残缺 → ④ 选 1。",
           "syllabusId": "en-28"
         }
       ],
@@ -10937,14 +10937,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英①：四步成句",
           "q": "下列英文翻译最恰当的一项是（ ）：这些练习题按基础、提升、挑战三档编排，每档四题，学员答对三题即可进入下一档。",
           "options": [
-            "These exercises are arranged in three levels — basic, improvement, and challenge — with four questions in each; learners may move to the next level after answering three correctly.",
             "These exercise arrange basic, improve, challenge three level, each four question, learner answer three can enter next.",
             "Three levels arrange these exercises, each has four questions, students answer three right can next level.",
+            "These exercises are arranged in three levels — basic, improvement, and challenge — with four questions in each; learners may move to the next level after answering three correctly.",
             "Exercises are arranged three kinds: basic, improve, challenge, four per level, answer three then learner pass next."
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 定主干：练习题被编排，用被动 are arranged；“三档” three levels → ② “每档四题” with four questions in each；“进入下一档” move to the next level，after answering three correctly 作状语 → ③ 核对被动、单复数与平行结构 → ④ 选 2。干扰项 0 缺被动、单复数与结构全错；1 主被动颠倒、结构残缺；2 连词缺失、平行结构错、answer 形式错。",
+          "explain": "① 先定主谓宾主干，再定时态语态 → ② 补定语状语、冠词介词，核对主谓一致与单复数 → ③ 对照选项，只有一项句型完整、被动与时态正确，其余缺被动助动词、主宾颠倒或单复数介词残缺 → ④ 选 2。",
           "syllabusId": "en-28"
         },
         {
@@ -10952,14 +10952,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英①：四步成句",
           "q": "下列英文翻译最恰当的一项是（ ）：由于上周暴雨，体育馆的屋顶被损坏，维修队预计下周完成修缮。",
           "options": [
-            "The gym roof was damaged by last week's heavy rain, and the repair team expects to finish the repairs next week.",
             "Last week heavy rain damaged gym roof, repair team will finish repair next week expected.",
             "The gym roof damaged by rainstorm last week, repair team will complete it next week, expected.",
-            "Heavy rain last week was damaged roof, repair team expect finish repair next week."
+            "Heavy rain last week was damaged roof, repair team expect finish repair next week.",
+            "The gym roof was damaged by last week's heavy rain, and the repair team expects to finish the repairs next week."
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 定主干：屋顶被损坏，用被动 was damaged；维修队（主语）＋预计完成（谓语） → ② “上周暴雨” last week's heavy rain；“完成修缮” finish the repairs；next week 提示将来 → ③ 核对被动助动词、所有格与主谓一致 → ④ 选 3。干扰项 0 缺冠词、语序与 expected 位置错；1 缺被动助动词、结构残缺；2 主被动颠倒，雨被屋顶损坏、expect 结构错。",
+          "explain": "① 先定主谓宾主干，再定时态语态 → ② 补定语状语、冠词介词，核对主谓一致与单复数 → ③ 对照选项，只有一项句型完整、被动与时态正确，其余缺被动助动词、主宾颠倒或单复数介词残缺 → ④ 选 3。",
           "syllabusId": "en-28"
         },
         {
@@ -10967,14 +10967,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英①：四步成句",
           "q": "下列英文翻译最恰当的一项是（ ）：图书馆规定：读者每次最多借五本书，借期两周；逾期未还的，需要按规定缴纳罚款。",
           "options": [
-            "The library rule says: each reader may borrow at most five books for two weeks; those who keep them overdue must pay a fine according to the rules.",
             "Library rule: reader borrow five books most, two weeks, overdue need pay fine by rule.",
+            "The library rule says: each reader may borrow at most five books for two weeks; those who keep them overdue must pay a fine according to the rules.",
             "The library allows five books each reader borrow, two weeks keep; overdue readers pay fine rule.",
             "Reader can borrow at most five book, keep two week, late return must fine according rules."
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 定主干：读者（主语）＋借（borrow）；逾期者（those who...）＋缴纳（pay a fine） → ② “最多” at most；“借期两周” for two weeks；“按规定” according to the rules → ③ 核对单复数、定语从句与情态动词结构 → ④ 选 1。干扰项 0 缺结构、单复数与介词；1 搭配与结构错；2 book/week 未复数、fine 用作动词搭配错。",
+          "explain": "① 先定主谓宾主干，再定时态语态 → ② 补定语状语、冠词介词，核对主谓一致与单复数 → ③ 对照选项，只有一项句型完整、被动与时态正确，其余缺被动助动词、主宾颠倒或单复数介词残缺 → ④ 选 1。",
           "syllabusId": "en-28"
         }
       ]
@@ -11033,14 +11033,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英②：流水句合并与连词显化",
           "q": "下列英文翻译最恰当的一项是（ ）：她把笔记整理成清单，方便大家复习时查阅。",
           "options": [
-            "She put the notes into a checklist so that everyone can refer to them while reviewing.",
             "She organized notes list, everyone review can check them.",
+            "She put the notes into a checklist so that everyone can refer to them while reviewing.",
             "Putting notes into checklist, it is convenient everyone review consult.",
             "The notes were organized list, everyone convenient to review them."
           ],
           "answer": 1,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 主句“她整理笔记”，目的“方便查阅”用 so that 引导 → ② “清单” checklist；“复习时” while reviewing；“查阅” refer to them → ③ 核对目的连词、代词指代与冠词 → ④ 选 1。干扰项 0 逗号粘连、缺连词；2 分词悬垂、结构残缺；3 主被动颠倒、convenient 结构错。",
+          "explain": "① 一句只留一个限定谓语，次要信息转从句或分词短语 → ② 用连词显化并列、因果、对比或目的关系，杜绝逗号粘连 → ③ 对照选项，只有一项谓语完整、连词到位，其余双谓语粘连、分词悬垂或语序割裂 → ④ 选 1。",
           "syllabusId": "en-28"
         },
         {
@@ -11048,14 +11048,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英②：流水句合并与连词显化",
           "q": "下列英文翻译最恰当的一项是（ ）：老校区建于二十年前，新校区是去年投入使用的。",
           "options": [
-            "The old campus was built twenty years ago, while the new one was put into use last year.",
             "Old campus built twenty years ago, new campus used last year.",
             "Twenty years ago built old campus, last year new campus opened it.",
+            "The old campus was built twenty years ago, while the new one was put into use last year.",
             "The old campus building twenty years ago, new campus using last year."
           ],
           "answer": 2,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 两句形成对比，用 while 显化对照；两个校区均为被建造/被投入使用，用被动 → ② “二十年前” twenty years ago；“投入使用” put into use；last year 对应过去时 → ③ 核对被动结构、冠词与对比连词 → ④ 选 2。干扰项 0 缺被动、逗号粘连；1 语序颠倒、宾语多余；2 非谓语形式错，building/using 不能作谓语。",
+          "explain": "① 一句只留一个限定谓语，次要信息转从句或分词短语 → ② 用连词显化并列、因果、对比或目的关系，杜绝逗号粘连 → ③ 对照选项，只有一项谓语完整、连词到位，其余双谓语粘连、分词悬垂或语序割裂 → ④ 选 2。",
           "syllabusId": "en-28"
         },
         {
@@ -11063,14 +11063,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英②：流水句合并与连词显化",
           "q": "下列英文翻译最恰当的一项是（ ）：这条路线绕过市中心，沿途可以看到几座老厂房。",
           "options": [
-            "This route goes around the city center, where several old factory buildings can be seen along the way.",
             "This route bypasses city center, along it see several old factories.",
             "The city center is bypassed by route, old factories can along it see.",
-            "Going around center, several old factory buildings are seen by route."
+            "Going around center, several old factory buildings are seen by route.",
+            "This route goes around the city center, where several old factory buildings can be seen along the way."
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 主句“路线绕过市中心”，后句修饰沿途，用 where 引导定语从句 → ② “市中心” the city center；“老厂房” old factory buildings；“沿途” along the way → ③ 核对关系副词、被动与冠词 → ④ 选 3。干扰项 0 逗号粘连、缺从句连词；1 被动腔重、语序乱；2 分词悬垂，厂房不能主动绕路。",
+          "explain": "① 一句只留一个限定谓语，次要信息转从句或分词短语 → ② 用连词显化并列、因果、对比或目的关系，杜绝逗号粘连 → ③ 对照选项，只有一项谓语完整、连词到位，其余双谓语粘连、分词悬垂或语序割裂 → ④ 选 3。",
           "syllabusId": "en-28"
         }
       ],
@@ -11081,8 +11081,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "下列英文翻译最恰当的一项是（ ）：会议推迟了半小时，因为投影设备还在调试。",
           "options": [
             "The meeting was put off for half an hour, because the projector was still being adjusted.",
-            "Meeting delayed half hour, projector still调试ing, because.",
-            "The meeting postponed half an hour, projector was being调试, so.",
+            "Meeting delayed half an hour, projector still being adjusted, because.",
+            "The meeting postponed half an hour, projector was being adjusted, so.",
             "Half an hour delayed the meeting, projector adjusting still, because."
           ],
           "answer": 0,
@@ -11095,14 +11095,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英②：流水句合并与连词显化",
           "q": "下列英文翻译最恰当的一项是（ ）：这位作家不仅出版了三部小说，还长期为教育杂志撰写专栏。",
           "options": [
-            "The writer has not only published three novels but also written a long-running column for an education magazine.",
             "This writer not only publish three novels, but also write column long for magazine.",
             "The writer published three novels, and he long writes education magazine column.",
+            "The writer has not only published three novels but also written a long-running column for an education magazine.",
             "Not only three novels the writer published, but also column he writes for magazine."
           ],
           "answer": 2,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 两个并列成果用 not only...but also... 连接，前后形式一致 → ② “三部小说” three novels；“长期撰写专栏” written a long-running column；“教育杂志” education magazine → ③ 核对并列结构、主谓一致与冠词 → ④ 选 2。干扰项 0 主谓不一致、结构错；1 逗号粘连、搭配直译；2 倒装结构错位、并列形式不一致。",
+          "explain": "① 一句只留一个限定谓语，次要信息转从句或分词短语 → ② 用连词显化并列、因果、对比或目的关系，杜绝逗号粘连 → ③ 对照选项，只有一项谓语完整、连词到位，其余双谓语粘连、分词悬垂或语序割裂 → ④ 选 2。",
           "syllabusId": "en-28"
         },
         {
@@ -11110,14 +11110,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英②：流水句合并与连词显化",
           "q": "下列英文翻译最恰当的一项是（ ）：他把讲义提前发到班级群里，这样缺课的同学也能跟上进度。",
           "options": [
-            "He shared the handout in the class group ahead of time, so that absent students could keep up with the progress.",
             "He sent handout to class group early, absent students can keep progress, this way.",
             "The handout was sent early in group, missing students follow progress by this.",
-            "Sending handout ahead, class group, absent students keep up progress."
+            "Sending handout ahead, class group, absent students keep up progress.",
+            "He shared the handout in the class group ahead of time, so that absent students could keep up with the progress."
           ],
           "answer": 3,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 主句“他发讲义”，目的“跟上进度”用 so that 显化 → ② “提前” ahead of time；“班级群” the class group；“缺课的同学” absent students；“跟上进度” keep up with the progress → ③ 核对目的连词、被动与冠词 → ④ 选 3。干扰项 0 逗号粘连、缺连词；1 被动结构错、by this 搭配生硬；2 分词悬垂、结构残缺。",
+          "explain": "① 一句只留一个限定谓语，次要信息转从句或分词短语 → ② 用连词显化并列、因果、对比或目的关系，杜绝逗号粘连 → ③ 对照选项，只有一项谓语完整、连词到位，其余双谓语粘连、分词悬垂或语序割裂 → ④ 选 3。",
           "syllabusId": "en-28"
         },
         {
@@ -11125,14 +11125,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英②：流水句合并与连词显化",
           "q": "下列英文翻译最恰当的一项是（ ）：前半段讲语法规则，后半段做配套练习，两者穿插进行。",
           "options": [
-            "The first half covers grammar rules, while the second half offers related exercises, and the two parts run alternately.",
             "First half talk grammar, second half do exercise, two parts alternate them.",
+            "The first half covers grammar rules, while the second half offers related exercises, and the two parts run alternately.",
             "Grammar rules in first half, exercises in second, both go alternate.",
             "The first half covering rules, the second half practices, they alternate."
           ],
           "answer": 1,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 前后两段对比用 while 连接，末句总结用 and → ② “语法规则” grammar rules；“配套练习” related exercises；“穿插进行” run alternately → ③ 核对对比连词、主谓一致与单复数 → ④ 选 1。干扰项 0 逗号粘连、talk/do 主谓错；1 缺谓语、alternate 形式错；2 非谓语 covering 不能作谓语、逗号粘连。",
+          "explain": "① 一句只留一个限定谓语，次要信息转从句或分词短语 → ② 用连词显化并列、因果、对比或目的关系，杜绝逗号粘连 → ③ 对照选项，只有一项谓语完整、连词到位，其余双谓语粘连、分词悬垂或语序割裂 → ④ 选 1。",
           "syllabusId": "en-28"
         }
       ],
@@ -11157,14 +11157,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英②：流水句合并与连词显化",
           "q": "下列英文翻译最恰当的一项是（ ）：这套教材针对基础薄弱的学员编写，先讲核心概念，再配例句和练习，确保每一步都能落地。",
           "options": [
-            "Designed for learners with a weak foundation, the textbook first explains key concepts and then provides examples and exercises, ensuring that each step is practical.",
             "This textbook aims weak foundation students, first explain concepts, then give examples exercises, ensure each step land.",
             "Learners with weak foundation, textbook explains concepts, examples and exercises follow, each step ensuring.",
+            "Designed for learners with a weak foundation, the textbook first explains key concepts and then provides examples and exercises, ensuring that each step is practical.",
             "The textbook targeting weak students, first concept teaching, then exercise matching, ensure step practical."
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 句首用过去分词 Designed for... 作状语，主句只留一个谓语 explains...provides... → ② “基础薄弱的学员” learners with a weak foundation；“核心概念” key concepts；“确保” ensuring that... 现在分词作结果状语 → ③ 核对分词逻辑主语、并列结构与从句 → ④ 选 2。干扰项 0 结构错、并列谓语残缺；1 悬垂、语序割裂；2 非谓语 targeting 缺谓语、名词短语并列错。",
+          "explain": "① 一句只留一个限定谓语，次要信息转从句或分词短语 → ② 用连词显化并列、因果、对比或目的关系，杜绝逗号粘连 → ③ 对照选项，只有一项谓语完整、连词到位，其余双谓语粘连、分词悬垂或语序割裂 → ④ 选 2。",
           "syllabusId": "en-28"
         },
         {
@@ -11172,14 +11172,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英②：流水句合并与连词显化",
           "q": "下列英文翻译最恰当的一项是（ ）：雨停之后，队员们收拾好器材离开场地，教练把第二天的训练安排发到了群里。",
           "options": [
-            "After the rain stopped, the team packed up the equipment and left the field, and the coach posted the next day's training plan in the group.",
             "Rain stopped, team packed equipment left field, coach send training plan group next day.",
             "After rain stopping, team packed up, left field, coach posted plan to group next day.",
-            "The rain was stopped, equipment packed by team, field left, coach posted group arrangement."
+            "The rain was stopped, equipment packed by team, field left, coach posted group arrangement.",
+            "After the rain stopped, the team packed up the equipment and left the field, and the coach posted the next day's training plan in the group."
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① After 引导时间从句；主句两个并列动作 packed up and left，后句由 and 连接 → ② “器材” the equipment；“场地” the field；“第二天的训练安排” the next day's training plan → ③ 核对并列谓语、时态与所有格 → ④ 选 3。干扰项 0 逗号粘连、时态错；1 分词结构错、缺冠词；2 被动堆砌、语义残缺。",
+          "explain": "① 一句只留一个限定谓语，次要信息转从句或分词短语 → ② 用连词显化并列、因果、对比或目的关系，杜绝逗号粘连 → ③ 对照选项，只有一项谓语完整、连词到位，其余双谓语粘连、分词悬垂或语序割裂 → ④ 选 3。",
           "syllabusId": "en-28"
         },
         {
@@ -11188,13 +11188,13 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "下列英文翻译最恰当的一项是（ ）：讲座原定在大礼堂举行，后来因设备故障改到了教学楼二层，主讲人提前十分钟到场调试投影。",
           "options": [
             "The lecture was originally planned for the main hall, but it was later moved to the second floor of the teaching building because of an equipment failure; the speaker arrived ten minutes early to adjust the projector.",
-            "Lecture planned in hall, later changed teaching building two floor, equipment broken, speaker arrived ten minute early调试 projector.",
+            "Lecture planned in hall, later changed teaching building two floor, equipment broken, speaker arrived ten minute early to adjust projector.",
             "The main hall held lecture, then moved to second floor, equipment failure, speaker arrived early adjust projection.",
-            "Originally lecture in hall, later changed to teaching building, equipment broke, speaker early arrived ten minutes调试 projector."
+            "Originally lecture in hall, later changed to teaching building, equipment broke, speaker arrived ten minutes early to adjust projector."
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 前后转折用 but 显化，原因用 because of；两句以分号隔开，各有谓语 → ② “大礼堂” the main hall；“设备故障” an equipment failure；“二层” the second floor；“调试投影” adjust the projector → ③ 核对被动、连词与不定式目的状语 → ④ 选 1。干扰项 0 粘连、缺被动与结构；1 主被动颠倒、不定式残缺；2 缺谓语、粘连、副词位置错。",
+          "explain": "① 前后转折用 but 显化，原因用 because of 引出；各分句各有谓语，分号隔开 → ② “大礼堂” the main hall；“设备故障” an equipment failure；“二层” the second floor；“调试投影” adjust the projector → ③ 对照选项，只有一项被动、连词与不定式目的状语完整正确，其余存在粘连、缺谓语或副词位置错 → ④ 选 1。",
           "syllabusId": "en-28"
         }
       ]
@@ -11253,14 +11253,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英③：避免中式英语",
           "q": "下列英文翻译最恰当的一项是（ ）：老师鼓励学生大胆提问，不要害怕犯错。",
           "options": [
-            "The teacher encourages students to ask questions bravely and not to fear making mistakes.",
             "Teacher encourages students dare ask questions, don't be afraid make wrong mistakes.",
+            "The teacher encourages students to ask questions bravely and not to fear making mistakes.",
             "The teacher pushes students bold ask, no fear to make fault.",
             "Students are encouraged bold question, afraid not of wrong."
           ],
           "answer": 1,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① “鼓励某人做某事” encourage sb. to do sth.；“提问” ask questions → ② “犯错” make mistakes，不用 wrong mistake 叠译；“大胆” bravely 修饰 ask → ③ 核对不定式结构与平行否定 → ④ 选 1。干扰项 0 缺不定式、dare 搭配错；1 push sb. 搭配与 bold 词性错；2 被动结构残缺、wrong 用词错。",
+          "explain": "① 动宾、形名搭配套用英语固定搭配，不逐字直译 → ② 用简单正确的说法，不生造搭配 → ③ 对照选项，只有一项搭配自然、无中式语序，其余存在逐字硬译、生造动宾或范畴词堆砌 → ④ 选 1。",
           "syllabusId": "en-29"
         },
         {
@@ -11268,14 +11268,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英③：避免中式英语",
           "q": "下列英文翻译最恰当的一项是（ ）：这家快餐店的价格实惠，吸引了附近不少上班族。",
           "options": [
-            "This fast-food restaurant offers affordable prices, attracting many office workers nearby.",
             "This fast-food shop price practical, attracts many near working people.",
             "The cheap price of snack shop draws nearby go-to-work people.",
+            "This fast-food restaurant offers affordable prices, attracting many office workers nearby.",
             "Fast food shop's price is benefit, attracts office people near."
           ],
           "answer": 2,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① “价格实惠” affordable prices，不用 practical/benefit 直译；“吸引” attracting 现在分词作结果状语 → ② “上班族” office workers，不译 go-to-work people；“附近” nearby → ③ 核对搭配、分词结构与单复数 → ④ 选 2。干扰项 0 谓语残缺、working people 中式；1 go-to-work 逐字直译；2 benefit 误用、语序中式。",
+          "explain": "① 动宾、形名搭配套用英语固定搭配，不逐字直译 → ② 用简单正确的说法，不生造搭配 → ③ 对照选项，只有一项搭配自然、无中式语序，其余存在逐字硬译、生造动宾或范畴词堆砌 → ④ 选 2。",
           "syllabusId": "en-29"
         },
         {
@@ -11283,14 +11283,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英③：避免中式英语",
           "q": "下列英文翻译最恰当的一项是（ ）：会议开始时，经理首先汇报了上季度的销售情况。",
           "options": [
-            "At the start of the meeting, the manager first reported the sales of the last quarter.",
             "At meeting beginning, manager opened a meeting, first reported last season sell situation.",
             "The meeting began, manager first talked last quarter sale condition.",
-            "When the meeting was open, manager firstly reported last quarter's sale situation."
+            "When the meeting was open, manager firstly reported last quarter's sale situation.",
+            "At the start of the meeting, the manager first reported the sales of the last quarter."
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① “会议开始时” at the start of the meeting，不说 open a meeting（那是“主持开会”） → ② “销售情况” the sales，不用 sell situation 直译；“上季度” the last quarter → ③ 核对搭配、冠词与时态 → ④ 选 3。干扰项 0 open a meeting 误用、sell situation 中式；1 sale condition 直译、结构残缺；2 open 误用、sale situation 直译且 firstly 冗余。",
+          "explain": "① 动宾、形名搭配套用英语固定搭配，不逐字直译 → ② 用简单正确的说法，不生造搭配 → ③ 对照选项，只有一项搭配自然、无中式语序，其余存在逐字硬译、生造动宾或范畴词堆砌 → ④ 选 3。",
           "syllabusId": "en-29"
         }
       ],
@@ -11315,14 +11315,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英③：避免中式英语",
           "q": "下列英文翻译最恰当的一项是（ ）：这部纪录片反映了山区儿童的学习现状。",
           "options": [
-            "This documentary reflects the current learning situation of children in mountain areas.",
             "This documentary mirrors mountain children's study present state, reflect.",
             "The documentary shows out mountain area kids study current condition.",
+            "This documentary reflects the current learning situation of children in mountain areas.",
             "Mountain children's learning now is reflected by this documentary film."
           ],
           "answer": 2,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① “反映” reflect，不用 mirror 直译“照镜子” → ② “学习现状” current learning situation；“山区儿童” children in mountain areas → ③ 核对搭配、所有格与名词形式 → ④ 选 2。干扰项 0 mirror 误用、state 生硬；1 show out 搭配错、condition 中式；2 被动腔重、film 冗余、now 词性错。",
+          "explain": "① 动宾、形名搭配套用英语固定搭配，不逐字直译 → ② 用简单正确的说法，不生造搭配 → ③ 对照选项，只有一项搭配自然、无中式语序，其余存在逐字硬译、生造动宾或范畴词堆砌 → ④ 选 2。",
           "syllabusId": "en-29"
         },
         {
@@ -11330,14 +11330,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英③：避免中式英语",
           "q": "下列英文翻译最恰当的一项是（ ）：他花了很长时间才适应新学校的节奏。",
           "options": [
-            "It took him a long time to get used to the pace of the new school.",
             "He spent long time to adapt the new school's rhythm.",
             "He took a long time to fit in new school rhythm pace.",
-            "Long time passed, he accustomed to new school step."
+            "Long time passed, he accustomed to new school step.",
+            "It took him a long time to get used to the pace of the new school."
           ],
           "answer": 3,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① “适应” get used to，adapt 后需加 to；“节奏” pace，不直译 rhythm/step → ② “花了很长时间” It took him a long time to... 固定句式 → ③ 核对搭配、介词与形式主语 → ④ 选 3。干扰项 0 adapt 缺介词、rhythm 直译；1 fit in 搭配错、pace 重复；2 accustomed 形式错、step 直译。",
+          "explain": "① 动宾、形名搭配套用英语固定搭配，不逐字直译 → ② 用简单正确的说法，不生造搭配 → ③ 对照选项，只有一项搭配自然、无中式语序，其余存在逐字硬译、生造动宾或范畴词堆砌 → ④ 选 3。",
           "syllabusId": "en-29"
         },
         {
@@ -11345,14 +11345,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英③：避免中式英语",
           "q": "下列英文翻译最恰当的一项是（ ）：请大家在表格上留下联系方式，方便我们后续通知。",
           "options": [
-            "Please leave your contact information on the form so that we can notify you later.",
             "Please leave connection method on table, convenient us later notice.",
+            "Please leave your contact information on the form so that we can notify you later.",
             "You may leave contact way on the form, easy for us follow-up inform.",
             "Please write your touch information in form, we will tell you later."
           ],
           "answer": 1,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① “联系方式” contact information，不译 connection method / touch information → ② “表格” the form，不是 table；“通知” notify you later → ③ 核对目的连词、搭配与介词 → ④ 选 1。干扰项 0 connection method 直译、table 误用；2 contact way 生硬、follow-up inform 搭配错；3 touch information 直译、in form 缺冠词。",
+          "explain": "① 动宾、形名搭配套用英语固定搭配，不逐字直译 → ② 用简单正确的说法，不生造搭配 → ③ 对照选项，只有一项搭配自然、无中式语序，其余存在逐字硬译、生造动宾或范畴词堆砌 → ④ 选 1。",
           "syllabusId": "en-29"
         }
       ],
@@ -11377,14 +11377,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英③：避免中式英语",
           "q": "下列英文翻译最恰当的一项是（ ）：学习语言不能只靠背单词，还要在真实交流中反复使用。",
           "options": [
-            "Learning a language is not just memorizing words; you also need to use them repeatedly in real communication.",
             "Learn language not only depends on recite words, also must use in real talk again.",
             "Language study can't only back words, but use them in true communication many times.",
+            "Learning a language is not just memorizing words; you also need to use them repeatedly in real communication.",
             "You can't learn a language by word memory alone, need repeated use in real conversations."
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① “背单词” memorize words，不用 back words / word memory 直译 → ② “真实交流” real communication；“反复” repeatedly 修饰 use → ③ 核对动名词主语、平行结构与代词 → ④ 选 2。干扰项 0 动词开头作主语错、recite 形式错；1 back words 直译；2 结构残缺、repeated use 名词化搭配生硬。",
+          "explain": "① 动宾、形名搭配套用英语固定搭配，不逐字直译 → ② 用简单正确的说法，不生造搭配 → ③ 对照选项，只有一项搭配自然、无中式语序，其余存在逐字硬译、生造动宾或范畴词堆砌 → ④ 选 2。",
           "syllabusId": "en-29"
         },
         {
@@ -11392,14 +11392,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英③：避免中式英语",
           "q": "下列英文翻译最恰当的一项是（ ）：这家培训机构根据学员的基础分班，每个班都配有一位主讲老师和一名助教。",
           "options": [
-            "The training institution divides learners into classes by their foundation, and each class has one lead teacher and one teaching assistant.",
             "This training class divides students according foundation, each class match a main speaker and a helper.",
             "The training institution splits trainees by base, every class prepares one main teacher and assistant.",
-            "Students are divided into levels by foundation, each class equipped a chief teacher and helper."
+            "Students are divided into levels by foundation, each class equipped a chief teacher and helper.",
+            "The training institution divides learners into classes by their foundation, and each class has one lead teacher and one teaching assistant."
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① “助教” teaching assistant，不译 helper；“主讲老师” lead teacher，不译 main speaker → ② “根据基础” by their foundation；“分班” divides learners into classes → ③ 核对搭配、被动与并列结构 → ④ 选 3。干扰项 0 缺介词、match 搭配、helper 直译；1 base 误用、prepare 搭配错；2 被动结构残缺、helper 直译。",
+          "explain": "① 动宾、形名搭配套用英语固定搭配，不逐字直译 → ② 用简单正确的说法，不生造搭配 → ③ 对照选项，只有一项搭配自然、无中式语序，其余存在逐字硬译、生造动宾或范畴词堆砌 → ④ 选 3。",
           "syllabusId": "en-29"
         },
         {
@@ -11407,14 +11407,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "汉译英③：避免中式英语",
           "q": "下列英文翻译最恰当的一项是（ ）：掌握一门技能没有捷径可走；每天坚持练习，遇到难点及时请教，水平才会稳步上升。",
           "options": [
-            "There is no shortcut to mastering a skill: keep practicing every day, ask for help in time when you meet difficulties, and your ability will improve steadily.",
             "Master a skill has no shortcut; persist practice daily, ask when hard points, level will rise steady.",
+            "There is no shortcut to mastering a skill: keep practicing every day, ask for help in time when you meet difficulties, and your ability will improve steadily.",
             "To grasp a skill, no easy road; keep on practicing, consult when difficulties, ability goes up step by step.",
             "A skill master has no shortcut, stick to daily practice, ask questions timely, English level rise steady."
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① “捷径” shortcut，不用 easy road 直译；“掌握” mastering a skill，介词用 to → ② “坚持练习” keep practicing；“及时请教” ask for help in time；“稳步上升” improve steadily → ③ 核对固定句式、祈使句并列与副词 → ④ 选 1。干扰项 0 动词短语作主语错、level/steady 直译；1 easy road 直译、结构残缺；2 stick to 搭配错、level 直译、steady 词性错。",
+          "explain": "① 动宾、形名搭配套用英语固定搭配，不逐字直译 → ② 用简单正确的说法，不生造搭配 → ③ 对照选项，只有一项搭配自然、无中式语序，其余存在逐字硬译、生造动宾或范畴词堆砌 → ④ 选 1。",
           "syllabusId": "en-29"
         }
       ]
@@ -11505,8 +11505,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "options": [
             "把话题名词在题目上划线",
             "判断题目要求表态还是析利弊",
-            "把提纲要求交代的两三条信息逐条勾出",
-            "确定正文用第几人称叙述"
+            "确定正文用第几人称叙述",
+            "把提纲要求交代的两三条信息逐条勾出"
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
@@ -11599,12 +11599,12 @@ const RAW_NODES: RawEnglishNode[] = [
           "options": [
             "两条要点分别落在两个主体段",
             "每条要点后补了具体例证",
-            "第一条要点写透，第二条只在结尾提了一句",
-            "提纲边把两条要点都标注了对应段落"
+            "提纲边把两条要点都标注了对应段落",
+            "第一条要点写透，第二条只在结尾提了一句"
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 第三圈要求两三条要点全部落实；② C 第二条基本未展开，属要点覆盖不足；③ 分段落落实、配例证、提纲标注对应关系都是正确做法；④ 选 D。",
+          "explain": "① 第三圈要求两三条要点全部落实；② D 第二条要点基本未展开，只在结尾带一句，属要点覆盖不足；③ 分段落落实、配例证、提纲标注对应关系都是正确做法；④ 选 D。",
           "syllabusId": "en-19"
         },
         {
@@ -12068,13 +12068,13 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "一段同时讲收入和学习两个话题，最主要的结构问题是哪一项？",
           "options": [
             "句子之间缺标点",
-            "一段两中心，违反一段一个中心",
             "主题句写得过于具体",
+            "一段两中心，违反一段一个中心",
             "缺少举例衔接词"
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 检查段落中心是否唯一；② 一段只能服务一个主题句，两话题混写中心发散；③ 标点、主题句具体度、举例衔接都不是本段核心问题；④ 选 C。",
+          "explain": "① 检查段落中心是否唯一；② 一段只能服务一个主题句，收入与学习混写属两中心，中心发散；③ 标点、主题句具体度、举例衔接都不是本段核心问题；④ 选 C。",
           "syllabusId": "en-19"
         }
       ]
@@ -12605,12 +12605,12 @@ const RAW_NODES: RawEnglishNode[] = [
           "options": [
             "命令对方立刻把房间调换过来",
             "反复抱怨室友吵闹并指责宿管",
-            "礼貌陈述困难并请求协助解决",
-            "直接索要新房间的备用钥匙"
+            "直接索要新房间的备用钥匙",
+            "礼貌陈述困难并请求协助解决"
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 求助信应对平级或上级保持礼貌；② 先说明困难，再用 Could you 之类措辞请求协助；③ 第一项命令式不妥，第二项指责情绪过重，第四项跳过协商直接要钥匙越界；④ 选 D。",
+          "explain": "① 求助信对宿管老师应保持礼貌；② 先说明困难，再用 Could you 之类措辞请求协助；③ 第一项命令式不妥，第二项指责情绪过重，第三项跳过协商直接要钥匙越界；④ 选 D。",
           "syllabusId": "en-21"
         }
       ],
@@ -12635,8 +12635,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "书信格式与语气",
           "q": "一封英文书信的正确排列顺序是哪一项？",
           "options": [
-            "称呼 → 目的句 → 请求与理由 → 礼貌收尾 → 署名",
             "目的句 → 称呼 → 署名 → 收尾 → 正文",
+            "称呼 → 目的句 → 请求与理由 → 礼貌收尾 → 署名",
             "收尾 → 称呼 → 正文 → 目的句 → 署名",
             "署名 → 正文 → 称呼 → 目的句 → 收尾"
           ],
@@ -12666,13 +12666,13 @@ const RAW_NODES: RawEnglishNode[] = [
           "q": "给同学写信与给陌生行政人员写信，语气差别主要体现在哪？",
           "options": [
             "两者都要用最正式的公文句式",
-            "给同学可省略称呼，给官员用 I am writing to… 并礼貌措辞",
             "给官员可以直接提要求，给同学要客套",
-            "两者都不需要礼貌收尾句"
+            "两者都不需要礼貌收尾句",
+            "给同学可省略称呼，给官员用 I am writing to… 并礼貌措辞"
           ],
           "answer": 3,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 语气按对象调整：熟人可随意，陌生公务对象要正式礼貌；② 公务信用目的句加礼貌请求，熟人信可省略部分客套；③ 第一项两端都过度正式，第二项关系与礼貌对应错位，第四项漏掉收尾句；④ 选 D。",
+          "explain": "① 语气按对象调整：熟人可随意，陌生公务对象要正式礼貌；② 公务信用目的句加礼貌请求，熟人信可省略部分客套；③ 第一项两端都过度正式，第二项把关系与礼貌对应错位，第三项漏掉收尾句；④ 选 D。",
           "syllabusId": "en-21"
         }
       ],
@@ -12701,14 +12701,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "passage": "Dear Mr. Carter, ①I am writing you to ask about the lost wallet. ②I was reading in the campus café yesterday afternoon and left a brown wallet on the table. ③Could you help me look for it? ④Thank you, I look forward to hear from you. Tom",
           "passageLabel": "Letter snippet · 节点 56",
           "options": [
-            "Thank you, and I look forward to hearing from you.",
             "Thank you, wait your reply soon.",
+            "Thank you, and I look forward to hearing from you.",
             "Thank you, hope you can find it, thanks thanks.",
             "Thanks a lot, write me back."
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① look forward to 中的 to 是介词，后接动名词 hearing；② 两个分句用 and 连接，礼貌收尾结构完整；③ 第二项动词搭配缺介词，第三项重复感谢且语气啰嗦，第四项口语化祈使收尾；④ 选 B。",
+          "explain": "① look forward to 中的 to 是介词，后接动名词 hearing；② 两个分句用 and 连接，礼貌收尾结构完整；③ 第一项动词搭配缺介词，第三项重复感谢且语气啰嗦，第四项口语化祈使收尾；④ 选 B。",
           "syllabusId": "en-21"
         },
         {
@@ -12718,14 +12718,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "passage": "Dear Mr. Carter, ①I am writing you to ask about the lost wallet. ②I was reading in the campus café yesterday afternoon and left a brown wallet on the table. ③Could you help me look for it? ④Thank you, I look forward to hear from you. Tom",
           "passageLabel": "Letter snippet · 节点 56",
           "options": [
-            "正式公文所需的客套落款与署名规范",
             "称呼前再加一个公文标题",
             "开头补一段较长的背景故事",
+            "正式公文所需的客套落款与署名规范",
             "结尾再次重复钱包颜色"
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 按书信五段核对：称呼、目的句、正文、收尾、落款；② 该信收尾处缺 Yours sincerely 一类客套落款，署名也不规范；③ 第二项公文标题不是书信必备，第三项背景故事开头不宜长，第四项重复颜色属于冗余；④ 选 C。",
+          "explain": "① 按书信五段核对：称呼、目的句、正文、收尾、落款；② 该信收尾处缺 Yours sincerely 一类客套落款，署名也不规范；③ 第一项公文标题不是书信必备，第二项背景故事开头不宜长，第四项重复颜色属于冗余；④ 选 C。",
           "syllabusId": "en-21"
         },
         {
@@ -12736,13 +12736,13 @@ const RAW_NODES: RawEnglishNode[] = [
           "passageLabel": "Letter snippet · 节点 56",
           "options": [
             "保持原来的口语化叙述即可",
-            "补充时间地点并以礼貌语气说明物品特征",
             "删掉时间，只说自己丢了钱包",
-            "直接要求办公室赔偿钱包"
+            "直接要求办公室赔偿钱包",
+            "补充时间地点并以礼貌语气说明物品特征"
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 正式求助信要把丢失时间、地点、物品特征交代清楚；② 措辞礼貌，便于对方核实查找；③ 第一项口语化未调整，第二项删掉时间地点无法定位，第四项直接要求赔偿越界；④ 选 D。",
+          "explain": "① 正式求助信要把丢失时间、地点、物品特征交代清楚；② 措辞礼貌，便于对方核实查找；③ 第一项口语化未调整，第二项删掉时间地点无法定位，第三项直接要求赔偿越界；④ 选 D。",
           "syllabusId": "en-21"
         }
       ]
@@ -12801,8 +12801,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "通知与告示 5W 骨架",
           "q": "5W 中的 When 指的是哪一项？",
           "options": [
-            "活动时间",
             "参与对象",
+            "活动时间",
             "活动地点",
             "举办原因"
           ],
@@ -12816,14 +12816,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "通知与告示 5W 骨架",
           "q": "通知末尾署名通常写的是哪一项？",
           "options": [
-            "发文单位名称",
             "学生个人的签名草稿",
             "负责人的昵称",
+            "发文单位名称",
             "本次报名人数"
           ],
           "answer": 2,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 通知末尾署主办或发文单位；② 单位名称写在标题下方日期之外的收尾处；③ 第二项个人签名草稿不是告示署名，第三项昵称不正式，第四项报名人数属于正文信息；④ 选 C。",
+          "explain": "① 通知末尾署主办或发文单位；② 单位名称写在标题下方日期之外的收尾处；③ 第一项个人签名草稿不是告示署名，第二项昵称不正式，第四项报名人数属于正文信息；④ 选 C。",
           "syllabusId": "en-21"
         },
         {
@@ -12831,14 +12831,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "通知与告示 5W 骨架",
           "q": "Where 一项最应写清的是哪一项？",
           "options": [
-            "具体教室或活动场地",
             "大概方向",
             "附近地标的简称",
-            "无需特别说明"
+            "无需特别说明",
+            "具体教室或活动场地"
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① Where 要落到可找到的具体场地；② 教室号或场馆名称写明确，对象才能到场；③ 第二项方向模糊，第三项简称指代不清，第四项省略地点导致 5W 缺项；④ 选 D。",
+          "explain": "① Where 要落到可找到的具体场地；② 教室号或场馆名称写明确，对象才能到场；③ 第一项方向模糊，第二项简称指代不清，第三项省略地点导致 5W 缺项；④ 选 D。",
           "syllabusId": "en-21"
         }
       ],
@@ -12863,14 +12863,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "通知与告示 5W 骨架",
           "q": "5W 中属于 Why 的是哪一项？",
           "options": [
-            "为筹备读书节而举办读书会",
             "图书馆三楼报告厅",
+            "为筹备读书节而举办读书会",
             "本周五下午三点",
             "全体大一新生"
           ],
           "answer": 1,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① Why 说明举办目的或缘由；② 第一项为读书节服务，属于活动原因；③ 第二项是 Where 地点，第三项是 When 时间，第四项是 Who 对象；④ 选 B。",
+          "explain": "① Why 说明举办目的或缘由；② 为筹备读书节而办读书会，属于活动原因；③ 图书馆三楼报告厅是 Where 地点，本周五下午三点是 When 时间，全体大一新生是 Who 对象；④ 选 B。",
           "syllabusId": "en-21"
         },
         {
@@ -12878,14 +12878,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "通知与告示 5W 骨架",
           "q": "Who 在通知中最应写清的是哪一项？",
           "options": [
-            "哪些人参加或主办单位是谁",
             "发言人的年龄",
             "教室桌椅数量",
+            "哪些人参加或主办单位是谁",
             "通知张贴日期"
           ],
           "answer": 2,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① Who 指参与对象或发文主办单位；② 通知须写明面向哪些学生、由谁主办；③ 第二项发言人年龄与对象无关，第三项桌椅数量是场地细节，第四项张贴日期属于时间信息；④ 选 C。",
+          "explain": "① Who 指参与对象或发文主办单位；② 通知须写明面向哪些学生、由谁主办；③ 第一项发言人年龄与对象无关，第二项桌椅数量是场地细节，第四项张贴日期属于时间信息；④ 选 C。",
           "syllabusId": "en-21"
         },
         {
@@ -12893,14 +12893,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "通知与告示 5W 骨架",
           "q": "通知中发布日期的规范位置是哪一项？",
           "options": [
-            "标题下方注明发布日期，文末署发文单位",
             "日期写在正文段落中间",
             "用日期代替署名单位",
-            "落款之后再加日期即可"
+            "落款之后再加日期即可",
+            "标题下方注明发布日期，文末署发文单位"
           ],
           "answer": 3,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 通知标题下写发布日期，末尾署发文单位；② 日期与署名分别承担时间和发文主体信息；③ 第二项日期插在正文中位置不当，第三项日期不能替代署名，第四项日期压在落款之后次序颠倒；④ 选 D。",
+          "explain": "① 通知标题下写发布日期，末尾署发文单位；② 日期与署名分别承担时间和发文主体信息；③ 第一项日期插在正文中位置不当，第二项日期不能替代署名，第三项日期压在落款之后次序颠倒；④ 选 D。",
           "syllabusId": "en-21"
         }
       ],
@@ -12929,8 +12929,8 @@ const RAW_NODES: RawEnglishNode[] = [
           "passage": "NOTICE A welcome party for the new students will be held on the playground. All freshmen are welcome to take part. Please wear sports shoes. Students' Union",
           "passageLabel": "Notice snippet · 节点 57",
           "options": [
-            "Where",
             "When",
+            "Where",
             "Who",
             "Why"
           ],
@@ -12946,9 +12946,9 @@ const RAW_NODES: RawEnglishNode[] = [
           "passage": "NOTICE A welcome party for the new students will be held on the playground. All freshmen are welcome to take part. Please wear sports shoes. Students' Union",
           "passageLabel": "Notice snippet · 节点 57",
           "options": [
-            "署名发文单位",
             "活动标题",
             "参与人员",
+            "署名发文单位",
             "活动时间"
           ],
           "answer": 2,
@@ -12963,14 +12963,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "passage": "NOTICE A welcome party for the new students will be held on the playground. All freshmen are welcome to take part. Please wear sports shoes. Students' Union",
           "passageLabel": "Notice snippet · 节点 57",
           "options": [
-            "The party is held to help freshmen get to know each other.",
             "The party is on the playground.",
             "The party lasts two hours.",
-            "Freshmen should arrive on time."
+            "Freshmen should arrive on time.",
+            "The party is held to help freshmen get to know each other."
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① Why 用一句话说明办活动的目的；② 第一项说明帮助新生相互认识，属于目的；③ 第二项重复场地，第三项补充时长，第四项提出到场要求，均不是缘由；④ 选 D。",
+          "explain": "① Why 用一句话说明办活动的目的；② 说明帮助新生相互认识，属于目的；③ 第一项重复场地，第二项补充时长，第三项提出到场要求，均不是缘由；④ 选 D。",
           "syllabusId": "en-21"
         }
       ]
@@ -13029,14 +13029,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "写作时间账",
           "q": "提纲阶段主要完成的是哪一项？",
           "options": [
-            "列三段式框架与分论点",
             "逐句打磨用词",
+            "列三段式框架与分论点",
             "检查拼写与单复数",
             "涂写答题卡"
           ],
           "answer": 1,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 提纲阶段只搭骨架：开头立场、主体分论点、结尾重申；② 框架固定后再成文；③ 第二项打磨用词属于成文环节，第三项自查属于收尾阶段，第四项涂卡是整卷操作；④ 选 B。",
+          "explain": "① 提纲阶段只搭骨架：开头立场、主体分论点、结尾重申；② 框架固定后再成文；③ 第一项打磨用词属于成文环节，第三项自查属于收尾阶段，第四项涂卡是整卷操作；④ 选 B。",
           "syllabusId": "en-25"
         },
         {
@@ -13044,14 +13044,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "写作时间账",
           "q": "成文阶段大约占用多少分钟？",
           "options": [
-            "17 分钟",
             "3 分钟",
-            "30 分钟",
-            "5 分钟"
+            "5 分钟",
+            "17 分钟",
+            "30 分钟"
           ],
           "answer": 2,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 成文按提纲把三段写成完整篇章；② 约 17 分钟与审题、提纲、自查共同组成 25—30 分钟窗口；③ 第二项和第四项过短无法成篇，第三项吞掉了自查时间；④ 选 C。",
+          "explain": "① 成文按提纲把三段写成完整篇章；② 约 17 分钟与审题、提纲、自查共同组成 25—30 分钟窗口；③ 第一项和第二项过短无法成篇，第四项吞掉了自查时间；④ 选 C。",
           "syllabusId": "en-25"
         },
         {
@@ -13059,14 +13059,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "写作时间账",
           "q": "自查的 4 分钟重点检查哪一项？",
           "options": [
-            "时态、单复数、格式与要点遗漏",
             "把每句改成最复杂的句式",
             "补充一段背景故事",
-            "调换题目顺序"
+            "调换题目顺序",
+            "时态、单复数、格式与要点遗漏"
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 自查对照题目要点与语法清单逐项核对；② 时态、单复数、称呼落款格式是固定检查项；③ 第二项追求复杂句式属于成文打磨，第三项背景故事会挤占篇幅，第四项题目顺序不能调换；④ 选 D。",
+          "explain": "① 自查对照题目要点与语法清单逐项核对；② 时态、单复数、称呼落款格式是固定检查项；③ 第一项追求复杂句式属于成文打磨，第二项背景故事会挤占篇幅，第三项题目顺序不能调换；④ 选 D。",
           "syllabusId": "en-25"
         }
       ],
@@ -13091,14 +13091,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "写作时间账",
           "q": "动笔后发现提纲漏了一个要点，最妥当的做法是哪一项？",
           "options": [
-            "回到提纲补回要点再继续写",
             "整篇推翻重写",
+            "回到提纲补回要点再继续写",
             "忽略该要点直接结尾",
             "写到一半临场加一大段"
           ],
           "answer": 1,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 发现缺项先回到提纲补齐框架；② 再按补充后的提纲继续成文，避免整段返工；③ 第二项整篇推翻代价过大，第三项漏掉要点失分，第四项临场加段容易跑题；④ 选 B。",
+          "explain": "① 发现缺项先回到提纲补齐框架；② 再按补充后的提纲继续成文，避免整段返工；③ 第一项整篇推翻代价过大，第三项漏掉要点失分，第四项临场加段容易跑题；④ 选 B。",
           "syllabusId": "en-25"
         },
         {
@@ -13121,14 +13121,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "写作时间账",
           "q": "自查阶段不应该做的事是哪一项？",
           "options": [
-            "大段重写主体观点",
             "核对时态与单复数",
             "检查称呼落款格式",
-            "补漏掉的要点句"
+            "补漏掉的要点句",
+            "大段重写主体观点"
           ],
           "answer": 3,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 自查只做局部核对与小补；② 大段重写观点耗时且打乱已成篇章；③ 第二项时态单复数、第三项格式、第四项补要点都属于自查范围内动作；④ 选 D。",
+          "explain": "① 自查只做局部核对与小补；② 大段重写观点耗时且打乱已成篇章；③ 第一项时态单复数、第二项格式、第三项补要点都属于自查范围内动作；④ 选 D。",
           "syllabusId": "en-25"
         }
       ],
@@ -13153,14 +13153,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "写作时间账",
           "q": "成文写到中途卡住，最该先做的是哪一项？",
           "options": [
-            "按提纲换一个简单表达继续写",
             "停笔重读题干",
+            "按提纲换一个简单表达继续写",
             "反复删改上一句",
             "直接留白跳过"
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 卡住时先保篇章连贯，换简单表达沿提纲继续；② 表达不确定就先用基础词，留到自查再润色；③ 第二项重读题干拖慢节奏，第三项反复删改挤占成文，第四项留白直接丢分；④ 选 B。",
+          "explain": "① 卡住时先保篇章连贯，换简单表达沿提纲继续；② 表达不确定就先用基础词，留到自查再润色；③ 第一项重读题干拖慢节奏，第三项反复删改挤占成文，第四项留白直接丢分；④ 选 B。",
           "syllabusId": "en-25"
         },
         {
@@ -13168,14 +13168,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "写作时间账",
           "q": "自查 4 分钟里，第一件通常先做的事是哪一项？",
           "options": [
-            "核对题目列出的要点是否都写到",
             "给作文加华丽结尾",
             "换掉更难的词汇",
+            "核对题目列出的要点是否都写到",
             "检查卷面字迹"
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 自查先核对任务要点，缺项比用词更致命；② 要点齐全后再看语法与格式；③ 第二项加结尾属于成文动作，第三项换难词容易出错，第四项字迹不是时间账首要项；④ 选 C。",
+          "explain": "① 自查先核对任务要点，缺项比用词更致命；② 要点齐全后再看语法与格式；③ 第一项加结尾属于成文动作，第二项换难词容易出错，第四项字迹不是时间账首要项；④ 选 C。",
           "syllabusId": "en-25"
         },
         {
@@ -13183,14 +13183,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "写作时间账",
           "q": "安排写作时间账的主要目的是哪一项？",
           "options": [
-            "保证要点齐全并留出改错余量",
             "把作文写得越长越好",
             "先写完就不用再检查",
-            "留出时间完成主观题"
+            "留出时间完成主观题",
+            "保证要点齐全并留出改错余量"
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 分段计时让每步任务落实，要点不漏；② 末尾预留自查，把语法格式错漏拦住；③ 第二项篇幅长短不是目标，第三项放弃自查与时间账相悖，第四项主观题不属于写作窗口；④ 选 D。",
+          "explain": "① 分段计时让每步任务落实，要点不漏；② 末尾预留自查，把语法格式错漏拦住；③ 第一项篇幅长短不是目标，第二项放弃自查与时间账相悖，第三项主观题不属于写作窗口；④ 选 D。",
           "syllabusId": "en-25"
         }
       ]
@@ -13249,14 +13249,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "整卷时间分配与取舍",
           "q": "客观题某一题卡住超过时限，应怎样处理？",
           "options": [
-            "标记后先跳过",
             "立刻放弃整场",
+            "标记后先跳过",
             "翻到最后一题",
             "反复猜同一选项"
           ],
           "answer": 1,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 单题超时先做标记，保证后续板块按时推进；② 剩余时间再回头核对标记题；③ 第二项放弃整场过激，第三项跳题打乱节奏，第四项乱猜没有依据；④ 选 B。",
+          "explain": "① 单题超时先做标记，保证后续板块按时推进；② 剩余时间再回头核对标记题；③ 第一项放弃整场过激，第三项跳题打乱节奏，第四项乱猜没有依据；④ 选 B。",
           "syllabusId": "en-25"
         },
         {
@@ -13264,14 +13264,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "整卷时间分配与取舍",
           "q": "给各客观部分设时间上限的主要目的是哪一项？",
           "options": [
-            "避免被单题拖垮整卷",
             "比谁做得更快",
             "跳过不会的题不交",
+            "避免被单题拖垮整卷",
             "先保证随意涂卡"
           ],
           "answer": 2,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 上限把单题消耗锁在范围内；② 超时即跳，保证整卷进度可控；③ 第二项比拼速度不是目的，第三项跳过不交与考试要求不符，第四项随意涂卡没有取舍依据；④ 选 C。",
+          "explain": "① 上限把单题消耗锁在范围内；② 超时即跳，保证整卷进度可控；③ 第一项比拼速度不是目的，第二项跳过不交与考试要求不符，第四项随意涂卡没有取舍依据；④ 选 C。",
           "syllabusId": "en-25"
         },
         {
@@ -13279,14 +13279,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "整卷时间分配与取舍",
           "q": "整卷推荐的答题顺序是哪一项？",
           "options": [
-            "熟题先行，写作固定留足",
             "从最后一题倒着做",
             "先集中攻克最难阅读",
-            "先把作文写到最后一句"
+            "先把作文写到最后一句",
+            "熟题先行，写作固定留足"
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 先做有把握的熟题稳住分数；② 写作按固定窗口安排，不在开头或最后仓促赶；③ 第二项倒序容易漏题，第三项先攻最难阅读挤占时间，第四项作文压到最后来不及自查；④ 选 D。",
+          "explain": "① 先做有把握的熟题稳住分数；② 写作按固定窗口安排，不在开头或最后仓促赶；③ 第一项倒序容易漏题，第二项先攻最难阅读挤占时间，第三项作文压到最后来不及自查；④ 选 D。",
           "syllabusId": "en-25"
         }
       ],
@@ -13311,14 +13311,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "整卷时间分配与取舍",
           "q": "距考试结束还有 20 分钟，写作尚未动笔，优先做什么？",
           "options": [
-            "立刻按三段式快速成文并留 3 分钟自查",
             "先把剩余阅读全做完再说",
+            "立刻按三段式快速成文并留 3 分钟自查",
             "继续检查前面客观题",
             "等监考提醒再写"
           ],
           "answer": 1,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 时间紧张时写作优先成篇；② 三段式快速搭起来，末尾留几分钟自查；③ 第二项继续做阅读会挤掉作文，第三项反复检查前面小题收益低，第四项等待提醒会错过窗口；④ 选 B。",
+          "explain": "① 时间紧张时写作优先成篇；② 三段式快速搭起来，末尾留几分钟自查；③ 第一项继续做阅读会挤掉作文，第三项反复检查前面小题收益低，第四项等待提醒会错过窗口；④ 选 B。",
           "syllabusId": "en-25"
         },
         {
@@ -13326,14 +13326,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "整卷时间分配与取舍",
           "q": "写作排在整卷最后的固定窗口，原因是哪一项？",
           "options": [
-            "写作需要整块时间且不能被打断",
             "写作最简单可放最后",
             "写作分值最低",
+            "写作需要整块时间且不能被打断",
             "先做完阅读作文自然变短"
           ],
           "answer": 2,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 写作要连续审题、提纲、成文、自查，适合整块安排；② 固定窗口避免被客观题切碎；③ 第二项写作难度不低，第三项分值并非最低，第四项作文篇幅不会因阅读做完而变短；④ 选 C。",
+          "explain": "① 写作要连续审题、提纲、成文、自查，适合整块安排；② 固定窗口避免被客观题切碎；③ 第一项写作难度不低，第二项分值并非最低，第四项作文篇幅不会因阅读做完而变短；④ 选 C。",
           "syllabusId": "en-25"
         },
         {
@@ -13341,14 +13341,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "整卷时间分配与取舍",
           "q": "客观题取舍时，可以先跳过的是哪一类题？",
           "options": [
-            "耗时过长、定位困难的题",
             "一眼能判的语法题",
             "词汇搭配熟题",
-            "阅读理解细节题"
+            "阅读理解细节题",
+            "耗时过长、定位困难的题"
           ],
           "answer": 3,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 先跳过时间成本高、一时找不到依据的题；② 把会做的熟题先拿稳，再回攻卡点；③ 第二项、第三项属于可快速得分的熟题，第四项细节题有定位线索，不宜先跳；④ 选 D。",
+          "explain": "① 先跳过时间成本高、一时找不到依据的题；② 把会做的熟题先拿稳，再回攻卡点；③ 第一项、第二项属于可快速得分的熟题，第三项细节题有定位线索，不宜先跳；④ 选 D。",
           "syllabusId": "en-25"
         }
       ],
@@ -13377,14 +13377,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "passage": "Tom has 120 minutes for the paper: vocabulary and grammar 25 min, cloze 20 min, reading 35 min, translation 15 min, writing 30 min, plus 5 min buffer.",
           "passageLabel": "Test timetable · 节点 59",
           "options": [
-            "标记尾题，先保后续板块",
             "继续做到词汇部分全清",
+            "标记尾题，先保后续板块",
             "跳过整场阅读",
             "先写作文"
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 部分超时先标记剩余题，保后续板块时限；② 用 5 分钟缓冲再回补；③ 第二项继续死磕会拖垮整卷，第三项跳过阅读损失过大，第四项打乱写作固定窗口；④ 选 B。",
+          "explain": "① 部分超时先标记剩余题，保后续板块时限；② 用 5 分钟缓冲再回补；③ 第一项继续死磕会拖垮整卷，第三项跳过阅读损失过大，第四项打乱写作固定窗口；④ 选 B。",
           "syllabusId": "en-25"
         },
         {
@@ -13394,14 +13394,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "passage": "Tom has 120 minutes for the paper: vocabulary and grammar 25 min, cloze 20 min, reading 35 min, translation 15 min, writing 30 min, plus 5 min buffer.",
           "passageLabel": "Test timetable · 节点 59",
           "options": [
-            "回填卡住的标记题与涂卡核对",
             "重写作文主体",
             "检查是否漏页",
+            "回填卡住的标记题与涂卡核对",
             "反复修改一道选择题"
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 缓冲用于回收标记卡点与整卷核对；② 把超时跳过的题补回，同时核对涂卡；③ 第二项重写主体耗时过长，第四项反复改动一道小题收益低；检查漏页属于最后清单动作，不是缓冲主用途；④ 选 C。",
+          "explain": "① 缓冲用于回收标记卡点与整卷核对；② 把超时跳过的题补回，同时核对涂卡；③ 第一项重写主体耗时过长，第二项检查漏页属于最后清单动作，第四项反复改动一道小题收益低；④ 选 C。",
           "syllabusId": "en-25"
         },
         {
@@ -13411,14 +13411,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "passage": "Tom has 120 minutes for the paper: vocabulary and grammar 25 min, cloze 20 min, reading 35 min, translation 15 min, writing 30 min, plus 5 min buffer.",
           "passageLabel": "Test timetable · 节点 59",
           "options": [
-            "先拿稳可得分，再回攻难题，避免难题耗光时间",
             "保证每道题都猜同一个答案",
             "让写作放到最前面",
-            "跳过所有阅读"
+            "跳过所有阅读",
+            "先拿稳可得分，再回攻难题，避免难题耗光时间"
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 熟题先做稳住基础分；② 难题留到缓冲时间再回攻，避免一开始耗光时限；③ 第二项统一乱猜无依据，第三项写作应固定在整块窗口，第四项跳过阅读与取舍原则不符；④ 选 D。",
+          "explain": "① 熟题先做稳住基础分；② 难题留到缓冲时间再回攻，避免一开始耗光时限；③ 第一项统一乱猜无依据，第二项写作应固定在整块窗口，第三项跳过阅读与取舍原则不符；④ 选 D。",
           "syllabusId": "en-25"
         }
       ]
@@ -13477,14 +13477,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "交卷前检查清单",
           "q": "发现一道客观题完全没答，应怎样处理？",
           "options": [
-            "先据题干排除再选，不留空白",
             "空着等收卷",
+            "先据题干排除再选，不留空白",
             "随便换一题",
             "撕掉答题卡"
           ],
           "answer": 1,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 空白题先读题干排除明显错项；② 在剩余选项里选一个，避免完全丢分；③ 第二项留白直接放弃得分，第三项换题不能解决本题，第四项撕卡属于违规行为；④ 选 B。",
+          "explain": "① 空白题先读题干排除明显错项；② 在剩余选项里选一个，避免完全丢分；③ 第一项留白直接放弃得分，第三项换题不能解决本题，第四项撕卡属于违规行为；④ 选 B。",
           "syllabusId": "en-25"
         },
         {
@@ -13492,14 +13492,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "交卷前检查清单",
           "q": "写作格式检查重点看哪一项？",
           "options": [
-            "称呼、目的句、收尾与落款",
             "每句单词长度",
             "例子数量",
+            "称呼、目的句、收尾与落款",
             "标题是否改写"
           ],
           "answer": 2,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 格式核对应用文的框架环节；② 书信称呼、目的句、礼貌收尾与落款逐项在位；③ 第二项单词长度与格式无关，第三项例子数量属于内容安排，第四项标题改写不是格式项；④ 选 C。",
+          "explain": "① 格式核对应用文的框架环节；② 书信称呼、目的句、礼貌收尾与落款逐项在位；③ 第一项单词长度与格式无关，第二项例子数量属于内容安排，第四项标题改写不是格式项；④ 选 C。",
           "syllabusId": "en-25"
         },
         {
@@ -13507,14 +13507,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "交卷前检查清单",
           "q": "自查时态时主要核对哪一项？",
           "options": [
-            "谓语动词与时间状语一致",
             "名词字母大小写",
             "段落首行缩进",
-            "标点是否都是逗号"
+            "标点是否都是逗号",
+            "谓语动词与时间状语一致"
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 时态核对谓语形式与时间线索匹配；② 现在、过去、将来与时间状语逐一对应；③ 第二项大小写、第三项缩进属于书写格式，第四项标点种类不是时态核对；④ 选 D。",
+          "explain": "① 时态核对谓语形式与时间线索匹配；② 现在、过去、将来与时间状语逐一对应；③ 第一项大小写、第二项缩进属于书写格式，第三项标点种类不是时态核对；④ 选 D。",
           "syllabusId": "en-25"
         }
       ],
@@ -13539,14 +13539,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "交卷前检查清单",
           "q": "作文里第三人称单数漏了 -s，属于三查中的哪一项？",
           "options": [
-            "单复数与主谓一致",
             "时态",
+            "单复数与主谓一致",
             "格式",
             "字数"
           ],
           "answer": 1,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 第三人称单数谓语漏 -s 是主谓一致问题；② 归入单复数与一致检查项；③ 第二项时态看动词时间形式，第三项格式看称呼落款，第四项字数不在三查内；④ 选 B。",
+          "explain": "① 第三人称单数谓语漏 -s 是主谓一致问题；② 归入单复数与一致检查项；③ 第一项时态看动词时间形式，第三项格式看称呼落款，第四项字数不在三查内；④ 选 B。",
           "syllabusId": "en-25"
         },
         {
@@ -13554,14 +13554,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "交卷前检查清单",
           "q": "书信作文缺了落款，应归入哪一项检查？",
           "options": [
-            "格式检查",
             "时态检查",
             "单复数检查",
+            "格式检查",
             "词汇检查"
           ],
           "answer": 2,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 落款属于应用文框架环节；② 缺落款归入格式检查，与语法一致无关；③ 第二项时态看谓语，第三项单复数看主谓，第四项词汇看用词选择，均不对应；④ 选 C。",
+          "explain": "① 落款属于应用文框架环节；② 缺落款归入格式检查，与语法一致无关；③ 第一项时态看谓语，第二项单复数看主谓，第四项词汇看用词选择，均不对应；④ 选 C。",
           "syllabusId": "en-25"
         },
         {
@@ -13569,14 +13569,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "topic": "交卷前检查清单",
           "q": "不留白的稳妥做法是哪一项？",
           "options": [
-            "拿不准的题先排除明显错项再选，作文要点补全",
             "全部涂同一选项",
             "空白题保留到最后",
-            "作文只写提纲"
+            "作文只写提纲",
+            "拿不准的题先排除明显错项再选，作文要点补全"
           ],
           "answer": 3,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 可疑题先排除明显错项，在剩余项中选填；② 作文要点逐项补齐，不在框架处留白；③ 第二项统一涂同一选项没有依据，第三项保留空白直接失分，第四项只写提纲不成篇；④ 选 D。",
+          "explain": "① 可疑题先排除明显错项，在剩余项中选填；② 作文要点逐项补齐，不在框架处留白；③ 第一项统一涂同一选项没有依据，第二项保留空白直接失分，第三项只写提纲不成篇；④ 选 D。",
           "syllabusId": "en-25"
         }
       ],
@@ -13605,14 +13605,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "passage": "Before handing in, Lily goes through three rounds: she checks the answer sheet against question numbers, reads the essay for tense and subject-verb agreement, and confirms the salutation, closing and signature are in place.",
           "passageLabel": "Checklist snippet · 节点 60",
           "options": [
-            "写作三查之时态与单复数",
             "涂卡核对",
+            "写作三查之时态与单复数",
             "通知 5W",
             "时间账"
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 第二轮 reads the essay for tense and agreement；② 时态与主谓一致归入写作三查；③ 第二项涂卡是第一轮，第三项 5W 是通知骨架，第四项时间账是分段计时安排，均不对应；④ 选 B。",
+          "explain": "① 第二轮 reads the essay for tense and agreement；② 时态与主谓一致归入写作三查；③ 第一项涂卡是第一轮，第三项 5W 是通知骨架，第四项时间账是分段计时安排，均不对应；④ 选 B。",
           "syllabusId": "en-25"
         },
         {
@@ -13622,14 +13622,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "passage": "Before handing in, Lily goes through three rounds: she checks the answer sheet against question numbers, reads the essay for tense and subject-verb agreement, and confirms the salutation, closing and signature are in place.",
           "passageLabel": "Checklist snippet · 节点 60",
           "options": [
-            "格式检查",
             "听力检查",
             "阅读定位",
+            "格式检查",
             "搭配检查"
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① salutation、closing、signature 都是书信框架环节；② 缺项属于格式检查问题；③ 第二项听力与写作无关，第三项阅读定位是答题动作，第四项搭配检查属于词汇语法核对；④ 选 C。",
+          "explain": "① salutation、closing、signature 都是书信框架环节；② 缺项属于格式检查问题；③ 第一项听力与写作无关，第二项阅读定位是答题动作，第四项搭配检查属于词汇语法核对；④ 选 C。",
           "syllabusId": "en-25"
         },
         {
@@ -13639,14 +13639,14 @@ const RAW_NODES: RawEnglishNode[] = [
           "passage": "Before handing in, Lily goes through three rounds: she checks the answer sheet against question numbers, reads the essay for tense and subject-verb agreement, and confirms the salutation, closing and signature are in place.",
           "passageLabel": "Checklist snippet · 节点 60",
           "options": [
-            "先排除明显错项后选填，不留空白",
             "留空等待收卷",
             "两题都涂同一已选答案",
-            "擦掉已答选项"
+            "擦掉已答选项",
+            "先排除明显错项后选填，不留空白"
           ],
           "answer": 3,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 未填题先读题干排除明显错项；② 在剩余选项中选填，保证不留白；③ 第二项留空直接丢分，第三项统一涂同一答案无依据，第四项擦掉已答选项会打乱涂卡；④ 选 D。",
+          "explain": "① 未填题先读题干排除明显错项；② 在剩余选项中选填，保证不留白；③ 第一项留空直接丢分，第二项统一涂同一答案无依据，第四项擦掉已答选项会打乱涂卡；④ 选 D。",
           "syllabusId": "en-25"
         }
       ]

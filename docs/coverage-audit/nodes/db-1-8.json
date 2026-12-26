@@ -1,0 +1,1346 @@
+[
+  {
+    "subject": "db",
+    "moduleId": 1,
+    "title": "数据库系统与数据管理",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "数据与数据库（DB）：数据是可被计算机识别处理的符号；DB 是长期存储、有组织、可共享的数据集合。"
+      },
+      {
+        "key": "P2",
+        "text": "DBMS：位于用户与操作系统之间的一层系统软件，负责数据定义、操纵、运行管理与维护，是 DBS 的核心。"
+      },
+      {
+        "key": "P3",
+        "text": "DBS 组成：数据库、DBMS、应用程序、DBA 和用户；操作系统是运行平台，不属于 DBS 本身。"
+      },
+      {
+        "key": "P4",
+        "text": "数据管理三阶段：人工管理→文件系统→数据库系统，各阶段在数据保存、独立性、冗余度、共享性上的特征与对比。"
+      },
+      {
+        "key": "P5",
+        "text": "DBMS 主要功能：数据定义、数据操纵、运行管理（并发控制、安全保护、故障恢复）、数据组织存储与维护。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或一句解释中出现名词，未做概念—职责/阶段—特征的对应判别；仅记忆定义而无场景辨析按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db1b01",
+          "db1b08"
+        ],
+        "P2": [
+          "db1b02",
+          "db1b09",
+          "db1i01",
+          "db1c04"
+        ],
+        "P3": [
+          "db1b04",
+          "db1b07",
+          "db1i06",
+          "db1i10",
+          "db1c08"
+        ],
+        "P4": [
+          "db1b03",
+          "db1b05",
+          "db1b10",
+          "db1i02",
+          "db1i03",
+          "db1i05",
+          "db1i07",
+          "db1i08",
+          "db1c01",
+          "db1c02",
+          "db1c03",
+          "db1c06",
+          "db1c07",
+          "db1c09",
+          "db1c10"
+        ],
+        "P5": [
+          "db1b06",
+          "db1i04",
+          "db1i09",
+          "db1c05"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [
+        [
+          "db1i10",
+          "db1c08"
+        ]
+      ],
+      "suspectAnswerIds": [],
+      "notes": "三档 30 题均在本节点范围内；逐题复算概念无错答。db1i10 与 db1c08 同为“全部属于 DBS 组成部分”的组合判断题，题干与四个选项高度雷同（improve/challenge 撞题）。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db1b01",
+          "db1b08",
+          "db1c08"
+        ],
+        "P2": [
+          "db1b02",
+          "db1b09",
+          "db1i01",
+          "db1c04"
+        ],
+        "P3": [
+          "db1b04",
+          "db1b07",
+          "db1i06",
+          "db1i10"
+        ],
+        "P4": [
+          "db1b03",
+          "db1b05",
+          "db1b10",
+          "db1i02",
+          "db1i03",
+          "db1i05",
+          "db1i07",
+          "db1i08",
+          "db1c01",
+          "db1c02",
+          "db1c03",
+          "db1c06",
+          "db1c07",
+          "db1c09",
+          "db1c10"
+        ],
+        "P5": [
+          "db1b06",
+          "db1i04",
+          "db1i09",
+          "db1c05"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "db1c08 改为“数据库与单个数据项/SQL 语句/DBMS 软件的区分”，消除与 db1i10 的雷同；五个要点均有直接判别题，答案下标与原槽位一致，source 与 syllabusId(db-01) 保持合法。"
+    },
+    "repairs": [
+      {
+        "questionId": "db1c08",
+        "tier": "challenge",
+        "kind": "dedupe",
+        "reason": "与 improve 档 db1i10 题干+选项雷同（DBS 组成组合判断题）。",
+        "oldSummary": "下列组合中全部属于 DBS 组成部分的是（数据库、DBMS、应用程序、DBA、用户…）",
+        "newSummary": "能够作为“数据库”而不是单个数据项的是：某课程全部学生经组织并长期保存的成绩记录集合"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 2,
+    "title": "数据模型与三级模式",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "数据模型三要素：数据结构（静态组织）、数据操作（增删改查及规则）、完整性约束（必须遵守的规则）。"
+      },
+      {
+        "key": "P2",
+        "text": "概念模型与逻辑模型：概念模型（如 E-R）面向现实世界、独立于机器和 DBMS；逻辑模型面向具体 DBMS 实现。"
+      },
+      {
+        "key": "P3",
+        "text": "三种逻辑模型：层次模型树形结构、网状模型有向图、关系模型二维表，关系模型当前最主流。"
+      },
+      {
+        "key": "P4",
+        "text": "三级模式：外模式（多个·用户局部视图）、模式（一个·全局逻辑结构）、内模式（一个·物理存储结构）。"
+      },
+      {
+        "key": "P5",
+        "text": "两级映像与独立性：外模式/模式映像保证逻辑独立性，模式/内模式映像保证物理独立性。"
+      }
+    ],
+    "partialCriterion": "三要素或模式只在选项中出现名词而未做要素—含义、模式—个数/职责对应；只记映像名称未辨析两类独立性按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db2b01",
+          "db2i07",
+          "db2c05",
+          "db2c09"
+        ],
+        "P2": [
+          "db2i01",
+          "db2c03",
+          "db2c10"
+        ],
+        "P3": [
+          "db2b02",
+          "db2b03",
+          "db2b10",
+          "db2i06",
+          "db2i09",
+          "db2c07"
+        ],
+        "P4": [
+          "db2b04",
+          "db2b05",
+          "db2b06",
+          "db2b07",
+          "db2i02",
+          "db2i03",
+          "db2i10",
+          "db2c01",
+          "db2c06",
+          "db2c08"
+        ],
+        "P5": [
+          "db2b08",
+          "db2b09",
+          "db2i04",
+          "db2i05",
+          "db2i08",
+          "db2c02",
+          "db2c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "逐题复核三要素归类、模型结构对应、三级模式个数与两类独立性配对，答案与解析一致；无超纲、串章或近似重复题。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db2b01",
+          "db2i07",
+          "db2c05",
+          "db2c09"
+        ],
+        "P2": [
+          "db2i01",
+          "db2c03",
+          "db2c10"
+        ],
+        "P3": [
+          "db2b02",
+          "db2b03",
+          "db2b10",
+          "db2i06",
+          "db2i09",
+          "db2c07"
+        ],
+        "P4": [
+          "db2b04",
+          "db2b05",
+          "db2b06",
+          "db2b07",
+          "db2i02",
+          "db2i03",
+          "db2i10",
+          "db2c01",
+          "db2c06",
+          "db2c08"
+        ],
+        "P5": [
+          "db2b08",
+          "db2b09",
+          "db2i04",
+          "db2i05",
+          "db2i08",
+          "db2c02",
+          "db2c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "本节点无需改题；after 与 before 覆盖一致，五要点全覆盖，自测通过。"
+    },
+    "repairs": []
+  },
+  {
+    "subject": "db",
+    "moduleId": 3,
+    "title": "关系模型与完整性",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "关系术语：行=元组（记录）、列=属性（字段）、交叉值=分量、取值范围=域。"
+      },
+      {
+        "key": "P2",
+        "text": "键：候选键（最小唯一标识集）、主键（选定唯一，一个关系一个）、外键（参照别表主键）、主属性、超键。"
+      },
+      {
+        "key": "P3",
+        "text": "关系性质：元组互异、分量为不可再分原子值、同一列值来自同一域、行列序理论上无关紧要。"
+      },
+      {
+        "key": "P4",
+        "text": "实体完整性：主键不能为空且取值唯一，保证每个元组可被唯一区分。"
+      },
+      {
+        "key": "P5",
+        "text": "参照完整性：外键取值要么为空，要么等于被参照关系中已存在的主键值；作为主键组成部分的外键不能为空。"
+      },
+      {
+        "key": "P6",
+        "text": "用户定义完整性：按业务设定的取值范围、取值集合、非空、唯一等约束（NOT NULL/CHECK/UNIQUE）。"
+      }
+    ],
+    "partialCriterion": "键类只背定义未在小关系中判定；完整性规则只在选项出现名词而未区分实体/参照/用户定义三类归属，按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db3b01",
+          "db3b02",
+          "db3b03"
+        ],
+        "P2": [
+          "db3b04",
+          "db3b05",
+          "db3b06",
+          "db3i01",
+          "db3i03",
+          "db3i04",
+          "db3i08",
+          "db3c02",
+          "db3c04",
+          "db3c07",
+          "db3c08",
+          "db3c09"
+        ],
+        "P3": [
+          "db3b10",
+          "db3i02",
+          "db3i07",
+          "db3c03"
+        ],
+        "P4": [
+          "db3b07",
+          "db3c05",
+          "db3c08"
+        ],
+        "P5": [
+          "db3b08",
+          "db3i05",
+          "db3i06",
+          "db3c01",
+          "db3c04",
+          "db3c06",
+          "db3c10"
+        ],
+        "P6": [
+          "db3b09",
+          "db3i09",
+          "db3i10",
+          "db3c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 29,
+      "outOfScopeIds": [],
+      "crossChapterIds": [
+        "db3c01"
+      ],
+      "duplicatePairs": [
+        [
+          "db3b05",
+          "db3i03"
+        ]
+      ],
+      "suspectAnswerIds": [],
+      "notes": "db3c01 考查“删除被参照行后级联删除/置空/拒绝”等违约处理策略，属模块 9（完整性与触发器）卡片内容，本节点卡片未讲，判为串章；db3b05 与 db3i03 都考“主键个数=1 个”，近重复。其余题目答案经概念复核无误。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db3b01",
+          "db3b02",
+          "db3b03"
+        ],
+        "P2": [
+          "db3b04",
+          "db3b06",
+          "db3i01",
+          "db3i04",
+          "db3i08",
+          "db3c02",
+          "db3c04",
+          "db3c07",
+          "db3c08",
+          "db3c09"
+        ],
+        "P3": [
+          "db3b10",
+          "db3i02",
+          "db3i03",
+          "db3i07",
+          "db3c03"
+        ],
+        "P4": [
+          "db3b07",
+          "db3c01",
+          "db3c05",
+          "db3c08"
+        ],
+        "P5": [
+          "db3b08",
+          "db3i05",
+          "db3i06",
+          "db3c04",
+          "db3c06",
+          "db3c10"
+        ],
+        "P6": [
+          "db3b09",
+          "db3i09",
+          "db3i10",
+          "db3c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "db3i03 改为“同一属性列取值来自同一域”的关系性质判别；db3c01 改为“主键取空值违反实体完整性”的小场景，去掉了模块 9 的级联/置空/拒绝策略。六要点全覆盖，答案下标与原槽位一致。"
+    },
+    "repairs": [
+      {
+        "questionId": "db3i03",
+        "tier": "improve",
+        "kind": "dedupe",
+        "reason": "与 basic 档 db3b05 近重复（都考主键个数为 1 个）。",
+        "oldSummary": "一个关系可以有多个候选键，但从中选定的主键（主码）有（1 个）",
+        "newSummary": "关系模型中同一属性列取值：同一列所有值都来自同一个域"
+      },
+      {
+        "questionId": "db3c01",
+        "tier": "challenge",
+        "kind": "replace-cross-chapter",
+        "reason": "级联删除/置空/拒绝等违约处理策略属模块 9 内容，本节点卡片未讲。",
+        "oldSummary": "删除 S 中某学生后 SC 选课记录按规则级联删除、置空或拒绝删除",
+        "newSummary": "职工表工号作为主键，新入职职工工号取空值未分配编号，违反实体完整性"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 4,
+    "title": "关系代数",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "选择 σ：按条件筛选元组（选行），列数不变、行数可能减少。"
+      },
+      {
+        "key": "P2",
+        "text": "投影 π：选取指定属性列（选列），并按集合约定去掉重复元组。"
+      },
+      {
+        "key": "P3",
+        "text": "基本运算：并∪、差 R−S、笛卡尔积×、选择 σ、投影 π；并差积的行列数/去重规则。"
+      },
+      {
+        "key": "P4",
+        "text": "附加运算：交∩、θ连接、自然连接（同名属性等值、去重列）、除法÷。"
+      },
+      {
+        "key": "P5",
+        "text": "小表推导：先明确属性名与元组，按同名属性配对，核对列数、行数与去重后结果。"
+      }
+    ],
+    "partialCriterion": "只记运算符号名称，未在给定小表上推出结果集/行列数；运算概念与小表推导未结合按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db4b02",
+          "db4i03",
+          "db4i08",
+          "db4c09"
+        ],
+        "P2": [
+          "db4b01",
+          "db4b03",
+          "db4i01",
+          "db4i03",
+          "db4c10"
+        ],
+        "P3": [
+          "db4b04",
+          "db4b05",
+          "db4b06",
+          "db4b07",
+          "db4b08",
+          "db4i02",
+          "db4i06",
+          "db4i07",
+          "db4c03",
+          "db4c04",
+          "db4c05"
+        ],
+        "P4": [
+          "db4b09",
+          "db4b10",
+          "db4i04",
+          "db4i05",
+          "db4i09",
+          "db4c01",
+          "db4c02",
+          "db4c06",
+          "db4c07"
+        ],
+        "P5": [
+          "db4i02",
+          "db4c01",
+          "db4c02",
+          "db4c05",
+          "db4c09",
+          "db4c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [
+        [
+          "db4i10",
+          "db4c08"
+        ],
+        [
+          "db4i02",
+          "db4c05"
+        ]
+      ],
+      "suspectAnswerIds": [],
+      "notes": "关系代数小表结果均用 Python 集合/笛卡尔积独立复算：R−S={(3,4)}、R∪S 3 元组、自然连接 2 行、除法 {1,2}/{1}、σ(A=1) 2 行、π(B)={2,6}，与答案一致。db4i10 与 db4c08 选项完全相同（先 σ 后 π 优化顺序）；db4i02 与 db4c05 近重复（给定行列数算笛卡尔积行列数）。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db4b02",
+          "db4i03",
+          "db4i08",
+          "db4c09"
+        ],
+        "P2": [
+          "db4b01",
+          "db4b03",
+          "db4i01",
+          "db4i03",
+          "db4c08",
+          "db4c10"
+        ],
+        "P3": [
+          "db4b04",
+          "db4b05",
+          "db4b06",
+          "db4b07",
+          "db4b08",
+          "db4i02",
+          "db4i06",
+          "db4i07",
+          "db4c03",
+          "db4c04"
+        ],
+        "P4": [
+          "db4b09",
+          "db4b10",
+          "db4i04",
+          "db4i05",
+          "db4i09",
+          "db4c01",
+          "db4c02",
+          "db4c05",
+          "db4c06",
+          "db4c07"
+        ],
+        "P5": [
+          "db4i02",
+          "db4c01",
+          "db4c02",
+          "db4c08",
+          "db4c09",
+          "db4c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "db4c05 改为交运算小表推导（R∩S={(2,20)}），db4c08 改为投影去重小表（(1,x)、(1,x)、(2,y) 去重后 2 个元组），均经 Python 复算；消除与 improve 档的两组近重复，五要点全覆盖。"
+    },
+    "repairs": [
+      {
+        "questionId": "db4c05",
+        "tier": "challenge",
+        "kind": "dedupe",
+        "reason": "与 improve 档 db4i02 近重复（给定行列数求笛卡尔积行列数）。",
+        "oldSummary": "R 有 4 列 6 行、S 有 3 列 4 行，R×S 为 7 列 24 行",
+        "newSummary": "R(A,B)：(1,10)、(2,20)；S(A,B)：(2,20)、(3,30)，R∩S 结果为 (2,20)"
+      },
+      {
+        "questionId": "db4c08",
+        "tier": "challenge",
+        "kind": "dedupe",
+        "reason": "选项与 improve 档 db4i10 完全相同（先 σ 后 π 的优化顺序）。",
+        "oldSummary": "先做选择 σ 再做投影 π，优化顺序为先 σ 后 π",
+        "newSummary": "R(A,B)：(1,x)、(1,x)、(2,y)，π(A,B) 去重后有 2 个元组"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 5,
+    "title": "SQL 数据定义与约束",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "CREATE TABLE 建表与常用数据类型：CHAR(n)/VARCHAR(n)/INT/DECIMAL(p,s)/DATE。"
+      },
+      {
+        "key": "P2",
+        "text": "表结构操作：ALTER TABLE ADD/DROP COLUMN/MODIFY；DROP TABLE 连结构带数据删除，DELETE/TRUNCATE 只清数据保留结构。"
+      },
+      {
+        "key": "P3",
+        "text": "主键 PRIMARY KEY：非空唯一、一表一个、可组合，实现实体完整性。"
+      },
+      {
+        "key": "P4",
+        "text": "外键 FOREIGN KEY … REFERENCES：外键为空或等于被参照表已存在主键值，实现参照完整性。"
+      },
+      {
+        "key": "P5",
+        "text": "其他列约束 UNIQUE/NOT NULL/DEFAULT/CHECK：按业务设定，属用户定义完整性。"
+      },
+      {
+        "key": "P6",
+        "text": "三类完整性的 SQL 实现归纳：主键→实体、外键→参照、NOT NULL/UNIQUE/CHECK/DEFAULT→用户定义。"
+      }
+    ],
+    "partialCriterion": "只认关键字名称，未在列定义/建表语句中判别归属；数据类型、约束归类只在干扰项出现按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db5b01",
+          "db5c01"
+        ],
+        "P2": [
+          "db5b02",
+          "db5b03",
+          "db5i06",
+          "db5i07",
+          "db5c07"
+        ],
+        "P3": [
+          "db5b04",
+          "db5b05",
+          "db5i01",
+          "db5i08",
+          "db5c01",
+          "db5c04",
+          "db5c08"
+        ],
+        "P4": [
+          "db5b06",
+          "db5b07",
+          "db5i02",
+          "db5i09",
+          "db5c02",
+          "db5c05",
+          "db5c09"
+        ],
+        "P5": [
+          "db5b08",
+          "db5b09",
+          "db5b10",
+          "db5i03",
+          "db5i05",
+          "db5i10",
+          "db5c03",
+          "db5c10"
+        ],
+        "P6": [
+          "db5i04",
+          "db5c04",
+          "db5c10"
+        ]
+      },
+      "fullPoints": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [
+        "P1"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 29,
+      "outOfScopeIds": [],
+      "crossChapterIds": [
+        "db5c05"
+      ],
+      "duplicatePairs": [
+        [
+          "db5i05",
+          "db9b03"
+        ]
+      ],
+      "suspectAnswerIds": [
+        "db5c06"
+      ],
+      "notes": "P1 数据类型无人直接考查（仅考建表语句），判部分覆盖。db5c05 考查 RESTRICT/CASCADE/SET NULL 违约策略，属模块 9 内容，判串章。db5i05 与模块 9 的 db9b03 题干完全相同（成绩 0～100 属于用户定义完整性）。db5c06 四个选项实际都合法，解析称选项 B 错误但 B 文本已是 d CHAR(5) NOT NULL，答案/解析与选项不符，存疑。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db5b01",
+          "db5c01",
+          "db5c05"
+        ],
+        "P2": [
+          "db5b02",
+          "db5b03",
+          "db5i06",
+          "db5i07",
+          "db5c07"
+        ],
+        "P3": [
+          "db5b04",
+          "db5b05",
+          "db5i01",
+          "db5i08",
+          "db5c01",
+          "db5c04",
+          "db5c08"
+        ],
+        "P4": [
+          "db5b06",
+          "db5b07",
+          "db5i02",
+          "db5i09",
+          "db5c02",
+          "db5c09"
+        ],
+        "P5": [
+          "db5b08",
+          "db5b09",
+          "db5b10",
+          "db5i03",
+          "db5i05",
+          "db5i10",
+          "db5c03",
+          "db5c10"
+        ],
+        "P6": [
+          "db5i04",
+          "db5c04",
+          "db5c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "db5c05 改为常用数据类型辨析（CHAR 定长/VARCHAR 变长/INT/DECIMAL/DATE），syllabusId 同步改为 db-05；db5c06 重写为真正存在列定义顺序错误的语句（d NOT NULL CHAR(5)），解析与选项一致；db5i05 改为性别取值集合场景，消除与 db9b03 的撞题。六要点全覆盖。"
+    },
+    "repairs": [
+      {
+        "questionId": "db5c05",
+        "tier": "challenge",
+        "kind": "replace-cross-chapter",
+        "reason": "RESTRICT/CASCADE/SET NULL 违约处理策略属模块 9，本节点卡片未讲。",
+        "oldSummary": "删除被参照学生时可采用 RESTRICT 拒绝、CASCADE 级联、SET NULL 置空等策略",
+        "newSummary": "常用数据类型辨析：CHAR(n) 定长、VARCHAR(n) 变长，INT 存整数，DECIMAL 存定点小数，DATE 存日期"
+      },
+      {
+        "questionId": "db5c06",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "原四个选项均合法、解析指向的错误项与选项文本不符，答案存疑。",
+        "oldSummary": "找语法错误的建表语句（B 选项文本已为 d CHAR(5) NOT NULL，解析却称其错误）",
+        "newSummary": "错误项为 CREATE TABLE B(c INT, d NOT NULL CHAR(5))：NOT NULL 必须放在类型之后写成 d CHAR(5) NOT NULL"
+      },
+      {
+        "questionId": "db5i05",
+        "tier": "improve",
+        "kind": "dedupe",
+        "reason": "题干与模块 9 的 db9b03 完全相同（成绩 0～100 约束归类）。",
+        "oldSummary": "规定成绩列取值必须在 0～100 之间，这类约束属于用户定义完整性",
+        "newSummary": "规定“性别”列只能取男、女两个预设值之一，这类约束属于用户定义完整性"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 6,
+    "title": "SQL 单表查询与条件筛选",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "基本查询结构 SELECT…FROM…WHERE…；SELECT 选列、* 表示全部列、DISTINCT 去重。"
+      },
+      {
+        "key": "P2",
+        "text": "比较与逻辑运算：=、<>、>、<、>=、<=；AND、OR、NOT 组合条件，AND 优先级高于 OR。"
+      },
+      {
+        "key": "P3",
+        "text": "LIKE 模式匹配：% 匹配任意长度（含零个）字符串，_ 匹配单个字符。"
+      },
+      {
+        "key": "P4",
+        "text": "区间与集合：BETWEEN…AND 含两端端点；IN 取列表任一值；NULL 只能用 IS NULL/IS NOT NULL 判断。"
+      },
+      {
+        "key": "P5",
+        "text": "排序 ORDER BY：ASC 升序（默认）、DESC 降序，可按多列依次排序。"
+      }
+    ],
+    "partialCriterion": "只记关键字，未在具体条件/语句中辨析等价关系或空值写法；排序只认 ASC/DESC 未涉及多列次序按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db6b01",
+          "db6b02",
+          "db6b03",
+          "db6i06",
+          "db6c09"
+        ],
+        "P2": [
+          "db6i08",
+          "db6i10",
+          "db6c01",
+          "db6c04",
+          "db6c08"
+        ],
+        "P3": [
+          "db6b04",
+          "db6b05",
+          "db6b06",
+          "db6i01",
+          "db6i02",
+          "db6c02"
+        ],
+        "P4": [
+          "db6b07",
+          "db6b08",
+          "db6b09",
+          "db6i03",
+          "db6i04",
+          "db6i05",
+          "db6i09",
+          "db6c03",
+          "db6c06",
+          "db6c07",
+          "db6c10"
+        ],
+        "P5": [
+          "db6b10",
+          "db6i07",
+          "db6c05",
+          "db6c09"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "逐题复核 LIKE 通配符、BETWEEN 闭区间、IN 与 OR 等价、IS NULL 写法、多列排序次序及三值逻辑（A 真 B 未知时 OR 为真），答案与解析一致；无超纲/串章。i05 与 c06 同考 IN 等价 OR，但一问不等价（AND）、一问等价（OR），角度不同，保留。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db6b01",
+          "db6b02",
+          "db6b03",
+          "db6i06",
+          "db6c09"
+        ],
+        "P2": [
+          "db6i08",
+          "db6i10",
+          "db6c01",
+          "db6c04",
+          "db6c08"
+        ],
+        "P3": [
+          "db6b04",
+          "db6b05",
+          "db6b06",
+          "db6i01",
+          "db6i02",
+          "db6c02"
+        ],
+        "P4": [
+          "db6b07",
+          "db6b08",
+          "db6b09",
+          "db6i03",
+          "db6i04",
+          "db6i05",
+          "db6i09",
+          "db6c03",
+          "db6c06",
+          "db6c07",
+          "db6c10"
+        ],
+        "P5": [
+          "db6b10",
+          "db6i07",
+          "db6c05",
+          "db6c09"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "本节点无需改题；after 与 before 覆盖一致，五要点全覆盖，自测通过。"
+    },
+    "repairs": []
+  },
+  {
+    "subject": "db",
+    "moduleId": 7,
+    "title": "SQL 分组、连接与子查询",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "GROUP BY 分组配合聚合函数；SELECT 中只能出现分组列与聚合结果。"
+      },
+      {
+        "key": "P2",
+        "text": "WHERE 分组前筛原始行（不能用聚合函数）；HAVING 分组后筛组（配合聚合条件）。"
+      },
+      {
+        "key": "P3",
+        "text": "聚合函数：COUNT(*) 计行数含 NULL，COUNT(列) 不计该列 NULL；SUM/AVG/MAX/MIN 忽略 NULL。"
+      },
+      {
+        "key": "P4",
+        "text": "连接查询：内连接只留匹配行；外连接保留一侧/两侧未匹配行；自然连接按同名列等值并去重列。"
+      },
+      {
+        "key": "P5",
+        "text": "子查询：先内层后外层；IN 属于集合、ANY 任一成立、ALL 全部成立、EXISTS 判断是否返回结果。"
+      }
+    ],
+    "partialCriterion": "只记子句/谓词名称，未在分组语句或小数据上判别合法性与结果；聚合 NULL 处理未复算按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db7b01",
+          "db7i01",
+          "db7i10",
+          "db7c01",
+          "db7c10"
+        ],
+        "P2": [
+          "db7b02",
+          "db7b07",
+          "db7i02",
+          "db7c01",
+          "db7c02"
+        ],
+        "P3": [
+          "db7b03",
+          "db7b04",
+          "db7b05",
+          "db7b06",
+          "db7i03",
+          "db7c05",
+          "db7c06"
+        ],
+        "P4": [
+          "db7b08",
+          "db7i04",
+          "db7i05",
+          "db7i08",
+          "db7c03",
+          "db7c07"
+        ],
+        "P5": [
+          "db7b09",
+          "db7b10",
+          "db7i06",
+          "db7i07",
+          "db7i09",
+          "db7c04",
+          "db7c08",
+          "db7c09"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "COUNT(B) 含 1 个 NULL 结果为 3、AVG(80,90,100)=90，已用 sqlite3 独立复算；分组 SELECT 列规则、JOIN…ON、左外连接、IN/ANY/ALL/EXISTS 辨析答案无误。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db7b01",
+          "db7i01",
+          "db7i10",
+          "db7c01",
+          "db7c10"
+        ],
+        "P2": [
+          "db7b02",
+          "db7b07",
+          "db7i02",
+          "db7c01",
+          "db7c02"
+        ],
+        "P3": [
+          "db7b03",
+          "db7b04",
+          "db7b05",
+          "db7b06",
+          "db7i03",
+          "db7c05",
+          "db7c06"
+        ],
+        "P4": [
+          "db7b08",
+          "db7i04",
+          "db7i05",
+          "db7i08",
+          "db7c03",
+          "db7c07"
+        ],
+        "P5": [
+          "db7b09",
+          "db7b10",
+          "db7i06",
+          "db7i07",
+          "db7i09",
+          "db7c04",
+          "db7c08",
+          "db7c09"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "仅将 db7c02 的通用题干“下列说法正确的是”改写为“关于 WHERE 与 HAVING 子句的说法，正确的是”，避免与模块 20 通用题干撞面；选项、答案不变。五要点全覆盖。"
+    },
+    "repairs": [
+      {
+        "questionId": "db7c02",
+        "tier": "challenge",
+        "kind": "dedupe",
+        "reason": "通用题干“下列说法正确的是”与模块 20 撞题面，选项虽不同但题干需区分。",
+        "oldSummary": "下列说法正确的是（HAVING 可用聚合函数筛组）",
+        "newSummary": "关于 WHERE 与 HAVING 子句的说法，正确的是（HAVING 可用聚合函数筛组）"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 8,
+    "title": "SQL 数据更新与视图",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "INSERT 插入：列与值个数、顺序、类型一一对应；未列出的列取默认值或 NULL。"
+      },
+      {
+        "key": "P2",
+        "text": "UPDATE 更新：SET 指定新值、WHERE 限定行；漏写 WHERE 会改掉全表所有行。"
+      },
+      {
+        "key": "P3",
+        "text": "DELETE 删除：只删元组不删结构；漏写 WHERE 清空全表；DROP TABLE 才删表结构。"
+      },
+      {
+        "key": "P4",
+        "text": "视图概念：由基本表/视图导出的虚表，只存定义不存数据，基本表变化后视图结果随之变化。"
+      },
+      {
+        "key": "P5",
+        "text": "视图作用与更新限制：简化查询、逻辑独立性、隐藏敏感数据；含聚合/GROUP BY/DISTINCT/多表连接的视图通常不可直接更新；WITH CHECK OPTION 要求修改后仍满足视图条件。"
+      }
+    ],
+    "partialCriterion": "只记语句关键字，未辨析漏 WHERE 后果或可更新/不可更新视图类型；视图作用只在选项出现名词按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db8b01",
+          "db8i03",
+          "db8c07"
+        ],
+        "P2": [
+          "db8b02",
+          "db8b04",
+          "db8i01",
+          "db8c01",
+          "db8c04"
+        ],
+        "P3": [
+          "db8b03",
+          "db8b05",
+          "db8i02",
+          "db8i09",
+          "db8c05"
+        ],
+        "P4": [
+          "db8b06",
+          "db8b08",
+          "db8i05",
+          "db8i08",
+          "db8c08"
+        ],
+        "P5": [
+          "db8b07",
+          "db8b09",
+          "db8b10",
+          "db8i04",
+          "db8i06",
+          "db8i07",
+          "db8i10",
+          "db8c02",
+          "db8c03",
+          "db8c06",
+          "db8c09",
+          "db8c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "逐题复核 INSERT 列值对应、UPDATE/DELETE 漏 WHERE 后果、DELETE 与 DROP 区别、视图虚表性质、WITH CHECK OPTION 拒绝插入 MA 系记录、聚合/分组视图不可更新、字符串漏加引号的语法错误，答案与解析一致；无超纲/串章/重复。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db8b01",
+          "db8i03",
+          "db8c07"
+        ],
+        "P2": [
+          "db8b02",
+          "db8b04",
+          "db8i01",
+          "db8c01",
+          "db8c04"
+        ],
+        "P3": [
+          "db8b03",
+          "db8b05",
+          "db8i02",
+          "db8i09",
+          "db8c05"
+        ],
+        "P4": [
+          "db8b06",
+          "db8b08",
+          "db8i05",
+          "db8i08",
+          "db8c08"
+        ],
+        "P5": [
+          "db8b07",
+          "db8b09",
+          "db8b10",
+          "db8i04",
+          "db8i06",
+          "db8i07",
+          "db8i10",
+          "db8c02",
+          "db8c03",
+          "db8c06",
+          "db8c09",
+          "db8c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "本节点无需改题；after 与 before 覆盖一致，五要点全覆盖，自测通过。"
+    },
+    "repairs": []
+  }
+]

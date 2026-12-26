@@ -1,3 +1,5 @@
+import { SUBJECTS } from '../data/subjects';
+import { nodeUnlocked } from '../state/selectors';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CalendarCheck, AlertTriangle, CheckCircle2, Clock3, BookOpen, ListChecks, RotateCcw, GraduationCap, Globe } from 'lucide-react';
@@ -332,7 +334,7 @@ export function CheckinPage() {
                     {item.unmetNodes.map((n) => (
                       <li key={`b-${n.key}`}>
                         <span className={`ck-sub ck-sub-${n.subject}`}>{PLAN_SUBJECT_NAMES[n.subject]}</span>
-                        <span>【专业课】{n.title} — {isNodeRequirementMet(n, lookup) ? '已达过关标准但未点专业课打卡（待补卡）' : nodeGapReason(n, lookup)}</span>
+                        <span>【专业课】{n.title}{!nodeUnlocked(subjectStates[n.subject], SUBJECTS[n.subject].modules, n.moduleId) && <small className="ck-muted" title="前置知识点未达标">🔒 需先过前置</small>} — {isNodeRequirementMet(n, lookup) ? '已达过关标准但未点专业课打卡（待补卡）' : nodeGapReason(n, lookup)}</span>
                       </li>
                     ))}
                     {item.pendingEnglish.map((t) => (

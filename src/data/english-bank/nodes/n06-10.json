@@ -187,16 +187,16 @@
         {
           "id": "en06c03",
           "topic": "动词+介词固定搭配",
-          "q": "The team decided to ______ the abandoned plan after the budget was cut.",
+          "q": "The committee decided to ______ the outdoor sports day after the sudden storm flooded the playground.",
           "options": [
             "give away",
             "give in",
-            "give up",
+            "call off",
             "give out"
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 预算削减后放弃原计划 → ② give up 表放弃计划或尝试 → ③ give away 是赠送、give in 是让步屈服、give out 是分发耗尽，语义不符 → ④ 选 give up。",
+          "explain": "① 先读语境：暴雨淹没操场，原定运动会只能取消 → ② call off 表「取消（活动、计划）」，搭配 sports day 成立 → ③ give away 赠送或泄露、give in 屈服让步、give out 分发耗尽，均不表取消活动 → ④ 选 call off。",
           "syllabusId": "en-07"
         },
         {
@@ -299,9 +299,9 @@
           "q": "The team felt very proud ______ their debate victory.",
           "options": [
             "for",
-            "of",
             "about",
-            "with"
+            "with",
+            "of"
           ],
           "answer": 3,
           "source": "本节点·基础小练（自编，非官方真题）",
@@ -608,16 +608,16 @@
         {
           "id": "en08c02",
           "topic": "介词短语与连词搭配",
-          "q": "The essay was accepted ______ a few minor spelling mistakes.",
+          "q": "Choose the sentence that uses the conjunctions correctly.",
           "options": [
-            "because of",
-            "in spite of",
-            "instead of",
-            "apart"
+            "Although the storm was heavy, but the training session continued indoors.",
+            "Although the storm was heavy, the training session continued indoors.",
+            "Because the hall was full, so the rehearsal was moved to another room.",
+            "The rehearsal continued although of the heavy rain outside."
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 有拼写小错仍被接受，让步关系 → ② in spite of 表尽管有 → ③ because of 表因为、instead of 表代替、apart 是形容词不能接短语，搭配错 → ④ 选 in spite of。",
+          "explain": "① 先判连词规则：although 不与 but 并用，because 不与 so 并用 → ② 第二项 although 引导让步从句，主句未再加 but，结构与句意都正确 → ③ 第一项 although 与 but 重复、第三项 because 与 so 重复、第四项 although of 搭配错误 → ④ 选第二项。",
           "syllabusId": "en-07"
         },
         {
@@ -720,8 +720,8 @@
           "q": "The workshop ______ on Friday morning, so we will hand in the draft before that.",
           "options": [
             "opened",
-            "opens",
             "will open",
+            "opens",
             "has opened"
           ],
           "answer": 2,
@@ -984,8 +984,8 @@
           "topic": "完成时定先后",
           "q": "She ______ the vocabulary list twice this week, but still mixes up some words.",
           "options": [
-            "has reviewed",
             "reviewed",
+            "has reviewed",
             "reviews",
             "will review"
           ],

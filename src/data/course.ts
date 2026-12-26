@@ -18,8 +18,10 @@ export type Module = {
   mini: Question;
   levels: Record<TierId, Question[]>;
   preview: PreviewMode;
-  /** 数据字段兼容（学位英语 60 单点源数据标记）；站内不据此锁定或置灰 */
+  /** 英语 60 单点源数据标记，前置关系以 prereq 为准 */
   gatePrev?: boolean;
+  /** 本科目内前置知识点 moduleId 列表；undefined 或空数组表示无前置依赖 */
+  prereq?: number[];
 };
 
 export const TIER_ORDER: TierId[] = ['basic', 'improve', 'challenge'];

@@ -1,0 +1,1151 @@
+[
+  {
+    "subject": "english",
+    "moduleId": 11,
+    "title": "时态呼应：主从一致",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "主句为过去时态（said/told/asked/answered/warned/mentioned）时，从句按时间退一档：先于主句用过去完成、同时用一般过去、后于主句用过去将来。"
+      },
+      {
+        "key": "P2",
+        "text": "客观真理、科学规律类从句是例外，不随过去主句退档，保留一般现在时。"
+      },
+      {
+        "key": "P3",
+        "text": "will 不与过去主句同框，后于主句的将来义须用过去将来 would（反例 will close → would close）。"
+      }
+    ],
+    "partialCriterion": "will/would 仅作为干扰项出现、未直接要求判别“will 与过去主句同框”的误用；真理例外与过去退档边界含混。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en11b01",
+          "en11b02",
+          "en11b03",
+          "en11i01",
+          "en11i02",
+          "en11i04",
+          "en11c01",
+          "en11c02",
+          "en11c04"
+        ],
+        "P2": [
+          "en11b04",
+          "en11i03",
+          "en11c03"
+        ],
+        "P3": [
+          "en11b02",
+          "en11b03",
+          "en11i01",
+          "en11c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en11c03"
+      ],
+      "notes": "12 题均在时态呼应范围内，无超纲/串章。P1 覆盖过去完成、过去将来与过去情态；P2 考真理例外。en11c03 原句 rainwater ______ down whenever it rained 带过去时间框架 rained，究竟按真理例外用 runs 还是按过去退档用 ran 存在歧义，答案唯一性不足；P3 仅在干扰项 will 层面对照，未直接命题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en11b01",
+          "en11b02",
+          "en11b03",
+          "en11i01",
+          "en11i02",
+          "en11i04",
+          "en11c01",
+          "en11c02",
+          "en11c04"
+        ],
+        "P2": [
+          "en11b04",
+          "en11i03",
+          "en11c03"
+        ],
+        "P3": [
+          "en11b02",
+          "en11b03",
+          "en11i01",
+          "en11c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：en11c03 改写为明确的生物规律句 green plants absorb sunlight to grow，从句为永恒事实，主句 explained 过去时也保留一般现在 absorb，答案索引仍为 2，干扰项 absorbed/have absorbed/will absorb 分别为过去、现在完成、将来，退档方向清楚；P1 各时点退档与 P2 真理例外均有直接题。"
+    },
+    "repairs": [
+      {
+        "questionId": "en11c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "原句带过去时间框架 rained，真理例外与过去退档判别歧义、答案唯一性不足。",
+        "oldSummary": "the director explained that rainwater ______ down whenever it rained（选项 ran/has run/runs/will run，答案 runs）。",
+        "newSummary": "the director explained that green plants ______ sunlight to grow（选项 absorbed/have absorbed/absorb/will absorb，答案 absorb，索引 2 不变）。"
+      }
+    ],
+    "methodGroup": 2
+  },
+  {
+    "subject": "english",
+    "moduleId": 12,
+    "title": "被动语态与时态承载",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "先判主语是发出者还是承受者；承受者用 be + 过去分词，不及物动词不能变被动。"
+      },
+      {
+        "key": "P2",
+        "text": "被动结构里 be 动词随时态变形：一般过去 was/were done、一般现在 is/are done、将来 will be done。"
+      },
+      {
+        "key": "P3",
+        "text": "happen/arrive/take place/disappear 等不及物动词没有被动式，直接用主动过去式。"
+      },
+      {
+        "key": "P4",
+        "text": "情态动词后的被动结构为“情态 + be + 过去分词”，不能写成情态加过去分词。"
+      }
+    ],
+    "partialCriterion": "被动 be 变形只在干扰项缺失 be 层面出现，未单独辨别的视为部分覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en12b01",
+          "en12b02",
+          "en12b03",
+          "en12i01",
+          "en12i02",
+          "en12i03",
+          "en12i04",
+          "en12c01",
+          "en12c02",
+          "en12c03",
+          "en12c04"
+        ],
+        "P2": [
+          "en12b01",
+          "en12b02",
+          "en12b03",
+          "en12i01",
+          "en12i03",
+          "en12i04",
+          "en12c01",
+          "en12c02",
+          "en12c03",
+          "en12c04"
+        ],
+        "P3": [
+          "en12b04"
+        ],
+        "P4": [
+          "en12i02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均在被动语态范围。P1/P2 覆盖过去、现在、将来三种被动；P3 由 happen 专题考查；P4 由 must be returned 考查情态后被动。逐题还原主语施受与时间状语，答案唯一，解析与答案一致。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en12b01",
+          "en12b02",
+          "en12b03",
+          "en12i01",
+          "en12i02",
+          "en12i03",
+          "en12i04",
+          "en12c01",
+          "en12c02",
+          "en12c03",
+          "en12c04"
+        ],
+        "P2": [
+          "en12b01",
+          "en12b02",
+          "en12b03",
+          "en12i01",
+          "en12i03",
+          "en12i04",
+          "en12c01",
+          "en12c02",
+          "en12c03",
+          "en12c04"
+        ],
+        "P3": [
+          "en12b04"
+        ],
+        "P4": [
+          "en12i02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复核无改动：施受判断、be 时态变形、不及物无被动、情态+be+done 四类要点均有直接题，答案与解析一致，无串章/超纲/重复。"
+    },
+    "repairs": [],
+    "methodGroup": 2
+  },
+  {
+    "subject": "english",
+    "moduleId": 13,
+    "title": "非谓语三步判形式",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "句中已有谓语且无 and/but 等并列连词时，其余动词先按非谓语处理，不再当谓语。"
+      },
+      {
+        "key": "P2",
+        "text": "判主被动：主动用 doing/to do，被动用 done/being done/to be done。"
+      },
+      {
+        "key": "P3",
+        "text": "看时间关系：同时发生用一般式、先于完成用完成式（having done）、将要发生用不定式 to do。"
+      },
+      {
+        "key": "P4",
+        "text": "常见搭配：remember to do（记得要做）/remember doing（记得做过）、warn sb. not to do、不定式表目的。"
+      },
+      {
+        "key": "P5",
+        "text": "进行被动 being done：名词与动词被动且动作正在进行，用 being done 作定语。"
+      }
+    ],
+    "partialCriterion": "being done/to be done 仅在解析或干扰项提及，未设“正在进行+被动”的独立判别题。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en13b01",
+          "en13b02",
+          "en13b03",
+          "en13b04",
+          "en13i01",
+          "en13i02",
+          "en13i03",
+          "en13i04",
+          "en13c01",
+          "en13c02",
+          "en13c03",
+          "en13c04"
+        ],
+        "P2": [
+          "en13b01",
+          "en13b02",
+          "en13b04",
+          "en13i02",
+          "en13i04",
+          "en13c01",
+          "en13c02",
+          "en13c04"
+        ],
+        "P3": [
+          "en13b01",
+          "en13b04",
+          "en13i01",
+          "en13c01",
+          "en13c03"
+        ],
+        "P4": [
+          "en13b03",
+          "en13i03",
+          "en13c03"
+        ],
+        "P5": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [
+        "P5"
+      ],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均在非谓语范围。P1 先找已有谓语；P2 区分主动分词与过去分词；P3 覆盖同时、完成、目的将来；P4 考 remember to do、warn not to do、不定式目的。卡片想一想的 being done 进行被动形式三档题未覆盖。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en13b01",
+          "en13b02",
+          "en13b03",
+          "en13b04",
+          "en13i01",
+          "en13i02",
+          "en13i03",
+          "en13i04",
+          "en13c01",
+          "en13c02",
+          "en13c03",
+          "en13c04"
+        ],
+        "P2": [
+          "en13b01",
+          "en13b02",
+          "en13b04",
+          "en13i02",
+          "en13i04",
+          "en13c01",
+          "en13c02",
+          "en13c04"
+        ],
+        "P3": [
+          "en13b01",
+          "en13b04",
+          "en13i01",
+          "en13c01",
+          "en13c03"
+        ],
+        "P4": [
+          "en13b03",
+          "en13i03",
+          "en13c03"
+        ],
+        "P5": [
+          "en13b02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：en13b02 改为 at present 正在进行的被动 The report being compiled by the research team at present will be published next month，report 与 compile 被动且进行，用 being compiled，答案索引仍为 1；to be done 被动不定式属边角形式，未单列命题，理由是本节点主考定语位置的非谓语形式。"
+    },
+    "repairs": [
+      {
+        "questionId": "en13b02",
+        "tier": "basic",
+        "kind": "replace-missing-point",
+        "reason": "卡片想一想的 being done 进行被动形式在三档题中缺失。",
+        "oldSummary": "The report ______ by the research team will be published next month（选项 writing/written/writes/write，答案 written，索引 1）。",
+        "newSummary": "The report ______ by the research team at present will be published next month（选项 compiling/being compiled/compiles/compile，答案 being compiled，索引 1 不变）。"
+      }
+    ],
+    "methodGroup": 2
+  },
+  {
+    "subject": "english",
+    "moduleId": 14,
+    "title": "非谓语逻辑主语核对",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "句首分词或不定式的发出者必须与紧跟其后的主句主语是同一人/物。"
+      },
+      {
+        "key": "P2",
+        "text": "识别悬垂结构：主动分词后须接能发出动作的主语，被动分词后须接承受动作的对象。"
+      },
+      {
+        "key": "P3",
+        "text": "两者对不上时的处理：换主句主语，或把短语改成状语从句。"
+      }
+    ],
+    "partialCriterion": "只做“选一致主语”的识别题，未考查换主语或改从句的改写方法。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en14b01",
+          "en14b02",
+          "en14b03",
+          "en14b04",
+          "en14i01",
+          "en14i02",
+          "en14i03",
+          "en14i04",
+          "en14c01",
+          "en14c02",
+          "en14c03",
+          "en14c04"
+        ],
+        "P2": [
+          "en14b01",
+          "en14b02",
+          "en14b03",
+          "en14b04",
+          "en14i01",
+          "en14i02",
+          "en14i03",
+          "en14i04",
+          "en14c01",
+          "en14c02",
+          "en14c03",
+          "en14c04"
+        ],
+        "P3": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均为句首非谓语选一致主语，覆盖主动分词（Hearing/To finish/To pass）、被动分词（Baked/Checked/Built）两类方向，悬垂干扰项设置清楚。P3 改写方法未直接命题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en14b01",
+          "en14b02",
+          "en14b03",
+          "en14b04",
+          "en14i01",
+          "en14i02",
+          "en14i03",
+          "en14i04",
+          "en14c01",
+          "en14c02",
+          "en14c03",
+          "en14c04"
+        ],
+        "P2": [
+          "en14b01",
+          "en14b02",
+          "en14b03",
+          "en14b04",
+          "en14i01",
+          "en14i02",
+          "en14i03",
+          "en14i04",
+          "en14c01",
+          "en14c02",
+          "en14c03",
+          "en14c04"
+        ],
+        "P3": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复核无改动：逐题核对句首非谓语发出者与主句主语一致，主动/被动方向均无歧义；P3 属改写类方法，本节点题型为四选一识别，未覆盖，记部分覆盖。"
+    },
+    "repairs": [],
+    "methodGroup": 2
+  },
+  {
+    "subject": "english",
+    "moduleId": 15,
+    "title": "改错①：主谓一致与情态后原形",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "简单句只留一个谓语，不出现两个动词并排。"
+      },
+      {
+        "key": "P2",
+        "text": "情态动词 can/must/should/have to 后面必须接动词原形。"
+      },
+      {
+        "key": "P3",
+        "text": "each/every/everyone/everybody/nobody/one of 等单数概念作主语，谓语用单数。"
+      },
+      {
+        "key": "P4",
+        "text": "复数主语（Two of…、复数名词）谓语用复数，不被插入语迷惑。"
+      }
+    ],
+    "partialCriterion": "双谓语并排只在干扰项 -ing/原形层面出现，未单独辨识；主谓一致以 be/助动词单复数选择为主。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en15b02",
+          "en15i03",
+          "en15c03"
+        ],
+        "P2": [
+          "en15b02",
+          "en15i03",
+          "en15c03"
+        ],
+        "P3": [
+          "en15b01",
+          "en15b03",
+          "en15b04",
+          "en15i01",
+          "en15i04",
+          "en15c01",
+          "en15c02"
+        ],
+        "P4": [
+          "en15i02",
+          "en15c04"
+        ]
+      },
+      "fullPoints": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [
+        "P1"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均在主谓一致/情态搭配范围。P2 考情态后原形；P3 覆盖 nobody/every/each/one of 单数；P4 考 rules、Two of the organizers 复数。被动 be 只作一致数的载体，不另考被动构成。P1 单一谓语未独立命题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en15b02",
+          "en15i03",
+          "en15c03"
+        ],
+        "P2": [
+          "en15b02",
+          "en15i03",
+          "en15c03"
+        ],
+        "P3": [
+          "en15b01",
+          "en15b03",
+          "en15b04",
+          "en15i01",
+          "en15i04",
+          "en15c01",
+          "en15c02"
+        ],
+        "P4": [
+          "en15i02",
+          "en15c04"
+        ]
+      },
+      "fullPoints": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [
+        "P1"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复核无改动：不定代词/each/every/one of 单数与复数主语的谓语单复数逐题还原一致，情态动词后均为原形，答案唯一；P1 双谓语识别记部分覆盖。"
+    },
+    "repairs": [],
+    "methodGroup": 2
+  },
+  {
+    "subject": "english",
+    "moduleId": 16,
+    "title": "改错②：连词不并用与平行结构",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "although/though 与 but 不同现，让步从句后主句不再加 but。"
+      },
+      {
+        "key": "P2",
+        "text": "because 与 so 不同现，因果一对连词只留一个。"
+      },
+      {
+        "key": "P3",
+        "text": "and/or 连接的并列项形式对齐：to do 与 to do、doing 与 doing、名词短语与名词短语保持平行。"
+      }
+    ],
+    "partialCriterion": "连词不并用只在选择从属/并列连词时间接涉及，未单独要求删词的视为部分覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en16b02",
+          "en16i01",
+          "en16c01",
+          "en16c02"
+        ],
+        "P2": [
+          "en16b01",
+          "en16i02",
+          "en16c01",
+          "en16c04"
+        ],
+        "P3": [
+          "en16b03",
+          "en16b04",
+          "en16i03",
+          "en16i04",
+          "en16c01",
+          "en16c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均在连词与平行结构范围。P1 考 although/though 让步；P2 考 because 因果；P3 覆盖不定式并列、动名词并列、名词短语并列；c01 综合判断四句连词并用与平行正误，c02 专考删去重复的 but。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en16b02",
+          "en16i01",
+          "en16c01",
+          "en16c02"
+        ],
+        "P2": [
+          "en16b01",
+          "en16i02",
+          "en16c01",
+          "en16c04"
+        ],
+        "P3": [
+          "en16b03",
+          "en16b04",
+          "en16i03",
+          "en16i04",
+          "en16c01",
+          "en16c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复核无改动：让步/因果连词选择与并列形式平行逐句核对，c01 中 although-but、because-so 并用及 doing/record 不平行均作为错误项排除，答案唯一。"
+    },
+    "repairs": [],
+    "methodGroup": 3
+  },
+  {
+    "subject": "english",
+    "moduleId": 17,
+    "title": "定语从句①：关系代词定成分",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "先判断先行词指人还是指物。"
+      },
+      {
+        "key": "P2",
+        "text": "把先行词放回从句，缺主语用主格、缺宾语用宾格。"
+      },
+      {
+        "key": "P3",
+        "text": "指人 who（主）/whom（宾），指物 which；从句动词及物且宾语未出现时不能省略代词。"
+      }
+    ],
+    "partialCriterion": "人/物与主/宾只在干扰项层面区分，未做成分还原的视为部分覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en17b01",
+          "en17b02",
+          "en17b03",
+          "en17b04",
+          "en17i01",
+          "en17i02",
+          "en17i03",
+          "en17i04",
+          "en17c01",
+          "en17c02",
+          "en17c03",
+          "en17c04"
+        ],
+        "P2": [
+          "en17b01",
+          "en17b02",
+          "en17b03",
+          "en17b04",
+          "en17i01",
+          "en17i02",
+          "en17i03",
+          "en17i04",
+          "en17c01",
+          "en17c02",
+          "en17c03",
+          "en17c04"
+        ],
+        "P3": [
+          "en17b01",
+          "en17b02",
+          "en17b03",
+          "en17b04",
+          "en17i01",
+          "en17i02",
+          "en17i03",
+          "en17i04",
+          "en17c01",
+          "en17c02",
+          "en17c03",
+          "en17c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均在关系代词选格范围。逐题把先行词放回从句：指人主语 who、指人宾语 whom、指物宾语 which 配对清楚；what/whose 作干扰项，无串章。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en17b01",
+          "en17b02",
+          "en17b03",
+          "en17b04",
+          "en17i01",
+          "en17i02",
+          "en17i03",
+          "en17i04",
+          "en17c01",
+          "en17c02",
+          "en17c03",
+          "en17c04"
+        ],
+        "P2": [
+          "en17b01",
+          "en17b02",
+          "en17b03",
+          "en17b04",
+          "en17i01",
+          "en17i02",
+          "en17i03",
+          "en17i04",
+          "en17c01",
+          "en17c02",
+          "en17c03",
+          "en17c04"
+        ],
+        "P3": [
+          "en17b01",
+          "en17b02",
+          "en17b03",
+          "en17b04",
+          "en17i01",
+          "en17i02",
+          "en17i03",
+          "en17i04",
+          "en17c01",
+          "en17c02",
+          "en17c03",
+          "en17c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复核无改动：人/物与主/宾成分还原一致，who/whom/which 选格无歧义，答案与解析一致。"
+    },
+    "repairs": [],
+    "methodGroup": 3
+  },
+  {
+    "subject": "english",
+    "moduleId": 18,
+    "title": "定语从句②：whose / 介词+which / 非限制性",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "先行词与从句名词构成“谁的”所属关系时用 whose。"
+      },
+      {
+        "key": "P2",
+        "text": "介词提前到关系词前只用 which（物）/whom（人），介词后不能用 that。"
+      },
+      {
+        "key": "P3",
+        "text": "逗号隔开的非限制性从句不能用 that，指物用 which、指人用 who。"
+      }
+    ],
+    "partialCriterion": "所属/介词/非限制只在干扰项出现 that 而未独立辨别的视为部分覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en18b02",
+          "en18i01",
+          "en18i03",
+          "en18c01"
+        ],
+        "P2": [
+          "en18b01",
+          "en18b04",
+          "en18i02",
+          "en18c02",
+          "en18c03"
+        ],
+        "P3": [
+          "en18b03",
+          "en18i04",
+          "en18c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均在 whose/介词+关系词/非限制性范围。whose 题先看所属名词；介词+which/whom 题还原介词搭配；非限制性题确认逗号后不用 that，成分判断无歧义。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en18b02",
+          "en18i01",
+          "en18i03",
+          "en18c01"
+        ],
+        "P2": [
+          "en18b01",
+          "en18b04",
+          "en18i02",
+          "en18c02",
+          "en18c03"
+        ],
+        "P3": [
+          "en18b03",
+          "en18i04",
+          "en18c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复核无改动：所属关系、介词提前、逗号非限制三类场景逐题核对，that 均作为错误干扰项，答案唯一。"
+    },
+    "repairs": [],
+    "methodGroup": 3
+  },
+  {
+    "subject": "english",
+    "moduleId": 19,
+    "title": "定语从句③：只用 that 与关系副词",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "先行词被最高级、序数词、all/only/the first 或不定代词修饰时，限制性从句只用 that。"
+      },
+      {
+        "key": "P2",
+        "text": "从句主谓宾完整、先行词作时间/地点/原因状语时用 when/where/why。"
+      },
+      {
+        "key": "P3",
+        "text": "陷阱：不能见地点名词就填 where，须先检查从句缺不缺宾语；缺宾语仍用 that/which。"
+      }
+    ],
+    "partialCriterion": "未设置“从句缺宾语却给 where”的反例陷阱，where/that 仅在正常完整句中区分。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en19b01",
+          "en19b03",
+          "en19i01",
+          "en19i04",
+          "en19c01",
+          "en19c03"
+        ],
+        "P2": [
+          "en19b02",
+          "en19b04",
+          "en19i02",
+          "en19i03",
+          "en19c02",
+          "en19c04"
+        ],
+        "P3": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均在 that 限制与关系副词范围。P1 覆盖 only/all/序数词/不定代词/最高级后用 that；P2 覆盖 where/when/why 状语从句。卡片反例的“地点名词+缺宾语仍用 that”陷阱未设独立题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en19b01",
+          "en19b03",
+          "en19i01",
+          "en19i04",
+          "en19c01",
+          "en19c03"
+        ],
+        "P2": [
+          "en19b02",
+          "en19b04",
+          "en19i02",
+          "en19i03",
+          "en19c02",
+          "en19c04"
+        ],
+        "P3": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复核无改动：that 限制场景与关系副词场景逐题还原从句成分；P3 缺宾语陷阱记部分覆盖，属边角辨析点。"
+    },
+    "repairs": [],
+    "methodGroup": 3
+  },
+  {
+    "subject": "english",
+    "moduleId": 20,
+    "title": "名词性从句①：that 与 whether/if",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "抄出从句看成分：主谓宾完整且陈述事实用 that。"
+      },
+      {
+        "key": "P2",
+        "text": "句意含“是否”时用 whether/if 引导宾语从句。"
+      },
+      {
+        "key": "P3",
+        "text": "从句在句首、介词后或与 or not 连用时只用 whether，不能用 if。"
+      }
+    ],
+    "partialCriterion": "是否含义仅在宾语从句出现、未区分 whether/if 受限场景的视为部分覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en20b01",
+          "en20i01",
+          "en20c01",
+          "en20c04"
+        ],
+        "P2": [
+          "en20b03",
+          "en20i03"
+        ],
+        "P3": [
+          "en20b02",
+          "en20b04",
+          "en20i02",
+          "en20i04",
+          "en20c02",
+          "en20c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均在 that/whether/if 选择范围。P1 考陈述事实用 that；P2 考询问/讨论是否；P3 覆盖句首主语从句、介词后、or not 连用三种只用 whether 的场景，成分判断无歧义。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en20b01",
+          "en20i01",
+          "en20c01",
+          "en20c04"
+        ],
+        "P2": [
+          "en20b03",
+          "en20i03"
+        ],
+        "P3": [
+          "en20b02",
+          "en20b04",
+          "en20i02",
+          "en20i04",
+          "en20c02",
+          "en20c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复核无改动：从句完整性与“是否”含义逐句核对，句首/介词后/or not 场景均锁定 whether，if 仅作干扰，答案唯一。"
+    },
+    "repairs": [],
+    "methodGroup": 3
+  }
+]

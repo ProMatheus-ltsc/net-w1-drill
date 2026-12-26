@@ -1,0 +1,1496 @@
+[
+  {
+    "subject": "db",
+    "moduleId": 9,
+    "title": "完整性与触发器",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "完整性定义：数据的正确性、有效性和相容性，防止不符合语义的错误数据进入数据库。"
+      },
+      {
+        "key": "P2",
+        "text": "实体完整性：主键（主码）非空且唯一，PRIMARY KEY，一表一主键，可由多列组合构成。"
+      },
+      {
+        "key": "P3",
+        "text": "参照完整性：外键取 NULL 或等于被参照关系已存在主键；FOREIGN KEY；CASCADE/SET NULL/RESTRICT/NO ACTION 策略。"
+      },
+      {
+        "key": "P4",
+        "text": "用户定义完整性：NOT NULL、UNIQUE、CHECK、DEFAULT 等按业务语义设定的列值约束。"
+      },
+      {
+        "key": "P5",
+        "text": "触发器：依附于表、由 INSERT/UPDATE/DELETE 事件自动触发，可 BEFORE/AFTER 执行；与 DBMS 自动校验的约束的区别。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或一句解释中出现名词，未做概念—规则/场景—判别的对应；仅直记定义而无计算或辨析按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db9b01"
+        ],
+        "P2": [
+          "db9b02",
+          "db9b05",
+          "db9b07",
+          "db9i05",
+          "db9c01",
+          "db9c10"
+        ],
+        "P3": [
+          "db9b04",
+          "db9b09",
+          "db9i01",
+          "db9i03",
+          "db9i04",
+          "db9i09",
+          "db9c02",
+          "db9c04",
+          "db9c08",
+          "db9c09"
+        ],
+        "P4": [
+          "db9b03",
+          "db9b08",
+          "db9b10",
+          "db9i08"
+        ],
+        "P5": [
+          "db9b06",
+          "db9i02",
+          "db9i07",
+          "db9i10",
+          "db9c03",
+          "db9c05",
+          "db9c07"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "db9i10"
+      ],
+      "notes": "三档 30 题覆盖卡片全部讲授要点；发现若干 answer 下标与解析推出的正确项错位，已列入 suspectAnswerIds；未发现超纲、跨章或近似重复题。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db9b01"
+        ],
+        "P2": [
+          "db9b02",
+          "db9b05",
+          "db9b07",
+          "db9i05",
+          "db9c01",
+          "db9c10"
+        ],
+        "P3": [
+          "db9b04",
+          "db9b09",
+          "db9i01",
+          "db9i03",
+          "db9i04",
+          "db9i09",
+          "db9c02",
+          "db9c04",
+          "db9c08",
+          "db9c09"
+        ],
+        "P4": [
+          "db9b03",
+          "db9b08",
+          "db9b10",
+          "db9i08"
+        ],
+        "P5": [
+          "db9b06",
+          "db9i02",
+          "db9i07",
+          "db9i10",
+          "db9c03",
+          "db9c05",
+          "db9c07"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "改题后逐题复核：候选码/闭包、范式逐级判定、无损连接二分解、E-R 转换与索引前缀均用脚本或纸面独立复算两遍，answer 所指选项与 explain 结论一致；所有要点均有至少一道题直接考查判别/计算/应用，无超纲、串章、近似重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "db9i10",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "解析所述正确项为“触发器可书写跨表联动、审计留痕等复杂逻辑，约束由 DBMS 自动校验”，原 answer 下标 3 指向干扰项“约束可绕过 DBMS 直接关闭”。",
+        "oldSummary": "约束只能由触发器实现/触发器跨表联动与约束自动校验/触发器脱离表运行/约束可绕过 DBMS",
+        "newSummary": "answer 由 3 改为 1，指向约束由 DBMS 自动校验、触发器承载自定义联动审计逻辑的正确项。"
+      },
+      {
+        "questionId": "db9b02",
+        "tier": "basic",
+        "kind": "dedupe",
+        "reason": "与本节点 mini（学号主键非空唯一属实体完整性）题干近似重复。",
+        "oldSummary": "学号作为主键不能为空且取值唯一，这属于（ ）。",
+        "newSummary": "改为职工表“职工号”主码非空唯一场景，考点不变。"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 10,
+    "title": "函数依赖与候选键",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "函数依赖 X→Y：任意两元组 X 值相同则 Y 值必相同。"
+      },
+      {
+        "key": "P2",
+        "text": "平凡与非平凡函数依赖：Y⊆X 时 X→Y 必然成立为平凡依赖。"
+      },
+      {
+        "key": "P3",
+        "text": "完全/部分函数依赖：X 的任何真子集都不能决定 Y 为完全依赖，存在真子集决定 Y 为部分依赖。"
+      },
+      {
+        "key": "P4",
+        "text": "传递函数依赖：X→Y、Y→Z 且 Y 不能决定 X。"
+      },
+      {
+        "key": "P5",
+        "text": "属性闭包 X⁺：给定 F 下由 X 出发可推出的全部属性及闭包求解步骤。"
+      },
+      {
+        "key": "P6",
+        "text": "超键、候选键、主属性、主码：候选键是最小超键；主属性出现在任一候选键中。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或一句解释中出现名词，未做概念—规则/场景—判别的对应；仅直记定义而无计算或辨析按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db10b01"
+        ],
+        "P2": [
+          "db10b05",
+          "db10i06"
+        ],
+        "P3": [
+          "db10b02",
+          "db10b03",
+          "db10i04"
+        ],
+        "P4": [
+          "db10b04",
+          "db10i05"
+        ],
+        "P5": [
+          "db10b06",
+          "db10i01",
+          "db10i07"
+        ],
+        "P6": [
+          "db10b07",
+          "db10b08",
+          "db10b09",
+          "db10b10",
+          "db10i02",
+          "db10i03",
+          "db10i08",
+          "db10i09",
+          "db10i10",
+          "db10c01",
+          "db10c02",
+          "db10c03",
+          "db10c04",
+          "db10c05",
+          "db10c06",
+          "db10c07",
+          "db10c08",
+          "db10c09",
+          "db10c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "db10i08"
+      ],
+      "notes": "三档 30 题覆盖卡片全部讲授要点；发现若干 answer 下标与解析推出的正确项错位，已列入 suspectAnswerIds；未发现超纲、跨章或近似重复题。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db10b01"
+        ],
+        "P2": [
+          "db10b05",
+          "db10i06"
+        ],
+        "P3": [
+          "db10b02",
+          "db10b03",
+          "db10i04"
+        ],
+        "P4": [
+          "db10b04",
+          "db10i05"
+        ],
+        "P5": [
+          "db10b06",
+          "db10i01",
+          "db10i07"
+        ],
+        "P6": [
+          "db10b07",
+          "db10b08",
+          "db10b09",
+          "db10b10",
+          "db10i02",
+          "db10i03",
+          "db10i08",
+          "db10i09",
+          "db10i10",
+          "db10c01",
+          "db10c02",
+          "db10c03",
+          "db10c04",
+          "db10c05",
+          "db10c06",
+          "db10c07",
+          "db10c08",
+          "db10c09",
+          "db10c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "改题后逐题复核：候选码/闭包、范式逐级判定、无损连接二分解、E-R 转换与索引前缀均用脚本或纸面独立复算两遍，answer 所指选项与 explain 结论一致；所有要点均有至少一道题直接考查判别/计算/应用，无超纲、串章、近似重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "db10i08",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "解析称双向决定可视为等价决定因素，原 answer 下标 3 指向干扰项“互不相关”。",
+        "oldSummary": "互为决定等价/构成传递依赖/构成部分依赖/互不相关",
+        "newSummary": "answer 由 3 改为 0，指向 X、Y 互为决定、地位等价的正确项。"
+      },
+      {
+        "questionId": "db10i01",
+        "tier": "improve",
+        "kind": "dedupe",
+        "reason": "与本节点 mini（R(A,B,C)，A→B、B→C 求 A⁺）题干与选项近似重复。",
+        "oldSummary": "R(A,B,C)，F={A→B, B→C}，A⁺ 为（ ）。",
+        "newSummary": "更换为 R(A,B,C,D)，F={A→B, B→D, A→C}，闭包 A⁺={A,B,C,D}，考点仍为闭包求解。"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 11,
+    "title": "范式与模式分解",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "1NF：每个属性值都是不可再分的原子值，无重复组或多值属性。"
+      },
+      {
+        "key": "P2",
+        "text": "2NF：在 1NF 基础上消除非主属性对候选键的部分函数依赖。"
+      },
+      {
+        "key": "P3",
+        "text": "3NF：在 2NF 基础上消除非主属性对候选键的传递函数依赖。"
+      },
+      {
+        "key": "P4",
+        "text": "BCNF：每个非平凡依赖 X→Y 的决定因素 X 都是超键。"
+      },
+      {
+        "key": "P5",
+        "text": "无损连接：分解后自然连接能还原原关系；两子模式判定 R1∩R2→R1 或 R1∩R2→R2。"
+      },
+      {
+        "key": "P6",
+        "text": "保持函数依赖与分解性质：原依赖均可由子模式推出；3NF 分解可两全，BCNF 保无损未必保依赖。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或一句解释中出现名词，未做概念—规则/场景—判别的对应；仅直记定义而无计算或辨析按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db11b01"
+        ],
+        "P2": [
+          "db11b02",
+          "db11b05",
+          "db11i09"
+        ],
+        "P3": [
+          "db11b03",
+          "db11b06"
+        ],
+        "P4": [
+          "db11b04",
+          "db11b10",
+          "db11i08",
+          "db11c10"
+        ],
+        "P5": [
+          "db11b07",
+          "db11i04",
+          "db11c04",
+          "db11c05"
+        ],
+        "P6": [
+          "db11b08",
+          "db11i05",
+          "db11i06",
+          "db11c06",
+          "db11c08"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 27,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [
+        [
+          "db11i01",
+          "db11c01"
+        ],
+        [
+          "db11i02",
+          "db11c02"
+        ],
+        [
+          "db11i03",
+          "db11c03"
+        ]
+      ],
+      "suspectAnswerIds": [],
+      "notes": "挑战关 c01/c02/c03 与提升关 i01/i02/i03 题干+选项近似重复；三档要点覆盖完整，无超纲与串章（除下述 c02 归属）。答案存疑题已逐题对照解析与选项复核。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db11b01"
+        ],
+        "P2": [
+          "db11b02",
+          "db11b05",
+          "db11i09"
+        ],
+        "P3": [
+          "db11b03",
+          "db11b06"
+        ],
+        "P4": [
+          "db11b04",
+          "db11b10",
+          "db11i08",
+          "db11c10"
+        ],
+        "P5": [
+          "db11b07",
+          "db11i04",
+          "db11c04",
+          "db11c05"
+        ],
+        "P6": [
+          "db11b08",
+          "db11i05",
+          "db11i06",
+          "db11c06",
+          "db11c08"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "改题后逐题复核：候选码/闭包、范式逐级判定、无损连接二分解、E-R 转换与索引前缀均用脚本或纸面独立复算两遍，answer 所指选项与 explain 结论一致；所有要点均有至少一道题直接考查判别/计算/应用，无超纲、串章、近似重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "db11c01",
+        "tier": "challenge",
+        "kind": "dedupe",
+        "reason": "与 improve db11i01（R(A,B,C) 传递依赖判 2NF）题干+选项近似重复。",
+        "oldSummary": "R(A,B,C)，F={A→B, B→C}，候选键 A，最高范式。",
+        "newSummary": "更换为 R(学生号,系号,系主任)，学生号→系号→系主任传递依赖，最高 2NF；脚本复算候选键为学生号。"
+      },
+      {
+        "questionId": "db11c02",
+        "tier": "challenge",
+        "kind": "dedupe",
+        "reason": "与 improve db11i02（学号/姓名/课程号/成绩部分依赖判 1NF）近似重复。",
+        "oldSummary": "R(学号,姓名,课程号,成绩)，学号→姓名，部分依赖判 1NF。",
+        "newSummary": "更换为 R(学号,课程号,课程名,成绩)，课程号→课程名，候选键(学号,课程号)，部分依赖最高 1NF；脚本复算候选键正确。"
+      },
+      {
+        "questionId": "db11c03",
+        "tier": "challenge",
+        "kind": "dedupe",
+        "reason": "与 improve db11i03（R(A,B,C)，AB→C、C→B 判 3NF 非 BCNF）近似重复。",
+        "oldSummary": "R(A,B,C)，F={AB→C, C→B}，候选键 AB、AC。",
+        "newSummary": "更换为 R(学生,课程,教师)，(学生,课程)→教师、教师→课程，候选键(学生,课程)、(学生,教师)，全主属性 3NF 非 BCNF；脚本复算候选键正确。"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 12,
+    "title": "E-R 模型",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "实体与实体集：E-R 图中实体用矩形表示；可相互区别的具体事物为实体。"
+      },
+      {
+        "key": "P2",
+        "text": "属性分类：简单/组合、单值/多值（双椭圆）、派生（虚线椭圆）；各分类与图形记号。"
+      },
+      {
+        "key": "P3",
+        "text": "联系与基数：联系用菱形表示，分 1:1、1:n、m:n 三类。"
+      },
+      {
+        "key": "P4",
+        "text": "弱实体：不能独立存在、依附标识实体，用双矩形表示。"
+      },
+      {
+        "key": "P5",
+        "text": "局部与全局 E-R 图：局部图合并、消除命名/属性/联系冲突后形成全局概念结构。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或一句解释中出现名词，未做概念—规则/场景—判别的对应；仅直记定义而无计算或辨析按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db12b01",
+          "db12i10"
+        ],
+        "P2": [
+          "db12b06",
+          "db12b07",
+          "db12b08",
+          "db12i02",
+          "db12i03",
+          "db12i04",
+          "db12i05",
+          "db12i06",
+          "db12c03",
+          "db12c04",
+          "db12c06"
+        ],
+        "P3": [
+          "db12b03",
+          "db12b04",
+          "db12b05",
+          "db12i01",
+          "db12i07",
+          "db12c01",
+          "db12c02",
+          "db12c09"
+        ],
+        "P4": [
+          "db12b09",
+          "db12i08",
+          "db12c05",
+          "db12c08"
+        ],
+        "P5": [
+          "db12b10",
+          "db12i09",
+          "db12c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "三档 30 题覆盖卡片全部讲授要点；发现若干 answer 下标与解析推出的正确项错位，已列入 suspectAnswerIds；未发现超纲、跨章或近似重复题。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db12b01",
+          "db12i10"
+        ],
+        "P2": [
+          "db12b06",
+          "db12b07",
+          "db12b08",
+          "db12i02",
+          "db12i03",
+          "db12i04",
+          "db12i05",
+          "db12i06",
+          "db12c03",
+          "db12c04",
+          "db12c06"
+        ],
+        "P3": [
+          "db12b03",
+          "db12b04",
+          "db12b05",
+          "db12i01",
+          "db12i07",
+          "db12c01",
+          "db12c02",
+          "db12c09"
+        ],
+        "P4": [
+          "db12b09",
+          "db12i08",
+          "db12c05",
+          "db12c08"
+        ],
+        "P5": [
+          "db12b10",
+          "db12i09",
+          "db12c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "改题后逐题复核：候选码/闭包、范式逐级判定、无损连接二分解、E-R 转换与索引前缀均用脚本或纸面独立复算两遍，answer 所指选项与 explain 结论一致；所有要点均有至少一道题直接考查判别/计算/应用，无超纲、串章、近似重复。"
+    },
+    "repairs": []
+  },
+  {
+    "subject": "db",
+    "moduleId": 13,
+    "title": "数据库设计与关系模式转换",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "数据库设计六阶段：需求分析→概念结构设计→逻辑结构设计→物理结构设计→实施→运行维护。"
+      },
+      {
+        "key": "P2",
+        "text": "概念结构设计：用 E-R 图描述现实世界，模型独立于具体 DBMS。"
+      },
+      {
+        "key": "P3",
+        "text": "逻辑结构设计：E-R 模型转换为关系模式；实体属性成为关系属性，实体码成为主键。"
+      },
+      {
+        "key": "P4",
+        "text": "1:1 联系转换：可单独建联系关系，也可并入任意一端实体关系。"
+      },
+      {
+        "key": "P5",
+        "text": "1:n 联系转换：并入 n 端实体关系，在 n 端加入 1 端实体码作外键。"
+      },
+      {
+        "key": "P6",
+        "text": "m:n 联系转换：必须单独建关系模式，主键由两端实体码组合构成。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或一句解释中出现名词，未做概念—规则/场景—判别的对应；仅直记定义而无计算或辨析按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db13b01",
+          "db13i03",
+          "db13i07",
+          "db13i08",
+          "db13c05"
+        ],
+        "P2": [
+          "db13b02",
+          "db13b05",
+          "db13i04",
+          "db13c07"
+        ],
+        "P3": [
+          "db13b06",
+          "db13b07",
+          "db13i05",
+          "db13i09"
+        ],
+        "P4": [
+          "db13b08",
+          "db13i06",
+          "db13c04"
+        ],
+        "P5": [
+          "db13b03",
+          "db13i02",
+          "db13c02",
+          "db13c03",
+          "db13c09"
+        ],
+        "P6": [
+          "db13b04",
+          "db13i01",
+          "db13c01",
+          "db13c06"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "db13i03",
+        "db13i08",
+        "db13c03",
+        "db13c04",
+        "db13c07"
+      ],
+      "notes": "三档 30 题覆盖卡片全部讲授要点；发现若干 answer 下标与解析推出的正确项错位，已列入 suspectAnswerIds；未发现超纲、跨章或近似重复题。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db13b01",
+          "db13i03",
+          "db13i07",
+          "db13i08",
+          "db13c05"
+        ],
+        "P2": [
+          "db13b02",
+          "db13b05",
+          "db13i04",
+          "db13c07"
+        ],
+        "P3": [
+          "db13b06",
+          "db13b07",
+          "db13i05",
+          "db13i09"
+        ],
+        "P4": [
+          "db13b08",
+          "db13i06",
+          "db13c04"
+        ],
+        "P5": [
+          "db13b03",
+          "db13i02",
+          "db13c02",
+          "db13c03",
+          "db13c09"
+        ],
+        "P6": [
+          "db13b04",
+          "db13i01",
+          "db13c01",
+          "db13c06"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "改题后逐题复核：候选码/闭包、范式逐级判定、无损连接二分解、E-R 转换与索引前缀均用脚本或纸面独立复算两遍，answer 所指选项与 explain 结论一致；所有要点均有至少一道题直接考查判别/计算/应用，无超纲、串章、近似重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "db13i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "解析称概念结构设计在需求分析之后、逻辑结构设计之前，原 answer 下标 2 指向“逻辑结构设计之后”。",
+        "oldSummary": "需求分析之前/需求分析之后逻辑设计之前/逻辑设计之后/实施之后",
+        "newSummary": "answer 由 2 改为 1。"
+      },
+      {
+        "questionId": "db13i08",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "题目问“不属于设计阶段”，正确项为“数据挖掘与模型训练”，原 answer 下标 3 指向“物理结构设计”。",
+        "oldSummary": "概念设计/逻辑设计/数据挖掘与模型训练/物理设计",
+        "newSummary": "answer 由 3 改为 2。"
+      },
+      {
+        "questionId": "db13c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "解析称 1:n 联系并入 n 端、班级端不需加外键，原 answer 下标 2 指向“两端都要加对方的码”。",
+        "oldSummary": "班级加学生号外键/外键只放学生端/两端都加/另建联系表",
+        "newSummary": "answer 由 2 改为 1。"
+      },
+      {
+        "questionId": "db13c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "解析称 1:1 并入一端后只在该端加入另一端的码，原 answer 下标 3 指向“必须单独建班长关系表”。",
+        "oldSummary": "班级端加入班长码且班长端无需再加/班长端必须加班级号/两端都加/必须单独建表",
+        "newSummary": "answer 由 3 改为 0。"
+      },
+      {
+        "questionId": "db13c07",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "解析称概念模型独立于机器和 DBMS，原 answer 下标 2 指向“已确定索引聚簇方案”。",
+        "oldSummary": "绑定具体 DBMS/与 DBMS 无关独立于机器/已确定索引聚簇/只描述物理存储",
+        "newSummary": "answer 由 2 改为 1。"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 14,
+    "title": "索引与存储结构",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "索引作用与代价：加速定位、减少全表扫描；占存储空间并在增删改时维护。"
+      },
+      {
+        "key": "P2",
+        "text": "聚集（聚簇）索引：索引顺序即数据行物理存储顺序，一表一个。"
+      },
+      {
+        "key": "P3",
+        "text": "非聚集（非聚簇）索引：与数据分开存放，叶子存书签，一表可多个。"
+      },
+      {
+        "key": "P4",
+        "text": "B+ 树索引：多路平衡查找树，非叶子只存引导项，关键字全在叶子且按序链表相连。"
+      },
+      {
+        "key": "P5",
+        "text": "复合索引与最左前缀：(a,b,c) 可用于 a、a+b、a+b+c，跳过最左列不能定位。"
+      },
+      {
+        "key": "P6",
+        "text": "索引选择与散列索引：区分度高、常作查询/连接/排序列适合建索引；散列索引等值快、不支持范围查询。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或一句解释中出现名词，未做概念—规则/场景—判别的对应；仅直记定义而无计算或辨析按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db14b01",
+          "db14b05",
+          "db14i08",
+          "db14i09",
+          "db14c10"
+        ],
+        "P2": [
+          "db14b02",
+          "db14b09",
+          "db14i02",
+          "db14c03"
+        ],
+        "P3": [
+          "db14b06",
+          "db14i04",
+          "db14c07"
+        ],
+        "P4": [
+          "db14b04",
+          "db14i03",
+          "db14c05"
+        ],
+        "P5": [
+          "db14b03",
+          "db14i01",
+          "db14i07",
+          "db14c01",
+          "db14c06",
+          "db14c08"
+        ],
+        "P6": [
+          "db14b08",
+          "db14b10",
+          "db14i05",
+          "db14i06",
+          "db14i10",
+          "db14c02",
+          "db14c04",
+          "db14c09"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 29,
+      "outOfScopeIds": [],
+      "crossChapterIds": [
+        "db14c02"
+      ],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "db14i03",
+        "db14i04",
+        "db14i07",
+        "db14c03"
+      ],
+      "notes": "db14c02 嵌套循环连接无索引属模块 15 查询优化主题，本卡片未讲授；其余要点覆盖完整。多道题 answer 下标与解析推出的正确项错位，列入 suspectAnswerIds。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db14b01",
+          "db14b05",
+          "db14i08",
+          "db14i09",
+          "db14c10"
+        ],
+        "P2": [
+          "db14b02",
+          "db14b09",
+          "db14i02",
+          "db14c03"
+        ],
+        "P3": [
+          "db14b06",
+          "db14i04",
+          "db14c07"
+        ],
+        "P4": [
+          "db14b04",
+          "db14i03",
+          "db14c05"
+        ],
+        "P5": [
+          "db14b03",
+          "db14i01",
+          "db14i07",
+          "db14c01",
+          "db14c06",
+          "db14c08"
+        ],
+        "P6": [
+          "db14b08",
+          "db14b10",
+          "db14i05",
+          "db14i06",
+          "db14i10",
+          "db14c02",
+          "db14c04",
+          "db14c09"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "改题后逐题复核：候选码/闭包、范式逐级判定、无损连接二分解、E-R 转换与索引前缀均用脚本或纸面独立复算两遍，answer 所指选项与 explain 结论一致；所有要点均有至少一道题直接考查判别/计算/应用，无超纲、串章、近似重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "db14i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "解析称非叶子结点只存引导索引项，原 answer 下标 2 指向“与叶子结点完全相同”。",
+        "oldSummary": "存全部关键字记录/只存引导索引项/与叶子完全相同/哈希散列组织",
+        "newSummary": "answer 由 2 改为 1。"
+      },
+      {
+        "questionId": "db14i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "解析称非聚集索引一表可建多个，原 answer 下标 3 指向“不能超过 3 个”。",
+        "oldSummary": "只能 1 个/2 个/多个/不能超过 3 个",
+        "newSummary": "answer 由 3 改为 2。"
+      },
+      {
+        "questionId": "db14i07",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "解析称 (a,b) 与 (b,a) 最左前缀不同不能互替，原 answer 下标 2 指向“列序不影响索引使用”。",
+        "oldSummary": "完全等价/最左前缀不同不能互替/列序不影响/合并后相同",
+        "newSummary": "answer 由 2 改为 1。"
+      },
+      {
+        "questionId": "db14c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "解析称聚集索引顺序与物理存储顺序一致，原 answer 下标 2 指向“叶子只存书签”。",
+        "oldSummary": "可建多个聚集索引/顺序与物理顺序一致/叶子只存书签/不支持范围查询",
+        "newSummary": "answer 由 2 改为 1。"
+      },
+      {
+        "questionId": "db14c02",
+        "tier": "challenge",
+        "kind": "replace-cross-chapter",
+        "reason": "原题考嵌套循环连接内表无索引的 I/O 代价，属模块 15 查询优化主题，本卡片（索引与存储结构）未讲授嵌套循环连接机制。",
+        "oldSummary": "两张表嵌套循环连接，内表连接列无索引时的扫描代价。",
+        "newSummary": "改为常组合检索列的复合索引设计题（部门号+入职日期复合索引），考点回到索引选择与最左前缀。"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 15,
+    "title": "查询优化",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "查询处理步骤：语法分析→查询检查→查询优化→查询执行。"
+      },
+      {
+        "key": "P2",
+        "text": "两类优化：启发式（基于规则）优化与基于代价的优化（统计信息估算比较计划代价）。"
+      },
+      {
+        "key": "P3",
+        "text": "选择下推：先做选择筛掉不满足条件的行，减小参与连接的元组数。"
+      },
+      {
+        "key": "P4",
+        "text": "投影下推：尽早投影去掉无关列，减小中间结果宽度。"
+      },
+      {
+        "key": "P5",
+        "text": "连接优化：小结果集优先连接、连接列有索引降低 I/O、笛卡尔积后选择改写为等值连接。"
+      },
+      {
+        "key": "P6",
+        "text": "优化目标与依据：压缩中间结果、减少磁盘 I/O；统计元组/块数/选择率/索引，EXPLAIN 查看执行计划。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或一句解释中出现名词，未做概念—规则/场景—判别的对应；仅直记定义而无计算或辨析按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db15b01",
+          "db15b06"
+        ],
+        "P2": [
+          "db15b02",
+          "db15i03",
+          "db15i04",
+          "db15c08"
+        ],
+        "P3": [
+          "db15b03",
+          "db15i01",
+          "db15c01",
+          "db15c02",
+          "db15c09"
+        ],
+        "P4": [
+          "db15b04",
+          "db15i05",
+          "db15c05"
+        ],
+        "P5": [
+          "db15b08",
+          "db15i02",
+          "db15i06",
+          "db15i09",
+          "db15c03",
+          "db15c07"
+        ],
+        "P6": [
+          "db15b05",
+          "db15b07",
+          "db15b09",
+          "db15b10",
+          "db15i07",
+          "db15i10",
+          "db15c06",
+          "db15c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "db15b03",
+        "db15b04",
+        "db15b07",
+        "db15i03",
+        "db15i08",
+        "db15c04",
+        "db15c08"
+      ],
+      "notes": "三档 30 题覆盖卡片全部讲授要点；发现若干 answer 下标与解析推出的正确项错位，已列入 suspectAnswerIds；未发现超纲、跨章或近似重复题。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db15b01",
+          "db15b06"
+        ],
+        "P2": [
+          "db15b02",
+          "db15i03",
+          "db15i04",
+          "db15c08"
+        ],
+        "P3": [
+          "db15b03",
+          "db15i01",
+          "db15c01",
+          "db15c02",
+          "db15c09"
+        ],
+        "P4": [
+          "db15b04",
+          "db15i05",
+          "db15c05"
+        ],
+        "P5": [
+          "db15b08",
+          "db15i02",
+          "db15i06",
+          "db15i09",
+          "db15c03",
+          "db15c07"
+        ],
+        "P6": [
+          "db15b05",
+          "db15b07",
+          "db15b09",
+          "db15b10",
+          "db15i07",
+          "db15i10",
+          "db15c06",
+          "db15c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "改题后逐题复核：候选码/闭包、范式逐级判定、无损连接二分解、E-R 转换与索引前缀均用脚本或纸面独立复算两遍，answer 所指选项与 explain 结论一致；所有要点均有至少一道题直接考查判别/计算/应用，无超纲、串章、近似重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "db15b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "解析称选择下推先筛掉无关行减少后续数据量，原 answer 下标 2 指向“去掉投影列”。",
+        "oldSummary": "增加连接行数/先筛掉无关行/去掉投影列/改成笛卡尔积",
+        "newSummary": "answer 由 2 改为 1。"
+      },
+      {
+        "questionId": "db15b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "解析称投影下推去掉无关列减小宽度，原 answer 下标 3 指向“把选择改成投影”。",
+        "oldSummary": "保留全部列/去掉无关列减小宽度/加快语法分析/把选择改成投影",
+        "newSummary": "answer 由 3 改为 1。"
+      },
+      {
+        "questionId": "db15b07",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "解析称“先选择再连接”属启发式优化规则，原 answer 下标 2 指向“事务隔离规则”。",
+        "oldSummary": "启发式优化规则/代价估算公式/事务隔离规则/索引维护规则",
+        "newSummary": "answer 由 2 改为 0。"
+      },
+      {
+        "questionId": "db15i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "解析称启发式按固定规则改写、不保证最优，原 answer 下标 2 指向“只依赖 I/O 代价数值”。",
+        "oldSummary": "一定全局最优/按固定规则变换不保证最优/只依赖 I/O 数值/必须先统计块数",
+        "newSummary": "answer 由 2 改为 1。"
+      },
+      {
+        "questionId": "db15i08",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "解析称先选择滤行再投影去列，原 answer 下标 3 指向“顺序完全不影响结果与代价”。",
+        "oldSummary": "先投影再选择/两者同时取消/先选择再投影/顺序完全不影响",
+        "newSummary": "answer 由 3 改为 2。"
+      },
+      {
+        "questionId": "db15c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "题目选错误规则，错误项为“连接推迟到所有关系乘积完成后才做”，原 answer 下标 3 指向“小结果集优先参与连接”。",
+        "oldSummary": "选择尽早执行/投影尽早执行/连接推迟到乘积后做/小结果集优先",
+        "newSummary": "answer 由 3 改为 2。"
+      },
+      {
+        "questionId": "db15c08",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "解析称规则与代价优化配合使用，原 answer 下标 3 指向“规则优化只在事务阶段使用”。",
+        "oldSummary": "规则与代价可配合/互相排斥/代价完全替代规则/规则只在事务阶段",
+        "newSummary": "answer 由 3 改为 0。"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 16,
+    "title": "事务与 ACID",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "事务概念：用户定义的不可分割操作序列，是数据库基本工作单位。"
+      },
+      {
+        "key": "P2",
+        "text": "A 原子性：操作要么全做要么全不做，失败时已做修改全部回滚。"
+      },
+      {
+        "key": "P3",
+        "text": "C 一致性：事务前后数据库从一个一致状态到另一个一致状态，完整性约束不被破坏。"
+      },
+      {
+        "key": "P4",
+        "text": "I 隔离性：并发事务之间互不干扰，中间结果不被其他事务随意利用。"
+      },
+      {
+        "key": "P5",
+        "text": "D 持久性：提交后修改永久保存，即使系统故障也不丢失。"
+      },
+      {
+        "key": "P6",
+        "text": "事务语句：BEGIN 开始、COMMIT 提交生效、ROLLBACK 撤销全部修改回到开始前状态。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或一句解释中出现名词，未做概念—规则/场景—判别的对应；仅直记定义而无计算或辨析按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db16b09"
+        ],
+        "P2": [
+          "db16b02",
+          "db16i01",
+          "db16i06",
+          "db16c02",
+          "db16c05",
+          "db16c09"
+        ],
+        "P3": [
+          "db16b03",
+          "db16b06",
+          "db16i03",
+          "db16i09",
+          "db16c03",
+          "db16c07"
+        ],
+        "P4": [
+          "db16b04",
+          "db16i02",
+          "db16i05",
+          "db16i08",
+          "db16c04",
+          "db16c08"
+        ],
+        "P5": [
+          "db16b05",
+          "db16b10",
+          "db16i04",
+          "db16c01",
+          "db16c06"
+        ],
+        "P6": [
+          "db16b07",
+          "db16b08",
+          "db16i10",
+          "db16c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "db16b03",
+        "db16b04",
+        "db16i03",
+        "db16i08",
+        "db16i10",
+        "db16c07"
+      ],
+      "notes": "三档 30 题覆盖卡片全部讲授要点；发现若干 answer 下标与解析推出的正确项错位，已列入 suspectAnswerIds；未发现超纲、跨章或近似重复题。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "db16b09"
+        ],
+        "P2": [
+          "db16b02",
+          "db16i01",
+          "db16i06",
+          "db16c02",
+          "db16c05",
+          "db16c09"
+        ],
+        "P3": [
+          "db16b03",
+          "db16b06",
+          "db16i03",
+          "db16i09",
+          "db16c03",
+          "db16c07"
+        ],
+        "P4": [
+          "db16b04",
+          "db16i02",
+          "db16i05",
+          "db16i08",
+          "db16c04",
+          "db16c08"
+        ],
+        "P5": [
+          "db16b05",
+          "db16b10",
+          "db16i04",
+          "db16c01",
+          "db16c06"
+        ],
+        "P6": [
+          "db16b07",
+          "db16b08",
+          "db16i10",
+          "db16c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "改题后逐题复核：候选码/闭包、范式逐级判定、无损连接二分解、E-R 转换与索引前缀均用脚本或纸面独立复算两遍，answer 所指选项与 explain 结论一致；所有要点均有至少一道题直接考查判别/计算/应用，无超纲、串章、近似重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "db16b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "解析称一致性指事务前后保持一致状态、约束不被破坏，原 answer 下标 2 指向“提交后修改永久保存”。",
+        "oldSummary": "前后状态一致约束不破坏/只读已提交数据/提交后永久保存/并发同时执行",
+        "newSummary": "answer 由 2 改为 0。"
+      },
+      {
+        "questionId": "db16b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "解析称隔离性指并发事务互不干扰，原 answer 下标 3 指向“事务前后总额不变”。",
+        "oldSummary": "全做全不做/提交后永久保存/并发事务互不干扰/前后总额不变",
+        "newSummary": "answer 由 3 改为 2。"
+      },
+      {
+        "questionId": "db16i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "解析称一致性关注前后状态正确、约束不被破坏，原 answer 下标 2 指向“多个事务同时读写同一数据”。",
+        "oldSummary": "提交后永久保存/前后状态正确约束不破坏/并发同时读写/不可再拆分",
+        "newSummary": "answer 由 2 改为 1。"
+      },
+      {
+        "questionId": "db16i08",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "解析称隔离性约束未提交中间结果的可见性，正确项为隔离性（下标 0），原 answer 下标 3 指向一致性。",
+        "oldSummary": "隔离性/原子性/持久性/一致性",
+        "newSummary": "answer 由 3 改为 0。"
+      },
+      {
+        "questionId": "db16i10",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "解析称 ROLLBACK 回到事务开始前状态，原 answer 下标 1 指向“事务提交后的状态”。",
+        "oldSummary": "开始前状态/提交后状态/另一用户事务状态/随机初始状态",
+        "newSummary": "answer 由 1 改为 0。"
+      },
+      {
+        "questionId": "db16c07",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "题目选一致性例子，正确项为“工资总额调整前后保持平衡”，原 answer 下标 2 指向并发互不可见（隔离性）。",
+        "oldSummary": "工资总额前后平衡/中途失败撤销/并发互不可见/断电后已提交仍保留",
+        "newSummary": "answer 由 2 改为 0。"
+      }
+    ]
+  }
+]

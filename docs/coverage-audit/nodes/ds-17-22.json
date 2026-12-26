@@ -1,0 +1,1021 @@
+[
+ {
+  "subject": "ds",
+  "moduleId": 17,
+  "title": "最短路径",
+  "cardPoints": [
+   {
+    "key": "P1",
+    "text": "最短路径问题概念：带权图中路径长度为各边权值之和，求起点到终点权值和最小的路径。"
+   },
+   {
+    "key": "P2",
+    "text": "Dijkstra 单源贪心过程：每轮从非确定集合选 dist 最小顶点加入 S，再用它松弛邻接点。"
+   },
+   {
+    "key": "P3",
+    "text": "负权限制：Dijkstra 选定顶点后不再更新，不能处理负权边；Floyd 可处理负权边但不能有负权回路。"
+   },
+   {
+    "key": "P4",
+    "text": "Floyd 全源最短路：三重循环逐个引入中转点，动态规划 O(n³)，求每一对顶点最短距离。"
+   },
+   {
+    "key": "P5",
+    "text": "与最小生成树区分：MST 求所有顶点连通且总权最小的生成树，最短路径关心具体起点到终点的路径长度。"
+   }
+  ],
+  "partialCriterion": "要点仅在干扰项中出现名词（如 Prim/Kruskal）而未直接判别最短路与 MST 的目标区别；计算题须独立复算距离表与选点次序。",
+  "before": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "ds17b06",
+     "ds17b10"
+    ],
+    "P2": [
+     "ds17b01",
+     "ds17b03",
+     "ds17b07",
+     "ds17b09",
+     "ds17i03",
+     "ds17i06",
+     "ds17i07",
+     "ds17i10",
+     "ds17c01",
+     "ds17c02",
+     "ds17c03",
+     "ds17c04",
+     "ds17c05",
+     "ds17c06",
+     "ds17c07"
+    ],
+    "P3": [
+     "ds17b04",
+     "ds17i01",
+     "ds17i02",
+     "ds17c08"
+    ],
+    "P4": [
+     "ds17b02",
+     "ds17b05",
+     "ds17b08",
+     "ds17i02",
+     "ds17i05",
+     "ds17i09",
+     "ds17i10",
+     "ds17c09",
+     "ds17c10"
+    ],
+    "P5": [
+     "ds17b06",
+     "ds17b09",
+     "ds17i08",
+     "ds17c10"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+   ],
+   "partialPoints": [
+    "P5"
+   ],
+   "missingPoints": [],
+   "inScopeCount": 29,
+   "outOfScopeIds": [],
+   "crossChapterIds": [
+    "ds17i04"
+   ],
+   "duplicatePairs": [
+    [
+     "ds17c02",
+     "ds17c09"
+    ]
+   ],
+   "suspectAnswerIds": [],
+   "notes": "Dijkstra 距离表与选点次序经脚本独立复算：dist(A)=0,B=2,C=3,D=4,E=6，选点序 A→B→C→D→E，c01—c07 答案与解析全部核对一致。ds17i04 考 BFS 求无权图最短路，属图遍历模块内容，本知识卡未讲授；ds17c09 与 c02 同为 A→E=6，题干角度与选项近似重复。P5 仅在干扰项出现 MST 名词，未直接做目标辨析。"
+  },
+  "after": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "ds17b06",
+     "ds17b10"
+    ],
+    "P2": [
+     "ds17b01",
+     "ds17b03",
+     "ds17b07",
+     "ds17b09",
+     "ds17i03",
+     "ds17i06",
+     "ds17i07",
+     "ds17i10",
+     "ds17c01",
+     "ds17c02",
+     "ds17c03",
+     "ds17c04",
+     "ds17c05",
+     "ds17c06",
+     "ds17c07"
+    ],
+    "P3": [
+     "ds17b04",
+     "ds17i01",
+     "ds17i02",
+     "ds17c08",
+     "ds17c09"
+    ],
+    "P4": [
+     "ds17b02",
+     "ds17b05",
+     "ds17b08",
+     "ds17i02",
+     "ds17i05",
+     "ds17i09",
+     "ds17i10",
+     "ds17c09",
+     "ds17c10"
+    ],
+    "P5": [
+     "ds17b06",
+     "ds17b09",
+     "ds17i04",
+     "ds17i08",
+     "ds17c10"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "i04 改为最短路算法与 MST 算法的直接辨析，补全 P5；c09 改为 Floyd 负权回路前提判断题，与 c02 解除重复。保留题目的距离/选点答案已经脚本复算无误，新题解析给出排除理由，source 与 syllabusId(ds-18) 保持合法。"
+  },
+  "repairs": [
+   {
+    "questionId": "ds17i04",
+    "tier": "improve",
+    "kind": "replace-cross-chapter",
+    "reason": "BFS 属图遍历模块内容，本知识卡未讲授",
+    "oldSummary": "各边权值均为 1 的无权图中求单源最短路可采用广度优先搜索",
+    "newSummary": "辨析 Prim/Kruskal/拓扑排序/Dijkstra 中哪一个用于求最短路径而非构造最小生成树"
+   },
+   {
+    "questionId": "ds17c09",
+    "tier": "challenge",
+    "kind": "dedupe",
+    "reason": "与 c02 同为 A→E 最短距离，题干角度与选项近似重复",
+    "oldSummary": "用 Floyd 求出 A 到 E 的最短距离（6）",
+    "newSummary": "Floyd 可处理负权边但图中必须不含负权回路的前提判断"
+   }
+  ]
+ },
+ {
+  "subject": "ds",
+  "moduleId": 18,
+  "title": "拓扑排序与关键路径",
+  "cardPoints": [
+   {
+    "key": "P1",
+    "text": "AOV 网与拓扑排序：顶点表示活动、边表示先后关系；反复选入度为 0 的顶点输出并删去出边。"
+   },
+   {
+    "key": "P2",
+    "text": "环与拓扑序列：能完成拓扑排序当且仅当 DAG；输出不足 n 个顶点说明有环；多个入度 0 顶点时序列不唯一。"
+   },
+   {
+    "key": "P3",
+    "text": "AOE 网与关键路径：边表示活动、边权为持续时间；源点到汇点最长路径即关键路径，长度为工程最短工期。"
+   },
+   {
+    "key": "P4",
+    "text": "ve/vl 计算：ve 从源点正推取前驱 ve+w 的最大值，vl 从汇点逆推取后继 vl−w 的最小值。"
+   },
+   {
+    "key": "P5",
+    "text": "活动时间余量：e=ve(i)，l=vl(j)−w，d=l−e；d=0 为关键活动，关键路径由关键活动组成。"
+   },
+   {
+    "key": "P6",
+    "text": "关键路径性质：可能有多条；只缩短一条关键路径上的活动总工期不一定缩短，须同时缩短所有关键路径共有活动。"
+   }
+  ],
+  "partialCriterion": "只背 ve/vl 公式名称而未在具体 AOE 网中正推逆推；拓扑复杂度等卡片未讲的外围内容按部分覆盖处理。",
+  "before": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "ds18b01",
+     "ds18b02",
+     "ds18i09",
+     "ds18i10",
+     "ds18c08"
+    ],
+    "P2": [
+     "ds18b03",
+     "ds18b09",
+     "ds18i01",
+     "ds18c08"
+    ],
+    "P3": [
+     "ds18b04",
+     "ds18b05",
+     "ds18i04",
+     "ds18i09",
+     "ds18c07"
+    ],
+    "P4": [
+     "ds18b07",
+     "ds18b08",
+     "ds18i07",
+     "ds18i08",
+     "ds18c01",
+     "ds18c02",
+     "ds18c03"
+    ],
+    "P5": [
+     "ds18b06",
+     "ds18b10",
+     "ds18i02",
+     "ds18i03",
+     "ds18c04",
+     "ds18c05",
+     "ds18c06",
+     "ds18c07",
+     "ds18c10"
+    ],
+    "P6": [
+     "ds18i05",
+     "ds18i06",
+     "ds18c09"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "AOE 网经脚本独立复算：ve(1..6)=0,3,2,7,8,10；vl(1..6)=0,3,6,7,8,10；a1/a3/a6/a7/a8 余量 d=0 为关键活动，关键路径长 10；c01—c07、c09、c10 答案与解析全部一致。c08 四个拓扑序列逐项核对，仅 1,2,3,4,5,6 合法。ds18i10 考拓扑排序 O(n+e) 复杂度，卡片未讲复杂度，按外围常识保留，未判超纲。"
+  },
+  "after": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "ds18b01",
+     "ds18b02",
+     "ds18i09",
+     "ds18i10",
+     "ds18c08"
+    ],
+    "P2": [
+     "ds18b03",
+     "ds18b09",
+     "ds18i01",
+     "ds18c08"
+    ],
+    "P3": [
+     "ds18b04",
+     "ds18b05",
+     "ds18i04",
+     "ds18i09",
+     "ds18c07"
+    ],
+    "P4": [
+     "ds18b07",
+     "ds18b08",
+     "ds18i07",
+     "ds18i08",
+     "ds18c01",
+     "ds18c02",
+     "ds18c03"
+    ],
+    "P5": [
+     "ds18b06",
+     "ds18b10",
+     "ds18i02",
+     "ds18i03",
+     "ds18c04",
+     "ds18c05",
+     "ds18c06",
+     "ds18c07",
+     "ds18c10"
+    ],
+    "P6": [
+     "ds18i05",
+     "ds18i06",
+     "ds18c09"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "复算结论与 before 一致，未发现错配、超纲或重复题，本模块三档题目无需修改。"
+  },
+  "repairs": []
+ },
+ {
+  "subject": "ds",
+  "moduleId": 19,
+  "title": "顺序、折半与分块查找",
+  "cardPoints": [
+   {
+    "key": "P1",
+    "text": "顺序查找：逐元素比较，有序无序均可，成功 ASL=(n+1)/2，O(n)。"
+   },
+   {
+    "key": "P2",
+    "text": "折半查找前提：表有序且顺序存储；链表不支持随机存取，不能直接折半。"
+   },
+   {
+    "key": "P3",
+    "text": "判定树与比较次数：判定树为平衡二叉树，最多 ⌊log₂n⌋+1 次；成功比较次数等于根到结点路径结点数；树高 h 最多 2ʰ−1 结点。"
+   },
+   {
+    "key": "P4",
+    "text": "分块查找结构：块间有序、块内可无序；索引表登记每块最大关键字与起始位置。"
+   },
+   {
+    "key": "P5",
+    "text": "分块查找 ASL：ASL=索引表 ASL+块内 ASL，b 块每块 s 个时为 (b+1)/2+(s+1)/2，最优块长约 √n。"
+   }
+  ],
+  "partialCriterion": "只复述折半/分块名词而未做比较次数或 ASL 计算；判定树层数与路径结点数须由具体序列推导。",
+  "before": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "ds19b01",
+     "ds19b04",
+     "ds19b08",
+     "ds19i03",
+     "ds19i10",
+     "ds19c02",
+     "ds19c06"
+    ],
+    "P2": [
+     "ds19b02",
+     "ds19b10",
+     "ds19i08",
+     "ds19i10",
+     "ds19c09"
+    ],
+    "P3": [
+     "ds19b03",
+     "ds19b07",
+     "ds19i01",
+     "ds19i02",
+     "ds19i05",
+     "ds19i06",
+     "ds19i09",
+     "ds19c01",
+     "ds19c04",
+     "ds19c05",
+     "ds19c06",
+     "ds19c08",
+     "ds19c10"
+    ],
+    "P4": [
+     "ds19b05",
+     "ds19b06",
+     "ds19b09",
+     "ds19i07"
+    ],
+    "P5": [
+     "ds19i04",
+     "ds19c03",
+     "ds19c07"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [
+    [
+     "ds19i03",
+     "ds19c02"
+    ],
+    [
+     "ds19i02",
+     "ds19c08"
+    ]
+   ],
+   "suspectAnswerIds": [],
+   "notes": "比较次数与 ASL 经脚本复算：n=10/16/7/11/100 最多比较 4/5/3/4/7 次；顺序 ASL(10)=5.5；分块 b=6,s=10 ASL=9，公式与答案一致。ds19c02 与 i03 题干、选项、答案完全相同（n=10 顺序查找 ASL 5.5）；ds19c08 与 i02 同为 n=16 失败最多比较 5 次，仅选项次序不同，属近似重复。"
+  },
+  "after": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "ds19b01",
+     "ds19b04",
+     "ds19b08",
+     "ds19i03",
+     "ds19i10",
+     "ds19c06"
+    ],
+    "P2": [
+     "ds19b02",
+     "ds19b10",
+     "ds19i08",
+     "ds19i10",
+     "ds19c02",
+     "ds19c09"
+    ],
+    "P3": [
+     "ds19b03",
+     "ds19b07",
+     "ds19i01",
+     "ds19i02",
+     "ds19i05",
+     "ds19i06",
+     "ds19i09",
+     "ds19c01",
+     "ds19c02",
+     "ds19c04",
+     "ds19c05",
+     "ds19c06",
+     "ds19c08",
+     "ds19c10"
+    ],
+    "P4": [
+     "ds19b05",
+     "ds19b06",
+     "ds19b09",
+     "ds19i07"
+    ],
+    "P5": [
+     "ds19i04",
+     "ds19c03",
+     "ds19c07"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "c02 改为 7 元素有序表折半查找 50 的区间推进题（先比 40，进入右半 50—70）；c08 改为有序表折半查找 66 的第二次比较元素题（先比 48，再比 66），均经手工/脚本复算。两道新题落在 P2/P3，source 保持自编过渡/综合标签，syllabusId ds-21 合法。"
+  },
+  "repairs": [
+   {
+    "questionId": "ds19c02",
+    "tier": "challenge",
+    "kind": "dedupe",
+    "reason": "与 improve 题 ds19i03 题干、选项、答案完全相同（n=10 顺序查找 ASL 5.5）",
+    "oldSummary": "长度 10 的无序顺序表等概率查找成功平均比较次数 5.5",
+    "newSummary": "有序表 10、20、30、40、50、60、70 折半查找 50，与 40 比较后进入右半 50—70 区间"
+   },
+   {
+    "questionId": "ds19c08",
+    "tier": "challenge",
+    "kind": "dedupe",
+    "reason": "与 improve 题 ds19i02 近似重复（n=16 折半查找失败最多 5 次，仅选项次序不同）",
+    "oldSummary": "长度 16 的有序顺序表折半查找不存在元素最多比较 5 次",
+    "newSummary": "有序表 12、24、35、48、57、66、79 折半查找 66，第二次比较的元素为 66"
+   }
+  ]
+ },
+ {
+  "subject": "ds",
+  "moduleId": 20,
+  "title": "散列表",
+  "cardPoints": [
+   {
+    "key": "P1",
+    "text": "散列函数与构造方法：H(key) 把关键字映射为地址；除留余数法、数字分析法、平方取中法、折叠法。"
+   },
+   {
+    "key": "P2",
+    "text": "冲突与同义词：不同关键字散列到同一地址为冲突，同地址关键字互为同义词。"
+   },
+   {
+    "key": "P3",
+    "text": "装填因子 α=n/m：α 越大冲突越多；散列表 ASL 主要依赖 α 与冲突处理方法，而非单纯表长。"
+   },
+   {
+    "key": "P4",
+    "text": "开放定址法：线性探测、二次探测；堆积现象；删除须做逻辑删除标记；插入与查找比较次数按探测链计算。"
+   },
+   {
+    "key": "P5",
+    "text": "链地址法：同义词挂同一链表；删除方便、不产生堆积，需额外指针空间；α 可大于 1，链上查找 ASL 按链上位置计算。"
+   }
+  ],
+  "partialCriterion": "只考除留余数法与冲突名词，未覆盖平方取中法/折叠法等其它构造方法；探测链比较次数须逐单元复算。",
+  "before": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "ds20b01",
+     "ds20b02",
+     "ds20b09",
+     "ds20i05"
+    ],
+    "P2": [
+     "ds20b03",
+     "ds20c05"
+    ],
+    "P3": [
+     "ds20b04",
+     "ds20b05",
+     "ds20i07",
+     "ds20i08",
+     "ds20c09"
+    ],
+    "P4": [
+     "ds20b07",
+     "ds20b08",
+     "ds20i01",
+     "ds20i02",
+     "ds20i03",
+     "ds20i06",
+     "ds20i09",
+     "ds20i10",
+     "ds20c01",
+     "ds20c02",
+     "ds20c03",
+     "ds20c07",
+     "ds20c08",
+     "ds20c10"
+    ],
+    "P5": [
+     "ds20b06",
+     "ds20b10",
+     "ds20i04",
+     "ds20i07",
+     "ds20c02",
+     "ds20c04",
+     "ds20c06",
+     "ds20c10"
+    ]
+   },
+   "fullPoints": [
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [
+    "P1"
+   ],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [
+    [
+     "ds20i10",
+     "ds20c07"
+    ]
+   ],
+   "suspectAnswerIds": [],
+   "notes": "线性探测插入与查找次数经脚本复算：m=10 插 12/22/32 地址 2/3/4；m=8 插 15/23/31/39 地址 7/0/1/2，成功 ASL 2.5、失败比较 4 次；m=6 插 10/16/22 地址 4/5/0；m=7 插 20/13/6 地址 6/0/1，查找 6 共 3 次，答案全部一致。ds20c07 与 i10 同为线性探测 3 次比较的同型题，选项与答案位置相同；P1 中平方取中法、折叠法未被任何三档题考查。"
+  },
+  "after": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "ds20b01",
+     "ds20b02",
+     "ds20b09",
+     "ds20i05",
+     "ds20c07"
+    ],
+    "P2": [
+     "ds20b03",
+     "ds20c05"
+    ],
+    "P3": [
+     "ds20b04",
+     "ds20b05",
+     "ds20i07",
+     "ds20i08",
+     "ds20c09"
+    ],
+    "P4": [
+     "ds20b07",
+     "ds20b08",
+     "ds20i01",
+     "ds20i02",
+     "ds20i03",
+     "ds20i06",
+     "ds20i09",
+     "ds20i10",
+     "ds20c01",
+     "ds20c02",
+     "ds20c03",
+     "ds20c08",
+     "ds20c10"
+    ],
+    "P5": [
+     "ds20b06",
+     "ds20b10",
+     "ds20i04",
+     "ds20i07",
+     "ds20c02",
+     "ds20c04",
+     "ds20c06",
+     "ds20c10"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "c07 改为平方取中法辨析题（并在解析中区分除留余数/数字分析/折叠法），补全 P1 遗漏的构造方法，同时与 i10 解除同型重复。保留题目的探测链次数已复算无误；新题 source 为综合应用题（自编），syllabusId ds-22 合法。"
+  },
+  "repairs": [
+   {
+    "questionId": "ds20c07",
+    "tier": "challenge",
+    "kind": "dedupe",
+    "reason": "与 improve 题 ds20i10 为线性探测 3 次比较的同型题，选项集合与答案位置相同；同时补 P1 遗漏的平方取中法",
+    "oldSummary": "m=6 线性探测插入 10、16、22，查找 22 需比较 3 次",
+    "newSummary": "辨析对关键字平方后取中间若干位作地址的平方取中法，并区分除留余数法、数字分析法、折叠法"
+   }
+  ]
+ },
+ {
+  "subject": "ds",
+  "moduleId": 21,
+  "title": "插入、交换与选择排序",
+  "cardPoints": [
+   {
+    "key": "P1",
+    "text": "插入排序：直接插入过程、最好接近 O(n)、平均/最坏 O(n²)、稳定、空间 O(1)；折半插入减少比较次数；希尔排序缩小增量、不稳定。"
+   },
+   {
+    "key": "P2",
+    "text": "交换排序：冒泡相邻交换把最大元素冒到末尾、稳定、最好 O(n)；快速排序选基准划分左右再递归，平均 O(n log n)、最坏 O(n²)、不稳定。"
+   },
+   {
+    "key": "P3",
+    "text": "选择排序：简单选择每趟选最小，比较次数固定 n(n−1)/2、不稳定；堆排序建堆 O(n)、反复取堆顶调整、O(n log n)、空间 O(1)、不稳定。"
+   },
+   {
+    "key": "P4",
+    "text": "稳定性判别：相等元素相对次序是否改变；直接插入/折半插入/冒泡稳定，希尔/快排/简单选择/堆排不稳定。"
+   },
+   {
+    "key": "P5",
+    "text": "时间与空间复杂度对比：各算法平均/最坏时间复杂度、辅助空间（含快排递归栈 O(log n)）。"
+   }
+  ],
+  "partialCriterion": "只归类算法名称而未判断稳定性或复杂度；一趟排序结果须按相邻比较/划分规则逐元素复算。",
+  "before": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "ds21b01",
+     "ds21b06",
+     "ds21b09",
+     "ds21b10",
+     "ds21i01",
+     "ds21i09",
+     "ds21i10",
+     "ds21c01",
+     "ds21c09",
+     "ds21c10"
+    ],
+    "P2": [
+     "ds21b02",
+     "ds21b03",
+     "ds21b08",
+     "ds21i02",
+     "ds21i03",
+     "ds21i08",
+     "ds21c02",
+     "ds21c03",
+     "ds21c07",
+     "ds21c10"
+    ],
+    "P3": [
+     "ds21b04",
+     "ds21b07",
+     "ds21i04",
+     "ds21i06",
+     "ds21c04",
+     "ds21c05",
+     "ds21c06"
+    ],
+    "P4": [
+     "ds21b05",
+     "ds21i07",
+     "ds21c07",
+     "ds21c09",
+     "ds21c10"
+    ],
+    "P5": [
+     "ds21i03",
+     "ds21i05",
+     "ds21i06",
+     "ds21i08",
+     "ds21c04",
+     "ds21c08"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "一趟冒泡结果 [38,49,65,76,13,27,49,97]、快排基准 5 落第 4 位、简单选择 n=10 比较 45 次均经脚本复算与答案一致；插入 13 后已排序区 13、38、49、65、76、97 核对无误。未发现超纲、串章或重复题。"
+  },
+  "after": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "ds21b01",
+     "ds21b06",
+     "ds21b09",
+     "ds21b10",
+     "ds21i01",
+     "ds21i09",
+     "ds21i10",
+     "ds21c01",
+     "ds21c09",
+     "ds21c10"
+    ],
+    "P2": [
+     "ds21b02",
+     "ds21b03",
+     "ds21b08",
+     "ds21i02",
+     "ds21i03",
+     "ds21i08",
+     "ds21c02",
+     "ds21c03",
+     "ds21c07",
+     "ds21c10"
+    ],
+    "P3": [
+     "ds21b04",
+     "ds21b07",
+     "ds21i04",
+     "ds21i06",
+     "ds21c04",
+     "ds21c05",
+     "ds21c06"
+    ],
+    "P4": [
+     "ds21b05",
+     "ds21i07",
+     "ds21c07",
+     "ds21c09",
+     "ds21c10"
+    ],
+    "P5": [
+     "ds21i03",
+     "ds21i05",
+     "ds21i06",
+     "ds21i08",
+     "ds21c04",
+     "ds21c08"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "复算结论与 before 一致，本模块三档题目无需修改。"
+  },
+  "repairs": []
+ },
+ {
+  "subject": "ds",
+  "moduleId": 22,
+  "title": "归并、基数与外部排序",
+  "cardPoints": [
+   {
+    "key": "P1",
+    "text": "归并排序：合并两个有序子序列；最好/平均/最坏 O(n log n)，辅助空间 O(n)，稳定；合并 m、n 个元素耗时 O(m+n)。"
+   },
+   {
+    "key": "P2",
+    "text": "二路归并趟数与首趟序列：n 元素需 ⌈log₂n⌉ 趟；第一趟两两合并相邻有序对。"
+   },
+   {
+    "key": "P3",
+    "text": "基数排序：按位分配—收集，不比较关键字；LSD 最低位优先、MSD 最高位优先；O(d(n+r))、空间 O(r)、稳定。"
+   },
+   {
+    "key": "P4",
+    "text": "外部排序：数据超内存时先生成初始归并段（内存内部排序），再多路归并；k 路 m 段趟数 ⌈log_k m⌉。"
+   },
+   {
+    "key": "P5",
+    "text": "败者树与最佳归并树：败者树 k 路选最小约 O(log k)；按段长构造哈夫曼式最佳归并树使 I/O 总量最小。"
+   }
+  ],
+  "partialCriterion": "只背归并/基数名称而未做趟数或复杂度计算；首趟归并序列须逐对合并复算。",
+  "before": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "ds22b01",
+     "ds22b02",
+     "ds22b03",
+     "ds22b08",
+     "ds22i02",
+     "ds22i04",
+     "ds22i10",
+     "ds22c02",
+     "ds22c07",
+     "ds22c10"
+    ],
+    "P2": [
+     "ds22i01",
+     "ds22i02",
+     "ds22c01",
+     "ds22c02"
+    ],
+    "P3": [
+     "ds22b04",
+     "ds22b05",
+     "ds22b07",
+     "ds22b10",
+     "ds22i03",
+     "ds22i07",
+     "ds22i09",
+     "ds22c04",
+     "ds22c05",
+     "ds22c09",
+     "ds22c10"
+    ],
+    "P4": [
+     "ds22b06",
+     "ds22b09",
+     "ds22i05",
+     "ds22c03",
+     "ds22c08"
+    ],
+    "P5": [
+     "ds22i06",
+     "ds22i08",
+     "ds22c06"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "趟数经脚本复算：n=8 归并 3 趟、n=10 归并 4 趟；8 段 4 路归并 2 趟、16 段 4 路归并 2 趟。两条例题首趟合并结果 [1,3,2,4,5,7,6,8] 与 [3,5,1,8,2,9,4,7] 逐对核对一致；基数 O(d(n+r))、败者树 O(log k) 答案无误。本模块均为卡片讲授范围，无串章外部排序误入内部排序节点的情况。"
+  },
+  "after": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "ds22b01",
+     "ds22b02",
+     "ds22b03",
+     "ds22b08",
+     "ds22i02",
+     "ds22i04",
+     "ds22i10",
+     "ds22c02",
+     "ds22c07",
+     "ds22c10"
+    ],
+    "P2": [
+     "ds22i01",
+     "ds22i02",
+     "ds22c01",
+     "ds22c02"
+    ],
+    "P3": [
+     "ds22b04",
+     "ds22b05",
+     "ds22b07",
+     "ds22b10",
+     "ds22i03",
+     "ds22i07",
+     "ds22i09",
+     "ds22c04",
+     "ds22c05",
+     "ds22c09",
+     "ds22c10"
+    ],
+    "P4": [
+     "ds22b06",
+     "ds22b09",
+     "ds22i05",
+     "ds22c03",
+     "ds22c08"
+    ],
+    "P5": [
+     "ds22i06",
+     "ds22i08",
+     "ds22c06"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "复算结论与 before 一致，本模块三档题目无需修改。"
+  },
+  "repairs": []
+ }
+]

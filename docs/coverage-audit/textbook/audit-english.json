@@ -1,0 +1,607 @@
+{
+  "subject": "english",
+  "unit": "28 个官方考纲点 en-02…en-29（另核对大纲题型）",
+  "points": [
+    {
+      "syllabusId": "en-02",
+      "name": "阅读理解主旨题",
+      "assignedNodeIds": [
+        37,
+        38
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-03",
+      "name": "阅读理解细节题",
+      "assignedNodeIds": [
+        34,
+        35,
+        36
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-04",
+      "name": "阅读理解推断题",
+      "assignedNodeIds": [
+        39,
+        40
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "partial",
+      "missingBefore": [
+        "态度题在原文褒贬明确时，排除 indifferent、neutral 等中立/无倾向选项"
+      ],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": "节点 40 补「原文褒贬明确时排除 indifferent/neutral 中立项」的排除规则"
+    },
+    {
+      "syllabusId": "en-05",
+      "name": "阅读速度与长难句",
+      "assignedNodeIds": [
+        41,
+        42
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-06",
+      "name": "词汇辨析",
+      "assignedNodeIds": [
+        1,
+        4
+      ],
+      "otherCoveredByNodeIds": [
+        2,
+        3
+      ],
+      "beforeStatus": "partial",
+      "missingBefore": [
+        "五个对比维度中的语域（正式书面/口语色彩）未单独提示",
+        "近义辨析缺「结果是否成立 vs 能力是否胜任」一类结果义/能力义区分（如 effective 与 efficient）"
+      ],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": "节点 4 补语域维度与 effective/efficient 结果义、能力义辨析"
+    },
+    {
+      "syllabusId": "en-07",
+      "name": "词组搭配",
+      "assignedNodeIds": [
+        6,
+        7,
+        8
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-08",
+      "name": "时态",
+      "assignedNodeIds": [
+        9,
+        10,
+        11
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-09",
+      "name": "语态",
+      "assignedNodeIds": [
+        12
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-10",
+      "name": "非谓语动词",
+      "assignedNodeIds": [
+        13,
+        14
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-11",
+      "name": "定语从句",
+      "assignedNodeIds": [
+        17,
+        18,
+        19
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-12",
+      "name": "名词性从句",
+      "assignedNodeIds": [
+        20,
+        21
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "partial",
+      "missingBefore": [
+        "未按位置区分主语/宾语/表语/同位语四类从句",
+        "从句缺状语时选用 when/where/why/how 等连接副词的规则未提示"
+      ],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": "节点 20 补从句位置定位四类与连接副词选择规则"
+    },
+    {
+      "syllabusId": "en-13",
+      "name": "状语从句",
+      "assignedNodeIds": [
+        22,
+        23
+      ],
+      "otherCoveredByNodeIds": [
+        8
+      ],
+      "beforeStatus": "partial",
+      "missingBefore": [
+        "目的状语从句（so that / in order that，从句常带 can/may）未覆盖"
+      ],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": "节点 22 补目的状语从句连词及与结果从句的区分"
+    },
+    {
+      "syllabusId": "en-14",
+      "name": "虚拟语气",
+      "assignedNodeIds": [
+        24,
+        25
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-15",
+      "name": "倒装与强调",
+      "assignedNodeIds": [
+        26
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "partial",
+      "missingBefore": [
+        "so/neither/nor 置于句首表「也/也不」时的部分倒装未覆盖",
+        "强调句强调时间或地点状语后仍用 that、不用 when/where 的规则未明示"
+      ],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": "节点 26 补 so/neither/nor 倒装触发与强调句连词规则"
+    },
+    {
+      "syllabusId": "en-16",
+      "name": "主谓一致",
+      "assignedNodeIds": [
+        27
+      ],
+      "otherCoveredByNodeIds": [
+        15
+      ],
+      "beforeStatus": "partial",
+      "missingBefore": [
+        "动名词/不定式/从句作主语时谓语用单数未提示",
+        "there be 就近原则与 not only…but also 就近看齐未提示"
+      ],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": "节点 27 补非谓语/从句作主语单数与 there be、not only…but also 就近规则"
+    },
+    {
+      "syllabusId": "en-17",
+      "name": "英译汉词义选择",
+      "assignedNodeIds": [
+        44,
+        45
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-18",
+      "name": "英译汉句法转换",
+      "assignedNodeIds": [
+        43,
+        46,
+        47
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-19",
+      "name": "短文写作结构",
+      "assignedNodeIds": [
+        51,
+        52,
+        53
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-20",
+      "name": "议论文写作",
+      "assignedNodeIds": [
+        54,
+        55
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-21",
+      "name": "应用文写作",
+      "assignedNodeIds": [
+        56,
+        57
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-22",
+      "name": "常见语法错误",
+      "assignedNodeIds": [
+        15,
+        16
+      ],
+      "otherCoveredByNodeIds": [
+        11,
+        12
+      ],
+      "beforeStatus": "partial",
+      "missingBefore": [
+        "改错扫描清单未含：时态一致（从句与主句呼应）",
+        "改错扫描清单未含：被动结构完整（be + 过去分词齐全）",
+        "改错扫描清单未含：非谓语与逻辑主语一致"
+      ],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": "节点 15 补时态一致、被动完整、非谓语一致三项改错扫查"
+    },
+    {
+      "syllabusId": "en-23",
+      "name": "词汇 4400 领会",
+      "assignedNodeIds": [
+        3,
+        5
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-24",
+      "name": "词汇 2000 运用",
+      "assignedNodeIds": [
+        2
+      ],
+      "otherCoveredByNodeIds": [
+        1,
+        6,
+        7
+      ],
+      "beforeStatus": "partial",
+      "missingBefore": [
+        "主动运用侧未覆盖：选词时自查词性形式、动宾/形介搭配完整且能拼对",
+        "写作端只用有把握、搭配合乎习惯的词这一自评标准未提示"
+      ],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": "节点 2 补运用词的拼写、搭配自评与写作端用词稳妥标准"
+    },
+    {
+      "syllabusId": "en-25",
+      "name": "考试时间分配",
+      "assignedNodeIds": [
+        58,
+        59,
+        60
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-26",
+      "name": "完形填空语境理解",
+      "assignedNodeIds": [
+        28,
+        29,
+        30,
+        33
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-27",
+      "name": "完形填空词汇与搭配",
+      "assignedNodeIds": [
+        31,
+        32
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-28",
+      "name": "汉译英句子翻译",
+      "assignedNodeIds": [
+        48,
+        49
+      ],
+      "otherCoveredByNodeIds": [],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    },
+    {
+      "syllabusId": "en-29",
+      "name": "汉译英表达准确性",
+      "assignedNodeIds": [
+        50
+      ],
+      "otherCoveredByNodeIds": [
+        49
+      ],
+      "beforeStatus": "full",
+      "missingBefore": [],
+      "afterStatus": "full",
+      "reasonIfUnfull": "",
+      "patchReason": ""
+    }
+  ],
+  "questionTypes": [
+    {
+      "type": "选择题（词汇语法）",
+      "coveredByNodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "covered": true,
+      "note": "词汇辨析、词组搭配、时态语态、非谓语、各类从句、虚拟语气、倒装强调、主谓一致与改错方法卡覆盖选择题考点。"
+    },
+    {
+      "type": "阅读理解",
+      "coveredByNodes": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "covered": true,
+      "note": "定位词、三行窗口、干扰套路、主旨、推断态度、词义猜测与长难句拆主干方法卡覆盖阅读考点。"
+    },
+    {
+      "type": "完形填空",
+      "coveredByNodes": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "covered": true,
+      "note": "首句定基调、逻辑关系词、上下文复现、固定搭配与近义辨析、先易后难复核方法卡覆盖完形考点。"
+    },
+    {
+      "type": "英译汉",
+      "coveredByNodes": [
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "covered": true,
+      "note": "拆句找主干、词义随搭配、词性转换、被动转主动与长定语拆分、代词指代与省略补充方法卡覆盖英译汉考点。"
+    },
+    {
+      "type": "汉译英",
+      "coveredByNodes": [
+        48,
+        49,
+        50
+      ],
+      "covered": true,
+      "note": "四步成句、流水句合并与连词显化、避免中式英语方法卡覆盖汉译英考点。"
+    },
+    {
+      "type": "短文写作",
+      "coveredByNodes": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "covered": true,
+      "note": "审题三圈、三段式提纲、段落五步、论证链、衔接连贯、书信与通知格式方法卡覆盖短文写作考点。"
+    },
+    {
+      "type": "听力",
+      "coveredByNodes": [],
+      "covered": false,
+      "note": "学位英语大纲无听力题型，知识卡不涉及，不做覆盖。"
+    }
+  ],
+  "beforeStats": {
+    "totalPoints": 28,
+    "fullPoints": 20,
+    "partialPoints": 8,
+    "nonePoints": 0,
+    "strictRate": 0.7143,
+    "looseRate": 1.0
+  },
+  "afterStats": {
+    "totalPoints": 28,
+    "fullPoints": 28,
+    "partialPoints": 0,
+    "nonePoints": 0,
+    "strictRate": 1.0,
+    "looseRate": 1.0
+  },
+  "cardPatches": [
+    {
+      "nodeId": 4,
+      "insertBeforeNextStepHtml": "<p><b>补充维度：</b>再留意语域（正式书面与口语色彩）的差别；近义词还可按「结果是否成立」与「能力是否胜任」区分，如 effective 表有效、efficient 表高效。</p>",
+      "reason": "补 en-06 语域对比维度与 effective/efficient 结果义、能力义辨析"
+    },
+    {
+      "nodeId": 2,
+      "insertBeforeNextStepHtml": "<p><b>运用自评：</b>选词时先自查词性形式、动宾或形介搭配完整，且自己能拼对、搭配合乎习惯；写作端也只用有把握的词，不为凑复杂表达出错。</p>",
+      "reason": "补 en-24 运用词拼写、搭配自评与写作端用词稳妥标准"
+    },
+    {
+      "nodeId": 15,
+      "insertBeforeNextStepHtml": "<p><b>挑错清单再补三项：</b>从句时态与主句一致、被动结构 be 与过去分词齐全、非谓语与逻辑主语一致，逐条扫过再定答案。</p>",
+      "reason": "补 en-22 时态一致、被动完整、非谓语一致三项改错扫查"
+    },
+    {
+      "nodeId": 20,
+      "insertBeforeNextStepHtml": "<p><b>位置与连接副词：</b>先按位置分清主语、宾语、表语、同位语从句；从句缺状语时用 when/where/why/how 等连接副词。</p>",
+      "reason": "补 en-12 从句位置定位四类与连接副词选择规则"
+    },
+    {
+      "nodeId": 22,
+      "insertBeforeNextStepHtml": "<p><b>目的从句：</b>目的状语从句用 so that / in order that，从句常带 can/may；按目的逻辑匹配连词，不与结果从句混选。</p>",
+      "reason": "补 en-13 目的状语从句连词及与结果从句的区分"
+    },
+    {
+      "nodeId": 26,
+      "insertBeforeNextStepHtml": "<p><b>其余触发与强调连词：</b>so/neither/nor 置于句首表「也 / 也不」时同样部分倒装；强调句强调时间或地点状语后仍用 that，不用 when/where。</p>",
+      "reason": "补 en-15 so/neither/nor 倒装触发与强调句连词规则"
+    },
+    {
+      "nodeId": 27,
+      "insertBeforeNextStepHtml": "<p><b>非谓语与从句作主语：</b>动名词、不定式或从句作主语时谓语用单数；there be 按就近原则随后面紧邻主语，not only…but also 同样看齐紧邻项。</p>",
+      "reason": "补 en-16 非谓语/从句作主语单数与 there be、not only…but also 就近规则"
+    },
+    {
+      "nodeId": 40,
+      "insertBeforeNextStepHtml": "<p><b>中立项排除：</b>若原文褒贬明确，排除 indifferent、neutral 这类中立或无倾向的选项。</p>",
+      "reason": "补 en-04 态度题中立项排除规则"
+    }
+  ],
+  "notes": "60 张单点卡对 28 个考纲点整体覆盖：审计前 20 点 full、8 点 partial、0 点 none，严格率 0.7143、宽松率 1.0000；8 个 partial 点的缺漏均为边角子点（语域/目的从句/就近原则/中立项排除等），已用 8 条精炼补丁补入对应节点 details 块之后、下一步块之前；补丁后 28 点全部 full，严格率 1.0000、宽松率 1.0000。题型侧：选择题、阅读理解、完形填空、英译汉、汉译英、短文写作六类大纲题型均有方法卡覆盖；大纲无听力，未设覆盖。所有补丁仅使用 p/b/div/ul/li 等普通标签，未引入链接、脚本或样式，补丁后各卡中文字数仍在 100—650 区间，原有正例/反例/判据/错因/想一想/下一步结构保持不变。"
+}

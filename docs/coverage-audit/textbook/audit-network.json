@@ -1,0 +1,1367 @@
+{
+  "subject": "network",
+  "bookLabel": "刘五苟《计算机网络技术》",
+  "editionNote": "刘五苟主编，东北师范大学出版社 2012 年 3 月第 1 版第 1 次印刷，ISBN 978-7-5602-7880-3，全书 10 章、OCR 共 229 页。OCR 目录页（PDF 第 6—8 页）存在扫描丢行/缺页：第 1 章、第 3—5 章、第 7—10 章目录条目基本缺失，第 2 章、第 6 章、第 8 章条目残缺；本目录树以正文真实标题（第X章 / X.Y / X.Y.Z）逐节核对补齐，乱码小节名按正文内容还原。教材章号以本 OCR 为准，与 knowledge-base/network.json 的 chapter 字段存在错位。",
+  "sections": [
+    {
+      "id": "1.1",
+      "chapter": 1,
+      "chapterTitle": "计算机网络概述",
+      "title": "计算机网络的产生与发展",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "ARPA 网与分组交换背景、网络发展四阶段、高速化/智能化/综合化方向",
+        "考纲外了解，知识卡未纳入"
+      ],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开。",
+      "evidencePages": [
+        9,
+        12
+      ]
+    },
+    {
+      "id": "1.2",
+      "chapter": 1,
+      "chapterTitle": "计算机网络概述",
+      "title": "计算机网络的分类与组成",
+      "examScope": true,
+      "coveredByModules": [
+        1
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        13,
+        16
+      ]
+    },
+    {
+      "id": "1.3",
+      "chapter": 1,
+      "chapterTitle": "计算机网络概述",
+      "title": "计算机网络的功能与应用",
+      "examScope": true,
+      "coveredByModules": [
+        1
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        17,
+        18
+      ]
+    },
+    {
+      "id": "1.4",
+      "chapter": 1,
+      "chapterTitle": "计算机网络概述",
+      "title": "网络拓扑结构",
+      "examScope": true,
+      "coveredByModules": [
+        2
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        19,
+        23
+      ]
+    },
+    {
+      "id": "1.5",
+      "chapter": 1,
+      "chapterTitle": "计算机网络概述",
+      "title": "计算机网络的主要性能指标",
+      "examScope": true,
+      "coveredByModules": [
+        3
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        23,
+        24
+      ]
+    },
+    {
+      "id": "2.1",
+      "chapter": 2,
+      "chapterTitle": "网络通信基础",
+      "title": "数据通信概述",
+      "examScope": true,
+      "coveredByModules": [
+        6
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "数据通信系统模型：信源、信道、信宿与调制/解调环节",
+        "模拟信号与数字信号在通信系统中的位置"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        25,
+        27
+      ]
+    },
+    {
+      "id": "2.2",
+      "chapter": 2,
+      "chapterTitle": "网络通信基础",
+      "title": "网络传输介质与网线制作",
+      "examScope": true,
+      "coveredByModules": [
+        7
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        28,
+        38
+      ]
+    },
+    {
+      "id": "2.3",
+      "chapter": 2,
+      "chapterTitle": "网络通信基础",
+      "title": "数据传输技术",
+      "examScope": true,
+      "coveredByModules": [
+        7
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "串行/并行传输的区别与适用距离",
+        "单工/半双工/全双工三种通信方向",
+        "基带/宽带传输概念"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        38,
+        42
+      ]
+    },
+    {
+      "id": "2.4",
+      "chapter": 2,
+      "chapterTitle": "网络通信基础",
+      "title": "数据交换技术",
+      "examScope": true,
+      "coveredByModules": [
+        8
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        44,
+        47
+      ]
+    },
+    {
+      "id": "3.1",
+      "chapter": 3,
+      "chapterTitle": "计算机网络体系结构",
+      "title": "计算机网络体系结构概述",
+      "examScope": true,
+      "coveredByModules": [
+        1,
+        4
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        49,
+        55
+      ]
+    },
+    {
+      "id": "3.2",
+      "chapter": 3,
+      "chapterTitle": "计算机网络体系结构",
+      "title": "开放系统互联参考模型",
+      "examScope": true,
+      "coveredByModules": [
+        4
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "开放系统的概念",
+        "OSI/RM 划分层次的基本原则"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        56,
+        57
+      ]
+    },
+    {
+      "id": "3.3",
+      "chapter": 3,
+      "chapterTitle": "计算机网络体系结构",
+      "title": "OSI/RM 体系结构",
+      "examScope": true,
+      "coveredByModules": [
+        4,
+        5
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        58,
+        66
+      ]
+    },
+    {
+      "id": "3.4",
+      "chapter": 3,
+      "chapterTitle": "计算机网络体系结构",
+      "title": "TCP/IP 体系结构",
+      "examScope": true,
+      "coveredByModules": [
+        4,
+        5,
+        15,
+        16,
+        17
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        66,
+        70
+      ]
+    },
+    {
+      "id": "4.1",
+      "chapter": 4,
+      "chapterTitle": "网络互联设备",
+      "title": "网络互联概述",
+      "examScope": true,
+      "coveredByModules": [
+        9
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "网络互联的含义与目的",
+        "不同层次互联的设备对应关系",
+        "跨网络帧/分组的翻译概念"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        72,
+        74
+      ]
+    },
+    {
+      "id": "4.2",
+      "chapter": 4,
+      "chapterTitle": "网络互联设备",
+      "title": "网络接口卡",
+      "examScope": true,
+      "coveredByModules": [
+        9
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        74
+      ]
+    },
+    {
+      "id": "4.3",
+      "chapter": 4,
+      "chapterTitle": "网络互联设备",
+      "title": "中继器和集线器",
+      "examScope": true,
+      "coveredByModules": [
+        9
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        75,
+        77
+      ]
+    },
+    {
+      "id": "4.4",
+      "chapter": 4,
+      "chapterTitle": "网络互联设备",
+      "title": "交换机和网桥",
+      "examScope": true,
+      "coveredByModules": [
+        9,
+        10
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        79,
+        83
+      ]
+    },
+    {
+      "id": "4.5",
+      "chapter": 4,
+      "chapterTitle": "网络互联设备",
+      "title": "路由器",
+      "examScope": true,
+      "coveredByModules": [
+        9,
+        14
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "RIP：距离向量算法、跳数度量、定时向邻站广播路由表、适用小型网络",
+        "OSPF：链路状态算法、自治域内泛洪链路状态、收敛快、适用中大型网络",
+        "内部网关协议与静态路由/动态路由的分工"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        86,
+        89
+      ]
+    },
+    {
+      "id": "4.6",
+      "chapter": 4,
+      "chapterTitle": "网络互联设备",
+      "title": "三层交换和四层交换",
+      "examScope": false,
+      "coveredByModules": [
+        9
+      ],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "三层交换、四层交换的基本概念（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外进阶设备知识，25 考纲点未单列，有意不展开。",
+      "evidencePages": [
+        92,
+        94
+      ]
+    },
+    {
+      "id": "4.7",
+      "chapter": 4,
+      "chapterTitle": "网络互联设备",
+      "title": "网关",
+      "examScope": true,
+      "coveredByModules": [
+        9
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        95
+      ]
+    },
+    {
+      "id": "4.8",
+      "chapter": 4,
+      "chapterTitle": "网络互联设备",
+      "title": "无线网络互联设备",
+      "examScope": false,
+      "coveredByModules": [
+        18
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "partial",
+      "missingBefore": [
+        "AP、无线网卡、无线路由器、无线天线的作用（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外无线互联设备了解性内容，有意不展开。",
+      "evidencePages": [
+        97
+      ]
+    },
+    {
+      "id": "5.1",
+      "chapter": 5,
+      "chapterTitle": "局域网组建",
+      "title": "局域网概述",
+      "examScope": true,
+      "coveredByModules": [
+        10
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "局域网的特点与组成",
+        "对等模式与客户机/服务器工作模式"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        100,
+        101
+      ]
+    },
+    {
+      "id": "5.2",
+      "chapter": 5,
+      "chapterTitle": "局域网组建",
+      "title": "局域网体系结构",
+      "examScope": true,
+      "coveredByModules": [
+        10
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "IEEE 802 参考模型在物理层/数据链路层的细分",
+        "802.3、802.11、802.1Q 等系列标准的对应关系"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        103,
+        104
+      ]
+    },
+    {
+      "id": "5.3",
+      "chapter": 5,
+      "chapterTitle": "局域网组建",
+      "title": "以太网组建",
+      "examScope": true,
+      "coveredByModules": [
+        10
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "100Base-TX / 100Base-FX / 100Base-T4 的介质与速率",
+        "快速以太网/高速以太网与传统 10 Mb/s 以太网的帧格式、冲突域关系"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        105,
+        108
+      ]
+    },
+    {
+      "id": "5.4",
+      "chapter": 5,
+      "chapterTitle": "局域网组建",
+      "title": "虚拟局域网（VLAN）",
+      "examScope": true,
+      "coveredByModules": [
+        10
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        109,
+        110
+      ]
+    },
+    {
+      "id": "5.5",
+      "chapter": 5,
+      "chapterTitle": "局域网组建",
+      "title": "无线局域网",
+      "examScope": true,
+      "coveredByModules": [
+        18
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "802.11a/b/g 各自频段与速率",
+        "AP、终端、SSID、无线天线在 WLAN 组成中的作用"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        112,
+        113
+      ]
+    },
+    {
+      "id": "5.6",
+      "chapter": 5,
+      "chapterTitle": "局域网组建",
+      "title": "蓝牙技术",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "PAN 与蓝牙标准（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外补充阅读，有意不展开。",
+      "evidencePages": [
+        113,
+        114
+      ]
+    },
+    {
+      "id": "6.1",
+      "chapter": 6,
+      "chapterTitle": "广域网组建",
+      "title": "广域网概述",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "广域网与局域网对比、常见广域网、X.25/帧中继/ATM 连接技术（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开。",
+      "evidencePages": [
+        116,
+        118
+      ]
+    },
+    {
+      "id": "6.2",
+      "chapter": 6,
+      "chapterTitle": "广域网组建",
+      "title": "IP 协议与编址",
+      "examScope": true,
+      "coveredByModules": [
+        11,
+        12
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        119,
+        121
+      ]
+    },
+    {
+      "id": "6.3",
+      "chapter": 6,
+      "chapterTitle": "广域网组建",
+      "title": "TCP/IP 协议和域名系统 DNS",
+      "examScope": true,
+      "coveredByModules": [
+        13,
+        17
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        122,
+        125
+      ]
+    },
+    {
+      "id": "6.4",
+      "chapter": 6,
+      "chapterTitle": "广域网组建",
+      "title": "传输控制协议 TCP",
+      "examScope": true,
+      "coveredByModules": [
+        15,
+        16
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "套接字（IP 地址＋端口号）概念",
+        "端口号分类：熟知端口/登记端口/短暂端口",
+        "TCP 与 UDP 端口独立编号"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        125,
+        126
+      ]
+    },
+    {
+      "id": "6.5",
+      "chapter": 6,
+      "chapterTitle": "广域网组建",
+      "title": "Internet 概述",
+      "examScope": true,
+      "coveredByModules": [
+        17
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "WWW、FTP、电子邮件、即时通信等 Internet 信息服务与对应协议归属",
+        "SMTP 发送、POP3/IMAP 收取的分工"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        126,
+        127
+      ]
+    },
+    {
+      "id": "6.6",
+      "chapter": 6,
+      "chapterTitle": "广域网组建",
+      "title": "国内常见的 Internet 接入方式",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "拨号/ADSL/光纤等接入方式（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开。",
+      "evidencePages": [
+        128
+      ]
+    },
+    {
+      "id": "7.1",
+      "chapter": 7,
+      "chapterTitle": "网络操作系统",
+      "title": "网络操作系统概述",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "NOS 概念、功能特性与组成（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开。",
+      "evidencePages": [
+        131,
+        132
+      ]
+    },
+    {
+      "id": "7.2",
+      "chapter": 7,
+      "chapterTitle": "网络操作系统",
+      "title": "主要的网络操作系统",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "Windows Server/UNIX-Linux/NetWare 概述对比（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开。",
+      "evidencePages": [
+        133,
+        134
+      ]
+    },
+    {
+      "id": "8.1",
+      "chapter": 8,
+      "chapterTitle": "Windows Server 2008 组网技术",
+      "title": "服务器概述",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "服务器特性与选型（考纲外实操）"
+      ],
+      "reasonIfUnfull": "考纲外实操内容，有意不展开。",
+      "evidencePages": [
+        136
+      ]
+    },
+    {
+      "id": "8.2",
+      "chapter": 8,
+      "chapterTitle": "Windows Server 2008 组网技术",
+      "title": "Windows Server 2008 简介",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "系统配置、资源共享、用户组管理（考纲外实操）"
+      ],
+      "reasonIfUnfull": "考纲外实操内容，有意不展开。",
+      "evidencePages": [
+        136,
+        142
+      ]
+    },
+    {
+      "id": "8.3",
+      "chapter": 8,
+      "chapterTitle": "Windows Server 2008 组网技术",
+      "title": "WWW 服务的配置",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "IIS 安装与 Web 站点创建（考纲外实操）"
+      ],
+      "reasonIfUnfull": "考纲外实操内容，协议概念已在应用层章节覆盖。",
+      "evidencePages": [
+        150,
+        151
+      ]
+    },
+    {
+      "id": "8.4",
+      "chapter": 8,
+      "chapterTitle": "Windows Server 2008 组网技术",
+      "title": "配置 Windows DNS 服务器",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "DNS 服务器安装与配置（考纲外实操）"
+      ],
+      "reasonIfUnfull": "考纲外实操内容，DNS 概念与解析过程已在 6.3.1 覆盖。",
+      "evidencePages": [
+        153,
+        155
+      ]
+    },
+    {
+      "id": "8.5",
+      "chapter": 8,
+      "chapterTitle": "Windows Server 2008 组网技术",
+      "title": "配置 DHCP 服务器",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "DHCP 安装、作用域配置与客户端配置（考纲外实操）"
+      ],
+      "reasonIfUnfull": "考纲外实操内容，有意不展开。",
+      "evidencePages": [
+        164,
+        171
+      ]
+    },
+    {
+      "id": "8.6",
+      "chapter": 8,
+      "chapterTitle": "Windows Server 2008 组网技术",
+      "title": "FTP 服务的配置",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "FTP 服务安装与配置（考纲外实操）"
+      ],
+      "reasonIfUnfull": "考纲外实操内容，FTP 协议概念已在 3.4.5 覆盖。",
+      "evidencePages": [
+        173,
+        175
+      ]
+    },
+    {
+      "id": "9.1",
+      "chapter": 9,
+      "chapterTitle": "网络安全及管理",
+      "title": "网络安全概述",
+      "examScope": true,
+      "coveredByModules": [
+        18
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        177
+      ]
+    },
+    {
+      "id": "9.2",
+      "chapter": 9,
+      "chapterTitle": "网络安全及管理",
+      "title": "网络病毒与防治",
+      "examScope": true,
+      "coveredByModules": [
+        18
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "病毒概念与五大特征：传染性/隐蔽性/潜伏性/可激发性/破坏性",
+        "按媒体、传染方法、破坏能力的病毒分类",
+        "病毒预防要点与防病毒软件使用边界"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        178,
+        181
+      ]
+    },
+    {
+      "id": "9.3",
+      "chapter": 9,
+      "chapterTitle": "网络安全及管理",
+      "title": "网络黑客与防范",
+      "examScope": true,
+      "coveredByModules": [
+        18
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "常见攻击方法：嗅探、身份伪造、拒绝服务（SYN 淹没）、漏洞利用、钓鱼",
+        "防范措施：强口令、访问控制、补丁、防火墙与入侵检测、最小权限"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        182,
+        184
+      ]
+    },
+    {
+      "id": "9.4",
+      "chapter": 9,
+      "chapterTitle": "网络安全及管理",
+      "title": "防火墙",
+      "examScope": true,
+      "coveredByModules": [
+        18
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "防火墙四类：包过滤（网络级）、电路级网关、应用级网关、规则检查防火墙",
+        "包过滤依据与代理服务技术",
+        "默认拒绝的安全控制模型"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        185,
+        187
+      ]
+    },
+    {
+      "id": "9.5",
+      "chapter": 9,
+      "chapterTitle": "网络安全及管理",
+      "title": "网络协议安全",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "TCP/IP 安全问题、IPv6 安全特点、IPSec/SSL 等安全协议（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开。",
+      "evidencePages": [
+        189,
+        191
+      ]
+    },
+    {
+      "id": "9.6",
+      "chapter": 9,
+      "chapterTitle": "网络安全及管理",
+      "title": "数据加密",
+      "examScope": true,
+      "coveredByModules": [
+        18
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "数字信封：对称密钥加密正文、公钥加密对称密钥、私钥拆封的流程"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        192,
+        196
+      ]
+    },
+    {
+      "id": "9.7",
+      "chapter": 9,
+      "chapterTitle": "网络安全及管理",
+      "title": "网络管理",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "网管基本功能、SNMP、管理维护（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开。",
+      "evidencePages": [
+        196,
+        198
+      ]
+    },
+    {
+      "id": "9.8",
+      "chapter": 9,
+      "chapterTitle": "网络安全及管理",
+      "title": "网络环境下的数据备份与恢复",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "备份策略与数据恢复（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开。",
+      "evidencePages": [
+        203,
+        204
+      ]
+    },
+    {
+      "id": "9.9",
+      "chapter": 9,
+      "chapterTitle": "网络安全及管理",
+      "title": "网络故障诊断和维护命令",
+      "examScope": true,
+      "coveredByModules": [
+        13,
+        18
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "ping/tracert/ipconfig/netstat/arp 等诊断命令用途",
+        "万用表/电缆测试仪/协议分析仪/网络万用表等工具",
+        "常见故障排查思路"
+      ],
+      "reasonIfUnfull": "",
+      "evidencePages": [
+        205,
+        211
+      ]
+    },
+    {
+      "id": "10.1",
+      "chapter": 10,
+      "chapterTitle": "网络规划设计与综合布线",
+      "title": "网络规划的概述",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "需求分析与可行性研究（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开。",
+      "evidencePages": [
+        217,
+        219
+      ]
+    },
+    {
+      "id": "10.2",
+      "chapter": 10,
+      "chapterTitle": "网络规划设计与综合布线",
+      "title": "网络的设计",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "拓扑/协议/地址/介质/文档设计（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开。",
+      "evidencePages": [
+        220,
+        222
+      ]
+    },
+    {
+      "id": "10.3",
+      "chapter": 10,
+      "chapterTitle": "网络规划设计与综合布线",
+      "title": "结构化布线与设计",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "综合布线发展与优点（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开。",
+      "evidencePages": [
+        222,
+        223
+      ]
+    },
+    {
+      "id": "10.4",
+      "chapter": 10,
+      "chapterTitle": "网络规划设计与综合布线",
+      "title": "网络系统性能评价",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [
+        "布线与网络系统性能评价（考纲外）"
+      ],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开。",
+      "evidencePages": [
+        227
+      ]
+    }
+  ],
+  "chapterSummary": [
+    {
+      "chapter": 1,
+      "title": "计算机网络概述",
+      "totalSections": 5,
+      "examSections": 4,
+      "beforeFull": 4,
+      "beforeAny": 4,
+      "afterFull": 4,
+      "afterAny": 4,
+      "afterExamFull": 4
+    },
+    {
+      "chapter": 2,
+      "title": "网络通信基础",
+      "totalSections": 4,
+      "examSections": 4,
+      "beforeFull": 2,
+      "beforeAny": 4,
+      "afterFull": 4,
+      "afterAny": 4,
+      "afterExamFull": 4
+    },
+    {
+      "chapter": 3,
+      "title": "计算机网络体系结构",
+      "totalSections": 4,
+      "examSections": 4,
+      "beforeFull": 3,
+      "beforeAny": 4,
+      "afterFull": 4,
+      "afterAny": 4,
+      "afterExamFull": 4
+    },
+    {
+      "chapter": 4,
+      "title": "网络互联设备",
+      "totalSections": 8,
+      "examSections": 6,
+      "beforeFull": 4,
+      "beforeAny": 7,
+      "afterFull": 6,
+      "afterAny": 7,
+      "afterExamFull": 6
+    },
+    {
+      "chapter": 5,
+      "title": "局域网组建",
+      "totalSections": 6,
+      "examSections": 5,
+      "beforeFull": 1,
+      "beforeAny": 5,
+      "afterFull": 5,
+      "afterAny": 5,
+      "afterExamFull": 5
+    },
+    {
+      "chapter": 6,
+      "title": "广域网组建",
+      "totalSections": 6,
+      "examSections": 4,
+      "beforeFull": 2,
+      "beforeAny": 4,
+      "afterFull": 4,
+      "afterAny": 4,
+      "afterExamFull": 4
+    },
+    {
+      "chapter": 7,
+      "title": "网络操作系统",
+      "totalSections": 2,
+      "examSections": 0,
+      "beforeFull": 0,
+      "beforeAny": 0,
+      "afterFull": 0,
+      "afterAny": 0,
+      "afterExamFull": 0
+    },
+    {
+      "chapter": 8,
+      "title": "Windows Server 2008 组网技术",
+      "totalSections": 6,
+      "examSections": 0,
+      "beforeFull": 0,
+      "beforeAny": 0,
+      "afterFull": 0,
+      "afterAny": 0,
+      "afterExamFull": 0
+    },
+    {
+      "chapter": 9,
+      "title": "网络安全及管理",
+      "totalSections": 9,
+      "examSections": 6,
+      "beforeFull": 1,
+      "beforeAny": 6,
+      "afterFull": 6,
+      "afterAny": 6,
+      "afterExamFull": 6
+    },
+    {
+      "chapter": 10,
+      "title": "网络规划设计与综合布线",
+      "totalSections": 4,
+      "examSections": 0,
+      "beforeFull": 0,
+      "beforeAny": 0,
+      "afterFull": 0,
+      "afterAny": 0,
+      "afterExamFull": 0
+    }
+  ],
+  "beforeStats": {
+    "totalSections": 54,
+    "examSections": 33,
+    "strictAll": 0.3148,
+    "looseAll": 0.6296,
+    "strictExam": 0.5152,
+    "looseExam": 1.0,
+    "strictAllText": "17/54",
+    "looseAllText": "34/54"
+  },
+  "afterStats": {
+    "totalSections": 54,
+    "examSections": 33,
+    "strictAll": 0.6111,
+    "looseAll": 0.6296,
+    "strictExam": 1.0,
+    "looseExam": 1.0,
+    "strictAllText": "33/54",
+    "looseAllText": "34/54"
+  },
+  "sourceCorrections": [
+    {
+      "moduleId": 1,
+      "oldSource": "教材第1章1.2节（1.2.1 定义、1.2.4 组成）、1.3.1节（功能）；第3章3.1.2.1节（协议）",
+      "newSource": "教材第1章 1.2.1—1.2.4 节（定义、分类、系统组成、通信子网与资源子网）、1.3.1 节（网络功能）；第3章 3.1.2 节（体系结构基本概念与协议三要素）",
+      "note": "旧源漏 1.2.3 系统组成；协议小节号由 3.1.2.1 更正为 3.1.2（教材正文无 3.1.2.1 编号）。"
+    },
+    {
+      "moduleId": 2,
+      "oldSource": "教材第1章1.2.2节（按覆盖范围、传输介质、传输技术、使用对象分类）、1.4节",
+      "newSource": "教材第1章 1.2.2 节（计算机网络分类）、1.4.1—1.4.5 节（总线型/星型/环型/树型/混合型拓扑）",
+      "note": "补全 1.4 节下五种拓扑小节编号；分类口径与教材 1.2.2 对齐。"
+    },
+    {
+      "moduleId": 3,
+      "oldSource": "教材第1章1.5.1—1.5.3节",
+      "newSource": "教材第1章 1.5.1—1.5.3 节（带宽、时延、传输率）",
+      "note": "章号与节号原本准确，补全节名以便直接引用。"
+    },
+    {
+      "moduleId": 4,
+      "oldSource": "教材第3章3.1.1、3.1.3节（体系结构）、3.2.3节、3.3节、3.4节",
+      "newSource": "教材第3章 3.1.1—3.1.3 节（体系结构概述与分层原理）、3.2.3 节（OSI/RM 七层模型）、3.3.1—3.3.7 节（OSI 各层）、3.4.1—3.4.6 节（TCP/IP 体系结构与比较）",
+      "note": "补全 3.1.2 基本概念与 3.3/3.4 各小节范围；旧源未列三级归属。"
+    },
+    {
+      "moduleId": 5,
+      "oldSource": "教材第3章3.3节、3.4节；牛客题库设备题",
+      "newSource": "教材第3章 3.3.1—3.3.7 节（OSI 各层职责）、3.4.2—3.4.5 节（TCP/IP 四层与协议归层）；设备归层例题",
+      "note": "去掉非教材的“牛客题库设备题”标注，归层范围对齐 3.3 与 3.4 正文。"
+    },
+    {
+      "moduleId": 6,
+      "oldSource": "教材第2章2.1节（2.1.3 性能指标与信道容量）",
+      "newSource": "教材第2章 2.1.1 节（数据通信基本概念）、2.1.3 节（技术指标：波特率/比特率/误码率/奈奎斯特与香农）",
+      "note": "补 2.1.1 基本概念；信道容量公式归属 2.1.3 技术指标。"
+    },
+    {
+      "moduleId": 7,
+      "oldSource": "教材第2章2.2节、2.3.3节",
+      "newSource": "教材第2章 2.2.1—2.2.4 节（双绞线/同轴电缆/光纤/无线传输介质）、2.3.3 节（多路复用 FDM/TDM/WDM/CDM）",
+      "note": "补全 2.2 介质小节；2.2.5 蓝牙归入了解内容，不进本节点 source。"
+    },
+    {
+      "moduleId": 8,
+      "oldSource": "教材第2章2.4节",
+      "newSource": "教材第2章 2.4.1—2.4.3 节（电路交换、报文交换、分组交换）",
+      "note": "补全三种交换方式小节编号。"
+    },
+    {
+      "moduleId": 9,
+      "oldSource": "教材第4章4.3—4.6节",
+      "newSource": "教材第4章 4.2 节（网络接口卡）、4.3.1—4.3.2 节（中继器、集线器）、4.4.1—4.4.2 节（交换机、网桥）、4.5.1—4.5.2 节（路由器概述与工作原理）、4.7 节（网关）",
+      "note": "旧源 4.3—4.6 过宽：4.6 三/四层交换不属本节点核心，4.2 网卡与 4.7 网关漏列；按正文小节重排。"
+    },
+    {
+      "moduleId": 10,
+      "oldSource": "教材第4章4.4.1节、第5章5.4节",
+      "newSource": "教材第4章 4.4.1 节（交换机）；第5章 5.3.1—5.3.3 节（以太网与高速/快速以太网）、5.4.1—5.4.2 节（VLAN 特点与划分方法）",
+      "note": "补第5章 5.3 以太网组建三节；VLAN 小节编号细化到 5.4.1/5.4.2。"
+    },
+    {
+      "moduleId": 11,
+      "oldSource": "教材第4章 IPv4 地址、分类与私有地址",
+      "newSource": "教材第6章 6.2.3 节（IP 地址及分类：A/B/C/D/E 类、私有地址与特殊地址）",
+      "note": "章号错位纠正：IPv4 地址与分类在教材第6章 6.2.3，不在第4章。"
+    },
+    {
+      "moduleId": 12,
+      "oldSource": "教材第4章 子网掩码、CIDR、子网计算",
+      "newSource": "教材第6章 6.2.4 节（子网划分与子网掩码：按位与、CIDR、可用主机范围）",
+      "note": "章号错位纠正：子网划分与掩码在教材第6章 6.2.4，不在第4章。"
+    },
+    {
+      "moduleId": 13,
+      "oldSource": "教材第4章 ARP 地址解析、ICMP 差错与询问",
+      "newSource": "教材第6章 6.3.3 节（地址解析协议 ARP）、6.3.4 节（逆向地址解析协议 RARP）；ICMP 差错与询问报文见第3章 3.4.3 节（网际层辅助协议）",
+      "note": "章号错位纠正：ARP/RARP 在第6章 6.3.3/6.3.4；ICMP 正文仅在 3.4.3 网际层提及，旧源未注明。"
+    },
+    {
+      "moduleId": 14,
+      "oldSource": "教材第4章 路由表、最长前缀匹配、静态路由",
+      "newSource": "教材第4章 4.5.1—4.5.2 节（路由器概述与工作原理）、4.5.3 节（路由协议：静态路由、RIP、OSPF）",
+      "note": "章号原本为第4章正确；补 4.5.3 路由协议小节，RIP/OSPF 归属其中。"
+    },
+    {
+      "moduleId": 15,
+      "oldSource": "教材第5章（传输层服务、端口、UDP）",
+      "newSource": "教材第3章 3.4.4.2 节（用户数据报协议 UDP）；第6章 6.4.1—6.4.3 节（TCP 提供的服务、端口号、套接字）",
+      "note": "章号错位纠正：传输层 UDP 与 TCP 服务在第3章 3.4.4 与第6章 6.4，不在第5章。"
+    },
+    {
+      "moduleId": 16,
+      "oldSource": "教材第5章（TCP 握手挥手、可靠/流量/拥塞控制）",
+      "newSource": "教材第3章 3.4.4.1 节（TCP 与三次握手、流量控制/拥塞控制）；第6章 6.4.1 节（TCP 面向连接的可靠服务）",
+      "note": "章号错位纠正：TCP 内容在第3章 3.4.4.1 与第6章 6.4.1；教材正文未展开四次挥手细节，知识卡补充。"
+    },
+    {
+      "moduleId": 17,
+      "oldSource": "教材第6章（DNS、HTTP/HTTPS、SMTP/POP3/IMAP）",
+      "newSource": "教材第6章 6.3.1 节（域名系统 DNS）、6.5.2 节（Internet 提供的信息服务）；应用层协议清单见第3章 3.4.5 节（HTTP、FTP、SMTP、POP、Telnet、DNS、SNMP）",
+      "note": "细化到 6.3.1/6.5.2；应用层协议列举归属 3.4.5；HTTPS/IMAP 教材正文未单列，由知识卡补充。"
+    },
+    {
+      "moduleId": 18,
+      "oldSource": "教材第7—8章（安全目标、加密、防火墙、802.11）",
+      "newSource": "教材第5章 5.5.1—5.5.3 节（无线局域网概念、组成与标准）；第9章 9.1.1—9.1.2 节（网络安全概念与防范）、9.4.1—9.4.5 节（防火墙）、9.6.1—9.6.2 节（对称/非对称加密）",
+      "note": "章号错位纠正：无线局域网在第5章 5.5，安全与防火墙在第9章 9.1/9.4/9.6，旧标的第7—8章为操作系统与服务器实操章节。"
+    }
+  ],
+  "contentPatches": [
+    {
+      "moduleId": 6,
+      "coversSections": [
+        "2.1"
+      ],
+      "reason": "补数据通信系统模型与模拟/数字信号定位，旧卡只讲了指标与信道容量。",
+      "appendHtml": "<h3>数据通信系统与信号</h3><p>一个完整的数据通信系统由三部分组成：<b>信源</b>（发出信息的设备）、<b>信道</b>（传输信号的线路）、<b>信宿</b>（接收信息的设备）；发送前通常要把数字信息调制成适合线路传输的信号，接收端再解调还原。</p><ul><li><b>模拟信号</b>：连续变化的波形（如话音）；<b>数字信号</b>：离散取值的脉冲（如 0/1 电平）。</li><li>带宽描述信道的传输能力，误码率衡量传输出错的比例，二者不是同一类指标。</li></ul>"
+    },
+    {
+      "moduleId": 7,
+      "coversSections": [
+        "2.3"
+      ],
+      "reason": "补串行/并行、单工/半双工/全双工、基带/宽带三种传输方式分法，旧卡只讲了多路复用。",
+      "appendHtml": "<h3>数据传输方式的三种分法</h3><table><thead><tr><th>分法</th><th>类型</th><th>大白话</th></tr></thead><tbody><tr><td>按同时传送的比特数</td><td>串行 / 并行</td><td>串行一根线逐位传，适合远距离；并行多根线同时传，适合近距离</td></tr><tr><td>按信号方向</td><td>单工 / 半双工 / 全双工</td><td>单工只能单向；半双工双向但不能同时；全双工双向可同时收发</td></tr><tr><td>按基带占用</td><td>基带 / 宽带</td><td>基带直接传数字信号；宽带把信号调制到频段上做频分复用</td></tr></tbody></table>"
+    },
+    {
+      "moduleId": 4,
+      "coversSections": [
+        "3.2"
+      ],
+      "reason": "补开放系统概念与 OSI 分层原则，旧卡直接给七层模型未讲建模前提。",
+      "appendHtml": "<h3>开放系统与分层原则</h3><ul><li><b>开放系统</b>：遵循同一套国际标准、能够与遵循同样标准的其他系统互联的系统；OSI/RM 就是为开放互联制定的参考模型。</li><li><b>分层原则</b>：每层只完成一类相对独立的功能；下层向上层提供服务；同层之间通过协议对话；层间接口保持稳定，便于替换和标准化。</li></ul>"
+    },
+    {
+      "moduleId": 9,
+      "coversSections": [
+        "4.1"
+      ],
+      "reason": "补网络互联含义与分层互联设备对应关系，旧卡直接进入设备罗列。",
+      "appendHtml": "<h3>网络互联的层次与目的</h3><ul><li><b>互联含义</b>：把多个独立的网络连成更大的网络，使跨网的计算机能够通信并共享资源。</li><li>互联可以发生在不同层次：中继器/集线器在物理层，网桥/交换机在链路层，路由器在网络层，网关处理更高层协议转换。</li><li>不同网络在速率、介质、协议上可能不同，互联设备负责把一种网络的帧或分组翻译成另一种能识别的形式。</li></ul>"
+    },
+    {
+      "moduleId": 14,
+      "coversSections": [
+        "4.5"
+      ],
+      "reason": "补 RIP 与 OSPF 的算法、度量、适用规模，旧卡只讲静态路由与路由表。",
+      "appendHtml": "<h3>常见内部路由协议：RIP 与 OSPF</h3><table><thead><tr><th>对比项</th><th>RIP</th><th>OSPF</th></tr></thead><tbody><tr><td>算法类型</td><td>距离向量（按跳数选路）</td><td>链路状态（按链路状态信息计算最短路径）</td></tr><tr><td>度量</td><td>跳数，跳数越多越差</td><td>带宽、延迟等综合代价</td></tr><tr><td>信息交换</td><td>定时向相邻路由器广播路由表</td><td>向自治域内泛洪链路状态，收敛快</td></tr><tr><td>适用规模</td><td>小型同构网络</td><td>中大型、分层自治域网络</td></tr></tbody></table><p>两者都属于内部网关协议，工作在同一个自治系统内部；与静态路由相比，它们能自动适应拓扑变化，但占用更多带宽与处理资源。</p>"
+    },
+    {
+      "moduleId": 10,
+      "coversSections": [
+        "5.1",
+        "5.2",
+        "5.3"
+      ],
+      "reason": "补局域网特点/工作模式、IEEE 802 标准对应关系、快速以太网介质与速率。",
+      "appendHtml": "<h3>局域网特点、802 标准与高速以太网</h3><ul><li><b>局域网特点</b>：覆盖范围小、速率高、误码率低、归属单一单位；由工作站、服务器、传输介质与互联设备组成。</li><li><b>工作模式</b>：对等模式下各机器地位平等、互相共享；客户机/服务器模式下服务器集中提供资源与服务。</li><li><b>IEEE 802 系列</b>：802.3 对应有线以太网，802.11 对应无线局域网，802.1Q 规定 VLAN 标签；802 参考模型在物理层与数据链路层之间做了细分。</li><li><b>快速以太网</b>：100Base-TX 用两对五类双绞线、100Base-FX 用两根光纤、100Base-T4 用四对双绞线；帧格式与 10 Mb/s 以太网一致，速率提高 10 倍、冲突域相应缩小。</li></ul>"
+    },
+    {
+      "moduleId": 15,
+      "coversSections": [
+        "6.4"
+      ],
+      "reason": "补套接字概念与端口号分类，旧卡只讲 UDP 首部与适用场景。",
+      "appendHtml": "<h3>端口分类与套接字</h3><ul><li>端口号 16 位，范围 0—65535：0—1023 为熟知端口（如 80 HTTP、21 FTP、23 Telnet、25 SMTP、53 DNS）；1024—49151 为登记端口；49152—65535 为短暂（动态）端口。</li><li><b>套接字</b>＝IP 地址＋端口号：IP 地址定位主机，端口号定位主机上的具体进程；一个套接字唯一标识一条进程间通信端点。</li><li>TCP 与 UDP 的端口号各自独立编号，同一机器上端口号不冲突。</li></ul>"
+    },
+    {
+      "moduleId": 17,
+      "coversSections": [
+        "6.5"
+      ],
+      "reason": "补 Internet 信息服务与协议归属对照，旧卡只列端口与状态码。",
+      "appendHtml": "<h3>Internet 常见信息服务与对应协议</h3><table><thead><tr><th>服务</th><th>对应协议</th><th>作用</th></tr></thead><tbody><tr><td>万维网浏览</td><td>HTTP（HTTPS 加密）</td><td>传输 Web 页面资源</td></tr><tr><td>文件传输</td><td>FTP</td><td>交互式上传下载文件</td></tr><tr><td>电子邮件</td><td>SMTP 发送；POP3 / IMAP 收取</td><td>邮件在服务器之间转发、从服务器取回</td></tr><tr><td>域名解析</td><td>DNS</td><td>域名与 IP 地址互查</td></tr><tr><td>远程登录 / 网络管理</td><td>Telnet / SNMP</td><td>远程会话；网管信息采集</td></tr></tbody></table>"
+    },
+    {
+      "moduleId": 18,
+      "coversSections": [
+        "5.5",
+        "9.2",
+        "9.3",
+        "9.4",
+        "9.6",
+        "9.9"
+      ],
+      "reason": "补 WLAN 标准频段、病毒特征与分类、黑客攻击与防范、防火墙四类、数字信封、故障排查命令与工具。",
+      "appendHtml": "<h3>无线局域网标准</h3><ul><li>802.11 系列：802.11b/g 工作在 2.4 GHz，b 最高 11 Mb/s，g 兼容 b 并可达 54 Mb/s；802.11a 工作在 5 GHz、速率 6—54 Mb/s。</li><li>WLAN 由 AP（无线接入点）、无线终端、SSID（网络名称）和无线介质组成；无线节点用 CSMA/CA 预约信道，应对隐蔽站问题。</li></ul><h3>计算机病毒：特征与分类</h3><ul><li>特征：传染性（首要条件）、隐蔽性、潜伏性、可激发性、破坏性。</li><li>按存在媒体分网络病毒、文件病毒、引导型病毒；按传染方法分驻留型与非驻留型；预防靠及时升级补丁、安装杀毒软件、不随意打开可疑附件与外部介质。</li></ul><h3>黑客攻击与防范</h3><ul><li>常见手段：口令嗅探、地址/身份伪造、拒绝服务（如 SYN 淹没）、漏洞利用、钓鱼诱导泄露信息。</li><li>防范：强口令与定期更换、访问控制、及时修补漏洞、部署防火墙与入侵检测、最小权限原则、安全意识培训。</li></ul><h3>防火墙的种类与技术</h3><table><thead><tr><th>类型</th><th>工作层次</th><th>特点</th></tr></thead><tbody><tr><td>包过滤（网络级）</td><td>网络层</td><td>按源/目的 IP、端口、协议规则放行或丢弃，速度快</td></tr><tr><td>电路级网关</td><td>会话层</td><td>监控会话握手信息，常结合代理服务</td></tr><tr><td>应用级网关（代理）</td><td>应用层</td><td>理解应用协议、做精细控制与审计，安全性高但效率较低</td></tr><tr><td>规则检查防火墙</td><td>多层结合</td><td>综合前三者特点，按规则识别应用层数据</td></tr></tbody></table><p>安全控制模型通常默认拒绝未列出的服务；防火墙不能查杀内网病毒，也防不住内部用户的恶意操作。</p><h3>数字信封</h3><ul><li>发送方先用随机对称密钥加密正文；再用接收方公钥加密这把对称密钥，被公钥加密后的对称密钥称为数字信封。</li><li>接收方先用自己的私钥解开数字信封得到对称密钥，再用对称密钥解密正文；结合了对称加密的高效与公钥加密的密钥分发便利。</li></ul><h3>常用故障排查命令与工具</h3><ul><li><b>ping</b>：用 ICMP 回送请求/应答测可达性与时延；<b>tracert</b>：逐跳探测路径；<b>ipconfig</b>：查看本机 IP/掩码/网关；<b>netstat</b>：查看连接与端口；<b>arp</b>：查看 ARP 缓存表。</li><li>工具：万用表测连通与电阻、电缆测试仪测开路/短路/长度、协议分析仪捕获解码帧、网络万用表做端到端连通诊断。</li></ul>"
+    }
+  ],
+  "notes": "审计单位为教材二级节 X.Y；全书共 54 节，其中考纲（25 点）相关 33 节。审计前知识卡对概论/拓扑/性能/体系结构/交换/编址/VLAN 等主干覆盖较好，缺口集中在：数据通信系统模型与传输方式、IEEE 802 标准与快速以太网细节、RIP/OSPF、套接字与端口分类、Internet 服务协议归属、病毒/黑客/防火墙种类/数字信封、故障排查命令与工具。考纲外章节（网络发展史、广域网接入、操作系统、Windows Server 实操、网络管理、备份恢复、规划布线）按有意不展开处理，不计入待补缺口。补丁后考纲节全部达到 full；source 纠正覆盖全部 18 个模块，其中模块 11/12/13/15/16/18 存在教材章号错位，已按 OCR 真实章号重标。"
+}

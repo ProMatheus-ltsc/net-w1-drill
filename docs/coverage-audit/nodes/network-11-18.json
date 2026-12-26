@@ -1,0 +1,1200 @@
+[
+  {
+    "subject": "network",
+    "moduleId": 11,
+    "title": "IPv4 地址与分类",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "IPv4 共 32 位，点分十进制四段、每段 8 位取值 0—255"
+      },
+      {
+        "key": "P2",
+        "text": "按首段判 A/B/C/D/E：A 1—126、B 128—191、C 192—223、D 224—239 多播、E 240—255 保留"
+      },
+      {
+        "key": "P3",
+        "text": "私有地址三块：10.0.0.0/8、172.16.0.0/12（172.16—172.31）、192.168.0.0/16"
+      },
+      {
+        "key": "P4",
+        "text": "特殊地址：127.0.0.0/8 回环、0.0.0.0 本网络/未指定、255.255.255.255 受限广播"
+      },
+      {
+        "key": "P5",
+        "text": "主机位全 0 为网络地址、全 1 为直接广播地址，两者都不能分给主机"
+      }
+    ],
+    "partialCriterion": "仅在干扰项出现某类地址名词、或只记首段范围而不做归类判别，记部分覆盖；能直接判分类/私有/特殊/网络与广播地址才算 full。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net11b01",
+          "net11b02"
+        ],
+        "P2": [
+          "net11b03",
+          "net11b04",
+          "net11b05",
+          "net11i01",
+          "net11i04",
+          "net11i09",
+          "net11c01",
+          "net11c02",
+          "net11c08",
+          "net11c09"
+        ],
+        "P3": [
+          "net11b06",
+          "net11i02",
+          "net11i07",
+          "net11i08",
+          "net11i10"
+        ],
+        "P4": [
+          "net11b07",
+          "net11b08",
+          "net11i05",
+          "net11c10"
+        ],
+        "P5": [
+          "net11b09",
+          "net11b10",
+          "net11i03",
+          "net11i06",
+          "net11c04",
+          "net11c06",
+          "net11c07"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "逐题复算：首段归类（10/172/192/224/223/225/245/200 等）、私有段边界（172.16—172.31，172.32 非公网私有）、/8//24 广播地址与主机位全 0/全 1 判定均与 answer 一致；无超纲、串章或重复题。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net11b01",
+          "net11b02"
+        ],
+        "P2": [
+          "net11b03",
+          "net11b04",
+          "net11b05",
+          "net11i01",
+          "net11i04",
+          "net11i09",
+          "net11c01",
+          "net11c02",
+          "net11c08",
+          "net11c09"
+        ],
+        "P3": [
+          "net11b06",
+          "net11i02",
+          "net11i07",
+          "net11i08",
+          "net11i10"
+        ],
+        "P4": [
+          "net11b07",
+          "net11b08",
+          "net11i05",
+          "net11c10"
+        ],
+        "P5": [
+          "net11b09",
+          "net11b10",
+          "net11i03",
+          "net11i06",
+          "net11c04",
+          "net11c06",
+          "net11c07"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "本节点未改题；保留原 30 题，五个要点均有直接判别/计算题覆盖。"
+    },
+    "repairs": []
+  },
+  {
+    "subject": "network",
+    "moduleId": 12,
+    "title": "子网掩码与子网划分",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "掩码连续 1 为网络位、0 为主机位；网络地址由 IP 与掩码按位与得到"
+      },
+      {
+        "key": "P2",
+        "text": "CIDR 前缀记法与常见掩码：/24=.0、/25=.128、/26=.192、/27=.224、/28=.240"
+      },
+      {
+        "key": "P3",
+        "text": "块大小=256−掩码末段；网络地址、广播地址=网络地址+块大小−1、可用主机范围四步推算"
+      },
+      {
+        "key": "P4",
+        "text": "借 k 位子网号得 2^k 个子网；每子网可用主机数 2^主机位−2"
+      },
+      {
+        "key": "P5",
+        "text": "借位划分与 CIDR 地址聚合（连续 /24 汇总为更短前缀）"
+      }
+    ],
+    "partialCriterion": "只背掩码十进制而不会算网段/广播/可用范围，或只记主机数公式而不做 2^h−2 推算，记部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net12b01",
+          "net12b08"
+        ],
+        "P2": [
+          "net12b02",
+          "net12b03",
+          "net12b04",
+          "net12b05",
+          "net12b06",
+          "net12c03",
+          "net12c10"
+        ],
+        "P3": [
+          "net12i01",
+          "net12i02",
+          "net12i03",
+          "net12i04",
+          "net12i07",
+          "net12i08",
+          "net12c02",
+          "net12c04",
+          "net12c09"
+        ],
+        "P4": [
+          "net12b09",
+          "net12i05",
+          "net12i06",
+          "net12i09",
+          "net12i10",
+          "net12c01",
+          "net12c05",
+          "net12c07",
+          "net12c08"
+        ],
+        "P5": [
+          "net12c06"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "用 Python ipaddress 复算 7 组网段（70/26、100/28、33/27、130/26、130/25、45/28、200/27）的网络地址/广播地址，与解析一致；/25=126、/29=6、/27=30 主机数、8 子网借 3 位 /27、聚合 4 个 /24 为 /22 均正确。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net12b01",
+          "net12b08"
+        ],
+        "P2": [
+          "net12b02",
+          "net12b03",
+          "net12b04",
+          "net12b05",
+          "net12b06",
+          "net12c03",
+          "net12c10"
+        ],
+        "P3": [
+          "net12i01",
+          "net12i02",
+          "net12i03",
+          "net12i04",
+          "net12i07",
+          "net12i08",
+          "net12c02",
+          "net12c04",
+          "net12c09"
+        ],
+        "P4": [
+          "net12b09",
+          "net12i05",
+          "net12i06",
+          "net12i09",
+          "net12i10",
+          "net12c01",
+          "net12c05",
+          "net12c07",
+          "net12c08"
+        ],
+        "P5": [
+          "net12c06"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "本节点未改题；网段/广播/可用范围/子网数/主机数/聚合五类计算均有直接计算题覆盖。"
+    },
+    "repairs": []
+  },
+  {
+    "subject": "network",
+    "moduleId": 13,
+    "title": "ARP 与 ICMP",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "ARP 已知 IP 地址查询对应 MAC 地址，用于本地链路帧封装"
+      },
+      {
+        "key": "P2",
+        "text": "ARP 请求广播、应答单播；解析结果入 ARP 缓存并设生存期，到期重解析"
+      },
+      {
+        "key": "P3",
+        "text": "跨网段解析默认网关 MAC；跨网段时源/目的 IP 不变，每跳源/目的 MAC 改变"
+      },
+      {
+        "key": "P4",
+        "text": "ICMP 差错与询问报文：终点不可达、时间超过、参数问题、回送请求/应答；报文封装在 IP 数据报中"
+      },
+      {
+        "key": "P5",
+        "text": "ping 用 ICMP 回送请求/应答测可达性与时延；traceroute 逐次增大 TTL 靠超时报文探测每跳"
+      }
+    ],
+    "partialCriterion": "只背 ARP/ICMP 名称而不区分广播/单播、差错/询问类型或跨网段解析对象，记部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net13b01"
+        ],
+        "P2": [
+          "net13b06",
+          "net13b08",
+          "net13b09",
+          "net13i01",
+          "net13i06",
+          "net13i07",
+          "net13c01",
+          "net13c05",
+          "net13c09"
+        ],
+        "P3": [
+          "net13i02",
+          "net13i09",
+          "net13c03"
+        ],
+        "P4": [
+          "net13b03",
+          "net13b07",
+          "net13i03",
+          "net13i04",
+          "net13i10",
+          "net13c02",
+          "net13c04",
+          "net13c10"
+        ],
+        "P5": [
+          "net13b04",
+          "net13b05",
+          "net13b10",
+          "net13i05",
+          "net13c06",
+          "net13c07"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 29,
+      "outOfScopeIds": [],
+      "crossChapterIds": [
+        "net13b02"
+      ],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "net13b02 考 RARP（MAC 反查 IP），本知识卡只讲 ARP、未教 RARP，属逆向地址解析串章题；其余题目复算无误：请求广播 FF-FF-FF-FF-FF-FF、应答单播、跨网段找网关 MAC、TTL=1 丢弃回超时、traceroute 首组 TTL=1。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net13b01"
+        ],
+        "P2": [
+          "net13b06",
+          "net13b08",
+          "net13b09",
+          "net13i01",
+          "net13i06",
+          "net13i07",
+          "net13c01",
+          "net13c05",
+          "net13c09"
+        ],
+        "P3": [
+          "net13i02",
+          "net13i09",
+          "net13c03"
+        ],
+        "P4": [
+          "net13b02",
+          "net13b03",
+          "net13b07",
+          "net13i03",
+          "net13i04",
+          "net13i10",
+          "net13c02",
+          "net13c04",
+          "net13c10"
+        ],
+        "P5": [
+          "net13b04",
+          "net13b05",
+          "net13b10",
+          "net13i05",
+          "net13c06",
+          "net13c07"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "net13b02 替换为 ICMP 参数问题报文判别（P4），与卡内列出的“参数问题”类型对应；ARP 广播/单播/缓存/跨网段网关解析、ping/traceroute 要点保持全覆盖。"
+    },
+    "repairs": [
+      {
+        "questionId": "net13b02",
+        "tier": "basic",
+        "kind": "replace-cross-chapter",
+        "reason": "知识卡只教 ARP 地址解析，未教 RARP；RARP（MAC 反查 IP）属相邻逆向解析串章题，替换为卡内明确列出的 ICMP 参数问题报文考点。",
+        "oldSummary": "RARP 协议的作用是（根据 MAC 地址查 IP 地址）",
+        "newSummary": "IP 首部字段有误、路由器无法继续处理时返回的 ICMP 报文是（参数问题报文）"
+      }
+    ]
+  },
+  {
+    "subject": "network",
+    "moduleId": 14,
+    "title": "路由转发与静态路由",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "路由表项：目的网络、子网掩码、下一跳、出接口、度量；按目的 IP 查表"
+      },
+      {
+        "key": "P2",
+        "text": "最长前缀匹配：多条匹配时选前缀最长（最具体）的一条"
+      },
+      {
+        "key": "P3",
+        "text": "默认路由 0.0.0.0/0 匹配任意目的，无更具体路由时兜底"
+      },
+      {
+        "key": "P4",
+        "text": "静态路由由管理员手工配置，简单可控开销小，适合小型稳定网络，缺点是不能自动适应故障与拓扑变化"
+      },
+      {
+        "key": "P5",
+        "text": "直连网络直接交付；非直连交给下一跳路由器；主机访问非直连网段先交默认网关"
+      }
+    ],
+    "partialCriterion": "只记“路由器查表”而不区分最长前缀匹配/默认路由/直连下一跳，或只背静态路由优点而不辨适用场景，记部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net14b02",
+          "net14b09",
+          "net14i04",
+          "net14i08",
+          "net14c03"
+        ],
+        "P2": [
+          "net14b03",
+          "net14i01",
+          "net14i05",
+          "net14c01",
+          "net14c02",
+          "net14c07"
+        ],
+        "P3": [
+          "net14b04",
+          "net14i02",
+          "net14c05"
+        ],
+        "P4": [
+          "net14b07",
+          "net14b08",
+          "net14i03",
+          "net14i09",
+          "net14c08"
+        ],
+        "P5": [
+          "net14b05",
+          "net14b06",
+          "net14i06",
+          "net14i07",
+          "net14i10",
+          "net14c04",
+          "net14c09"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 29,
+      "outOfScopeIds": [],
+      "crossChapterIds": [
+        "net14c10"
+      ],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "net14c10 考 TTL 减 1 触发重算首部校验和，属 net-07 网络层 IPv4 首部主题，本路由/静态路由知识卡未教；最长前缀匹配两组（/24 vs /22、/24 vs /20）、默认路由、静态路由优缺点、直连下一跳复算无误。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net14b02",
+          "net14b09",
+          "net14i04",
+          "net14i08",
+          "net14c03",
+          "net14c10"
+        ],
+        "P2": [
+          "net14b03",
+          "net14i01",
+          "net14i05",
+          "net14c01",
+          "net14c02",
+          "net14c07"
+        ],
+        "P3": [
+          "net14b04",
+          "net14i02",
+          "net14c05"
+        ],
+        "P4": [
+          "net14b07",
+          "net14b08",
+          "net14i03",
+          "net14i09",
+          "net14c08"
+        ],
+        "P5": [
+          "net14b05",
+          "net14b06",
+          "net14i06",
+          "net14i07",
+          "net14i10",
+          "net14c04",
+          "net14c09"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "net14c10 替换为路由表项“出接口”字段判别（P1）；最长前缀匹配、默认路由、静态路由、直连下一跳要点保持全覆盖。"
+    },
+    "repairs": [
+      {
+        "questionId": "net14c10",
+        "tier": "challenge",
+        "kind": "replace-cross-chapter",
+        "reason": "TTL 减 1 与首部校验和重算属 net-07 IPv4 首部主题，本卡（路由表/最长前缀/默认路由/静态路由/直连下一跳）未教；替换为卡内路由表项字段考点。",
+        "oldSummary": "路由器转发 IP 分组需重算首部校验和的直接原因是（TTL 减 1 导致首部变化）",
+        "newSummary": "路由表项中指明分组从哪个本地接口送出的字段是（出接口）"
+      }
+    ]
+  },
+  {
+    "subject": "network",
+    "moduleId": 15,
+    "title": "传输层与 UDP",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "传输层提供进程到进程（端到端）通信，网络层为主机到主机"
+      },
+      {
+        "key": "P2",
+        "text": "端口号 16 位 0—65535，0—1023 熟知端口；TCP 与 UDP 端口号相互独立编号"
+      },
+      {
+        "key": "P3",
+        "text": "UDP 无连接、尽力交付、不保证可靠按序、保留报文边界"
+      },
+      {
+        "key": "P4",
+        "text": "UDP 首部固定 8 字节：源端口、目的端口、长度、校验和各 2 字节；长度字段=首部+数据"
+      },
+      {
+        "key": "P5",
+        "text": "适用场景：DNS、实时音视频/直播、TFTP、SNMP 等时延敏感、可容忍少量丢包的应用"
+      }
+    ],
+    "partialCriterion": "只背 UDP 首部长度而不区分四字段/长度字段含义，或只记“快”而不辨适用场景，记部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net15b01",
+          "net15i08",
+          "net15c09"
+        ],
+        "P2": [
+          "net15b02",
+          "net15b03",
+          "net15b04",
+          "net15i06",
+          "net15c03",
+          "net15c04"
+        ],
+        "P3": [
+          "net15b07",
+          "net15b08",
+          "net15i04",
+          "net15i07",
+          "net15i10",
+          "net15c07"
+        ],
+        "P4": [
+          "net15b05",
+          "net15b06",
+          "net15b10",
+          "net15i05",
+          "net15c01",
+          "net15c02",
+          "net15c06",
+          "net15c10"
+        ],
+        "P5": [
+          "net15b09",
+          "net15i02",
+          "net15i09",
+          "net15c05",
+          "net15c08"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算长度字段：8+100=108、8+512=520、1500−8=1492、最小长度 8；校验和覆盖伪首部+首部+数据；端口独立编号、分用方向均与 answer 一致。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net15b01",
+          "net15i08",
+          "net15c09"
+        ],
+        "P2": [
+          "net15b02",
+          "net15b03",
+          "net15b04",
+          "net15i06",
+          "net15c03",
+          "net15c04"
+        ],
+        "P3": [
+          "net15b07",
+          "net15b08",
+          "net15i04",
+          "net15i07",
+          "net15i10",
+          "net15c07"
+        ],
+        "P4": [
+          "net15b05",
+          "net15b06",
+          "net15b10",
+          "net15i05",
+          "net15c01",
+          "net15c02",
+          "net15c06",
+          "net15c10"
+        ],
+        "P5": [
+          "net15b09",
+          "net15i02",
+          "net15i09",
+          "net15c05",
+          "net15c08"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "本节点未改题；进程到进程、端口编号、UDP 特点、首部与长度字段、适用场景五类要点均有直接题覆盖。"
+    },
+    "repairs": []
+  },
+  {
+    "subject": "network",
+    "moduleId": 16,
+    "title": "TCP 连接、可靠传输与拥塞控制",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "TCP 面向连接、可靠、按字节流传输"
+      },
+      {
+        "key": "P2",
+        "text": "三次握手 SYN→SYN+ACK→ACK；SYN 报文消耗一个序号；seq/ack 号推算"
+      },
+      {
+        "key": "P3",
+        "text": "可靠传输：字节编号、确认号=下一个期望序号、超时重传、滑动窗口"
+      },
+      {
+        "key": "P4",
+        "text": "流量控制 rwnd；发送窗口取 min(rwnd, cwnd)"
+      },
+      {
+        "key": "P5",
+        "text": "拥塞控制：慢开始指数翻倍、拥塞避免线性 +1 MSS；超时 cwnd 回 1、ssthresh 减半；快恢复 cwnd=ssthresh"
+      },
+      {
+        "key": "P6",
+        "text": "四次挥手 FIN→ACK→FIN→ACK；主动关闭方 TIME-WAIT 等待 2MSL"
+      }
+    ],
+    "partialCriterion": "只背握手/挥手次数而不算 seq/ack 与 cwnd 数值，或只记窗口公式而不做 min 与慢开始/拥塞避免推演，记部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net16b01"
+        ],
+        "P2": [
+          "net16b02",
+          "net16b04",
+          "net16i01",
+          "net16c01",
+          "net16c08"
+        ],
+        "P3": [
+          "net16b05",
+          "net16b08",
+          "net16i02",
+          "net16i09",
+          "net16c05",
+          "net16c06"
+        ],
+        "P4": [
+          "net16b06",
+          "net16b07",
+          "net16i03",
+          "net16c04"
+        ],
+        "P5": [
+          "net16b09",
+          "net16i05",
+          "net16i06",
+          "net16i07",
+          "net16c02",
+          "net16c03",
+          "net16c07",
+          "net16c09"
+        ],
+        "P6": [
+          "net16b03",
+          "net16b10",
+          "net16i08",
+          "net16i10",
+          "net16c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "Python 逐 RTT 模拟拥塞控制：ssthresh=16 时 cwnd 序列 1→2→4→8→16→17（第 5 RTT 末 17）；超时 cwnd=24 时 ssthresh=12、cwnd 回 1；慢开始 3 个 RTT 末 cwnd=8；握手 seq=100/300 第三次 seq=101、ack=301；min(4000,3000)=3000、min(2000,1500)=1500，均与 answer 一致。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net16b01"
+        ],
+        "P2": [
+          "net16b02",
+          "net16b04",
+          "net16i01",
+          "net16c01",
+          "net16c08"
+        ],
+        "P3": [
+          "net16b05",
+          "net16b08",
+          "net16i02",
+          "net16i09",
+          "net16c05",
+          "net16c06"
+        ],
+        "P4": [
+          "net16b06",
+          "net16b07",
+          "net16i03",
+          "net16c04"
+        ],
+        "P5": [
+          "net16b09",
+          "net16i05",
+          "net16i06",
+          "net16i07",
+          "net16c02",
+          "net16c03",
+          "net16c07",
+          "net16c09"
+        ],
+        "P6": [
+          "net16b03",
+          "net16b10",
+          "net16i08",
+          "net16i10",
+          "net16c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "本节点未改题；握手 seq/ack、确认号、min 窗口、慢开始/拥塞避免/快恢复数值推演、TIME-WAIT 2MSL 均有直接题覆盖并复算通过。"
+    },
+    "repairs": []
+  },
+  {
+    "subject": "network",
+    "moduleId": 17,
+    "title": "DNS、HTTP/HTTPS 与电子邮件",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "DNS 域名解析为 IP：先查本机缓存/hosts→本地 DNS→根/顶级/权威；递归与迭代区别；端口 53"
+      },
+      {
+        "key": "P2",
+        "text": "HTTP 请求/响应、无状态、默认端口 80；状态码 200/301·302/404/500；Cookie 保存状态"
+      },
+      {
+        "key": "P3",
+        "text": "HTTPS=HTTP+TLS，端口 443，提供机密性/完整性/身份认证；CA 证书绑定公钥与身份"
+      },
+      {
+        "key": "P4",
+        "text": "邮件：SMTP 25 发送；POP3 110、IMAP 143 收取；路径 发件人→发件服务器→收件服务器→收件人"
+      }
+    ],
+    "partialCriterion": "只背端口号而不辨递归/迭代、状态码类别或收/发信协议，记部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net17b01",
+          "net17b02",
+          "net17i01",
+          "net17i02",
+          "net17c01",
+          "net17c02",
+          "net17c05"
+        ],
+        "P2": [
+          "net17b03",
+          "net17b05",
+          "net17b06",
+          "net17b07",
+          "net17i06",
+          "net17i08",
+          "net17i09",
+          "net17c08",
+          "net17c09",
+          "net17c10"
+        ],
+        "P3": [
+          "net17b04",
+          "net17i03",
+          "net17c03",
+          "net17c06"
+        ],
+        "P4": [
+          "net17b08",
+          "net17b09",
+          "net17b10",
+          "net17i04",
+          "net17i05",
+          "net17i07",
+          "net17i10",
+          "net17c04",
+          "net17c07"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复核对端口：53 DNS、80 HTTP、443 HTTPS、25 SMTP、110 POP3、143 IMAP；110—SMTP 为错误对应；递归（主机→本地 DNS）与迭代（逐级指向下一问谁）判别一致；状态码 200/301·302/404/500 分类无误。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net17b01",
+          "net17b02",
+          "net17i01",
+          "net17i02",
+          "net17c01",
+          "net17c02",
+          "net17c05"
+        ],
+        "P2": [
+          "net17b03",
+          "net17b05",
+          "net17b06",
+          "net17b07",
+          "net17i06",
+          "net17i08",
+          "net17i09",
+          "net17c08",
+          "net17c09",
+          "net17c10"
+        ],
+        "P3": [
+          "net17b04",
+          "net17i03",
+          "net17c03",
+          "net17c06"
+        ],
+        "P4": [
+          "net17b08",
+          "net17b09",
+          "net17b10",
+          "net17i04",
+          "net17i05",
+          "net17i07",
+          "net17i10",
+          "net17c04",
+          "net17c07"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "本节点未改题；DNS 递归/迭代、HTTP 状态码与无状态、HTTPS/TLS/证书、邮件收发协议与路径要点均有直接题覆盖。"
+    },
+    "repairs": []
+  },
+  {
+    "subject": "network",
+    "moduleId": 18,
+    "title": "网络安全与无线局域网",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "安全目标：机密性、完整性、可用性，另有身份认证与不可否认性"
+      },
+      {
+        "key": "P2",
+        "text": "对称加密加解密同一密钥、速度快；非对称加密公钥加密/私钥解密"
+      },
+      {
+        "key": "P3",
+        "text": "哈希摘要验完整性；私钥签名、公钥验签；CA 证书绑定公钥与身份"
+      },
+      {
+        "key": "P4",
+        "text": "防火墙按规则过滤跨边界流量，不能查杀内网病毒、难防内部恶意操作"
+      },
+      {
+        "key": "P5",
+        "text": "802.11（Wi-Fi）经 AP 接入、SSID 为网络名；无线用 CSMA/CA 碰撞避免，隐蔽站导致无法可靠检测碰撞"
+      },
+      {
+        "key": "P6",
+        "text": "钓鱼等伪装诱导威胁；防护含 WPA2/WPA3 加密认证、防火墙、及时更新固件"
+      }
+    ],
+    "partialCriterion": "只背加密/签名名词而不辨对称/非对称、签名方向或算法归类，记部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net18b01",
+          "net18b02",
+          "net18c01"
+        ],
+        "P2": [
+          "net18b03",
+          "net18b04",
+          "net18i02",
+          "net18i08",
+          "net18c03"
+        ],
+        "P3": [
+          "net18b05",
+          "net18b06",
+          "net18i01",
+          "net18i03",
+          "net18c02",
+          "net18c07"
+        ],
+        "P4": [
+          "net18b07",
+          "net18i04",
+          "net18c04",
+          "net18c10"
+        ],
+        "P5": [
+          "net18b08",
+          "net18b09",
+          "net18b10",
+          "net18i05",
+          "net18i06",
+          "net18c05",
+          "net18c06",
+          "net18c09"
+        ],
+        "P6": [
+          "net18i07",
+          "net18i10",
+          "net18c06",
+          "net18c08"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算算法归类：RSA 非对称、DES/AES 对称、MD5/SHA-256 哈希；签名私钥签公钥验、证书不含私钥；CSMA/CA=碰撞避免、隐蔽站定义、防火墙局限与钓鱼威胁判别均与 answer 一致。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "net18b01",
+          "net18b02",
+          "net18c01"
+        ],
+        "P2": [
+          "net18b03",
+          "net18b04",
+          "net18i02",
+          "net18i08",
+          "net18c03"
+        ],
+        "P3": [
+          "net18b05",
+          "net18b06",
+          "net18i01",
+          "net18i03",
+          "net18c02",
+          "net18c07"
+        ],
+        "P4": [
+          "net18b07",
+          "net18i04",
+          "net18c04",
+          "net18c10"
+        ],
+        "P5": [
+          "net18b08",
+          "net18b09",
+          "net18b10",
+          "net18i05",
+          "net18i06",
+          "net18c05",
+          "net18c06",
+          "net18c09"
+        ],
+        "P6": [
+          "net18i07",
+          "net18i10",
+          "net18c06",
+          "net18c08"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "本节点未改题；安全目标、对称/非对称、哈希签名与证书、防火墙局限、Wi-Fi/CSMA/CA 与威胁防护要点均有直接题覆盖。"
+    },
+    "repairs": []
+  }
+]

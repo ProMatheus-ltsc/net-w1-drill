@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import appSource from './App.tsx?raw';
 import homeSource from './pages/HomePage.tsx?raw';
@@ -85,7 +86,7 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
   it('学位英语知识点与三档练习：四科统一徽标与说明文案，保留考纲点、材料区、mini 自测与报告附加卡', () => {
     expect(learnSource).toContain('本模块考纲知识点');
     expect(learnSource).toContain('ENGLISH_SYLLABUS');
-    expect(practiceSource).not.toContain('nodeUnlocked');
+    expect(practiceSource).toContain('nodeUnlocked');
     expect(learnSource).toContain('moduleSyllabus(subject.id, mod.id)');
     expect(learnSource).toContain('mod.preview === \'full\' ? \'重点 · 三档全通关\' : \'基础 · 基础关必过\'');
     expect(practiceSource).toContain('按知识点三档通关');
@@ -108,15 +109,20 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     expect(reportPageSource).toContain('三档专项');
   });
 
-  it('知识点无前置顺序：三档一律解锁、无置灰 class、无「先过上一档」「未解锁」按钮', () => {
-    expect(practiceSource).not.toContain('tierUnlocked');
-    expect(practiceSource).not.toContain('先过上一档');
-    expect(practiceSource).not.toContain('未解锁');
-    expect(practiceSource).not.toContain('kp-level-row locked');
-    expect(practiceSource).not.toContain('kp-level-row ${unlocked');
-    expect(practiceSource).toContain('建议先练基础关');
-    expect(stylesSource).not.toContain('.kp-level-row.locked');
-    expect(stylesSource).not.toContain('.tier-card.locked');
+  it('知识点前置锁定与置灰：有 prereq 未达标显示锁定与「需先过」提示，无前置不置灰，无「先过上一档」；档位内不锁', () => {
+    expect(practiceSource).toContain('nodeUnlocked');
+    expect(practiceSource).toContain('unmetPrereqs');
+    expect(practiceSource).toContain('需先过');
+    expect(practiceSource).toContain('先完成前置');
+    expect(learnSource).toContain('nodeUnlocked');
+    expect(learnSource).toContain('本知识点暂未解锁');
+    expect(learnSource).toContain('需先过');
+    for (const src of [practiceSource, learnSource]) {
+      expect(src).not.toContain('先过上一档');
+      expect(src).not.toContain('起步必做');
+    }
+    expect(readFileSync(new URL('./styles.css', import.meta.url), 'utf8')).toContain('.module-btn.locked');
+    expect(readFileSync(new URL('./styles.css', import.meta.url), 'utf8')).toContain('.kp-card.locked');
     expect(stylesSource).not.toContain('.plan-item.done { opacity: .72');
   });
 

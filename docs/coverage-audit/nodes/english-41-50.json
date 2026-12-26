@@ -1,0 +1,1630 @@
+[
+  {
+    "subject": "english",
+    "moduleId": 41,
+    "title": "词义猜测：上下文线索",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "解释线索：that is / in other words / 冒号后同义复现，据此猜生词词义。"
+      },
+      {
+        "key": "P2",
+        "text": "对比转折线索：but / unlike 引出反向语义，按转折方向定褒贬。"
+      },
+      {
+        "key": "P3",
+        "text": "因果线索：because / so…that 由结果反推原因或所处状态。"
+      },
+      {
+        "key": "P4",
+        "text": "先判词性与搭配，按场景对象取僻义，候选义代回原句读通并核对褒贬。"
+      }
+    ],
+    "partialCriterion": "线索类型只在干扰项出现、未要求判别；或只按熟词常见义硬猜而未代回验证。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en41m",
+          "en41b01",
+          "en41i02",
+          "en41c01",
+          "en41c02"
+        ],
+        "P2": [
+          "en41b02",
+          "en41i01"
+        ],
+        "P3": [
+          "en41b03",
+          "en41i03"
+        ],
+        "P4": [
+          "en41b04",
+          "en41i04",
+          "en41c03",
+          "en41c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en41i02"
+      ],
+      "notes": "12 题均在上下文猜词范围内，无超纲串章与近似重复。en41i02 正确义“稀少的”在选项 1，答案却标 2（公开热烈的），解析索引与选项错位，答案不可直接采信。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en41m",
+          "en41b01",
+          "en41i02",
+          "en41c01",
+          "en41c02"
+        ],
+        "P2": [
+          "en41b02",
+          "en41i01"
+        ],
+        "P3": [
+          "en41b03",
+          "en41i03"
+        ],
+        "P4": [
+          "en41b04",
+          "en41i04",
+          "en41c03",
+          "en41c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "对调 en41i02 选项 1/2 文本，答案保持 2，“稀少的”落到答案位；逐题复核线索方向与褒贬一致，每档答案 0/1/2/3 各一次。"
+    },
+    "repairs": [
+      {
+        "questionId": "en41i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项与答案索引错位：稀少的在 1 位、答案标 2",
+        "oldSummary": "scant praise 题选项 1 为“几乎没有的、稀少的”，答案下标 2 指向“公开热烈的”，解析编号亦随之错位。",
+        "newSummary": "对调选项 1/2 文本，答案保持 2，“几乎没有的、稀少的”位于答案位，解析编号同步订正。"
+      }
+    ],
+    "methodGroup": 5
+  },
+  {
+    "subject": "english",
+    "moduleId": 42,
+    "title": "长难句拆主干＋阅读时间分配",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "圈谓语、找主谓宾主干，剥离定语从句、分词短语与插入语。"
+      },
+      {
+        "key": "P2",
+        "text": "识别修饰成分（从句、分词、插入语、并列谓语、先行词），不偷换主语与先行词。"
+      },
+      {
+        "key": "P3",
+        "text": "阅读时间分配：略读建地图、先题后文定位，单篇 9—10 分钟，卡住的题标记后回填。"
+      }
+    ],
+    "partialCriterion": "只识别出个别修饰成分；时间策略仅在选项出现而未要求排序或限时判断。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en42m",
+          "en42b01",
+          "en42b04",
+          "en42i01",
+          "en42i02",
+          "en42c01",
+          "en42c03"
+        ],
+        "P2": [
+          "en42b03",
+          "en42i02",
+          "en42i04",
+          "en42c02"
+        ],
+        "P3": [
+          "en42b02",
+          "en42i03",
+          "en42c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en42b01",
+        "en42b02",
+        "en42b03",
+        "en42i03"
+      ],
+      "notes": "题目均在拆主干与时间分配范围内。四道题解析里“干扰项 4”越界（本题仅 0—3 四个选项），编号与实际干扰项不符，属解析存疑；答案下标本身与正确选项一致。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en42m",
+          "en42b01",
+          "en42b04",
+          "en42i01",
+          "en42i02",
+          "en42c01",
+          "en42c03"
+        ],
+        "P2": [
+          "en42b03",
+          "en42i02",
+          "en42i04",
+          "en42c02"
+        ],
+        "P3": [
+          "en42b02",
+          "en42i03",
+          "en42c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "订正四道题解析中的干扰项编号，使排除理由对应到实际选项；复核主干剥离、先行词判断与时间策略，每档答案分布 0/1/2/3。"
+    },
+    "repairs": [
+      {
+        "questionId": "en42b01",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "解析干扰项编号越界：购买动作实为选项 3",
+        "oldSummary": "解析末句“4 原文无购买动作”，但本题无选项 4，购买动作对应选项 3。",
+        "newSummary": "解析改为“干扰项 1 把分词定语当成谓语；2 偷换主语；3 原文无购买动作”。"
+      },
+      {
+        "questionId": "en42b02",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "解析干扰项编号越界：通读/推敲/查词对应 0、2、3",
+        "oldSummary": "解析“干扰项 0、3、4”越界，卡住反复推敲为选项 2、逐个查词为选项 3。",
+        "newSummary": "解析改为“干扰项 0、2、3 都是把时间花在通读、推敲和查词上”。"
+      },
+      {
+        "questionId": "en42b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "解析干扰项编号越界：从句/并列句误判为 1、3",
+        "oldSummary": "解析“1、4 误判为从句或并列句”，并列分句实为选项 3。",
+        "newSummary": "解析改为“干扰项 0 把分词当谓语；1、3 误判为从句或并列句”。"
+      },
+      {
+        "questionId": "en42i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "解析干扰项编号越界：追求零生词为选项 3",
+        "oldSummary": "解析“4 追求零生词会超时”，本题无选项 4，该干扰项为选项 3。",
+        "newSummary": "解析改为“干扰项 0 厚此薄彼；1 顺序颠倒；3 追求零生词会超时”。"
+      }
+    ],
+    "methodGroup": 5
+  },
+  {
+    "subject": "english",
+    "moduleId": 43,
+    "title": "英译汉①：先拆句子找主干",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "按连词、关系词、介词、分词切分句子，标出主句主谓宾。"
+      },
+      {
+        "key": "P2",
+        "text": "定语从句、非谓语、状语从句按汉语语序前置或拆短句重组。"
+      },
+      {
+        "key": "P3",
+        "text": "并列谓语与施受关系判断准确，被动与主动不译反。"
+      }
+    ],
+    "partialCriterion": "只译出主干未处理从句；施受方向靠排除项暗示而非主干判断。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en43m",
+          "en43b01",
+          "en43b04",
+          "en43i01",
+          "en43c01"
+        ],
+        "P2": [
+          "en43b03",
+          "en43i01",
+          "en43i02",
+          "en43i03",
+          "en43c01",
+          "en43c02"
+        ],
+        "P3": [
+          "en43m",
+          "en43b02",
+          "en43b04",
+          "en43i02",
+          "en43i03",
+          "en43i04",
+          "en43c03",
+          "en43c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en43i04",
+        "en43c01"
+      ],
+      "notes": "题目均为英译汉选最佳译文，无主观写作字样。en43i04 解析干扰项编号越界；en43c01 正确译文把 which 从句（覆盖晨课晚课）误挂到 suggestions 上，从句归属不清。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en43m",
+          "en43b01",
+          "en43b04",
+          "en43i01",
+          "en43c01"
+        ],
+        "P2": [
+          "en43b03",
+          "en43i01",
+          "en43i02",
+          "en43i03",
+          "en43c01",
+          "en43c02"
+        ],
+        "P3": [
+          "en43m",
+          "en43b02",
+          "en43b04",
+          "en43i02",
+          "en43i03",
+          "en43i04",
+          "en43c03",
+          "en43c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "订正 i04 解析编号；c01 译文改为“上月那份覆盖晨课与晚课的问卷所收集到的建议……”，厘清 which 从句归属；逐句复核主干、定语前置与施受关系。"
+    },
+    "repairs": [
+      {
+        "questionId": "en43i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "解析干扰项编号越界：施受颠倒干扰项为 1、2、3",
+        "oldSummary": "解析末句“4 宾语错乱”越界，本题无选项 4。",
+        "newSummary": "解析改为“干扰项 1 把被动施受译反；2、3 把 volunteers 误作被测试对象，宾语错乱”。"
+      },
+      {
+        "questionId": "en43c01",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确译文从句归属错位：which 修饰 survey 而非 suggestions",
+        "oldSummary": "原选项 0“上月问卷收集到的建议覆盖了晨课与晚课”，把覆盖课程的主语误换成建议。",
+        "newSummary": "改为“上月那份覆盖晨课与晚课的问卷所收集到的建议，已在社区中心召开的月会上讨论”，从句归属正确。"
+      }
+    ],
+    "methodGroup": 6
+  },
+  {
+    "subject": "english",
+    "moduleId": 44,
+    "title": "英译汉②：词义随搭配与上下文",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "固定搭配整体取义：take measures / break the habit / deliver a speech / draw a conclusion / hold a meeting / take up / run out of / make a difference / offer a chance / run a business / cover 等。"
+      },
+      {
+        "key": "P2",
+        "text": "按动宾、形名搭配与话题场景选定义项，代回译文核对自然不生硬。"
+      }
+    ],
+    "partialCriterion": "只取单词熟义；搭配义仅在干扰项出现，未要求按宾语选义。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en44m",
+          "en44b01",
+          "en44b03",
+          "en44b04",
+          "en44i01",
+          "en44i02",
+          "en44i03",
+          "en44i04",
+          "en44c01",
+          "en44c02",
+          "en44c03",
+          "en44c04"
+        ],
+        "P2": [
+          "en44m",
+          "en44b02",
+          "en44b04",
+          "en44i02",
+          "en44c02",
+          "en44c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en44c02",
+        "en44c04"
+      ],
+      "notes": "题目均考搭配取义。c02 选项 0 与选项 3 都译出 run out of time，存在双正确歧义；c04 解析干扰项编号越界。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en44m",
+          "en44b01",
+          "en44b03",
+          "en44b04",
+          "en44i01",
+          "en44i02",
+          "en44i03",
+          "en44i04",
+          "en44c01",
+          "en44c02",
+          "en44c03",
+          "en44c04"
+        ],
+        "P2": [
+          "en44m",
+          "en44b02",
+          "en44b04",
+          "en44i02",
+          "en44c02",
+          "en44c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "c02 三个干扰项改为奔跑义硬译，唯选项 3 正确；订正 c04 解析编号；复核各搭配义项与宾语、场景一致。"
+    },
+    "repairs": [
+      {
+        "questionId": "en44c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "双正确歧义：选项 0 与 3 均译出 run out of time",
+        "oldSummary": "选项 0“试卷做了一半，学生意识到时间不够了，急忙做完最后一篇”与答案 3 同样成立，无法唯一选择。",
+        "newSummary": "0/1/2 改为“时间跑完冲出考场/冲出时间/用完时间跑掉”等奔跑义硬译干扰项，唯 3“做卷中途，学生发现自己没时间了，便加快速度做完最后一篇”正确。"
+      },
+      {
+        "questionId": "en44c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "解析干扰项编号越界：制造差异硬译对应 0、2、3",
+        "oldSummary": "解析“干扰项 0、3、4”越界，本题无选项 4。",
+        "newSummary": "解析改为“干扰项 0、2、3 均按 make/difference 字面直译”。"
+      }
+    ],
+    "methodGroup": 6
+  },
+  {
+    "subject": "english",
+    "moduleId": 45,
+    "title": "英译汉③：词性转换",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "英语名词转汉语动词：explanation / refusal / growth / description / comparison / suggestion / improvement / encouragement / presentation / determination 等。"
+      },
+      {
+        "key": "P2",
+        "text": "形容词、副词按汉语习惯互换（warmly→热情地、careful→仔细、steady→稳步）。"
+      },
+      {
+        "key": "P3",
+        "text": "转换后不改变原意，修饰对象与主宾关系不译错。"
+      }
+    ],
+    "partialCriterion": "保留英语名词直译造成“的”字堆砌；词性转换改变了修饰对象。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en45m",
+          "en45b01",
+          "en45b03",
+          "en45b04",
+          "en45i01",
+          "en45i02",
+          "en45i03",
+          "en45i04",
+          "en45c01",
+          "en45c02",
+          "en45c03",
+          "en45c04"
+        ],
+        "P2": [
+          "en45b02",
+          "en45i02",
+          "en45c01"
+        ],
+        "P3": [
+          "en45b04",
+          "en45c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en45b04",
+        "en45i01",
+        "en45c01",
+        "en45c02",
+        "en45c04"
+      ],
+      "notes": "五题存在答案位译文与词性转换要求不符或双正确歧义：b04 答案位仍保留名词；i01 答案位施受错乱；c01 选项 0/2 近乎双正确；c02 选项 1/2 均通顺而答案 3 生硬；c04 选项 0/1 近乎双正确。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en45m",
+          "en45b01",
+          "en45b03",
+          "en45b04",
+          "en45i01",
+          "en45i02",
+          "en45i03",
+          "en45i04",
+          "en45c01",
+          "en45c02",
+          "en45c03",
+          "en45c04"
+        ],
+        "P2": [
+          "en45b02",
+          "en45i02",
+          "en45c01"
+        ],
+        "P3": [
+          "en45b04",
+          "en45c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "重排五题选项，使名词转动词/形副互换的正确译文落在答案位；其余干扰项改为名词堆砌、被动直译或主宾颠倒；复核转换未改变原意与修饰对象。"
+    },
+    "repairs": [
+      {
+        "questionId": "en45b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "答案位未落实名词转动词，且与选项 1 近义",
+        "oldSummary": "growth 应转动词“发展得很快”，原答案 3“阅读角的迅速发展”仍保留名词，选项 1 反而是动词表述。",
+        "newSummary": "重排选项：答案 3 为“阅读角发展得很快，组织者对此感到意外”，其余为“生长/吓到”字面直译干扰项。"
+      },
+      {
+        "questionId": "en45i01",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "答案位译文施受错乱，正确译文在选项 0",
+        "oldSummary": "答案 1“作家描述村庄，被居民带回了记忆”被动关系错乱；选项 0 才是通顺译文但保留名词。",
+        "newSummary": "重排选项：答案 1 为“作家描写了村庄，唤起了许多居民的回忆”（description 转动词），0 保留名词作干扰。"
+      },
+      {
+        "questionId": "en45c01",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "双正确歧义：选项 0/2 均为名词转动词",
+        "oldSummary": "improvement 转“提高/提升”，原选项 0 与 2 都通顺，无法唯一选择。",
+        "newSummary": "选项 0 改为“她听力稳定改进，给了她公开说英语的信心”名词堆砌干扰项，唯 2“稳步提升……敢于当众开口”正确。"
+      },
+      {
+        "questionId": "en45c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "选项 1/2 均通顺正确，答案 3 反而生硬",
+        "oldSummary": "encouragement 应转动词“鼓励坚持练习”，原 1、2 均通顺，答案 3“鼓励坚持练习”名词堆砌。",
+        "newSummary": "重排选项：答案 3 为“教练鼓励队员坚持练习，这是团队快速进步的主要原因”，1 误作“要求”、2 漏译鼓励。"
+      },
+      {
+        "questionId": "en45c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "双正确歧义：选项 0/1 近乎等价",
+        "oldSummary": "refusal 转“不肯放弃”，原 0“拒绝放弃这项困难任务”与 1“不肯放弃这项难题”都通顺。",
+        "newSummary": "选项 0 改为“他对这项困难任务的拒绝放弃，展示了……”名词堆砌干扰项，唯 1 正确。"
+      }
+    ],
+    "methodGroup": 6
+  },
+  {
+    "subject": "english",
+    "moduleId": 46,
+    "title": "英译汉④：被动转主动与长定语拆分",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "看到 be 加过去分词先找施动者，能转主动就不堆“被”字。"
+      },
+      {
+        "key": "P2",
+        "text": "长定语判断长短：短从句前置作“……的”，太长则拆成短句按汉语语序重组。"
+      },
+      {
+        "key": "P3",
+        "text": "语序按汉语习惯重组，施动者与动作不颠倒。"
+      }
+    ],
+    "partialCriterion": "逢被动必译“被”；长定语全部前置成一串“的……的”；施受方向靠排除项暗示。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en46m",
+          "en46b01",
+          "en46b02",
+          "en46b03",
+          "en46b04",
+          "en46i01",
+          "en46i03",
+          "en46i04",
+          "en46c01",
+          "en46c02",
+          "en46c04"
+        ],
+        "P2": [
+          "en46b02",
+          "en46b04",
+          "en46i01",
+          "en46i02",
+          "en46i03",
+          "en46i04",
+          "en46c01",
+          "en46c02",
+          "en46c03"
+        ],
+        "P3": [
+          "en46b03",
+          "en46i02",
+          "en46c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en46b02",
+        "en46b03",
+        "en46b04",
+        "en46i02",
+        "en46i03",
+        "en46i04",
+        "en46c02",
+        "en46c03",
+        "en46c04"
+      ],
+      "notes": "九题正确译文均在选项 0，答案下标却被旋转到干扰项位置（1/2/3）；另有 c02 双正确歧义。被动转主动与长定语拆分的考点本身覆盖完整。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en46m",
+          "en46b01",
+          "en46b02",
+          "en46b03",
+          "en46b04",
+          "en46i01",
+          "en46i03",
+          "en46i04",
+          "en46c01",
+          "en46c02",
+          "en46c04"
+        ],
+        "P2": [
+          "en46b02",
+          "en46b04",
+          "en46i01",
+          "en46i02",
+          "en46i03",
+          "en46i04",
+          "en46c01",
+          "en46c02",
+          "en46c03"
+        ],
+        "P3": [
+          "en46b03",
+          "en46i02",
+          "en46c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "九题正确译文按原答案下标归位，c02 消除双正确；复核施动者提主语、短定语前置与长定语拆分，每档答案 0/1/2/3 各一次。"
+    },
+    "repairs": [
+      {
+        "questionId": "en46b02",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "主动译文在选项 0，答案标 1（双被动干扰项）",
+        "oldSummary": "正确译文“博物馆保存着那台百年前法国制造的老钟”在 0 位，答案 1 指向“老钟被博物馆被保存”双被动句。",
+        "newSummary": "正确译文归位到答案 1 位，其余为双被动/制造义/主宾颠倒干扰项。"
+      },
+      {
+        "questionId": "en46b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "主动译文在选项 0，答案标 2（主宾颠倒干扰项）",
+        "oldSummary": "正确译文“教学小组明天会准备好工作坊的材料”在 0 位，答案 2 指向“教学组将被工作坊材料准备好”。",
+        "newSummary": "正确译文归位到答案 2 位，其余为被动堆砌/主宾颠倒/信息残缺干扰项。"
+      },
+      {
+        "questionId": "en46b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "主动译文在选项 0，答案标 3（语序割裂干扰项）",
+        "oldSummary": "正确译文“大厅里每个学生都读了公告栏上张贴的通知”在 0 位，答案 3 为“通知张贴在公告板，学生在大厅被读通知”。",
+        "newSummary": "正确译文归位到答案 3 位，其余为被动堆砌/主宾颠倒/语序割裂干扰项。"
+      },
+      {
+        "questionId": "en46i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 2（主被动颠倒）",
+        "oldSummary": "正确译文“昨天会议上批准了那份由年轻工程师经过三轮讨论起草的提案”在 0 位，答案 2 为“年轻工程师被提案批准”。",
+        "newSummary": "正确译文归位到答案 2 位，长定语“由年轻工程师经过三轮讨论起草的”前置。"
+      },
+      {
+        "questionId": "en46i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 3（施受错位）",
+        "oldSummary": "正确译文“办公室将在下周初答复上周五寄给申请者的那些信件”在 0 位，答案 3 为“办公室寄信给申请者，下周初被答复的是信件”。",
+        "newSummary": "正确译文归位到答案 3 位，其余为被动堆砌/施受颠倒干扰项。"
+      },
+      {
+        "questionId": "en46i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 1（主宾颠倒）",
+        "oldSummary": "正确译文“为新学员设计的项目目前正在十二家城市中心供学员观看”在 0 位，答案 1 为“新学员被设计了项目”。",
+        "newSummary": "正确译文归位到答案 1 位，其余为被动腔/主宾颠倒干扰项。"
+      },
+      {
+        "questionId": "en46c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "双正确歧义：选项 0/1 均通顺，被动腔差异不构成唯一标准",
+        "oldSummary": "0“使用手册将于下月印制”与 1“下月还将印制使用手册”都通顺，原答案 1 仅以被动腔区分。",
+        "newSummary": "0 改为“手册下个月被部门打印”被动堆砌干扰项，唯 1 主动表述正确。"
+      },
+      {
+        "questionId": "en46c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 2（机器负责工人颠倒）",
+        "oldSummary": "正确译文“去年冬天在本地培训中心受训的工人，现在负责那些下月将搬到新车间的机器”在 0 位，答案 2 为“机器负责工人”。",
+        "newSummary": "正确译文归位到答案 2 位，两个 who/that 短从句前置。"
+      },
+      {
+        "questionId": "en46c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 3（规则被借出错乱）",
+        "oldSummary": "正确译文“上学期宿舍阅读角设立时，毕业生捐赠的图书摆上了书架，借阅规则由学生会贴在了墙上”在 0 位，答案 3 为“规则被学生借出”。",
+        "newSummary": "正确译文归位到答案 3 位，其余为被动堆砌/信息错位干扰项。"
+      }
+    ],
+    "methodGroup": 6
+  },
+  {
+    "subject": "english",
+    "moduleId": 47,
+    "title": "英译汉⑤：代词指代与省略补充",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "译前回读上文，把 it/they/this/one/them/him 落实到具体所指。"
+      },
+      {
+        "key": "P2",
+        "text": "英语省略的主语、宾语、动词按汉语习惯补出，不照搬英文省略。"
+      },
+      {
+        "key": "P3",
+        "text": "译文指代前后一致、不悬空，不生硬直译“它/他/这”。"
+      }
+    ],
+    "partialCriterion": "代词照译“它/他”所指模糊；沿用英语省略导致中文缺头少尾。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en47m",
+          "en47b01",
+          "en47b02",
+          "en47b03",
+          "en47b04",
+          "en47i01",
+          "en47i02",
+          "en47i03",
+          "en47i04",
+          "en47c01",
+          "en47c02",
+          "en47c03",
+          "en47c04"
+        ],
+        "P2": [
+          "en47m",
+          "en47b02",
+          "en47c01"
+        ],
+        "P3": [
+          "en47b01",
+          "en47i02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en47b02",
+        "en47b03",
+        "en47b04",
+        "en47i02",
+        "en47i03",
+        "en47i04",
+        "en47c02",
+        "en47c03",
+        "en47c04"
+      ],
+      "notes": "九题正确译文在选项 0，答案下标被旋转到干扰项位置；代词指代与省略补充考点覆盖完整。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en47m",
+          "en47b01",
+          "en47b02",
+          "en47b03",
+          "en47b04",
+          "en47i01",
+          "en47i02",
+          "en47i03",
+          "en47i04",
+          "en47c01",
+          "en47c02",
+          "en47c03",
+          "en47c04"
+        ],
+        "P2": [
+          "en47m",
+          "en47b02",
+          "en47c01"
+        ],
+        "P3": [
+          "en47b01",
+          "en47i02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "九题正确译文按原答案下标归位；复核代词所指、省略补出与指代一致性，每档答案 0/1/2/3 各一次。"
+    },
+    "repairs": [
+      {
+        "questionId": "en47b02",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 1（把 chemistry 留下干扰项）",
+        "oldSummary": "正确译文“玛丽亚做完化学作业，出门前把它放在了书桌上”在 0 位，答案 1 为“把化学留在桌上”。",
+        "newSummary": "正确译文归位到答案 1 位，it 落实为“化学作业”，其余为被动堆砌/leave 误解干扰项。"
+      },
+      {
+        "questionId": "en47b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 2（被房间搬走颠倒）",
+        "oldSummary": "正确译文“这就是工作坊搬到更大房间的原因”在 0 位，答案 2 为“工作坊被大房间搬走”。",
+        "newSummary": "正确译文归位到答案 2 位，This 译“这”不悬空。"
+      },
+      {
+        "questionId": "en47b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 3（主宾颠倒）",
+        "oldSummary": "正确译文“那张旧照片让莉莉想起童年，她已经保存了它二十多年”在 0 位，答案 3 为“童年让莉莉记起旧照片”。",
+        "newSummary": "正确译文归位到答案 3 位，it 落实为旧照片，remind 不直译“提醒”。"
+      },
+      {
+        "questionId": "en47i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 2（圆桌被使用颠倒）",
+        "oldSummary": "正确译文“两间阅览室中，较小的那间常用来小组讨论，里面有四张圆桌”在 0 位，答案 2 为“圆桌被较小阅览室使用”。",
+        "newSummary": "正确译文归位到答案 2 位，one/it 均指代较小阅览室。"
+      },
+      {
+        "questionId": "en47i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 3（指代全乱）",
+        "oldSummary": "正确译文“汤姆错过了上午的课，于是辅导老师把课堂笔记借给了他”在 0 位，答案 3 为“笔记被借出……他借了老师”。",
+        "newSummary": "正确译文归位到答案 3 位，him 落实为汤姆。"
+      },
+      {
+        "questionId": "en47i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 1（技术条款直译）",
+        "oldSummary": "正确译文“这本收录日常词汇，那本侧重专业术语”在 0 位，答案 1 为“这个覆盖日常词，那个集中技术条款”。",
+        "newSummary": "正确译文归位到答案 1 位，this one/that one 近远指分清。"
+      },
+      {
+        "questionId": "en47c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 3（被浇水拔草被动堆砌）",
+        "oldSummary": "正确译文“办公室后面的花园很整洁，是志愿者在打理：他们每个周末浇水、拔草”在 0 位，答案 3 为“它被浇水拔草”。",
+        "newSummary": "正确译文归位到答案 3 位，it 指花园、they 指志愿者。"
+      },
+      {
+        "questionId": "en47c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 2（双方被协议签署颠倒）",
+        "oldSummary": "正确译文“双方上周一签署了协议，这意味着工作坊将于明年春天开张”在 0 位，答案 2 为“双方被协议签署”。",
+        "newSummary": "正确译文归位到答案 2 位，it 回读协议，open 译“开张”。"
+      },
+      {
+        "questionId": "en47c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确译文在选项 0，答案标 1（代词照译“它/他”）",
+        "oldSummary": "正确译文“她觉得很精彩，就推荐给了同桌，同桌答应月底前归还”在 0 位，答案 1 为“发现它迷人，推荐它给他”。",
+        "newSummary": "正确译文归位到答案 1 位，三个 it 均落实为小说，who 指代同桌。"
+      }
+    ],
+    "methodGroup": 6
+  },
+  {
+    "subject": "english",
+    "moduleId": 48,
+    "title": "汉译英①：四步成句",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "先定主谓宾主干，句型完整，不先堆修饰词。"
+      },
+      {
+        "key": "P2",
+        "text": "按时间线索定时态，判断主被动，不漏被动、保证主谓一致与单复数。"
+      },
+      {
+        "key": "P3",
+        "text": "补定语状语、冠词介词，逐项核对主谓一致、单复数与拼写。"
+      }
+    ],
+    "partialCriterion": "主干靠词组拼出；时态或被动靠排除项判断；冠词介词残缺。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en48m",
+          "en48b02",
+          "en48b03",
+          "en48i01",
+          "en48i04",
+          "en48c01"
+        ],
+        "P2": [
+          "en48m",
+          "en48b01",
+          "en48b02",
+          "en48b03",
+          "en48b04",
+          "en48i01",
+          "en48i02",
+          "en48i03",
+          "en48i04",
+          "en48c02",
+          "en48c03",
+          "en48c04"
+        ],
+        "P3": [
+          "en48c01",
+          "en48c02",
+          "en48c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en48b02",
+        "en48b03",
+        "en48b04",
+        "en48i02",
+        "en48i03",
+        "en48i04",
+        "en48c02",
+        "en48c03",
+        "en48c04"
+      ],
+      "notes": "九题正确英文句在选项 0，答案下标被旋转到残缺句/颠倒句位置；四步成句考点覆盖完整，无主观写作字样。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en48m",
+          "en48b02",
+          "en48b03",
+          "en48i01",
+          "en48i04",
+          "en48c01"
+        ],
+        "P2": [
+          "en48m",
+          "en48b01",
+          "en48b02",
+          "en48b03",
+          "en48b04",
+          "en48i01",
+          "en48i02",
+          "en48i03",
+          "en48i04",
+          "en48c02",
+          "en48c03",
+          "en48c04"
+        ],
+        "P3": [
+          "en48c01",
+          "en48c02",
+          "en48c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "九题正确英文句按原答案下标归位；复核主干、时态被动、主谓一致与冠词介词，每档答案 0/1/2/3 各一次。"
+    },
+    "repairs": [
+      {
+        "questionId": "en48b02",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 1（残缺句）",
+        "oldSummary": "正确句“The students are sorting the exercise books collected last week in the reading room.”在 0 位，答案 1 为缺时态/单复数/冠词的残缺句。",
+        "newSummary": "正确句归位到答案 1 位，现在进行时与过去分词定语正确。"
+      },
+      {
+        "questionId": "en48b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 2（语序颠倒残缺）",
+        "oldSummary": "正确句“The bookstore opens at eight every morning, and it has more customers on weekends.”在 0 位，答案 2 为“Every morning eight opens the bookstore”。",
+        "newSummary": "正确句归位到答案 2 位，第三人称单数 opens 与 and 并列正确。"
+      },
+      {
+        "questionId": "en48b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 3（残缺句）",
+        "oldSummary": "正确句“The report has been sent to the person in charge, who will give feedback tomorrow.”在 0 位，答案 3 为“Report already sent to charge”。",
+        "newSummary": "正确句归位到答案 3 位，现在完成被动与 who 从句正确。"
+      },
+      {
+        "questionId": "en48i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 2（缺被动/however 结构错）",
+        "oldSummary": "正确句“Although this old equipment looks worn, it can still be used for classroom demonstrations.”在 0 位，答案 2 为“however it can still use for demonstrate”。",
+        "newSummary": "正确句归位到答案 2 位，Although 不与 but 叠用、被动 be used for 正确。"
+      },
+      {
+        "questionId": "en48i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 3（分词结构错）",
+        "oldSummary": "正确句“After the notice was posted on the bulletin board, the number of sign-ups doubled within a week.”在 0 位，答案 3 为“After the notice posting on board”。",
+        "newSummary": "正确句归位到答案 3 位，被动 was posted 与 within a week 正确。"
+      },
+      {
+        "questionId": "en48i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 1（主谓/不定式残缺）",
+        "oldSummary": "正确句“The coach advises the players to get enough sleep before the match and not to keep training on end.”在 0 位，答案 1 为“suggest players sleep enough, don't train extra”。",
+        "newSummary": "正确句归位到答案 1 位，advise sb. to do 与否定并列 not to do 正确。"
+      },
+      {
+        "questionId": "en48c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 2（主被动颠倒残缺）",
+        "oldSummary": "正确句“These exercises are arranged in three levels…with four questions in each; learners may move to the next level…”在 0 位，答案 2 为“Three levels arrange these exercises”。",
+        "newSummary": "正确句归位到答案 2 位，被动 are arranged 与平行结构正确。"
+      },
+      {
+        "questionId": "en48c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 3（被动残缺）",
+        "oldSummary": "正确句“The gym roof was damaged by last week's heavy rain, and the repair team expects to finish the repairs next week.”在 0 位，答案 3 为“Heavy rain last week was damaged roof”。",
+        "newSummary": "正确句归位到答案 3 位，被动 was damaged 与 expects to finish 正确。"
+      },
+      {
+        "questionId": "en48c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 1（结构残缺）",
+        "oldSummary": "正确句“The library rule says: each reader may borrow at most five books for two weeks; those who keep them overdue must pay a fine…”在 0 位，答案 1 为“reader borrow five books most…overdue need pay fine”。",
+        "newSummary": "正确句归位到答案 1 位，at most / for two weeks / those who 结构正确。"
+      }
+    ],
+    "methodGroup": 6
+  },
+  {
+    "subject": "english",
+    "moduleId": 49,
+    "title": "汉译英②：流水句合并与连词显化",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "一句只留一个限定谓语，次要信息转从句、分词或短语。"
+      },
+      {
+        "key": "P2",
+        "text": "用 and/which/while/so/so that/because/but/not only…but also 显化逻辑，杜绝逗号粘连。"
+      },
+      {
+        "key": "P3",
+        "text": "分清主次，并列、对比、伴随、结果关系在英文句中清楚落地。"
+      }
+    ],
+    "partialCriterion": "两句只用逗号相连；次要动作仍写成并列谓语；逻辑关系靠副词暗示。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en49m",
+          "en49b02",
+          "en49b04",
+          "en49i02",
+          "en49c01",
+          "en49c02",
+          "en49c03"
+        ],
+        "P2": [
+          "en49m",
+          "en49b01",
+          "en49b02",
+          "en49b03",
+          "en49b04",
+          "en49i01",
+          "en49i02",
+          "en49i03",
+          "en49i04",
+          "en49c01",
+          "en49c03",
+          "en49c04"
+        ],
+        "P3": [
+          "en49i04",
+          "en49c02",
+          "en49c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en49b02",
+        "en49b03",
+        "en49b04",
+        "en49i02",
+        "en49i03",
+        "en49i04",
+        "en49c02",
+        "en49c03",
+        "en49c04",
+        "en49i01"
+      ],
+      "notes": "九题正确英文句在选项 0，答案下标被旋转到粘连/悬垂/残缺句位置；另有两题英文选项残留中文“调试”。流水句合并考点覆盖完整。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en49m",
+          "en49b02",
+          "en49b04",
+          "en49i02",
+          "en49c01",
+          "en49c02",
+          "en49c03"
+        ],
+        "P2": [
+          "en49m",
+          "en49b01",
+          "en49b02",
+          "en49b03",
+          "en49b04",
+          "en49i01",
+          "en49i02",
+          "en49i03",
+          "en49i04",
+          "en49c01",
+          "en49c03",
+          "en49c04"
+        ],
+        "P3": [
+          "en49i04",
+          "en49c02",
+          "en49c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "九题正确英文句按原答案下标归位，清除两处中文残留；复核一句一谓语、连词显化与主次关系，每档答案 0/1/2/3 各一次。"
+    },
+    "repairs": [
+      {
+        "questionId": "en49b02",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 1（残缺句）",
+        "oldSummary": "正确句“She put the notes into a checklist so that everyone can refer to them while reviewing.”在 0 位，答案 1 为“everyone review can check them”。",
+        "newSummary": "正确句归位到答案 1 位，so that 目的从句与 while reviewing 正确。"
+      },
+      {
+        "questionId": "en49b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 2（非谓语残缺）",
+        "oldSummary": "正确句“The old campus was built twenty years ago, while the new one was put into use last year.”在 0 位，答案 2 为“Twenty years ago built old campus”。",
+        "newSummary": "正确句归位到答案 2 位，while 对比连词与两处被动正确。"
+      },
+      {
+        "questionId": "en49b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 3（分词悬垂）",
+        "oldSummary": "正确句“This route goes around the city center, where several old factory buildings can be seen along the way.”在 0 位，答案 3 为“Going around center, buildings are seen by route”。",
+        "newSummary": "正确句归位到答案 3 位，where 关系从句正确，无悬垂修饰。"
+      },
+      {
+        "questionId": "en49i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 2（逗号粘连并列错）",
+        "oldSummary": "正确句“The writer has not only published three novels but also written a long-running column…”在 0 位，答案 2 为“he long writes education magazine column”。",
+        "newSummary": "正确句归位到答案 2 位，not only…but also 前后形式一致。"
+      },
+      {
+        "questionId": "en49i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 3（分词悬垂残缺）",
+        "oldSummary": "正确句“He shared the handout in the class group ahead of time, so that absent students could keep up with the progress.”在 0 位，答案 3 为“Sending handout ahead, class group, absent students keep up progress”。",
+        "newSummary": "正确句归位到答案 3 位，so that 目的连词显化。"
+      },
+      {
+        "questionId": "en49i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 1（主谓/alternate 形式错）",
+        "oldSummary": "正确句“The first half covers grammar rules, while the second half offers related exercises, and the two parts run alternately.”在 0 位，答案 1 为“First half talk grammar…two parts alternate them”。",
+        "newSummary": "正确句归位到答案 1 位，while 对比与 and 总结并列正确。"
+      },
+      {
+        "questionId": "en49c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 2（名词短语并列残缺）",
+        "oldSummary": "正确句“Designed for learners with a weak foundation, the textbook first explains…then provides…, ensuring that each step is practical.”在 0 位，答案 2 为“Learners with weak foundation, textbook explains…”。",
+        "newSummary": "正确句归位到答案 2 位，句首过去分词状语与现在分词结果状语正确。"
+      },
+      {
+        "questionId": "en49c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 3（被动堆砌残缺）",
+        "oldSummary": "正确句“After the rain stopped, the team packed up the equipment and left the field, and the coach posted the next day's training plan…”在 0 位，答案 3 为“The rain was stopped, equipment packed by team”。",
+        "newSummary": "正确句归位到答案 3 位，After 从句、并列谓语 and 连接正确。"
+      },
+      {
+        "questionId": "en49c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 1（粘连残缺），且英文选项残留中文“调试”",
+        "oldSummary": "正确句“…but it was later moved to the second floor…because of an equipment failure; the speaker arrived ten minutes early to adjust the projector.”在 0 位，答案 1 为粘连残缺句，选项文本还夹中文“调试”。",
+        "newSummary": "正确句归位到答案 1 位；清除其余干扰项中的中文残留，but/because of 与不定式目的状语正确。"
+      },
+      {
+        "questionId": "en49i01",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "英文干扰项中残留中文“调试”",
+        "oldSummary": "选项 1/2 出现“调试ing / was being 调试”中文字样，英文译文题不应夹中文。",
+        "newSummary": "改为纯英文残缺表达“projector still being adjusted / was being adjusted”，正确项不变。"
+      }
+    ],
+    "methodGroup": 6
+  },
+  {
+    "subject": "english",
+    "moduleId": 50,
+    "title": "汉译英③：避免中式英语",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "动宾、形名搭配套用英语固定搭配（acquire knowledge / show interest in / reflect / get used to / contact information 等），不逐字直译。"
+      },
+      {
+        "key": "P2",
+        "text": "拿不准时换更简单正确的说法，不生造搭配（learn knowledge / go-to-work people / back words 等）。"
+      },
+      {
+        "key": "P3",
+        "text": "避免中式语序、多余范畴词与直译痕迹（English level / water level / sale situation / touch information 等）。"
+      }
+    ],
+    "partialCriterion": "搭配靠排除项识别；仍出现逐字对应的生造动宾；范畴词直译未删。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en50m",
+          "en50b01",
+          "en50b02",
+          "en50b03",
+          "en50b04",
+          "en50i01",
+          "en50i02",
+          "en50i03",
+          "en50i04",
+          "en50c01",
+          "en50c02",
+          "en50c03",
+          "en50c04"
+        ],
+        "P2": [
+          "en50b03",
+          "en50i03",
+          "en50c01"
+        ],
+        "P3": [
+          "en50b04",
+          "en50i01",
+          "en50c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en50b02",
+        "en50b03",
+        "en50b04",
+        "en50i02",
+        "en50i03",
+        "en50i04",
+        "en50c02",
+        "en50c03",
+        "en50c04"
+      ],
+      "notes": "九题正确英文句在选项 0，答案下标被旋转到中式直译/生造搭配干扰项位置；避免中式英语考点覆盖完整。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en50m",
+          "en50b01",
+          "en50b02",
+          "en50b03",
+          "en50b04",
+          "en50i01",
+          "en50i02",
+          "en50i03",
+          "en50i04",
+          "en50c01",
+          "en50c02",
+          "en50c03",
+          "en50c04"
+        ],
+        "P2": [
+          "en50b03",
+          "en50i03",
+          "en50c01"
+        ],
+        "P3": [
+          "en50b04",
+          "en50i01",
+          "en50c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "九题正确英文句按原答案下标归位；复核固定搭配、简单正确表达与中式语序痕迹，每档答案 0/1/2/3 各一次。"
+    },
+    "repairs": [
+      {
+        "questionId": "en50b02",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 1（dare/搭配残缺）",
+        "oldSummary": "正确句“The teacher encourages students to ask questions bravely and not to fear making mistakes.”在 0 位，答案 1 为“dare ask questions…don't be afraid make wrong mistakes”。",
+        "newSummary": "正确句归位到答案 1 位，encourage sb. to do 与 make mistakes 搭配正确。"
+      },
+      {
+        "questionId": "en50b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 2（go-to-work 直译）",
+        "oldSummary": "正确句“This fast-food restaurant offers affordable prices, attracting many office workers nearby.”在 0 位，答案 2 为“draws nearby go-to-work people”。",
+        "newSummary": "正确句归位到答案 2 位，affordable prices 与现在分词结果状语正确。"
+      },
+      {
+        "questionId": "en50b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 3（open/sale situation 中式）",
+        "oldSummary": "正确句“At the start of the meeting, the manager first reported the sales of the last quarter.”在 0 位，答案 3 为“When the meeting was open…sale situation”。",
+        "newSummary": "正确句归位到答案 3 位，at the start of 与 the sales 搭配自然。"
+      },
+      {
+        "questionId": "en50i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 2（show out 搭配错）",
+        "oldSummary": "正确句“This documentary reflects the current learning situation of children in mountain areas.”在 0 位，答案 2 为“shows out…study current condition”。",
+        "newSummary": "正确句归位到答案 2 位，reflect 与 current learning situation 搭配正确。"
+      },
+      {
+        "questionId": "en50i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 3（accustomed 形式错）",
+        "oldSummary": "正确句“It took him a long time to get used to the pace of the new school.”在 0 位，答案 3 为“he accustomed to new school step”。",
+        "newSummary": "正确句归位到答案 3 位，It takes sb. time to… 句式与 get used to、pace 正确。"
+      },
+      {
+        "questionId": "en50i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 1（connection method 直译）",
+        "oldSummary": "正确句“Please leave your contact information on the form so that we can notify you later.”在 0 位，答案 1 为“leave connection method on table”。",
+        "newSummary": "正确句归位到答案 1 位，contact information、form 与 so that 从句正确。"
+      },
+      {
+        "questionId": "en50c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 2（back words 直译）",
+        "oldSummary": "正确句“Learning a language is not just memorizing words; you also need to use them repeatedly in real communication.”在 0 位，答案 2 为“can't only back words”。",
+        "newSummary": "正确句归位到答案 2 位，memorizing words 与 repeatedly 搭配自然。"
+      },
+      {
+        "questionId": "en50c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 3（helper/被动残缺）",
+        "oldSummary": "正确句“The training institution divides learners into classes by their foundation, and each class has one lead teacher and one teaching assistant.”在 0 位，答案 3 为“equipped a chief teacher and helper”。",
+        "newSummary": "正确句归位到答案 3 位，teaching assistant、lead teacher 与 divides…into classes 正确。"
+      },
+      {
+        "questionId": "en50c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确英文在选项 0，答案标 1（动词短语作主语/steady 词性错）",
+        "oldSummary": "正确句“There is no shortcut to mastering a skill: keep practicing…, ask for help in time…, and your ability will improve steadily.”在 0 位，答案 1 为“Master a skill has no shortcut…level will rise steady”。",
+        "newSummary": "正确句归位到答案 1 位，shortcut to doing、祈使句并列与副词 steadily 正确。"
+      }
+    ],
+    "methodGroup": 6
+  }
+]

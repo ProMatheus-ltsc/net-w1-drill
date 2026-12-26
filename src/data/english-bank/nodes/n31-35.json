@@ -263,12 +263,12 @@
           "options": [
             "provided",
             "offered",
-            "supplied",
+            "repaid",
             "afforded"
           ],
           "answer": 0,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 看搭配框架：空格后是 visitors with a map；② provide sb with sth 是标准搭配，语义是活动中心给游客提供地图；③ offer 后接双宾语不接 with，supply 多用于供货，afford 表示负担得起，搭配对象不符；④ 因此选 provided。",
+          "explain": "① 看搭配框架：空格后是 visitors with a map；② provide sb with sth 是标准搭配，语义是活动中心给游客提供地图；③ offer 后接双宾语不接 with，repay 后接 for 表示偿还，afford 表示负担得起，搭配框架均不符；④ 因此选 provided。",
           "syllabusId": "en-27"
         },
         {
@@ -419,14 +419,14 @@
           "topic": "完形近义词按语境定",
           "q": "Choose the best word for blank 3.",
           "options": [
-            "supplied",
+            "fetched",
             "offered",
             "presented",
             "provided"
           ],
           "answer": 1,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 定位框架：shop ______ a bookmark to every guest；② offer sth to sb 表示主动向某人提供某物；③ supply/provide 多用于供货且搭配 with/for，present 侧重颁发正式礼物，搭配对象与语境不符；④ 因此选 offered。",
+          "explain": "① 定位框架：shop ______ a bookmark to every guest；② offer sth to sb 表示主动向某人提供某物；③ fetch 表示去取来，搭配 for，provide 搭配 with/for，present 侧重颁发正式礼物，框架与语境不符；④ 因此选 offered。",
           "syllabusId": "en-27",
           "passage": "Last summer, a group of twelve students visited an old textile museum in the town center. The guide ____1__ them around the weaving rooms and explained how cotton cloth was spun, dyed and woven into shirts and scarves. Most visitors felt ____2__ by the quiet displays, although a few children grew restless after the first hour and asked to leave earlier. At the exit, the museum shop ____3__ a free bookmark to every guest as a small souvenir. The students said the trip was ____4__ for anyone who wants to know how everyday clothes are made.",
           "passageLabel": "Cloze · 节点 32"
@@ -596,8 +596,8 @@
           "options": [
             "A pronoun that refers to a clear noun",
             "A verb agreeing with a plural subject",
-            "A past-tense verb in a present-tense story",
-            "A repeated topic word in the first sentence"
+            "A repeated topic word in the first sentence",
+            "A past-tense verb in a present-tense story"
           ],
           "answer": 3,
           "source": "本节点·提升小练（自编，非官方真题）",

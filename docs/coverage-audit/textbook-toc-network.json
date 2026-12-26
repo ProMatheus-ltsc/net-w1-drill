@@ -1,0 +1,1202 @@
+{
+  "book": "计算机网络技术",
+  "editionNote": "刘五苟主编，东北师范大学出版社 2012 年 3 月第 1 版第 1 次印刷，ISBN 978-7-5602-7880-3，全书 10 章、OCR 共 229 页。OCR 目录页（PDF 第 6—8 页）存在扫描丢行/缺页：第 1 章、第 3—5 章、第 7—10 章目录条目基本缺失，第 2 章、第 6 章、第 8 章条目残缺；本目录树以正文真实标题（第X章 / X.Y / X.Y.Z）逐节核对补齐，乱码小节名按正文内容还原。教材章号以本 OCR 为准，与 knowledge-base/network.json 的 chapter 字段存在错位。",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "计算机网络概述",
+      "tocSource": "正文标题补全",
+      "sections": [
+        {
+          "id": "1.1",
+          "title": "计算机网络的产生与发展",
+          "page": 9,
+          "examScope": false,
+          "examScopeReason": "考纲外了解内容：网络发展史与 ARPA 背景，25 考纲点未单列",
+          "subsections": [
+            {
+              "id": "1.1.1",
+              "title": "计算机网络的发展过程"
+            },
+            {
+              "id": "1.1.2",
+              "title": "计算机网络的发展方向"
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "计算机网络的分类与组成",
+          "page": 13,
+          "examScope": true,
+          "examScopeReason": "对应概论：定义、分类、系统组成、通信子网与资源子网（模块 1）",
+          "subsections": [
+            {
+              "id": "1.2.1",
+              "title": "计算机网络的定义"
+            },
+            {
+              "id": "1.2.2",
+              "title": "计算机网络的分类"
+            },
+            {
+              "id": "1.2.3",
+              "title": "计算机网络系统组成"
+            },
+            {
+              "id": "1.2.4",
+              "title": "通信子网和资源子网"
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "计算机网络的功能与应用",
+          "page": 17,
+          "examScope": true,
+          "examScopeReason": "对应概论：数据通信与资源共享等网络功能（模块 1）",
+          "subsections": [
+            {
+              "id": "1.3.1",
+              "title": "计算机网络的功能"
+            },
+            {
+              "id": "1.3.2",
+              "title": "计算机网络的应用"
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "网络拓扑结构",
+          "page": 19,
+          "examScope": true,
+          "examScopeReason": "对应概论：总线/星型/环型/树型/混合型拓扑（模块 2）",
+          "subsections": [
+            {
+              "id": "1.4.1",
+              "title": "总线型拓扑结构"
+            },
+            {
+              "id": "1.4.2",
+              "title": "星型拓扑结构"
+            },
+            {
+              "id": "1.4.3",
+              "title": "环型拓扑结构"
+            },
+            {
+              "id": "1.4.4",
+              "title": "树型拓扑结构"
+            },
+            {
+              "id": "1.4.5",
+              "title": "混合型拓扑结构"
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "title": "计算机网络的主要性能指标",
+          "page": 23,
+          "examScope": true,
+          "examScopeReason": "对应概论：带宽、时延、传输率（模块 3）",
+          "subsections": [
+            {
+              "id": "1.5.1",
+              "title": "带宽"
+            },
+            {
+              "id": "1.5.2",
+              "title": "时延"
+            },
+            {
+              "id": "1.5.3",
+              "title": "传输率"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "title": "网络通信基础",
+      "tocSource": "正文标题补全",
+      "sections": [
+        {
+          "id": "2.1",
+          "title": "数据通信概述",
+          "page": 25,
+          "examScope": true,
+          "examScopeReason": "对应 net-03 物理层与数据通信基本概念、技术指标（模块 6）",
+          "subsections": [
+            {
+              "id": "2.1.1",
+              "title": "数据通信基本概念"
+            },
+            {
+              "id": "2.1.2",
+              "title": "数据通信系统"
+            },
+            {
+              "id": "2.1.3",
+              "title": "数据通信的主要技术指标"
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "网络传输介质与网线制作",
+          "page": 28,
+          "examScope": true,
+          "examScopeReason": "对应 net-03 传输介质：双绞线/同轴电缆/光纤/无线介质（模块 7）",
+          "subsections": [
+            {
+              "id": "2.2.1",
+              "title": "双绞线"
+            },
+            {
+              "id": "2.2.2",
+              "title": "同轴电缆"
+            },
+            {
+              "id": "2.2.3",
+              "title": "光纤"
+            },
+            {
+              "id": "2.2.4",
+              "title": "无线传输介质"
+            },
+            {
+              "id": "2.2.5",
+              "title": "蓝牙技术"
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "数据传输技术",
+          "page": 38,
+          "examScope": true,
+          "examScopeReason": "对应 net-03：传输方式、同步异步、多路复用（模块 7）",
+          "subsections": [
+            {
+              "id": "2.3.1",
+              "title": "数据传输方式"
+            },
+            {
+              "id": "2.3.2",
+              "title": "同步传输与异步传输"
+            },
+            {
+              "id": "2.3.3",
+              "title": "多路复用"
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "数据交换技术",
+          "page": 44,
+          "examScope": true,
+          "examScopeReason": "对应数据交换：电路/报文/分组交换（模块 8）",
+          "subsections": [
+            {
+              "id": "2.4.1",
+              "title": "电路交换"
+            },
+            {
+              "id": "2.4.2",
+              "title": "报文交换"
+            },
+            {
+              "id": "2.4.3",
+              "title": "分组交换"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "title": "计算机网络体系结构",
+      "tocSource": "正文标题补全",
+      "sections": [
+        {
+          "id": "3.1",
+          "title": "计算机网络体系结构概述",
+          "page": 49,
+          "examScope": true,
+          "examScopeReason": "对应 net-01/02：体系结构概念、分层原理、协议（模块 1、4）",
+          "subsections": [
+            {
+              "id": "3.1.1",
+              "title": "网络体系结构的产生"
+            },
+            {
+              "id": "3.1.2",
+              "title": "网络体系结构的基本概念"
+            },
+            {
+              "id": "3.1.3",
+              "title": "网络体系结构的分层原理"
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "开放系统互联参考模型",
+          "page": 56,
+          "examScope": true,
+          "examScopeReason": "对应 net-01 OSI 七层模型（模块 4）",
+          "subsections": [
+            {
+              "id": "3.2.1",
+              "title": "开放系统"
+            },
+            {
+              "id": "3.2.2",
+              "title": "OSI/RM 划分层次的原则"
+            },
+            {
+              "id": "3.2.3",
+              "title": "OSI/RM 七层模型"
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "OSI/RM 体系结构",
+          "page": 58,
+          "examScope": true,
+          "examScopeReason": "对应 net-01/04/07：OSI 各层职责（模块 4、5）",
+          "subsections": [
+            {
+              "id": "3.3.1",
+              "title": "物理层"
+            },
+            {
+              "id": "3.3.2",
+              "title": "数据链路层"
+            },
+            {
+              "id": "3.3.3",
+              "title": "网络层"
+            },
+            {
+              "id": "3.3.4",
+              "title": "传输层"
+            },
+            {
+              "id": "3.3.5",
+              "title": "会话层"
+            },
+            {
+              "id": "3.3.6",
+              "title": "表示层"
+            },
+            {
+              "id": "3.3.7",
+              "title": "应用层"
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "TCP/IP 体系结构",
+          "page": 66,
+          "examScope": true,
+          "examScopeReason": "对应 net-02 及传输层/应用层协议（模块 4、5、15、16、17）",
+          "subsections": [
+            {
+              "id": "3.4.1",
+              "title": "TCP/IP 协议集"
+            },
+            {
+              "id": "3.4.2",
+              "title": "TCP/IP 的网络接口层"
+            },
+            {
+              "id": "3.4.3",
+              "title": "TCP/IP 的网际层"
+            },
+            {
+              "id": "3.4.4",
+              "title": "TCP/IP 的传输层"
+            },
+            {
+              "id": "3.4.5",
+              "title": "TCP/IP 的应用层"
+            },
+            {
+              "id": "3.4.6",
+              "title": "OSI/RM 与 TCP/IP 体系结构的比较"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "title": "网络互联设备",
+      "tocSource": "正文标题补全",
+      "sections": [
+        {
+          "id": "4.1",
+          "title": "网络互联概述",
+          "page": 72,
+          "examScope": true,
+          "examScopeReason": "对应 net-06 互联基础：互联含义与相关概念（模块 9）",
+          "subsections": [
+            {
+              "id": "4.1.1",
+              "title": "网络互联的含义"
+            },
+            {
+              "id": "4.1.2",
+              "title": "网络互联中与通信相关的概念"
+            },
+            {
+              "id": "4.1.3",
+              "title": "网络互联设备简介"
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "网络接口卡",
+          "page": 74,
+          "examScope": true,
+          "examScopeReason": "对应 net-06 接入设备：网卡与 MAC 地址（模块 9）",
+          "subsections": []
+        },
+        {
+          "id": "4.3",
+          "title": "中继器和集线器",
+          "page": 75,
+          "examScope": true,
+          "examScopeReason": "对应 net-06/03：物理层设备（模块 9）",
+          "subsections": [
+            {
+              "id": "4.3.1",
+              "title": "中继器"
+            },
+            {
+              "id": "4.3.2",
+              "title": "集线器"
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "title": "交换机和网桥",
+          "page": 79,
+          "examScope": true,
+          "examScopeReason": "对应 net-06 交换机与网桥（模块 9、10）",
+          "subsections": [
+            {
+              "id": "4.4.1",
+              "title": "交换机"
+            },
+            {
+              "id": "4.4.2",
+              "title": "网桥"
+            }
+          ]
+        },
+        {
+          "id": "4.5",
+          "title": "路由器",
+          "page": 86,
+          "examScope": true,
+          "examScopeReason": "对应 net-11/12/13：路由器、静态路由、RIP、OSPF（模块 9、14）",
+          "subsections": [
+            {
+              "id": "4.5.1",
+              "title": "路由器概述"
+            },
+            {
+              "id": "4.5.2",
+              "title": "路由器的工作原理"
+            },
+            {
+              "id": "4.5.3",
+              "title": "路由协议"
+            }
+          ]
+        },
+        {
+          "id": "4.6",
+          "title": "三层交换和四层交换",
+          "page": 92,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：三层/四层交换属进阶设备知识，25 考纲点未单列",
+          "subsections": [
+            {
+              "id": "4.6.1",
+              "title": "第三层交换"
+            },
+            {
+              "id": "4.6.2",
+              "title": "第四层交换"
+            }
+          ]
+        },
+        {
+          "id": "4.7",
+          "title": "网关",
+          "page": 95,
+          "examScope": true,
+          "examScopeReason": "对应互联设备：高层协议转换（模块 9）",
+          "subsections": []
+        },
+        {
+          "id": "4.8",
+          "title": "无线网络互联设备",
+          "page": 97,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：AP/无线网卡/无线路由器/天线，并入无线章节了解",
+          "subsections": [
+            {
+              "id": "4.8.1",
+              "title": "无线访问接入点"
+            },
+            {
+              "id": "4.8.2",
+              "title": "无线网卡"
+            },
+            {
+              "id": "4.8.3",
+              "title": "无线路由器"
+            },
+            {
+              "id": "4.8.4",
+              "title": "无线天线"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "title": "局域网组建",
+      "tocSource": "正文标题补全",
+      "sections": [
+        {
+          "id": "5.1",
+          "title": "局域网概述",
+          "page": 100,
+          "examScope": true,
+          "examScopeReason": "对应 net-05：局域网特点、组成与工作模式（模块 10）",
+          "subsections": [
+            {
+              "id": "5.1.1",
+              "title": "局域网的特点与组成"
+            },
+            {
+              "id": "5.1.2",
+              "title": "局域网的工作模式"
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "局域网体系结构",
+          "page": 102,
+          "examScope": true,
+          "examScopeReason": "对应 net-05/06：IEEE 802 参考模型与系列标准（模块 10）",
+          "subsections": [
+            {
+              "id": "5.2.1",
+              "title": "IEEE 802 参考模型"
+            },
+            {
+              "id": "5.2.2",
+              "title": "IEEE 802 系列标准"
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "以太网组建",
+          "page": 105,
+          "examScope": true,
+          "examScopeReason": "对应 net-05 以太网与 CSMA/CD、高速以太网（模块 10）",
+          "subsections": [
+            {
+              "id": "5.3.1",
+              "title": "了解以太网"
+            },
+            {
+              "id": "5.3.2",
+              "title": "高速以太网组网技术"
+            },
+            {
+              "id": "5.3.3",
+              "title": "快速以太网"
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "title": "虚拟局域网（VLAN）",
+          "page": 109,
+          "examScope": true,
+          "examScopeReason": "对应 net-06 交换机与 VLAN（模块 10）",
+          "subsections": [
+            {
+              "id": "5.4.1",
+              "title": "虚拟局域网的特点"
+            },
+            {
+              "id": "5.4.2",
+              "title": "VLAN 的划分方法"
+            }
+          ]
+        },
+        {
+          "id": "5.5",
+          "title": "无线局域网",
+          "page": 112,
+          "examScope": true,
+          "examScopeReason": "对应 net-24 无线局域网概念、组成与标准（模块 18）",
+          "subsections": [
+            {
+              "id": "5.5.1",
+              "title": "无线局域网的概念和特点"
+            },
+            {
+              "id": "5.5.2",
+              "title": "无线局域网的组成"
+            },
+            {
+              "id": "5.5.3",
+              "title": "无线局域网的标准"
+            }
+          ]
+        },
+        {
+          "id": "5.6",
+          "title": "蓝牙技术",
+          "page": 113,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：PAN 与蓝牙标准属补充阅读，25 考纲点未单列",
+          "subsections": [
+            {
+              "id": "5.6.1",
+              "title": "PAN（个人域网络）"
+            },
+            {
+              "id": "5.6.2",
+              "title": "蓝牙的技术标准"
+            },
+            {
+              "id": "5.6.3",
+              "title": "蓝牙设备的状态"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "title": "广域网组建",
+      "tocSource": "正文标题补全",
+      "sections": [
+        {
+          "id": "6.1",
+          "title": "广域网概述",
+          "page": 116,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：广域网对比、常见广域网与连接技术（X.25/帧中继/ATM）非考试核心",
+          "subsections": [
+            {
+              "id": "6.1.1",
+              "title": "广域网与局域网的对比"
+            },
+            {
+              "id": "6.1.2",
+              "title": "常见的广域网"
+            },
+            {
+              "id": "6.1.3",
+              "title": "广域网协议模型"
+            },
+            {
+              "id": "6.1.4",
+              "title": "广域网连接技术"
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "title": "IP 协议与编址",
+          "page": 119,
+          "examScope": true,
+          "examScopeReason": "对应 net-08 IP 地址、net-09 子网划分（模块 11、12）",
+          "subsections": [
+            {
+              "id": "6.2.1",
+              "title": "TCP/IP 协议集"
+            },
+            {
+              "id": "6.2.2",
+              "title": "下一代的网际协议 IPv6"
+            },
+            {
+              "id": "6.2.3",
+              "title": "IP 地址及分类"
+            },
+            {
+              "id": "6.2.4",
+              "title": "子网划分与子网掩码"
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "title": "TCP/IP 协议和域名系统 DNS",
+          "page": 122,
+          "examScope": true,
+          "examScopeReason": "对应 net-10 ARP/RARP、net-19 DNS（模块 13、17）",
+          "subsections": [
+            {
+              "id": "6.3.1",
+              "title": "域名系统 DNS"
+            },
+            {
+              "id": "6.3.2",
+              "title": "TCP/IP 协议与 DNS 配置"
+            },
+            {
+              "id": "6.3.3",
+              "title": "地址解析协议 ARP"
+            },
+            {
+              "id": "6.3.4",
+              "title": "逆向地址解析协议 RARP"
+            }
+          ]
+        },
+        {
+          "id": "6.4",
+          "title": "传输控制协议 TCP",
+          "page": 125,
+          "examScope": true,
+          "examScopeReason": "对应 net-14/15/16/17/18：传输层、端口、TCP/UDP（模块 15、16）",
+          "subsections": [
+            {
+              "id": "6.4.1",
+              "title": "TCP 提供的服务"
+            },
+            {
+              "id": "6.4.2",
+              "title": "端口"
+            },
+            {
+              "id": "6.4.3",
+              "title": "套接字"
+            }
+          ]
+        },
+        {
+          "id": "6.5",
+          "title": "Internet 概述",
+          "page": 126,
+          "examScope": true,
+          "examScopeReason": "对应 net-20 HTTP/HTTPS、net-21 电子邮件协议（模块 17）",
+          "subsections": [
+            {
+              "id": "6.5.1",
+              "title": "Internet 基本概念"
+            },
+            {
+              "id": "6.5.2",
+              "title": "Internet 提供的信息服务"
+            }
+          ]
+        },
+        {
+          "id": "6.6",
+          "title": "国内常见的 Internet 接入方式",
+          "page": 128,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：接入方式（拨号/ADSL/光纤等）非考试核心",
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "title": "网络操作系统",
+      "tocSource": "正文标题补全",
+      "sections": [
+        {
+          "id": "7.1",
+          "title": "网络操作系统概述",
+          "page": 131,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：NOS 概念/功能/组成，25 考纲点未单列",
+          "subsections": [
+            {
+              "id": "7.1.1",
+              "title": "网络操作系统的概念"
+            },
+            {
+              "id": "7.1.2",
+              "title": "网络操作系统的功能及特性"
+            },
+            {
+              "id": "7.1.3",
+              "title": "网络操作系统的组成"
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "title": "主要的网络操作系统",
+          "page": 133,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：Windows/UNIX-Linux/NetWare 概述对比",
+          "subsections": [
+            {
+              "id": "7.2.1",
+              "title": "Windows Server 2008 操作系统概述"
+            },
+            {
+              "id": "7.2.2",
+              "title": "UNIX/Linux 操作系统概述"
+            },
+            {
+              "id": "7.2.3",
+              "title": "NetWare 操作系统概述"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "title": "Windows Server 2008 组网技术",
+      "tocSource": "正文标题补全",
+      "sections": [
+        {
+          "id": "8.1",
+          "title": "服务器概述",
+          "page": 136,
+          "examScope": false,
+          "examScopeReason": "考纲外实操：服务器特性与选型，非考试核心",
+          "subsections": []
+        },
+        {
+          "id": "8.2",
+          "title": "Windows Server 2008 简介",
+          "page": 136,
+          "examScope": false,
+          "examScopeReason": "考纲外实操：系统配置、资源共享、用户组管理",
+          "subsections": [
+            {
+              "id": "8.2.1",
+              "title": "配置 Windows Server 2008"
+            },
+            {
+              "id": "8.2.2",
+              "title": "网络资源共享"
+            },
+            {
+              "id": "8.2.3",
+              "title": "用户组管理"
+            }
+          ]
+        },
+        {
+          "id": "8.3",
+          "title": "WWW 服务的配置",
+          "page": 150,
+          "examScope": false,
+          "examScopeReason": "考纲外实操：IIS 安装与 Web 站点创建，协议概念已在 3.4.5/6.5.2 覆盖",
+          "subsections": [
+            {
+              "id": "8.3.1",
+              "title": "WWW 服务概述"
+            },
+            {
+              "id": "8.3.2",
+              "title": "IIS 安装与 Web 站点的创建"
+            }
+          ]
+        },
+        {
+          "id": "8.4",
+          "title": "配置 Windows DNS 服务器",
+          "page": 153,
+          "examScope": false,
+          "examScopeReason": "考纲外实操：DNS 安装配置；DNS 概念与解析过程在 6.3.1/6.3.2 已覆盖",
+          "subsections": [
+            {
+              "id": "8.4.1",
+              "title": "DNS 的基本概念"
+            },
+            {
+              "id": "8.4.2",
+              "title": "域名解析过程"
+            },
+            {
+              "id": "8.4.3",
+              "title": "DNS 的安装与配置"
+            }
+          ]
+        },
+        {
+          "id": "8.5",
+          "title": "配置 DHCP 服务器",
+          "page": 164,
+          "examScope": false,
+          "examScopeReason": "考纲外实操：DHCP 安装/配置/客户端，25 考纲点未单列",
+          "subsections": [
+            {
+              "id": "8.5.1",
+              "title": "DHCP 概述"
+            },
+            {
+              "id": "8.5.2",
+              "title": "DHCP 的由来"
+            },
+            {
+              "id": "8.5.3",
+              "title": "DHCP 的特点"
+            },
+            {
+              "id": "8.5.4",
+              "title": "DHCP 的工作原理"
+            },
+            {
+              "id": "8.5.5",
+              "title": "安装 DHCP 服务器"
+            },
+            {
+              "id": "8.5.6",
+              "title": "DHCP 服务器配置"
+            },
+            {
+              "id": "8.5.7",
+              "title": "DHCP 客户端的配置"
+            }
+          ]
+        },
+        {
+          "id": "8.6",
+          "title": "FTP 服务的配置",
+          "page": 173,
+          "examScope": false,
+          "examScopeReason": "考纲外实操：FTP 服务安装与配置，FTP 协议概念在 3.4.5 已覆盖",
+          "subsections": [
+            {
+              "id": "8.6.1",
+              "title": "FTP 服务概述"
+            },
+            {
+              "id": "8.6.2",
+              "title": "工作过程"
+            },
+            {
+              "id": "8.6.3",
+              "title": "配置 FTP 服务器"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "title": "网络安全及管理",
+      "tocSource": "正文标题补全",
+      "sections": [
+        {
+          "id": "9.1",
+          "title": "网络安全概述",
+          "page": 177,
+          "examScope": true,
+          "examScopeReason": "对应 net-22 网络安全基础（模块 18）",
+          "subsections": [
+            {
+              "id": "9.1.1",
+              "title": "网络安全的概念"
+            },
+            {
+              "id": "9.1.2",
+              "title": "网络安全防范"
+            }
+          ]
+        },
+        {
+          "id": "9.2",
+          "title": "网络病毒与防治",
+          "page": 178,
+          "examScope": true,
+          "examScopeReason": "对应 net-22：病毒特征、分类与预防（模块 18）",
+          "subsections": [
+            {
+              "id": "9.2.1",
+              "title": "病毒的概念"
+            },
+            {
+              "id": "9.2.2",
+              "title": "病毒的分类"
+            },
+            {
+              "id": "9.2.3",
+              "title": "计算机病毒的预防"
+            },
+            {
+              "id": "9.2.4",
+              "title": "网络防病毒软件的使用"
+            }
+          ]
+        },
+        {
+          "id": "9.3",
+          "title": "网络黑客与防范",
+          "page": 182,
+          "examScope": true,
+          "examScopeReason": "对应 net-22：攻击方法与防范措施（模块 18）",
+          "subsections": [
+            {
+              "id": "9.3.1",
+              "title": "网络黑客的概念"
+            },
+            {
+              "id": "9.3.2",
+              "title": "网络黑客的攻击方法"
+            },
+            {
+              "id": "9.3.3",
+              "title": "防范黑客措施"
+            }
+          ]
+        },
+        {
+          "id": "9.4",
+          "title": "防火墙",
+          "page": 185,
+          "examScope": true,
+          "examScopeReason": "对应 net-23 防火墙与加密（模块 18）",
+          "subsections": [
+            {
+              "id": "9.4.1",
+              "title": "防火墙的概念"
+            },
+            {
+              "id": "9.4.2",
+              "title": "防火墙的作用"
+            },
+            {
+              "id": "9.4.3",
+              "title": "防火墙的种类"
+            },
+            {
+              "id": "9.4.4",
+              "title": "防火墙的安全控制管理"
+            },
+            {
+              "id": "9.4.5",
+              "title": "防火墙的主要技术"
+            }
+          ]
+        },
+        {
+          "id": "9.5",
+          "title": "网络协议安全",
+          "page": 189,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：TCP/IP 安全问题、IPv6 安全特点与安全协议",
+          "subsections": [
+            {
+              "id": "9.5.1",
+              "title": "TCP/IP 存在的问题"
+            },
+            {
+              "id": "9.5.2",
+              "title": "IPv6 的安全特点"
+            },
+            {
+              "id": "9.5.3",
+              "title": "几个网络安全协议"
+            }
+          ]
+        },
+        {
+          "id": "9.6",
+          "title": "数据加密",
+          "page": 192,
+          "examScope": true,
+          "examScopeReason": "对应 net-23：对称/非对称加密、数字信封（模块 18）",
+          "subsections": [
+            {
+              "id": "9.6.1",
+              "title": "对称密钥体制"
+            },
+            {
+              "id": "9.6.2",
+              "title": "非对称加密体制"
+            },
+            {
+              "id": "9.6.3",
+              "title": "数字信封技术"
+            },
+            {
+              "id": "9.6.4",
+              "title": "信息安全"
+            }
+          ]
+        },
+        {
+          "id": "9.7",
+          "title": "网络管理",
+          "page": 196,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：网管功能、SNMP 与维护，25 考纲点未单列",
+          "subsections": [
+            {
+              "id": "9.7.1",
+              "title": "网络管理的基本功能"
+            },
+            {
+              "id": "9.7.2",
+              "title": "简单网络管理协议"
+            },
+            {
+              "id": "9.7.3",
+              "title": "网络管理和维护"
+            }
+          ]
+        },
+        {
+          "id": "9.8",
+          "title": "网络环境下的数据备份与恢复",
+          "page": 203,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：备份策略与数据恢复，非考试核心",
+          "subsections": [
+            {
+              "id": "9.8.1",
+              "title": "网络数据备份"
+            },
+            {
+              "id": "9.8.2",
+              "title": "数据恢复"
+            }
+          ]
+        },
+        {
+          "id": "9.9",
+          "title": "网络故障诊断和维护命令",
+          "page": 205,
+          "examScope": true,
+          "examScopeReason": "对应 net-25 网络故障排查：诊断命令、工具与常见故障（模块 13、18）",
+          "subsections": [
+            {
+              "id": "9.9.1",
+              "title": "网络故障诊断命令"
+            },
+            {
+              "id": "9.9.2",
+              "title": "网络故障诊断工具"
+            },
+            {
+              "id": "9.9.3",
+              "title": "常见网络故障处理"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "title": "网络规划设计与综合布线",
+      "tocSource": "正文标题补全",
+      "sections": [
+        {
+          "id": "10.1",
+          "title": "网络规划的概述",
+          "page": 217,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：需求分析与可行性研究，非考试核心",
+          "subsections": [
+            {
+              "id": "10.1.1",
+              "title": "网络系统的需求分析"
+            },
+            {
+              "id": "10.1.2",
+              "title": "可行性研究"
+            }
+          ]
+        },
+        {
+          "id": "10.2",
+          "title": "网络的设计",
+          "page": 220,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：拓扑/协议/地址/介质/文档设计",
+          "subsections": [
+            {
+              "id": "10.2.1",
+              "title": "网络拓扑设计"
+            },
+            {
+              "id": "10.2.2",
+              "title": "网络协议的选择"
+            },
+            {
+              "id": "10.2.3",
+              "title": "地址分配与子网设计"
+            },
+            {
+              "id": "10.2.4",
+              "title": "物理介质设计"
+            },
+            {
+              "id": "10.2.5",
+              "title": "编写网络系统文档"
+            }
+          ]
+        },
+        {
+          "id": "10.3",
+          "title": "结构化布线与设计",
+          "page": 222,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：综合布线发展与优点",
+          "subsections": [
+            {
+              "id": "10.3.1",
+              "title": "结构化布线的产生和发展"
+            },
+            {
+              "id": "10.3.2",
+              "title": "结构化布线的优点"
+            }
+          ]
+        },
+        {
+          "id": "10.4",
+          "title": "网络系统性能评价",
+          "page": 227,
+          "examScope": false,
+          "examScopeReason": "考纲外了解：布线与网络系统性能评价",
+          "subsections": [
+            {
+              "id": "10.4.1",
+              "title": "综合布线系统的性能评价"
+            },
+            {
+              "id": "10.4.2",
+              "title": "网络系统的性能评价"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

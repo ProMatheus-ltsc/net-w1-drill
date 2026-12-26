@@ -1,0 +1,825 @@
+[
+ {
+  "subject": "network",
+  "moduleId": 6,
+  "title": "数据通信与性能指标",
+  "cardPoints": [
+   {
+    "key": "P1",
+    "text": "数据与信号：数据是信息的载体；信号是数据在介质上的电、光或电磁表现，分模拟信号与数字信号。"
+   },
+   {
+    "key": "P2",
+    "text": "波特率与比特率：波特率 B 为每秒码元数（Baud），比特率 S 为每秒比特数（bit/s）；每码元 N 种状态时 2^k=N，S=B·k。"
+   },
+   {
+    "key": "P3",
+    "text": "带宽与信道容量：模拟信道用 Hz、数字信道用 bit/s；奈奎斯特（无噪声）C=2H·log2N，香农（带噪）C=H·log2(1+S/N)；dB=10lg(S/N)，30dB→1000、20dB→100。"
+   },
+   {
+    "key": "P4",
+    "text": "误码率：出错码元数÷总码元数，是比例而非速率。"
+   },
+   {
+    "key": "P5",
+    "text": "时延：发送时延=数据量÷发送速率；传播时延=信道长度÷传播速度；字节换算比特要乘 8。"
+   }
+  ],
+  "partialCriterion": "只在干扰项出现数据/信号名词而未做判别；只背单位未做波特率与比特率换算；误码率只出现名词未做比例口径判断。",
+  "before": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "w2n1b01",
+     "w2n1b02",
+     "w2n1c05",
+     "w2n1i01",
+     "w2n1i10"
+    ],
+    "P2": [
+     "w2n1b03",
+     "w2n1b04",
+     "w2n1c05",
+     "w2n1c06",
+     "w2n1c09",
+     "w2n1i02",
+     "w2n1i03",
+     "w2n1i05"
+    ],
+    "P3": [
+     "w2n1b05",
+     "w2n1b06",
+     "w2n1c01",
+     "w2n1c03",
+     "w2n1c04",
+     "w2n1c05",
+     "w2n1c06",
+     "w2n1c07",
+     "w2n1c08",
+     "w2n1c09",
+     "w2n1c10",
+     "w2n1i04",
+     "w2n1i05"
+    ],
+    "P4": [
+     "w2n1b07",
+     "w2n1b08",
+     "w2n1c05",
+     "w2n1i06",
+     "w2n1i07"
+    ],
+    "P5": [
+     "w2n1b09",
+     "w2n1b10",
+     "w2n1c02",
+     "w2n1c05",
+     "w2n1c10",
+     "w2n1i08",
+     "w2n1i09"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "三档 30 题对照知识卡要点核对：无超纲/串章题，无题干或选项重复。计算题已独立复算：波特率/比特率（200 Baud、N=4→400 bit/s；500 Baud、16 状态→2000 bit/s）、奈奎斯特（4kHz、N=8→24kbps；3kHz、12kbps 反求 N=4）、香农（4kHz、30dB≈40kbps；200kHz、S/N=1023→2Mbps、1500B 发送时延 6ms；8kHz、30dB、50%→40kbps）、信噪比换算（20dB→100）、发送/传播时延（10MB/100Mbps→0.8s；1000m/2×10^8→5μs），答案与解析一致。mini（500 Baud、16 状态→2000 bit/s）复核无误。"
+  },
+  "after": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "w2n1b01",
+     "w2n1b02",
+     "w2n1c05",
+     "w2n1i01",
+     "w2n1i10"
+    ],
+    "P2": [
+     "w2n1b03",
+     "w2n1b04",
+     "w2n1c05",
+     "w2n1c06",
+     "w2n1c09",
+     "w2n1i02",
+     "w2n1i03",
+     "w2n1i05"
+    ],
+    "P3": [
+     "w2n1b05",
+     "w2n1b06",
+     "w2n1c01",
+     "w2n1c03",
+     "w2n1c04",
+     "w2n1c05",
+     "w2n1c06",
+     "w2n1c07",
+     "w2n1c08",
+     "w2n1c09",
+     "w2n1c10",
+     "w2n1i04",
+     "w2n1i05"
+    ],
+    "P4": [
+     "w2n1b07",
+     "w2n1b08",
+     "w2n1c05",
+     "w2n1i06",
+     "w2n1i07"
+    ],
+    "P5": [
+     "w2n1b09",
+     "w2n1b10",
+     "w2n1c02",
+     "w2n1c05",
+     "w2n1c10",
+     "w2n1i08",
+     "w2n1i09"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "复核后三档 30 题均在卡内，五个要点均有三档题直接考查判别/计算/应用；性能题答案经独立复算两遍，未发现需替换或修正题。"
+  },
+  "repairs": [],
+  "miniRepair": "保留原 mini 题，考点与卡片要点一致，答案复核无误。",
+  "unresolvedConstraints": [
+   {
+    "type": "unverified-figure-2026",
+    "detail": "w2n1c02 标注为「2026年408真题第34题」，未获原卷题干核对；答案依据解析独立复算：200kHz、S/N=1023，C=200k·log2(1024)=2Mbps，1500B=12000bit，发送时延=12000÷(2×10^6)=6ms。"
+   }
+  ]
+ },
+ {
+  "subject": "network",
+  "moduleId": 7,
+  "title": "传输介质与复用",
+  "cardPoints": [
+   {
+    "key": "P1",
+    "text": "双绞线：UTP 非屏蔽 / STP 屏蔽，RJ-45 水晶头，最大约 100 m，星型局域网布线。"
+   },
+   {
+    "key": "P2",
+    "text": "同轴电缆：抗干扰能力比双绞线好，早期共享介质、早期总线型以太网使用。"
+   },
+   {
+    "key": "P3",
+    "text": "光纤：单模长距离（激光）、多模短距离（LED），抗电磁干扰、带宽高、衰减小，用于园区/骨干链路。"
+   },
+   {
+    "key": "P4",
+    "text": "无线介质：微波、红外、Wi-Fi 等，无需布线、适合移动接入，但易受遮挡和干扰。"
+   },
+   {
+    "key": "P5",
+    "text": "复用技术：FDM 按频段、TDM 按时间片、WDM 按波长（光纤内的频分）、CDM 按码型。"
+   }
+  ],
+  "partialCriterion": "只背介质名词而未做适用场景/抗干扰能力判别；复用方式只出现名称未做配对或原理对应。",
+  "before": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "w2n2b01",
+     "w2n2b02",
+     "w2n2c01",
+     "w2n2c02",
+     "w2n2i01",
+     "w2n2i02"
+    ],
+    "P2": [
+     "w2n2b03",
+     "w2n2b04",
+     "w2n2c03",
+     "w2n2i03"
+    ],
+    "P3": [
+     "w2n2b05",
+     "w2n2b06",
+     "w2n2c04",
+     "w2n2c05",
+     "w2n2i04",
+     "w2n2i05"
+    ],
+    "P4": [
+     "w2n2b07",
+     "w2n2b08",
+     "w2n2c06",
+     "w2n2i06",
+     "w2n2i07"
+    ],
+    "P5": [
+     "w2n2b09",
+     "w2n2b10",
+     "w2n2c07",
+     "w2n2c08",
+     "w2n2c09",
+     "w2n2c10",
+     "w2n2i08",
+     "w2n2i09",
+     "w2n2i10"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "三档 30 题对照卡片核对：介质归类与四种复用配对与卡片一致，无超纲/串章/重复。TDM 时间片算术已复算：1s 100 个等长时间片、5 用户→20 片/用户，单片 10ms。mini（双绞线最大约 100m）复核无误。"
+  },
+  "after": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "w2n2b01",
+     "w2n2b02",
+     "w2n2c01",
+     "w2n2c02",
+     "w2n2i01",
+     "w2n2i02"
+    ],
+    "P2": [
+     "w2n2b03",
+     "w2n2b04",
+     "w2n2c03",
+     "w2n2i03"
+    ],
+    "P3": [
+     "w2n2b05",
+     "w2n2b06",
+     "w2n2c04",
+     "w2n2c05",
+     "w2n2i04",
+     "w2n2i05"
+    ],
+    "P4": [
+     "w2n2b07",
+     "w2n2b08",
+     "w2n2c06",
+     "w2n2i06",
+     "w2n2i07"
+    ],
+    "P5": [
+     "w2n2b09",
+     "w2n2b10",
+     "w2n2c07",
+     "w2n2c08",
+     "w2n2c09",
+     "w2n2c10",
+     "w2n2i08",
+     "w2n2i09",
+     "w2n2i10"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "复核后五个要点均有直接命题；复用配对与介质场景判别答案一致，未发现需替换或修正题。"
+  },
+  "repairs": [],
+  "miniRepair": "保留原 mini 题，考点与卡片要点一致，答案复核无误。",
+  "unresolvedConstraints": []
+ },
+ {
+  "subject": "network",
+  "moduleId": 8,
+  "title": "数据交换：电路、报文、分组",
+  "cardPoints": [
+   {
+    "key": "P1",
+    "text": "电路交换：先建立连接再独占通路，按序到达、时延小，信道利用率低；典型传统固定电话；三阶段为建立连接→传输数据→释放连接。"
+   },
+   {
+    "key": "P2",
+    "text": "报文交换：整块报文存储转发，不独占通路，时延大、需较大节点缓存；典型电报式短报文。"
+   },
+   {
+    "key": "P3",
+    "text": "分组交换：切块逐跳存储转发、共享链路，效率高、可能乱序、接收端按序号重组；分数据报（独立选路）与虚电路（逻辑连接、按序传送）。"
+   },
+   {
+    "key": "P4",
+    "text": "三种方式对比：电路先通后发、报文整块转发、分组切块转发，核心动作与特点不可错位。"
+   },
+   {
+    "key": "P5",
+    "text": "场景配对：电话→电路、电报→报文、网页/文件→分组；分组可并行或逐跳传输并由接收端重组。"
+   }
+  ],
+  "partialCriterion": "只出现交换方式名词而未做机制—特点对应；场景配对只在干扰项出现，未做业务与交换方式判别。",
+  "before": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "w2n3b01",
+     "w2n3b02",
+     "w2n3c01",
+     "w2n3c07",
+     "w2n3c09",
+     "w2n3c10",
+     "w2n3i01",
+     "w2n3i02"
+    ],
+    "P2": [
+     "w2n3b03",
+     "w2n3b04",
+     "w2n3c02",
+     "w2n3c06",
+     "w2n3i03",
+     "w2n3i04"
+    ],
+    "P3": [
+     "w2n3b05",
+     "w2n3b06",
+     "w2n3c03",
+     "w2n3c06",
+     "w2n3c08",
+     "w2n3c10",
+     "w2n3i05",
+     "w2n3i06"
+    ],
+    "P4": [
+     "w2n3b07",
+     "w2n3b08",
+     "w2n3c04",
+     "w2n3i07",
+     "w2n3i08"
+    ],
+    "P5": [
+     "w2n3b09",
+     "w2n3b10",
+     "w2n3c05",
+     "w2n3c07",
+     "w2n3i09",
+     "w2n3i10"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "三档 30 题对照卡片核对：机制与场景配对和卡片一致，无超纲/串章/重复。电路利用率已复算：6/10=60%，空闲时段通路仍被独占。mini（先建通路后传数据属电路交换）复核无误。"
+  },
+  "after": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "w2n3b01",
+     "w2n3b02",
+     "w2n3c01",
+     "w2n3c07",
+     "w2n3c09",
+     "w2n3c10",
+     "w2n3i01",
+     "w2n3i02"
+    ],
+    "P2": [
+     "w2n3b03",
+     "w2n3b04",
+     "w2n3c02",
+     "w2n3c06",
+     "w2n3i03",
+     "w2n3i04"
+    ],
+    "P3": [
+     "w2n3b05",
+     "w2n3b06",
+     "w2n3c03",
+     "w2n3c06",
+     "w2n3c08",
+     "w2n3c10",
+     "w2n3i05",
+     "w2n3i06"
+    ],
+    "P4": [
+     "w2n3b07",
+     "w2n3b08",
+     "w2n3c04",
+     "w2n3i07",
+     "w2n3i08"
+    ],
+    "P5": [
+     "w2n3b09",
+     "w2n3b10",
+     "w2n3c05",
+     "w2n3c07",
+     "w2n3i09",
+     "w2n3i10"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "复核后五个要点均有直接命题；三方式机制、特点与场景配对答案一致，未发现需替换或修正题。"
+  },
+  "repairs": [],
+  "miniRepair": "保留原 mini 题，考点与卡片要点一致，答案复核无误。",
+  "unresolvedConstraints": [
+   {
+    "type": "stale-source-label",
+    "detail": "模块 8 basic 10 题 source 标注「教材第2章2.3节」，知识卡 source 为「教材第2章2.4节」；按 source 诚实红线与槽位约定未改题目 source 字符串，教材章节标签请主控统一补丁。"
+   }
+  ]
+ },
+ {
+  "subject": "network",
+  "moduleId": 9,
+  "title": "网络互联设备与层次",
+  "cardPoints": [
+   {
+    "key": "P1",
+    "text": "网卡与中继器：网卡跨物理层和数据链路层、带 MAC 地址；中继器物理层放大整形信号、不识别帧。"
+   },
+   {
+    "key": "P2",
+    "text": "集线器：物理层多端口中继器，收到信号向其他所有端口转发，共享带宽、一个冲突域。"
+   },
+   {
+    "key": "P3",
+    "text": "交换机/网桥与工作方式：多端口透明网桥，数据链路层按 MAC 地址表转发，每端口独立冲突域；直通转发 / 存储转发。"
+   },
+   {
+    "key": "P4",
+    "text": "路由器与网关：路由器网络层按 IP 选路、隔离广播域；网关传输层及以上做协议转换；跨网段时 ARP 找网关 MAC、转发时重新封装链路层帧。"
+   },
+   {
+    "key": "P5",
+    "text": "冲突域与广播域：交换机隔离冲突域但不隔离广播域；路由器、三层交换机、VLAN 可隔离广播域。"
+   }
+  ],
+  "partialCriterion": "只背设备名称而未做层次—转发依据判别；冲突域/广播域只出现名词，未做隔离能力判断。",
+  "before": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "w2n4b01",
+     "w2n4b02",
+     "w2n4c07",
+     "w2n4c09",
+     "w2n4i01",
+     "w2n4i02",
+     "w2n4i08"
+    ],
+    "P2": [
+     "w2n4b03",
+     "w2n4b04",
+     "w2n4c04",
+     "w2n4c07",
+     "w2n4c09",
+     "w2n4i03"
+    ],
+    "P3": [
+     "w2n4b05",
+     "w2n4b06",
+     "w2n4c01",
+     "w2n4c02",
+     "w2n4c04",
+     "w2n4c06",
+     "w2n4c07",
+     "w2n4c10",
+     "w2n4i04",
+     "w2n4i09"
+    ],
+    "P4": [
+     "w2n4b07",
+     "w2n4b08",
+     "w2n4c05",
+     "w2n4c07",
+     "w2n4c09",
+     "w2n4i05",
+     "w2n4i07",
+     "w2n4i10"
+    ],
+    "P5": [
+     "w2n4b09",
+     "w2n4b10",
+     "w2n4c01",
+     "w2n4c03",
+     "w2n4c06",
+     "w2n4c08",
+     "w2n4c09",
+     "w2n4i06",
+     "w2n4i07"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "三档 30 题对照卡片核对：设备层次、转发依据与冲突域/广播域判断和卡片一致，无串章/重复。408 题答案对照公开真题解析核对：2015#37 交换机=多端口网桥(A)、2013#38 直通 6B×8÷100Mbps=0.48μs(B)、2020#35 4 冲突域 2 广播域(C)、2016#35 仅 H2、H3(D)、2018#37 目的 MAC=网关入接口、源 MAC=路由器出接口(D)。mini（交换机属数据链路层）复核无误。"
+  },
+  "after": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "w2n4b01",
+     "w2n4b02",
+     "w2n4c07",
+     "w2n4c09",
+     "w2n4i01",
+     "w2n4i02",
+     "w2n4i08"
+    ],
+    "P2": [
+     "w2n4b03",
+     "w2n4b04",
+     "w2n4c04",
+     "w2n4c07",
+     "w2n4c09",
+     "w2n4i03"
+    ],
+    "P3": [
+     "w2n4b05",
+     "w2n4b06",
+     "w2n4c01",
+     "w2n4c02",
+     "w2n4c04",
+     "w2n4c06",
+     "w2n4c07",
+     "w2n4c10",
+     "w2n4i04",
+     "w2n4i09"
+    ],
+    "P4": [
+     "w2n4b07",
+     "w2n4b08",
+     "w2n4c05",
+     "w2n4c07",
+     "w2n4c09",
+     "w2n4i05",
+     "w2n4i07",
+     "w2n4i10"
+    ],
+    "P5": [
+     "w2n4b09",
+     "w2n4b10",
+     "w2n4c01",
+     "w2n4c03",
+     "w2n4c06",
+     "w2n4c08",
+     "w2n4c09",
+     "w2n4i06",
+     "w2n4i07"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "复核后五个要点均有直接命题；设备层次与隔离域判断答案一致，408 图题答案与公开解析相符，未发现需替换或修正题。"
+  },
+  "repairs": [],
+  "miniRepair": "保留原 mini 题，考点与卡片要点一致，答案复核无误。",
+  "unresolvedConstraints": [
+   {
+    "type": "stale-source-label",
+    "detail": "模块 9 basic 10 题 source 标注「教材第3章3.3.1、3.3.2、3.3.3节」，知识卡 source 为「教材第4章4.3—4.6节」；未改题目 source 字符串，章节标签待主控统一补丁。"
+   }
+  ]
+ },
+ {
+  "subject": "network",
+  "moduleId": 10,
+  "title": "以太网、CSMA/CD 与 VLAN",
+  "cardPoints": [
+   {
+    "key": "P1",
+    "text": "以太网与 MAC 地址：遵循 IEEE 802.3、MAC 寻址；最小帧 64 B、最大 1518 B，存储转发丢弃少于 64 B 或大于 1518 B 的帧。"
+   },
+   {
+    "key": "P2",
+    "text": "CSMA/CD 四步：先听后发→边发边听→冲突停发→随机重发；交换式全双工点对点链路无需 CSMA/CD。"
+   },
+   {
+    "key": "P3",
+    "text": "交换机自学习：记录“源 MAC—入端口”，有表项则单播转发，无表项则除入端口外泛洪。"
+   },
+   {
+    "key": "P4",
+    "text": "VLAN 作用与划分：把物理局域网逻辑划分成多个广播域，广播帧/未知单播只在本 VLAN 内泛洪；跨 VLAN 需路由器或三层交换机；按端口/MAC/IP/IP 广播组划分。"
+   },
+   {
+    "key": "P5",
+    "text": "802.1Q 标签与端口：帧中插入 4 字节标记；Access 端口收发无标记帧，Trunk 端口用标记承载多个 VLAN。"
+   }
+  ],
+  "partialCriterion": "只背 VLAN/CSMA/CD 名词而未做动作阶段或隔离能力判别；端口类型只出现名称未做 Access/Trunk 对应。",
+  "before": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "w2n5b01",
+     "w2n5b02",
+     "w2n5c05",
+     "w2n5i01"
+    ],
+    "P2": [
+     "w2n5b03",
+     "w2n5b04",
+     "w2n5c04",
+     "w2n5c10",
+     "w2n5i02",
+     "w2n5i03",
+     "w2n5i10"
+    ],
+    "P3": [
+     "w2n5b05",
+     "w2n5b06",
+     "w2n5c03",
+     "w2n5c06",
+     "w2n5i04",
+     "w2n5i05"
+    ],
+    "P4": [
+     "w2n5b07",
+     "w2n5b08",
+     "w2n5c01",
+     "w2n5c02",
+     "w2n5c07",
+     "w2n5c08",
+     "w2n5i06",
+     "w2n5i07"
+    ],
+    "P5": [
+     "w2n5b09",
+     "w2n5b10",
+     "w2n5c02",
+     "w2n5c09",
+     "w2n5i08",
+     "w2n5i09"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "三档 30 题对照卡片核对：四步顺序、自学习、VLAN 广播范围与端口归类和卡片一致，无超纲/串章/重复。408 题答案对照公开真题解析核对：2024#35 不同 VLAN ARP 表项(D)、2014#34 首帧泛洪 {2,3}、确认帧单播 {1}(B)。mini（VLAN 隔离广播域、减少广播流量）复核无误。"
+  },
+  "after": {
+   "totalTierQuestions": 30,
+   "pointCoverage": {
+    "P1": [
+     "w2n5b01",
+     "w2n5b02",
+     "w2n5c05",
+     "w2n5i01"
+    ],
+    "P2": [
+     "w2n5b03",
+     "w2n5b04",
+     "w2n5c04",
+     "w2n5c10",
+     "w2n5i02",
+     "w2n5i03",
+     "w2n5i10"
+    ],
+    "P3": [
+     "w2n5b05",
+     "w2n5b06",
+     "w2n5c03",
+     "w2n5c06",
+     "w2n5i04",
+     "w2n5i05"
+    ],
+    "P4": [
+     "w2n5b07",
+     "w2n5b08",
+     "w2n5c01",
+     "w2n5c02",
+     "w2n5c07",
+     "w2n5c08",
+     "w2n5i06",
+     "w2n5i07"
+    ],
+    "P5": [
+     "w2n5b09",
+     "w2n5b10",
+     "w2n5c02",
+     "w2n5c09",
+     "w2n5i08",
+     "w2n5i09"
+    ]
+   },
+   "fullPoints": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+   ],
+   "partialPoints": [],
+   "missingPoints": [],
+   "inScopeCount": 30,
+   "outOfScopeIds": [],
+   "crossChapterIds": [],
+   "duplicatePairs": [],
+   "suspectAnswerIds": [],
+   "notes": "复核后五个要点均有直接命题；CSMA/CD 动作、自学习与 VLAN/端口归类答案一致，408 图题答案与公开解析相符，未发现需替换或修正题。"
+  },
+  "repairs": [],
+  "miniRepair": "保留原 mini 题，考点与卡片要点一致，答案复核无误。",
+  "unresolvedConstraints": [
+   {
+    "type": "stale-source-label",
+    "detail": "模块 10 basic 10 题 source 标注「教材第3章3.3节；第8、9章局域网与 VLAN」，知识卡 source 为「教材第4章4.4.1节、第5章5.4节」；未改题目 source 字符串，章节标签待主控统一补丁。"
+   },
+   {
+    "type": "unverified-figure-2026",
+    "detail": "w2n5c02 标注为「2026年408真题第36题」，未获原卷拓扑核对；答案依据解析独立判断：H3 在 VLAN1，F1 为单播到 H3、F3 为 VLAN1 内广播，F2、F4 属 VLAN2，故 H3 仅收 F1、F3。其余图题（2024#35、2014#34）答案已对照公开真题解析核对，图内拓扑以原卷为准。"
+   }
+  ]
+ }
+]

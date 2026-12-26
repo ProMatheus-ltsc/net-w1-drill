@@ -1,0 +1,1492 @@
+[
+  {
+    "subject": "english",
+    "moduleId": 51,
+    "title": "审题三圈法",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "圈话题对象：确定整篇讨论的对象是什么。"
+      },
+      {
+        "key": "P2",
+        "text": "圈文体任务：判断是表态、析利弊、建议还是书信，并确认收信对象。"
+      },
+      {
+        "key": "P3",
+        "text": "圈必写要点：题目列出的两三条要点都要逐条进入提纲。"
+      },
+      {
+        "key": "P4",
+        "text": "漏圈任务指令会导致文体或立场失分；漏写要点会导致内容回应不完整。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或例句中出现、未要求考生判别或应用；本批节点未出现此类边缘覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en51b01",
+          "en51i01",
+          "en51c01",
+          "en51c03"
+        ],
+        "P2": [
+          "en51b02",
+          "en51i02",
+          "en51i03",
+          "en51i04",
+          "en51c04"
+        ],
+        "P3": [
+          "en51b03",
+          "en51b04",
+          "en51c02",
+          "en51c04"
+        ],
+        "P4": [
+          "en51i02",
+          "en51c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en51b04",
+        "en51c02"
+      ],
+      "notes": "12 道三档题均在本节点知识卡范围内，无超纲、串章与近似重复；但 2 道题存在 answer 索引与正确选项内容错位（解析所述正确项与选项位置不符），答案不可直接采信，已列入 suspectAnswerIds。三档答案分布 0/1/2/3 各一次，题干均为四选一客观题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en51b01",
+          "en51i01",
+          "en51c01",
+          "en51c03"
+        ],
+        "P2": [
+          "en51b02",
+          "en51i02",
+          "en51i03",
+          "en51i04",
+          "en51c04"
+        ],
+        "P3": [
+          "en51b03",
+          "en51b04",
+          "en51c02",
+          "en51c04"
+        ],
+        "P4": [
+          "en51i02",
+          "en51c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题按知识卡要点判别正确项，确认 options[answer] 与解析推出的结果一致；2 道错位题已把正确项归位到原 answer 索引、干扰项重排，解析同步对齐；每档答案仍为 0/1/2/3 各一次，题干无主观题字样、无跨文件重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "en51b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "下列动作中，哪一项属于「圈要点」这一步？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en51c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "提纲式题目给出两条中文要点，下列哪一种情况属于要点覆盖不合格？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      }
+    ],
+    "methodGroup": 7
+  },
+  {
+    "subject": "english",
+    "moduleId": 52,
+    "title": "三段式提纲",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "开头用一句可表态的完整陈述句亮明中心立场。"
+      },
+      {
+        "key": "P2",
+        "text": "主体一到两段，每段只对应一个分论点。"
+      },
+      {
+        "key": "P3",
+        "text": "结尾重申开头亮明的立场。"
+      },
+      {
+        "key": "P4",
+        "text": "提纲动笔成文之前先列好；论点不能写成话题短语，多条理由不挤在同一段。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或例句中出现、未要求考生判别或应用；本批节点未出现此类边缘覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en52b04",
+          "en52i03",
+          "en52c01"
+        ],
+        "P2": [
+          "en52b01",
+          "en52i01",
+          "en52c04"
+        ],
+        "P3": [
+          "en52b02",
+          "en52i04",
+          "en52c01"
+        ],
+        "P4": [
+          "en52b03",
+          "en52i02",
+          "en52c02",
+          "en52c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 道三档题均在本节点知识卡范围内，无超纲、串章与近似重复；但 0 道题存在 answer 索引与正确选项内容错位（解析所述正确项与选项位置不符），答案不可直接采信，已列入 suspectAnswerIds。三档答案分布 0/1/2/3 各一次，题干均为四选一客观题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en52b04",
+          "en52i03",
+          "en52c01"
+        ],
+        "P2": [
+          "en52b01",
+          "en52i01",
+          "en52c04"
+        ],
+        "P3": [
+          "en52b02",
+          "en52i04",
+          "en52c01"
+        ],
+        "P4": [
+          "en52b03",
+          "en52i02",
+          "en52c02",
+          "en52c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题按知识卡要点判别正确项，确认 options[answer] 与解析推出的结果一致；0 道错位题已把正确项归位到原 answer 索引、干扰项重排，解析同步对齐；每档答案仍为 0/1/2/3 各一次，题干无主观题字样、无跨文件重复。"
+    },
+    "repairs": [],
+    "methodGroup": 7
+  },
+  {
+    "subject": "english",
+    "moduleId": 53,
+    "title": "段落五步法",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "段首主题句：段首先写出本段中心。"
+      },
+      {
+        "key": "P2",
+        "text": "解释理由：展开句围绕主题句把理由说具体。"
+      },
+      {
+        "key": "P3",
+        "text": "给具体例证并补一句解释例证如何支持主题句。"
+      },
+      {
+        "key": "P4",
+        "text": "段末回扣中心；一段只讲一个中心，与主题句无关的句子删去。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或例句中出现、未要求考生判别或应用；本批节点未出现此类边缘覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en53b02",
+          "en53i01"
+        ],
+        "P2": [
+          "en53b04",
+          "en53i01"
+        ],
+        "P3": [
+          "en53b01",
+          "en53i02",
+          "en53i03",
+          "en53c01",
+          "en53c03"
+        ],
+        "P4": [
+          "en53b03",
+          "en53i04",
+          "en53c02",
+          "en53c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en53c04"
+      ],
+      "notes": "12 道三档题均在本节点知识卡范围内，无超纲、串章与近似重复；但 1 道题存在 answer 索引与正确选项内容错位（解析所述正确项与选项位置不符），答案不可直接采信，已列入 suspectAnswerIds。三档答案分布 0/1/2/3 各一次，题干均为四选一客观题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en53b02",
+          "en53i01"
+        ],
+        "P2": [
+          "en53b04",
+          "en53i01"
+        ],
+        "P3": [
+          "en53b01",
+          "en53i02",
+          "en53i03",
+          "en53c01",
+          "en53c03"
+        ],
+        "P4": [
+          "en53b03",
+          "en53i04",
+          "en53c02",
+          "en53c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题按知识卡要点判别正确项，确认 options[answer] 与解析推出的结果一致；1 道错位题已把正确项归位到原 answer 索引、干扰项重排，解析同步对齐；每档答案仍为 0/1/2/3 各一次，题干无主观题字样、无跨文件重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "en53c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "一段同时讲收入和学习两个话题，最主要的结构问题是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      }
+    ],
+    "methodGroup": 7
+  },
+  {
+    "subject": "english",
+    "moduleId": 54,
+    "title": "议论文论证链",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "观点在前两句明确出现。"
+      },
+      {
+        "key": "P2",
+        "text": "每个理由后配例证并解释，例证与论点挂钩。"
+      },
+      {
+        "key": "P3",
+        "text": "小结或让步：先承认对方一点合理性，再转回自己的立场。"
+      },
+      {
+        "key": "P4",
+        "text": "不编造无出处的统计数字、人名或研究机构。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或例句中出现、未要求考生判别或应用；本批节点未出现此类边缘覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en54b01",
+          "en54i02",
+          "en54c01",
+          "en54c04"
+        ],
+        "P2": [
+          "en54b02",
+          "en54i01",
+          "en54i02",
+          "en54i04",
+          "en54c01",
+          "en54c03"
+        ],
+        "P3": [
+          "en54b03",
+          "en54i03",
+          "en54c01"
+        ],
+        "P4": [
+          "en54b04",
+          "en54c02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 道三档题均在本节点知识卡范围内，无超纲、串章与近似重复；但 0 道题存在 answer 索引与正确选项内容错位（解析所述正确项与选项位置不符），答案不可直接采信，已列入 suspectAnswerIds。三档答案分布 0/1/2/3 各一次，题干均为四选一客观题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en54b01",
+          "en54i02",
+          "en54c01",
+          "en54c04"
+        ],
+        "P2": [
+          "en54b02",
+          "en54i01",
+          "en54i02",
+          "en54i04",
+          "en54c01",
+          "en54c03"
+        ],
+        "P3": [
+          "en54b03",
+          "en54i03",
+          "en54c01"
+        ],
+        "P4": [
+          "en54b04",
+          "en54c02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题按知识卡要点判别正确项，确认 options[answer] 与解析推出的结果一致；0 道错位题已把正确项归位到原 answer 索引、干扰项重排，解析同步对齐；每档答案仍为 0/1/2/3 各一次，题干无主观题字样、无跨文件重复。"
+    },
+    "repairs": [],
+    "methodGroup": 7
+  },
+  {
+    "subject": "english",
+    "moduleId": 55,
+    "title": "衔接词与指代连贯",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "因果衔接用 therefore、as a result 等引出结果。"
+      },
+      {
+        "key": "P2",
+        "text": "转折衔接用 however、on the other hand 等转到另一面。"
+      },
+      {
+        "key": "P3",
+        "text": "举例衔接用 for example、for instance 引出具体例证。"
+      },
+      {
+        "key": "P4",
+        "text": "一处只用一个衔接词、不堆砌；it、they、this 等代词须有明确先行词。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或例句中出现、未要求考生判别或应用；本批节点未出现此类边缘覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en55b01",
+          "en55i02",
+          "en55c01"
+        ],
+        "P2": [
+          "en55b02",
+          "en55i01",
+          "en55c03"
+        ],
+        "P3": [
+          "en55b03",
+          "en55i03",
+          "en55c01"
+        ],
+        "P4": [
+          "en55b04",
+          "en55i04",
+          "en55c02",
+          "en55c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 道三档题均在本节点知识卡范围内，无超纲、串章与近似重复；但 0 道题存在 answer 索引与正确选项内容错位（解析所述正确项与选项位置不符），答案不可直接采信，已列入 suspectAnswerIds。三档答案分布 0/1/2/3 各一次，题干均为四选一客观题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en55b01",
+          "en55i02",
+          "en55c01"
+        ],
+        "P2": [
+          "en55b02",
+          "en55i01",
+          "en55c03"
+        ],
+        "P3": [
+          "en55b03",
+          "en55i03",
+          "en55c01"
+        ],
+        "P4": [
+          "en55b04",
+          "en55i04",
+          "en55c02",
+          "en55c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题按知识卡要点判别正确项，确认 options[answer] 与解析推出的结果一致；0 道错位题已把正确项归位到原 answer 索引、干扰项重排，解析同步对齐；每档答案仍为 0/1/2/3 各一次，题干无主观题字样、无跨文件重复。"
+    },
+    "repairs": [],
+    "methodGroup": 7
+  },
+  {
+    "subject": "english",
+    "moduleId": 56,
+    "title": "书信格式与语气",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "称呼按对象写全（Dear 加职务/姓名）。"
+      },
+      {
+        "key": "P2",
+        "text": "目的句用 I am writing to… 开门见山点明来意。"
+      },
+      {
+        "key": "P3",
+        "text": "正文请求具体，措辞语气与收信对象正式程度匹配。"
+      },
+      {
+        "key": "P4",
+        "text": "礼貌收尾句与 Yours sincerely, 加姓名的落款齐全。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或例句中出现、未要求考生判别或应用；本批节点未出现此类边缘覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en56b01"
+        ],
+        "P2": [
+          "en56i01",
+          "en56c01"
+        ],
+        "P3": [
+          "en56b04",
+          "en56i03",
+          "en56i04",
+          "en56c04"
+        ],
+        "P4": [
+          "en56b02",
+          "en56b03",
+          "en56i02",
+          "en56c02",
+          "en56c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en56b04",
+        "en56i02",
+        "en56i04",
+        "en56c02",
+        "en56c03",
+        "en56c04"
+      ],
+      "notes": "12 道三档题均在本节点知识卡范围内，无超纲、串章与近似重复；但 6 道题存在 answer 索引与正确选项内容错位（解析所述正确项与选项位置不符），答案不可直接采信，已列入 suspectAnswerIds。三档答案分布 0/1/2/3 各一次，题干均为四选一客观题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en56b01"
+        ],
+        "P2": [
+          "en56i01",
+          "en56c01"
+        ],
+        "P3": [
+          "en56b04",
+          "en56i03",
+          "en56i04",
+          "en56c04"
+        ],
+        "P4": [
+          "en56b02",
+          "en56b03",
+          "en56i02",
+          "en56c02",
+          "en56c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题按知识卡要点判别正确项，确认 options[answer] 与解析推出的结果一致；6 道错位题已把正确项归位到原 answer 索引、干扰项重排，解析同步对齐；每档答案仍为 0/1/2/3 各一次，题干无主观题字样、无跨文件重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "en56b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "写给学校宿管老师请求调换宿舍，最恰当的语气是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en56i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "一封英文书信的正确排列顺序是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en56i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "给同学写信与给陌生行政人员写信，语气差别主要体现在哪？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en56c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "信中第④句的语法与礼貌修正，最恰当的是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en56c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "这封求助信最缺的格式环节是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en56c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "若这是给学生会办公室的正式求助信，第②句应怎样调整？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      }
+    ],
+    "methodGroup": 7
+  },
+  {
+    "subject": "english",
+    "moduleId": 57,
+    "title": "通知与告示 5W 骨架",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "NOTICE 标题、发布日期与发文单位在开头和末尾写清。"
+      },
+      {
+        "key": "P2",
+        "text": "正文按 Who / What / When / Where / Why 五项配齐。"
+      },
+      {
+        "key": "P3",
+        "text": "通知句子简明直白，不用口语抱怨或个人心情。"
+      },
+      {
+        "key": "P4",
+        "text": "时间、地点写到可落实，不用模糊词交代。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或例句中出现、未要求考生判别或应用；本批节点未出现此类边缘覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en57b03",
+          "en57i04",
+          "en57c03"
+        ],
+        "P2": [
+          "en57b01",
+          "en57b02",
+          "en57b04",
+          "en57i01",
+          "en57i02",
+          "en57i03",
+          "en57c01",
+          "en57c02",
+          "en57c04"
+        ],
+        "P3": [
+          "en57i01"
+        ],
+        "P4": [
+          "en57b04",
+          "en57i01",
+          "en57c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en57b02",
+        "en57b03",
+        "en57b04",
+        "en57i02",
+        "en57i03",
+        "en57i04",
+        "en57c02",
+        "en57c03",
+        "en57c04"
+      ],
+      "notes": "12 道三档题均在本节点知识卡范围内，无超纲、串章与近似重复；但 9 道题存在 answer 索引与正确选项内容错位（解析所述正确项与选项位置不符），答案不可直接采信，已列入 suspectAnswerIds。三档答案分布 0/1/2/3 各一次，题干均为四选一客观题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en57b03",
+          "en57i04",
+          "en57c03"
+        ],
+        "P2": [
+          "en57b01",
+          "en57b02",
+          "en57b04",
+          "en57i01",
+          "en57i02",
+          "en57i03",
+          "en57c01",
+          "en57c02",
+          "en57c04"
+        ],
+        "P3": [
+          "en57i01"
+        ],
+        "P4": [
+          "en57b04",
+          "en57i01",
+          "en57c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题按知识卡要点判别正确项，确认 options[answer] 与解析推出的结果一致；9 道错位题已把正确项归位到原 answer 索引、干扰项重排，解析同步对齐；每档答案仍为 0/1/2/3 各一次，题干无主观题字样、无跨文件重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "en57b02",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "5W 中的 When 指的是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en57b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "通知末尾署名通常写的是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en57b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "Where 一项最应写清的是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en57i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "5W 中属于 Why 的是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en57i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "Who 在通知中最应写清的是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en57i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "通知中发布日期的规范位置是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en57c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "短文中 on the playground 对应 5W 的哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en57c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "末行 Students' Union 在通知中的作用是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en57c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "若要为这份通知补上 Why，最恰当的一句是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      }
+    ],
+    "methodGroup": 7
+  },
+  {
+    "subject": "english",
+    "moduleId": 58,
+    "title": "写作时间账",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "写作留 25—30 分钟整块窗口。"
+      },
+      {
+        "key": "P2",
+        "text": "四段分工：审题 3 分钟、提纲 3 分钟、成文 17 分钟、自查 4 分钟。"
+      },
+      {
+        "key": "P3",
+        "text": "先审题列提纲再动笔成文，顺序不倒置。"
+      },
+      {
+        "key": "P4",
+        "text": "成文整块使用、不反复打磨单句；留出自查核对要点、时态、单复数与格式。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或例句中出现、未要求考生判别或应用；本批节点未出现此类边缘覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en58b01",
+          "en58c01"
+        ],
+        "P2": [
+          "en58b02",
+          "en58b03",
+          "en58b04",
+          "en58i01",
+          "en58c01"
+        ],
+        "P3": [
+          "en58b02",
+          "en58i02",
+          "en58c02"
+        ],
+        "P4": [
+          "en58b04",
+          "en58i03",
+          "en58i04",
+          "en58c03",
+          "en58c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en58b02",
+        "en58b03",
+        "en58b04",
+        "en58i02",
+        "en58i04",
+        "en58c02",
+        "en58c03",
+        "en58c04"
+      ],
+      "notes": "12 道三档题均在本节点知识卡范围内，无超纲、串章与近似重复；但 8 道题存在 answer 索引与正确选项内容错位（解析所述正确项与选项位置不符），答案不可直接采信，已列入 suspectAnswerIds。三档答案分布 0/1/2/3 各一次，题干均为四选一客观题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en58b01",
+          "en58c01"
+        ],
+        "P2": [
+          "en58b02",
+          "en58b03",
+          "en58b04",
+          "en58i01",
+          "en58c01"
+        ],
+        "P3": [
+          "en58b02",
+          "en58i02",
+          "en58c02"
+        ],
+        "P4": [
+          "en58b04",
+          "en58i03",
+          "en58i04",
+          "en58c03",
+          "en58c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题按知识卡要点判别正确项，确认 options[answer] 与解析推出的结果一致；8 道错位题已把正确项归位到原 answer 索引、干扰项重排，解析同步对齐；每档答案仍为 0/1/2/3 各一次，题干无主观题字样、无跨文件重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "en58b02",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "提纲阶段主要完成的是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en58b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "成文阶段大约占用多少分钟？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en58b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "自查的 4 分钟重点检查哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en58i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "动笔后发现提纲漏了一个要点，最妥当的做法是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en58i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "自查阶段不应该做的事是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en58c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "成文写到中途卡住，最该先做的是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en58c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "自查 4 分钟里，第一件通常先做的事是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en58c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "安排写作时间账的主要目的是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      }
+    ],
+    "methodGroup": 7
+  },
+  {
+    "subject": "english",
+    "moduleId": 59,
+    "title": "整卷时间分配与取舍",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "120 分钟整卷先易后难，熟题先行稳住基础分。"
+      },
+      {
+        "key": "P2",
+        "text": "各客观部分设时间上限，卡住的题标记后先跳过。"
+      },
+      {
+        "key": "P3",
+        "text": "写作固定留足 25—30 分钟整块窗口，不被前面的题挤占。"
+      },
+      {
+        "key": "P4",
+        "text": "缓冲时间回收标记卡点题，不在原地纠缠。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或例句中出现、未要求考生判别或应用；本批节点未出现此类边缘覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en59b04",
+          "en59i01",
+          "en59c04"
+        ],
+        "P2": [
+          "en59b02",
+          "en59b03",
+          "en59i01",
+          "en59i04",
+          "en59c02"
+        ],
+        "P3": [
+          "en59b01",
+          "en59i02",
+          "en59i03",
+          "en59c01"
+        ],
+        "P4": [
+          "en59b02",
+          "en59c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en59b02",
+        "en59b03",
+        "en59b04",
+        "en59i02",
+        "en59i03",
+        "en59i04",
+        "en59c02",
+        "en59c03",
+        "en59c04"
+      ],
+      "notes": "12 道三档题均在本节点知识卡范围内，无超纲、串章与近似重复；但 9 道题存在 answer 索引与正确选项内容错位（解析所述正确项与选项位置不符），答案不可直接采信，已列入 suspectAnswerIds。三档答案分布 0/1/2/3 各一次，题干均为四选一客观题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en59b04",
+          "en59i01",
+          "en59c04"
+        ],
+        "P2": [
+          "en59b02",
+          "en59b03",
+          "en59i01",
+          "en59i04",
+          "en59c02"
+        ],
+        "P3": [
+          "en59b01",
+          "en59i02",
+          "en59i03",
+          "en59c01"
+        ],
+        "P4": [
+          "en59b02",
+          "en59c03"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题按知识卡要点判别正确项，确认 options[answer] 与解析推出的结果一致；9 道错位题已把正确项归位到原 answer 索引、干扰项重排，解析同步对齐；每档答案仍为 0/1/2/3 各一次，题干无主观题字样、无跨文件重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "en59b02",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "客观题某一题卡住超过时限，应怎样处理？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en59b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "给各客观部分设时间上限的主要目的是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en59b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "整卷推荐的答题顺序是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en59i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "距考试结束还有 20 分钟，写作尚未动笔，优先做什么？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en59i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "写作排在整卷最后的固定窗口，原因是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en59i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "客观题取舍时，可以先跳过的是哪一类题？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en59c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "词汇语法部分用了 30 分钟仍未完，应怎样处理？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en59c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "时间表里的 5 分钟缓冲最适合用于哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en59c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "整卷先易后难的主要好处是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      }
+    ],
+    "methodGroup": 7
+  },
+  {
+    "subject": "english",
+    "moduleId": 60,
+    "title": "交卷前检查清单",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "涂卡题号与选项位置一一对应，不漏涂、不错位。"
+      },
+      {
+        "key": "P2",
+        "text": "写作三查：时态、单复数、格式（称呼、目的句、收尾、落款）。"
+      },
+      {
+        "key": "P3",
+        "text": "不留空白；可疑题先排除明显错项再选填。"
+      },
+      {
+        "key": "P4",
+        "text": "作文漏掉的题目要点要补全。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项或例句中出现、未要求考生判别或应用；本批节点未出现此类边缘覆盖。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en60i01",
+          "en60c01"
+        ],
+        "P2": [
+          "en60b01",
+          "en60b03",
+          "en60b04",
+          "en60i02",
+          "en60i03",
+          "en60c02",
+          "en60c03"
+        ],
+        "P3": [
+          "en60b02",
+          "en60i04",
+          "en60c04"
+        ],
+        "P4": [
+          "en60i04",
+          "en60c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en60b02",
+        "en60b03",
+        "en60b04",
+        "en60i02",
+        "en60i03",
+        "en60i04",
+        "en60c02",
+        "en60c03",
+        "en60c04"
+      ],
+      "notes": "12 道三档题均在本节点知识卡范围内，无超纲、串章与近似重复；但 9 道题存在 answer 索引与正确选项内容错位（解析所述正确项与选项位置不符），答案不可直接采信，已列入 suspectAnswerIds。三档答案分布 0/1/2/3 各一次，题干均为四选一客观题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en60i01",
+          "en60c01"
+        ],
+        "P2": [
+          "en60b01",
+          "en60b03",
+          "en60b04",
+          "en60i02",
+          "en60i03",
+          "en60c02",
+          "en60c03"
+        ],
+        "P3": [
+          "en60b02",
+          "en60i04",
+          "en60c04"
+        ],
+        "P4": [
+          "en60i04",
+          "en60c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题按知识卡要点判别正确项，确认 options[answer] 与解析推出的结果一致；9 道错位题已把正确项归位到原 answer 索引、干扰项重排，解析同步对齐；每档答案仍为 0/1/2/3 各一次，题干无主观题字样、无跨文件重复。"
+    },
+    "repairs": [
+      {
+        "questionId": "en60b02",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "发现一道客观题完全没答，应怎样处理？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en60b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "写作格式检查重点看哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en60b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "自查时态时主要核对哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en60i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "作文里第三人称单数漏了 -s，属于三查中的哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en60i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "书信作文缺了落款，应归入哪一项检查？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en60i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "不留白的稳妥做法是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en60c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "第二轮读作文检查时态与主谓一致，属于哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en60c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "第三轮确认称呼、收尾与签名，属于哪一项检查？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      },
+      {
+        "questionId": "en60c04",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "正确选项内容与 answer 索引错位：解析描述的正确项落在另一索引，干扰项与正确项位置不符，答案索引与解析自相矛盾。",
+        "oldSummary": "若此时发现两道选择题未填，最妥当的做法是哪一项？（正确项位置与 answer 不一致）",
+        "newSummary": "保持原 answer 索引不变，把解析所述正确项归位到该索引，三项干扰项重排，解析步骤与选 X 同步对齐。"
+      }
+    ],
+    "methodGroup": 7
+  }
+]

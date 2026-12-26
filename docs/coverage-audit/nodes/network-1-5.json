@@ -1,0 +1,779 @@
+[
+  {
+    "subject": "network",
+    "moduleId": 1,
+    "title": "网络概念与协议",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "网络定义三要素：多台具有独立功能的计算机、通信设备和线路、在协议控制下实现资源共享和信息传递；“能上网/打开网页”不等于定义，也不要求所有计算机使用同一操作系统。"
+      },
+      {
+        "key": "P2",
+        "text": "逻辑组成：通信子网（网络节点+通信链路，负责数据传输、转接、交换）、资源子网（主机、终端、共享外设、软件和数据，负责信息处理与资源共享）、通信协议。"
+      },
+      {
+        "key": "P3",
+        "text": "网络基本功能：数据通信 + 资源共享（可共享硬件、软件、数据三类资源）。"
+      },
+      {
+        "key": "P4",
+        "text": "协议三要素：语义（交流什么/消息是请求还是响应）、语法（数据格式与编码）、时序（先后顺序与速度匹配）；协议是双方共同遵守的规则，既不是硬件也不是软件。"
+      }
+    ],
+    "partialCriterion": "只在干扰项或单句解释中出现资源共享/通信概念，未同时考查“数据通信”与三类共享资源的判别；协议要素只在选项里出现名词而未做要素—含义对应辨析。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "q1b02",
+          "q1b11",
+          "q1b12",
+          "cn1i11",
+          "cn1i12",
+          "cn1i18",
+          "cn1i19",
+          "cn1c05"
+        ],
+        "P2": [
+          "q1b08",
+          "q1b09",
+          "cn1i14",
+          "cn1c01",
+          "cn1c03",
+          "cn1c07",
+          "cn1c08"
+        ],
+        "P3": [
+          "cn1c02",
+          "cn1c06"
+        ],
+        "P4": [
+          "q1b03",
+          "q1b04",
+          "q1b05",
+          "q1b06",
+          "q1b07",
+          "cn1i13",
+          "cn1i15",
+          "cn1i16",
+          "cn1i17",
+          "cn1i20",
+          "cn1c04",
+          "cn1c09",
+          "cn1c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 26,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [
+        [
+          "cn1c02",
+          "cn1c06"
+        ],
+        [
+          "cn1c04",
+          "cn1c09"
+        ]
+      ],
+      "suspectAnswerIds": [
+        "cn1c06"
+      ],
+      "notes": "30 题均在本节点知识卡范围内，无超纲/串章题。P3 仅考资源共享类别，“数据通信”这一基本功能未直接命题；cn1c06 正确选项把“通信信道”列为可共享资源，与卡片“硬件、软件、数据”口径不一致，答案/解析存疑。挑战档内 cn1c02 与 cn1c06 同为共享资源类别题、cn1c04 与 cn1c09 同为协议三要素题，两组近似重复。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "q1b02",
+          "q1b11",
+          "q1b12",
+          "cn1i11",
+          "cn1i12",
+          "cn1i18",
+          "cn1i19",
+          "cn1c05"
+        ],
+        "P2": [
+          "q1b08",
+          "q1b09",
+          "cn1i14",
+          "cn1c01",
+          "cn1c03",
+          "cn1c07",
+          "cn1c08"
+        ],
+        "P3": [
+          "cn1c02",
+          "cn1c06"
+        ],
+        "P4": [
+          "q1b03",
+          "q1b04",
+          "q1b05",
+          "q1b06",
+          "q1b07",
+          "cn1i13",
+          "cn1i15",
+          "cn1i16",
+          "cn1i17",
+          "cn1i20",
+          "cn1c04",
+          "cn1c09",
+          "cn1c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "改后复核：cn1c06 改为网络基本功能（数据通信+资源共享），P3 达到完整覆盖；cn1c09 改为协议性质辨析，与 cn1c04 的三要素填空题不再重复。新题答案独立核对：正确选项分别位于下标 0、2，解析与卡片口径一致；无超纲/串章/近似重复/存疑答案。"
+    },
+    "repairs": [
+      {
+        "questionId": "cn1c06",
+        "tier": "challenge",
+        "kind": "replace-missing-point",
+        "reason": "原题把“通信信道”列为可共享资源，与卡片“硬件、软件、数据”口径不符（答案存疑）；且“数据通信”这一网络基本功能在三档题中缺位。改为考查网络基本功能。",
+        "oldSummary": "计算机网络中可以共享的资源包括（硬件、软件、数据、通信信道……）",
+        "newSummary": "下列属于计算机网络基本功能的是（数据通信与资源共享）"
+      },
+      {
+        "questionId": "cn1c09",
+        "tier": "challenge",
+        "kind": "dedupe",
+        "reason": "与 cn1c04 同属挑战档“协议三要素”重复近似题；改为协议性质辨析角度，与三要素记忆题区分。",
+        "oldSummary": "网络协议的主要要素为（语法、语义、同步）",
+        "newSummary": "下列关于网络协议的说法，正确的是（协议是通信双方共同遵守的规则、标准或约定）"
+      }
+    ],
+    "miniRepair": null
+  },
+  {
+    "subject": "network",
+    "moduleId": 2,
+    "title": "网络分类与拓扑",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "按覆盖范围分类：局域网 LAN（10—1000 m）、城域网 MAN（5—10 km）、广域网 WAN（100 km 以上），从小到大 LAN < MAN < WAN。"
+      },
+      {
+        "key": "P2",
+        "text": "其他分类：按传输介质分为有线网/无线网；按传输技术分为广播式网络/点到点式网络；按使用对象分为公用网/专用网。"
+      },
+      {
+        "key": "P3",
+        "text": "四种常见拓扑：总线型（共享一根总线，总线故障影响大）、星型（中心节点转发，支路故障只影响一台、中心故障全网断）、环型（首尾成环，单节点故障可能断环）、树型（星型分层扩展，便于管理扩展）。"
+      }
+    ],
+    "partialCriterion": "分类标准与拓扑名称只在干扰项出现，或只背范围数值未做场景辨析，记为部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "q2b01",
+          "q2b02",
+          "q2b03",
+          "q2b04",
+          "q2b05",
+          "q2b06",
+          "q2b07",
+          "cn2c01",
+          "cn2c02",
+          "cn2c03"
+        ],
+        "P2": [
+          "q2b08",
+          "q2b09",
+          "q2b10",
+          "cn2i01",
+          "cn2i17",
+          "cn2c04",
+          "cn2c05",
+          "cn2c10"
+        ],
+        "P3": [
+          "cn2i03",
+          "cn2i10",
+          "cn2i11",
+          "cn2i12",
+          "cn2i13",
+          "cn2i14",
+          "cn2i15",
+          "cn2i16",
+          "cn2c06",
+          "cn2c07",
+          "cn2c08",
+          "cn2c09",
+          "cn2c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 26,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [
+        [
+          "cn2c01",
+          "q2b03"
+        ],
+        [
+          "cn2c06",
+          "cn2i12"
+        ]
+      ],
+      "suspectAnswerIds": [],
+      "notes": "30 题均在范围内。覆盖范围、其他分类、四种拓扑均有命题；cn2c01（城市 MAN）与基础题 q2b03 近似重复，cn2c06（星型场景）与 cn2i12（星型中心故障）角度重叠。按传输介质划分的有线/无线在挑战档缺位。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "q2b01",
+          "q2b02",
+          "q2b03",
+          "q2b04",
+          "q2b05",
+          "q2b06",
+          "q2b07",
+          "cn2c02",
+          "cn2c03"
+        ],
+        "P2": [
+          "q2b08",
+          "q2b09",
+          "q2b10",
+          "cn2i01",
+          "cn2i17",
+          "cn2c01",
+          "cn2c04",
+          "cn2c05",
+          "cn2c10"
+        ],
+        "P3": [
+          "cn2i03",
+          "cn2i10",
+          "cn2i11",
+          "cn2i12",
+          "cn2i13",
+          "cn2i14",
+          "cn2i15",
+          "cn2i16",
+          "cn2c06",
+          "cn2c07",
+          "cn2c08",
+          "cn2c09",
+          "cn2c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "改后复核：cn2c01 改为按传输介质划分的无线网场景，补上挑战档介质分类；MAN/WAN 场景由 cn2c02、cn2c03 保留。新题答案位于下标 0，解析区分介质/技术/使用对象三种分类标准；无重复近似题。"
+    },
+    "repairs": [
+      {
+        "questionId": "cn2c01",
+        "tier": "challenge",
+        "kind": "replace-missing-point",
+        "reason": "与基础题 q2b03（城市范围→MAN）近似重复；本节点按传输介质划分的有线/无线在挑战档缺位，改为无线网场景辨析。",
+        "oldSummary": "某城市政务专网覆盖整个城市，地理范围约 5—10 km，该网络属于（MAN）",
+        "newSummary": "各计算机通过 Wi-Fi 无线电波接入，按传输介质划分属于（无线网）"
+      }
+    ],
+    "miniRepair": null
+  },
+  {
+    "subject": "network",
+    "moduleId": 3,
+    "title": "性能指标与计算",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "带宽（发送速率）单位与换算：bps 为比特每秒；1 B=8 bit；1 Mbps=10⁶ bit/s；1 s=1000 ms；MB（字节）与 Mbit（比特）不可混用。"
+      },
+      {
+        "key": "P2",
+        "text": "发送时延：把数据推上线的时间，公式 发送时延=数据量÷发送速率，先把字节换算成比特再代入。"
+      },
+      {
+        "key": "P3",
+        "text": "传播时延：信号在线路上传播的时间，公式 传播时延=信道长度÷传播速度，只与距离和信号速度有关，与带宽无关。"
+      },
+      {
+        "key": "P4",
+        "text": "总时延=发送时延+传播时延+处理时延；辨析两类时延各自依赖的因素，只提高发送速率只减小发送时延。"
+      }
+    ],
+    "partialCriterion": "只背公式名词而未代入单位换算完成计算，或只在干扰项出现另一类时延，记为部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "q3b01",
+          "q3b02",
+          "q3b03",
+          "q3b09",
+          "q3b10",
+          "cn3i16",
+          "cn3i17"
+        ],
+        "P2": [
+          "q3b04",
+          "q3b08",
+          "cn3i11",
+          "cn3i12",
+          "cn3i13",
+          "cn3i15",
+          "cn3i20",
+          "cn3c01",
+          "cn3c03",
+          "cn3c06",
+          "cn3c07",
+          "cn3c09",
+          "cn3c10"
+        ],
+        "P3": [
+          "q3b05",
+          "q3b07",
+          "cn3i14",
+          "cn3c02",
+          "cn3c05",
+          "cn3c10"
+        ],
+        "P4": [
+          "q3b06",
+          "cn3i18",
+          "cn3i19",
+          "cn3c04",
+          "cn3c08"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 28,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [
+        [
+          "cn3i18",
+          "cn3c08"
+        ]
+      ],
+      "suspectAnswerIds": [],
+      "notes": "全部计算题已独立复算：发送时延=数据量÷发送速率、传播时延=信道长度÷传播速度、总时延=发送+传播+处理，答案与解析一致；无超纲/串章/存疑答案。cn3i18 与 cn3c08 同为“只提高发送速率，发送时延减小、传播时延不变”，近似重复。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "q3b01",
+          "q3b02",
+          "q3b03",
+          "q3b09",
+          "q3b10",
+          "cn3i16",
+          "cn3i17"
+        ],
+        "P2": [
+          "q3b04",
+          "q3b08",
+          "cn3i11",
+          "cn3i12",
+          "cn3i13",
+          "cn3i15",
+          "cn3i20",
+          "cn3c01",
+          "cn3c03",
+          "cn3c06",
+          "cn3c07",
+          "cn3c09",
+          "cn3c10"
+        ],
+        "P3": [
+          "q3b05",
+          "q3b07",
+          "cn3i14",
+          "cn3c02",
+          "cn3c05",
+          "cn3c08",
+          "cn3c10"
+        ],
+        "P4": [
+          "q3b06",
+          "cn3i18",
+          "cn3i19",
+          "cn3c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "改后复核：cn3c08 改为传播时延决定因素（信道长度变长→传播时延增大），与 cn3i18 的发送时延辨析角度分开；全部计算题二次复算无误，单位换算（B→bit、s→ms）步骤完整。"
+    },
+    "repairs": [
+      {
+        "questionId": "cn3c08",
+        "tier": "challenge",
+        "kind": "dedupe",
+        "reason": "与提升档 cn3i18 近似重复（只提高发送速率对两类时延的影响）；改为考查传播时延的决定因素，区分两类时延依赖条件。",
+        "oldSummary": "只提高链路发送速率（带宽），其他条件不变（发送时延减小，传播时延不变）",
+        "newSummary": "下列做法中，会使信道传播时延增大的是（信道长度变长、信号传播速度不变）"
+      }
+    ],
+    "miniRepair": null
+  },
+  {
+    "subject": "network",
+    "moduleId": 4,
+    "title": "OSI 七层与 TCP/IP 四层",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "OSI 七层从下到上：物理层、数据链路层、网络层、传输层、会话层、表示层、应用层（口诀“物数网传会表应”），各层基本职责。"
+      },
+      {
+        "key": "P2",
+        "text": "TCP/IP 四层从下到上：网络接口层、网际层、传输层、应用层；与 OSI 对应：网络接口层=物理层+数据链路层，网际层=网络层，传输层=传输层，应用层=会话层+表示层+应用层。"
+      },
+      {
+        "key": "P3",
+        "text": "常见协议/设备归层：TCP/UDP 传输层；IP/ICMP 网络层；HTTP/DNS 应用层；中继器物理层；交换机（网桥）数据链路层；路由器网络层。"
+      },
+      {
+        "key": "P4",
+        "text": "网络体系结构=层次+各层协议+层间接口/服务，只管做什么不管内部实现；分层为拆小复杂问题，层次并非越多越好；物理层机械/电气/功能/过程四特性。"
+      }
+    ],
+    "partialCriterion": "协议/设备只给出名称未做归层判别，或层名只在选项罗列而未考顺序与职责对应，记为部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "q4b01",
+          "q4b02",
+          "q4b03",
+          "cn4i08",
+          "cn4i10",
+          "cn4i13",
+          "cn4c03",
+          "cn4c07"
+        ],
+        "P2": [
+          "q4b04",
+          "q4b05",
+          "q4b06",
+          "cn4i02",
+          "cn4i04",
+          "cn4i11",
+          "cn4i12",
+          "cn4c04",
+          "cn4c08",
+          "cn4c09"
+        ],
+        "P3": [
+          "q4b07",
+          "q4b08",
+          "q4b09",
+          "q4b10",
+          "cn4i01",
+          "cn4i06",
+          "cn4i14"
+        ],
+        "P4": [
+          "cn4c01",
+          "cn4c02",
+          "cn4c05",
+          "cn4c06",
+          "cn4c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "30 题均在范围内。OSI 顺序与职责、TCP/IP 对应、协议设备归层、体系结构与物理层四特性均有命题；cn4i01/cn4i02 仅做层次归属判断（路由协议/主机到主机），未展开路由算法细节，不构成串章。408 真题保留原真实 source，未改标。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "q4b01",
+          "q4b02",
+          "q4b03",
+          "cn4i08",
+          "cn4i10",
+          "cn4i13",
+          "cn4c03",
+          "cn4c07"
+        ],
+        "P2": [
+          "q4b04",
+          "q4b05",
+          "q4b06",
+          "cn4i02",
+          "cn4i04",
+          "cn4i11",
+          "cn4i12",
+          "cn4c04",
+          "cn4c08",
+          "cn4c09"
+        ],
+        "P3": [
+          "q4b07",
+          "q4b08",
+          "q4b09",
+          "q4b10",
+          "cn4i01",
+          "cn4i06",
+          "cn4i14"
+        ],
+        "P4": [
+          "cn4c01",
+          "cn4c02",
+          "cn4c05",
+          "cn4c06",
+          "cn4c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "本节点未改动题目；复核 30 题答案与解析：层名顺序、TCP/IP 对应表、协议设备归层、体系结构叙述均与卡片一致，408 真题 source 原样保留。"
+    },
+    "repairs": [],
+    "miniRepair": null
+  },
+  {
+    "subject": "network",
+    "moduleId": 5,
+    "title": "封装与设备归层",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "封装顺序与各层 PDU：报文→报文段→分组→帧→比特；发送方除物理层外逐层加首部，数据链路层还加帧尾；接收方反向解封装；物理层只传比特不加首部；传输效率=有用数据÷封装后总长度。"
+      },
+      {
+        "key": "P2",
+        "text": "设备归层：集线器/中继器物理层（信号再生放大）；网桥/交换机数据链路层（按 MAC 地址转发帧）；路由器网络层（按 IP 地址选路转发分组）。"
+      },
+      {
+        "key": "P3",
+        "text": "协议归层：TCP/UDP 传输层端到端；HTTP/DNS 应用层；IP/ICMP 网络层。"
+      },
+      {
+        "key": "P4",
+        "text": "归层三步：先看对象（协议/设备/地址/数据单位），再找职责（传比特/认 MAC/认 IP/端到端/面向应用），最后落到 OSI 层并映射到 TCP/IP 四层。"
+      }
+    ],
+    "partialCriterion": "PDU 名称只在选项出现未做顺序/对应判别，或设备只给名称未依据职责归层，记为部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "q5b01",
+          "q5b02",
+          "q5b03",
+          "q5b04",
+          "q5b05",
+          "q5b06",
+          "cn5i09",
+          "cn5i11",
+          "cn5i12",
+          "cn5c01",
+          "cn5c02",
+          "cn5c03",
+          "cn5c08",
+          "cn5c09"
+        ],
+        "P2": [
+          "q5b07",
+          "q5b08",
+          "q5b09",
+          "cn5i01",
+          "cn5i02",
+          "cn5i17",
+          "cn5c04",
+          "cn5c05",
+          "cn5c06",
+          "cn5c10"
+        ],
+        "P3": [
+          "q5b11",
+          "cn5i15",
+          "cn5i16",
+          "cn5c07"
+        ],
+        "P4": [
+          "cn5i13",
+          "cn5i14"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 25,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [
+        [
+          "q5b07",
+          "cn5c06"
+        ],
+        [
+          "q5b07",
+          "cn5c10"
+        ],
+        [
+          "q5b11",
+          "cn5i16"
+        ]
+      ],
+      "suspectAnswerIds": [],
+      "notes": "30 题均在范围内；封装/PDU、设备归层、协议归层、归层三步均有命题。物理层设备题（q5b07、cn5c06、cn5c10）与应用层协议题（q5b11、cn5i16）重复度偏高；传输效率仅 cn5c01 一题覆盖。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "q5b01",
+          "q5b02",
+          "q5b03",
+          "q5b04",
+          "q5b05",
+          "q5b06",
+          "cn5i09",
+          "cn5i11",
+          "cn5i12",
+          "cn5c01",
+          "cn5c02",
+          "cn5c03",
+          "cn5c08",
+          "cn5c09"
+        ],
+        "P2": [
+          "q5b07",
+          "q5b08",
+          "q5b09",
+          "cn5i01",
+          "cn5i02",
+          "cn5i17",
+          "cn5c04",
+          "cn5c05",
+          "cn5c06"
+        ],
+        "P3": [
+          "q5b11",
+          "cn5i15",
+          "cn5i16",
+          "cn5c07"
+        ],
+        "P4": [
+          "cn5i13",
+          "cn5i14",
+          "cn5c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "改后复核：cn5c10 改为按归层三步判断“端到端通信协议→传输层”，不再与物理层设备题重复；其余封装/PDU/设备/协议归层题答案复核一致，传输效率题 cn5c01 复算 400÷460≈87% 无误。"
+    },
+    "repairs": [
+      {
+        "questionId": "cn5c10",
+        "tier": "challenge",
+        "kind": "dedupe",
+        "reason": "与 q5b07、cn5c06 重复考查“集线器/中继器属物理层”；改为按归层三步判断端到端通信对象所属层次。",
+        "oldSummary": "集线器和中继器只对比特信号做再生、放大，应归入（物理层）",
+        "newSummary": "某协议在两台主机应用进程之间提供端到端通信，按归层三步应归入（传输层）"
+      }
+    ],
+    "miniRepair": null
+  }
+]

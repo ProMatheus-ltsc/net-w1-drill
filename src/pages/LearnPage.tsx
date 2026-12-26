@@ -6,6 +6,7 @@ import { TagChips } from '../components/TagChips';
 import { moduleSyllabus } from '../data/syllabus';
 import { W2_COVERAGE } from '../data/network-w2';
 import { ENGLISH_SYLLABUS } from '../data/english-syllabus';
+import { nodeUnlocked, unmetPrereqs } from '../state/selectors';
 import { SelfStudyPanel } from '../components/SelfStudyPanel';
 import { CheckinReminderBar } from '../components/CheckinReminderBar';
 
@@ -38,6 +39,9 @@ function TierLearnPage() {
   const enMeta = isEnglish ? (mod as unknown as { moduleNo: string; moduleTitle: string; syllabusId: string; syllabusName: string }) : null;
   const points = !isEnglish && showSyllabus ? moduleSyllabus(subject.id, mod.id) : [];
   const enKp = isEnglish && enMeta ? ENGLISH_SYLLABUS.find((p) => p.id === enMeta.syllabusId) ?? null : null;
+  const curUnlocked = nodeUnlocked(state, modules, mod.id);
+  const curUnmet = unmetPrereqs(state, modules, mod);
+  const shortTitle = (t: string) => (t.length > 12 ? `${t.slice(0, 12)}…` : t);
   const w2Kps = !isEnglish && showSyllabus && points.length === 0 ? (W2_COVERAGE[String(mod.id)]?.kps ?? []) : [];
 
   const answerMini = (option: number) => {
@@ -73,7 +77,7 @@ function TierLearnPage() {
       <div className="topline">
         <div>
           <h2>{subject.name} · 知识点学习</h2>
-          <p>{subject.textbook} · 共 {modules.length} 张知识卡：「重点 · 三档全通关」模块建议三档全部完成，「基础 · 基础关必过」模块基础关必过；各知识点与三档之间均无前置锁定（英语 60 单点建议按 1→60 顺序学，可直接选任意节点），建议先练基础关（10 题档答对 8 题、4 题档答对 3 题过关）。</p>
+          <p>{subject.textbook} · 共 {modules.length} 张知识卡：「重点 · 三档全通关」模块建议三档全部完成，「基础 · 基础关必过」模块基础关必过；各知识点与三档之间均无前置锁定（英语 60 单点建议按 1→60 顺序学，可直接选任意节点），建议先练基础关（10 题档答对 8 题、4 题档答对 3 题过关）。有前置的知识点在前置达标后自动解锁，无前置的不置灰。</p>
         </div>
         <div className="learn-progress">
           <small><span>学习进度</span><span>{state.learned.length} / {modules.length}</span></small>
@@ -112,14 +116,24 @@ function TierLearnPage() {
                 {mm && mm.moduleNo !== prevMm?.moduleNo && (
                   <div className="module-group-head">方法模块 {mm.moduleNo} · {mm.moduleTitle}</div>
                 )}
-                <button
-                  type="button"
-                  className={`module-btn ${i === idx ? 'active' : ''} ${state.learned.includes(m.id) ? 'done' : ''}`}
-                  onClick={() => { setActive(i); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                >
-                  <span className="dot">{state.learned.includes(m.id) ? '✓' : m.no}</span>
-                  <span><span className="m-title">{m.title}</span><span className="m-sub">{m.sub}</span></span>
-                </button>
+                {(() => {
+                  const u = nodeUnlocked(state, modules, m.id);
+                  const um = unmetPrereqs(state, modules, m);
+                  return (
+                    <button
+                      type="button"
+                      className={`module-btn ${i === idx ? 'active' : ''} ${state.learned.includes(m.id) ? 'done' : ''} ${u ? '' : 'locked'}`}
+                      onClick={() => { setActive(i); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    >
+                      <span className="dot">{!u ? '🔒' : state.learned.includes(m.id) ? '✓' : m.no}</span>
+                      <span>
+                        <span className="m-title">{m.title}</span>
+                        <span className="m-sub">{m.sub}</span>
+                        {!u && <span className="m-sub m-prereq-sub">需先过：{um.map((x) => shortTitle(x.title)).join('、')}</span>}
+                      </span>
+                    </button>
+                  );
+                })()}
               </div>
             );
           })}
@@ -135,6 +149,21 @@ function TierLearnPage() {
           </div>
           <h2>{mod.title}</h2>
           <p className="sub">{mod.sub}</p>
+          {!curUnlocked && (
+            <div className="lock-banner" role="status">
+              <b>🔒 本知识点暂未解锁</b>
+              <p>需先过：{curUnmet.map((u) => `《${u.title}》`).join('、')}</p>
+              <small>前置预习达标条件：{curUnmet.map((u) => `《${u.title}》${u.preview === 'full' ? '三档全通关' : '基础关必过'}`).join('；')}。本知识卡可直接阅读预习；解锁后即可作答小练与三档练习。</small>
+              <div className="lock-banner-actions">
+                {curUnmet.map((u) => (
+                  <span key={u.id} style={{ display: 'inline-flex', gap: 6, flexWrap: 'wrap' }}>
+                    <Link className="btn ghost small" to={`/learn?module=${u.id}`}>去看前置《{u.title.slice(0, 10)}》</Link>
+                    <Link className="btn ghost small" to={`/practice/${u.id}/basic?subject=${subject.id}`}>练前置</Link>
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
           {isEnglish ? (
             <>
               <div className="lesson-copy" dangerouslySetInnerHTML={{ __html: mod.content }} />
@@ -203,7 +232,7 @@ function TierLearnPage() {
           <div className="mini">
             <div className="mini-head">
               <b>学完就练</b>
-              <small>1 道小练 · 不计入闯关星级，但答错会自动进错题本</small>
+              <small>{curUnlocked ? '1 道小练 · 不计入闯关星级，但答错会自动进错题本' : '前置未达标暂未解锁小练 · 可先阅读上方知识卡预习'}</small>
             </div>
             <p className="mini-q">{q.q}</p>
             <div className="mini-opts">
@@ -214,7 +243,7 @@ function TierLearnPage() {
                   else if (i === ans.selected) cls += ' wrong';
                 }
                 return (
-                  <button key={opt} type="button" className={cls} disabled={Boolean(ans)} onClick={() => answerMini(i)}>
+                  <button key={opt} type="button" className={cls} disabled={Boolean(ans) || !curUnlocked} onClick={() => answerMini(i)}>
                     <span className="letter">{'ABCD'[i]}</span><span>{opt}</span>
                   </button>
                 );
@@ -233,10 +262,18 @@ function TierLearnPage() {
           <div className="lesson-actions">
             <button type="button" className="btn ghost small" disabled={idx === 0} onClick={() => { setActive(idx - 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>← 上一张</button>
             <div className="right">
-              <Link className="btn ghost small" to={`/practice/${mod.id}/basic?subject=${subject.id}`}>去专项练习</Link>
-              <button type="button" className="btn primary small" onClick={markLearn}>
-                {last ? '标记已学，去基础关' : (done ? '下一张 →' : '标记已学，下一张 →')}
-              </button>
+              {curUnlocked ? (
+                <Link className="btn ghost small" to={`/practice/${mod.id}/basic?subject=${subject.id}`}>去专项练习</Link>
+              ) : (
+                <button type="button" className="btn ghost small" disabled>未解锁 · 需先过前置</button>
+              )}
+              {last && !curUnlocked ? (
+                <button type="button" className="btn primary small" disabled>本知识点暂未解锁</button>
+              ) : (
+                <button type="button" className="btn primary small" onClick={markLearn}>
+                  {last ? '标记已学，去基础关' : (done ? '下一张 →' : '标记已学，下一张 →')}
+                </button>
+              )}
             </div>
           </div>
         </article>

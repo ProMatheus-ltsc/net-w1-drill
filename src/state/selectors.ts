@@ -11,8 +11,8 @@ export function wrongCount(state: StudyState) {
   return Object.keys(state.wrong).length;
 }
 /**
- * 三档全部可直接进入：知识点与档位之间没有前置顺序，不置灰、不锁定。
- * 保留函数签名兼容调用方（预习顺序只作为文字软建议）。
+ * 同一知识点内部的三档不锁定：只要知识点已解锁（或从节点内进入），三档均可直接练习。
+ * 知识点之间的前置关系由 nodeUnlocked 按 Module.prereq 判定。
  */
 export function tierUnlocked(state: StudyState, moduleId: number, tier: TierId) {
   void state;
@@ -20,15 +20,24 @@ export function tierUnlocked(state: StudyState, moduleId: number, tier: TierId) 
   void tier;
   return true;
 }
+export function prereqModulesFor(modules: Module[], mod: Module): Module[] {
+  if (!mod.prereq || mod.prereq.length === 0) return [];
+  return mod.prereq.map((id) => modules.find((m) => m.id === id)).filter((m): m is Module => Boolean(m));
+}
+
+/** 尚未达到预习要求的前置模块列表（供 UI 提示「需先过：xxx」） */
+export function unmetPrereqs(state: StudyState, modules: Module[], mod: Module): Module[] {
+  return prereqModulesFor(modules, mod).filter((p) => !modulePreviewDone(state, p));
+}
+
 /**
- * 节点之间无前置锁定：即使 EN_NODES 数据里保留 gatePrev: true 字段，也一律可学可练（不置灰、不禁用）。
- * 「建议按 1→60 顺序学」仅作文字提示。
+ * 知识点之间前置锁定：无 prereq 或 prereq 为空 → 直接解锁；
+ * 否则全部前置模块都达到预习要求（modulePreviewDone：basic 过基础关、full 三档全过）才解锁。
  */
-export function nodeUnlocked(state: StudyState, modules: Module[], moduleId: number) {
-  void state;
-  void modules;
-  void moduleId;
-  return true;
+export function nodeUnlocked(state: StudyState, modules: Module[], moduleId: number): boolean {
+  const mod = modules.find((m) => m.id === moduleId);
+  if (!mod) return false;
+  return prereqModulesFor(modules, mod).every((p) => modulePreviewDone(state, p));
 }
 /** 节点三档全部过关（供完成度与打卡判定展示使用） */
 export function nodeCompleted(state: StudyState, moduleId: number) {
@@ -66,6 +75,7 @@ export function moduleDoneCount(state: StudyState, modules: Module[]) {
 }
 export function nextTask(state: StudyState, modules: Module[]): { moduleId: number; moduleTitle: string; tier: TierId; to: string } | null {
   for (const mod of modules) {
+    if (!nodeUnlocked(state, modules, mod.id)) continue;
     const tier = nextTierForModule(state, mod.id);
     if (tier) {
       return {
@@ -111,7 +121,7 @@ export function nextAdvice(state: StudyState, modules: Module[], mock: { pass: n
   if (wrongCount(state) > 0) return `错题本还有 ${wrongCount(state)} 道待复习；先把它们连续答对 2 次移出，再开新关卡。`;
   const task = nextTask(state, modules);
   if (task) {
-    return `下一个推荐任务：「${task.moduleTitle}」的${LEVELS[task.tier].name}（无前置锁定，可直接进入；建议先练基础关）；建议把同一知识点的基础、提升、挑战三档都过关。`;
+    return `下一个推荐任务：「${task.moduleTitle}」的${LEVELS[task.tier].name}（已解锁，可直接进入；建议先练基础关）；建议把同一知识点的基础、提升、挑战三档都过关。`;
   }
   const objectivePass = mock.objectivePass ?? mock.pass;
   if (state.mockBest < objectivePass) return `${modules.length} 个知识点关卡已全部通关；模考客观题还没到 ${objectivePass}/${mock.questions.length}，先看模考错题再重考。`;

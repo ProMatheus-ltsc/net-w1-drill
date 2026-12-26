@@ -1,0 +1,967 @@
+{
+  "book": "严蔚敏《数据结构》（C语言版）",
+  "editionNote": "严蔚敏、吴伟民编著《数据结构（C 语言版）》，清华大学出版社 2007 年版（ISBN 978-7-302-14751-0）；OCR 共 345 页。章号与节号均以 OCR 正文目录和标题行核实，知识库里按教材偏移标注的 chapter 字段已纠正。",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "绪论",
+      "tocSource": "OCR 正文目录与标题行核实（data-structure-textbook.txt）",
+      "sections": [
+        {
+          "id": "1.1",
+          "title": "什么是数据结构",
+          "page": 11,
+          "examScope": false,
+          "examScopeReason": "绪论背景与研究对象，了解性内容，不在 25 考纲点内。",
+          "subsections": []
+        },
+        {
+          "id": "1.2",
+          "title": "基本概念和术语",
+          "page": 14,
+          "examScope": true,
+          "examScopeReason": "数据/数据元素/数据项/逻辑结构/存储结构为学位考试选择填空常考核心概念，支撑全部后续章节。",
+          "subsections": []
+        },
+        {
+          "id": "1.3",
+          "title": "抽象数据类型的表示与实现",
+          "page": 19,
+          "examScope": false,
+          "examScopeReason": "ADT 概念在考题中出现，但不属 25 考纲独立点，作了解性要求。",
+          "subsections": []
+        },
+        {
+          "id": "1.4",
+          "title": "算法和算法分析",
+          "page": 23,
+          "examScope": true,
+          "examScopeReason": "对应考纲 ds-25 时间复杂度与空间复杂度。",
+          "subsections": [
+            {
+              "id": "1.4.1",
+              "title": "算法"
+            },
+            {
+              "id": "1.4.2",
+              "title": "算法设计的要求"
+            },
+            {
+              "id": "1.4.3",
+              "title": "算法效率的度量"
+            },
+            {
+              "id": "1.4.4",
+              "title": "算法的存储空间需求"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "title": "线性表",
+      "tocSource": "OCR 正文目录与标题行核实（data-structure-textbook.txt）",
+      "sections": [
+        {
+          "id": "2.1",
+          "title": "线性表的类型定义",
+          "page": 28,
+          "examScope": true,
+          "examScopeReason": "对应 ds-01 线性表。",
+          "subsections": []
+        },
+        {
+          "id": "2.2",
+          "title": "线性表的顺序表示和实现",
+          "page": 31,
+          "examScope": true,
+          "examScopeReason": "对应 ds-02 顺序表。",
+          "subsections": []
+        },
+        {
+          "id": "2.3",
+          "title": "线性表的链式表示和实现",
+          "page": 37,
+          "examScope": true,
+          "examScopeReason": "对应 ds-03 链表。",
+          "subsections": [
+            {
+              "id": "2.3.1",
+              "title": "线性链表"
+            },
+            {
+              "id": "2.3.2",
+              "title": "循环链表"
+            },
+            {
+              "id": "2.3.3",
+              "title": "双向链表"
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "一元多项式的表示及相加",
+          "page": 49,
+          "examScope": false,
+          "examScopeReason": "多项式表示为教材应用实例，不在 25 考纲点内。",
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "title": "栈和队列",
+      "tocSource": "OCR 正文目录与标题行核实（data-structure-textbook.txt）",
+      "sections": [
+        {
+          "id": "3.1",
+          "title": "栈",
+          "page": 54,
+          "examScope": true,
+          "examScopeReason": "对应 ds-04 栈。",
+          "subsections": [
+            {
+              "id": "3.1.1",
+              "title": "抽象数据类型栈的定义"
+            },
+            {
+              "id": "3.1.2",
+              "title": "栈的表示和实现"
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "栈的应用举例",
+          "page": 58,
+          "examScope": true,
+          "examScopeReason": "对应 ds-04 栈的应用。",
+          "subsections": [
+            {
+              "id": "3.2.1",
+              "title": "数制转换"
+            },
+            {
+              "id": "3.2.2",
+              "title": "括号匹配的检验"
+            },
+            {
+              "id": "3.2.3",
+              "title": "行编辑程序"
+            },
+            {
+              "id": "3.2.4",
+              "title": "迷宫求解"
+            },
+            {
+              "id": "3.2.5",
+              "title": "表达式求值"
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "栈与递归的实现",
+          "page": 64,
+          "examScope": true,
+          "examScopeReason": "递归调用栈为学位考试核心，支撑 ds-04。",
+          "subsections": []
+        },
+        {
+          "id": "3.4",
+          "title": "队列",
+          "page": 68,
+          "examScope": true,
+          "examScopeReason": "对应 ds-05 队列。",
+          "subsections": [
+            {
+              "id": "3.4.1",
+              "title": "抽象数据类型队列的定义"
+            },
+            {
+              "id": "3.4.2",
+              "title": "链队列——队列的链式表示和实现"
+            },
+            {
+              "id": "3.4.3",
+              "title": "循环队列——队列的顺序表示和实现"
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "title": "离散事件模拟",
+          "page": 75,
+          "examScope": false,
+          "examScopeReason": "离散事件模拟为教材应用实例，考纲外了解。",
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "title": "串",
+      "tocSource": "OCR 正文目录与标题行核实（data-structure-textbook.txt）",
+      "sections": [
+        {
+          "id": "4.1",
+          "title": "串类型的定义",
+          "page": 80,
+          "examScope": true,
+          "examScopeReason": "对应 ds-06 串与模式匹配（串的定义基础）。",
+          "subsections": []
+        },
+        {
+          "id": "4.2",
+          "title": "串的表示和实现",
+          "page": 82,
+          "examScope": false,
+          "examScopeReason": "串存储实现细节不属 25 考纲独立点。",
+          "subsections": [
+            {
+              "id": "4.2.1",
+              "title": "定长顺序存储表示"
+            },
+            {
+              "id": "4.2.2",
+              "title": "堆分配存储表示"
+            },
+            {
+              "id": "4.2.3",
+              "title": "串的块链存储表示"
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "串的模式匹配算法",
+          "page": 89,
+          "examScope": true,
+          "examScopeReason": "对应 ds-06 串与模式匹配。",
+          "subsections": [
+            {
+              "id": "4.3.1",
+              "title": "求子串位置的定位函数 Index(S,T,pos)"
+            },
+            {
+              "id": "4.3.2",
+              "title": "模式匹配的一种改进算法"
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "title": "串操作应用举例",
+          "page": 94,
+          "examScope": false,
+          "examScopeReason": "文本编辑/词索引为教材应用实例，考纲外。",
+          "subsections": [
+            {
+              "id": "4.4.1",
+              "title": "文本编辑"
+            },
+            {
+              "id": "4.4.2",
+              "title": "建立词索引表"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "title": "数组和广义表",
+      "tocSource": "OCR 正文目录与标题行核实（data-structure-textbook.txt）",
+      "sections": [
+        {
+          "id": "5.1",
+          "title": "数组的定义",
+          "page": 100,
+          "examScope": true,
+          "examScopeReason": "对应 ds-07 数组与矩阵压缩（数组基础）。",
+          "subsections": []
+        },
+        {
+          "id": "5.2",
+          "title": "数组的顺序表示和实现",
+          "page": 101,
+          "examScope": true,
+          "examScopeReason": "对应 ds-07（数组地址计算）。",
+          "subsections": []
+        },
+        {
+          "id": "5.3",
+          "title": "矩阵的压缩存储",
+          "page": 105,
+          "examScope": true,
+          "examScopeReason": "对应 ds-07 数组与矩阵压缩。",
+          "subsections": [
+            {
+              "id": "5.3.1",
+              "title": "特殊矩阵"
+            },
+            {
+              "id": "5.3.2",
+              "title": "稀疏矩阵"
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "title": "广义表的定义",
+          "page": 116,
+          "examScope": false,
+          "examScopeReason": "广义表不在 25 考纲点内，考纲外了解。",
+          "subsections": []
+        },
+        {
+          "id": "5.5",
+          "title": "广义表的存储结构",
+          "page": 119,
+          "examScope": false,
+          "examScopeReason": "广义表不在 25 考纲点内，考纲外了解。",
+          "subsections": []
+        },
+        {
+          "id": "5.6",
+          "title": "多元多项式的表示",
+          "page": 120,
+          "examScope": false,
+          "examScopeReason": "广义表应用实例，考纲外。",
+          "subsections": []
+        },
+        {
+          "id": "5.7",
+          "title": "广义表的递归算法",
+          "page": 122,
+          "examScope": false,
+          "examScopeReason": "广义表递归算法不在 25 考纲点内。",
+          "subsections": [
+            {
+              "id": "5.7.1",
+              "title": "求广义表的深度"
+            },
+            {
+              "id": "5.7.2",
+              "title": "复制广义表"
+            },
+            {
+              "id": "5.7.3",
+              "title": "建立广义表的存储结构"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "title": "树和二叉树",
+      "tocSource": "OCR 正文目录与标题行核实（data-structure-textbook.txt）",
+      "sections": [
+        {
+          "id": "6.1",
+          "title": "树的定义和基本术语",
+          "page": 128,
+          "examScope": true,
+          "examScopeReason": "对应 ds-08 树与二叉树。",
+          "subsections": []
+        },
+        {
+          "id": "6.2",
+          "title": "二叉树",
+          "page": 131,
+          "examScope": true,
+          "examScopeReason": "对应 ds-08 树与二叉树。",
+          "subsections": [
+            {
+              "id": "6.2.1",
+              "title": "二叉树的定义"
+            },
+            {
+              "id": "6.2.2",
+              "title": "二叉树的性质"
+            },
+            {
+              "id": "6.2.3",
+              "title": "二叉树的存储结构"
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "title": "遍历二叉树和线索二叉树",
+          "page": 138,
+          "examScope": true,
+          "examScopeReason": "对应 ds-09 二叉树遍历、ds-10 线索二叉树。",
+          "subsections": [
+            {
+              "id": "6.3.1",
+              "title": "遍历二叉树"
+            },
+            {
+              "id": "6.3.2",
+              "title": "线索二叉树"
+            }
+          ]
+        },
+        {
+          "id": "6.4",
+          "title": "树和森林",
+          "page": 145,
+          "examScope": true,
+          "examScopeReason": "树/森林转换与遍历为 ds-08 常考内容。",
+          "subsections": [
+            {
+              "id": "6.4.1",
+              "title": "树的存储结构"
+            },
+            {
+              "id": "6.4.2",
+              "title": "森林与二叉树的转换"
+            },
+            {
+              "id": "6.4.3",
+              "title": "树和森林的遍历"
+            }
+          ]
+        },
+        {
+          "id": "6.5",
+          "title": "树与等价问题",
+          "page": 149,
+          "examScope": false,
+          "examScopeReason": "树与等价问题为教材应用实例，考纲外。",
+          "subsections": []
+        },
+        {
+          "id": "6.6",
+          "title": "赫夫曼树及其应用",
+          "page": 154,
+          "examScope": true,
+          "examScopeReason": "对应 ds-11 哈夫曼树与编码。",
+          "subsections": [
+            {
+              "id": "6.6.1",
+              "title": "最优二叉树(赫夫曼树)"
+            },
+            {
+              "id": "6.6.2",
+              "title": "赫夫曼编码"
+            }
+          ]
+        },
+        {
+          "id": "6.7",
+          "title": "回溯法与树的遍历",
+          "page": 159,
+          "examScope": false,
+          "examScopeReason": "回溯法为考纲外了解内容。",
+          "subsections": []
+        },
+        {
+          "id": "6.8",
+          "title": "树的计数",
+          "page": 162,
+          "examScope": false,
+          "examScopeReason": "树的计数为考纲外了解内容。",
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "title": "图",
+      "tocSource": "OCR 正文目录与标题行核实（data-structure-textbook.txt）",
+      "sections": [
+        {
+          "id": "7.1",
+          "title": "图的定义和术语",
+          "page": 166,
+          "examScope": true,
+          "examScopeReason": "对应 ds-15 图的基本概念。",
+          "subsections": []
+        },
+        {
+          "id": "7.2",
+          "title": "图的存储结构",
+          "page": 170,
+          "examScope": true,
+          "examScopeReason": "对应 ds-15（图的存储结构）。",
+          "subsections": [
+            {
+              "id": "7.2.1",
+              "title": "数组表示法"
+            },
+            {
+              "id": "7.2.2",
+              "title": "邻接表"
+            },
+            {
+              "id": "7.2.3",
+              "title": "十字链表"
+            },
+            {
+              "id": "7.2.4",
+              "title": "邻接多重表"
+            }
+          ]
+        },
+        {
+          "id": "7.3",
+          "title": "图的遍历",
+          "page": 177,
+          "examScope": true,
+          "examScopeReason": "对应 ds-16 图的遍历。",
+          "subsections": [
+            {
+              "id": "7.3.1",
+              "title": "深度优先搜索"
+            },
+            {
+              "id": "7.3.2",
+              "title": "广度优先搜索"
+            }
+          ]
+        },
+        {
+          "id": "7.4",
+          "title": "图的连通性问题",
+          "page": 180,
+          "examScope": true,
+          "examScopeReason": "对应 ds-17 最小生成树；连通性概念为遍历与 MST 基础。",
+          "subsections": [
+            {
+              "id": "7.4.1",
+              "title": "无向图的连通分量和生成树"
+            },
+            {
+              "id": "7.4.2",
+              "title": "有向图的强连通分量"
+            },
+            {
+              "id": "7.4.3",
+              "title": "最小生成树"
+            },
+            {
+              "id": "7.4.4",
+              "title": "关节点和重连通分量"
+            }
+          ]
+        },
+        {
+          "id": "7.5",
+          "title": "有向无环图及其应用",
+          "page": 189,
+          "examScope": true,
+          "examScopeReason": "对应 ds-19 拓扑排序、ds-20 关键路径。",
+          "subsections": [
+            {
+              "id": "7.5.1",
+              "title": "拓扑排序"
+            },
+            {
+              "id": "7.5.2",
+              "title": "关键路径"
+            }
+          ]
+        },
+        {
+          "id": "7.6",
+          "title": "最短路径",
+          "page": 196,
+          "examScope": true,
+          "examScopeReason": "对应 ds-18 最短路径。",
+          "subsections": [
+            {
+              "id": "7.6.1",
+              "title": "从某个源点到其余各顶点的最短路径"
+            },
+            {
+              "id": "7.6.2",
+              "title": "每一对顶点之间的最短路径"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "title": "动态存储管理",
+      "tocSource": "OCR 正文目录与标题行核实（data-structure-textbook.txt）",
+      "sections": [
+        {
+          "id": "8.1",
+          "title": "概述",
+          "page": 203,
+          "examScope": false,
+          "examScopeReason": "动态存储管理对应操作系统/编译专题，不在 25 考纲点内，考纲外了解。",
+          "subsections": []
+        },
+        {
+          "id": "8.2",
+          "title": "可利用空间表及分配方法",
+          "page": 205,
+          "examScope": false,
+          "examScopeReason": "考纲外了解内容。",
+          "subsections": []
+        },
+        {
+          "id": "8.3",
+          "title": "边界标识法",
+          "page": 208,
+          "examScope": false,
+          "examScopeReason": "考纲外了解内容。",
+          "subsections": [
+            {
+              "id": "8.3.1",
+              "title": "可利用空间表的结构"
+            },
+            {
+              "id": "8.3.2",
+              "title": "分配算法"
+            },
+            {
+              "id": "8.3.3",
+              "title": "回收算法"
+            }
+          ]
+        },
+        {
+          "id": "8.4",
+          "title": "伙伴系统",
+          "page": 213,
+          "examScope": false,
+          "examScopeReason": "考纲外了解内容。",
+          "subsections": [
+            {
+              "id": "8.4.1",
+              "title": "可利用空间表的结构"
+            },
+            {
+              "id": "8.4.2",
+              "title": "分配算法"
+            },
+            {
+              "id": "8.4.3",
+              "title": "回收算法"
+            }
+          ]
+        },
+        {
+          "id": "8.5",
+          "title": "无用单元收集",
+          "page": 216,
+          "examScope": false,
+          "examScopeReason": "考纲外了解内容。",
+          "subsections": []
+        },
+        {
+          "id": "8.6",
+          "title": "存储紧缩",
+          "page": 222,
+          "examScope": false,
+          "examScopeReason": "考纲外了解内容。",
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "title": "查找",
+      "tocSource": "OCR 正文目录与标题行核实（data-structure-textbook.txt）",
+      "sections": [
+        {
+          "id": "9.1",
+          "title": "静态查找表",
+          "page": 226,
+          "examScope": true,
+          "examScopeReason": "对应 ds-21 顺序查找与折半查找。",
+          "subsections": [
+            {
+              "id": "9.1.1",
+              "title": "顺序表的查找"
+            },
+            {
+              "id": "9.1.2",
+              "title": "有序表的查找"
+            },
+            {
+              "id": "9.1.3",
+              "title": "静态树表的查找"
+            },
+            {
+              "id": "9.1.4",
+              "title": "索引顺序表的查找"
+            }
+          ]
+        },
+        {
+          "id": "9.2",
+          "title": "动态查找表",
+          "page": 237,
+          "examScope": true,
+          "examScopeReason": "对应 ds-12 二叉排序树、ds-13 平衡二叉树、ds-14 B 树与 B+树。",
+          "subsections": [
+            {
+              "id": "9.2.1",
+              "title": "二叉排序树和平衡二叉树"
+            },
+            {
+              "id": "9.2.2",
+              "title": "B-树和 B+树"
+            },
+            {
+              "id": "9.2.3",
+              "title": "键树"
+            }
+          ]
+        },
+        {
+          "id": "9.3",
+          "title": "哈希表",
+          "page": 261,
+          "examScope": true,
+          "examScopeReason": "对应 ds-22 散列表。",
+          "subsections": [
+            {
+              "id": "9.3.1",
+              "title": "什么是哈希表"
+            },
+            {
+              "id": "9.3.2",
+              "title": "哈希函数的构造方法"
+            },
+            {
+              "id": "9.3.3",
+              "title": "处理冲突的方法"
+            },
+            {
+              "id": "9.3.4",
+              "title": "哈希表的查找及其分析"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "title": "内部排序",
+      "tocSource": "OCR 正文目录与标题行核实（data-structure-textbook.txt）",
+      "sections": [
+        {
+          "id": "10.1",
+          "title": "概述",
+          "page": 273,
+          "examScope": false,
+          "examScopeReason": "排序概述为评价背景，不属 25 考纲独立点。",
+          "subsections": []
+        },
+        {
+          "id": "10.2",
+          "title": "插入排序",
+          "page": 275,
+          "examScope": true,
+          "examScopeReason": "对应 ds-23 插入排序。",
+          "subsections": [
+            {
+              "id": "10.2.1",
+              "title": "直接插入排序"
+            },
+            {
+              "id": "10.2.2",
+              "title": "其他插入排序"
+            },
+            {
+              "id": "10.2.3",
+              "title": "希尔排序"
+            }
+          ]
+        },
+        {
+          "id": "10.3",
+          "title": "快速排序",
+          "page": 282,
+          "examScope": true,
+          "examScopeReason": "对应 ds-23 交换排序（快速排序）。",
+          "subsections": []
+        },
+        {
+          "id": "10.4",
+          "title": "选择排序",
+          "page": 287,
+          "examScope": true,
+          "examScopeReason": "选择排序（含堆排序）为学位考试常考内容，支撑 ds-23。",
+          "subsections": [
+            {
+              "id": "10.4.1",
+              "title": "简单选择排序"
+            },
+            {
+              "id": "10.4.2",
+              "title": "树形选择排序"
+            },
+            {
+              "id": "10.4.3",
+              "title": "堆排序"
+            }
+          ]
+        },
+        {
+          "id": "10.5",
+          "title": "归并排序",
+          "page": 293,
+          "examScope": true,
+          "examScopeReason": "对应 ds-24 归并排序。",
+          "subsections": []
+        },
+        {
+          "id": "10.6",
+          "title": "基数排序",
+          "page": 294,
+          "examScope": true,
+          "examScopeReason": "对应 ds-24 基数排序。",
+          "subsections": [
+            {
+              "id": "10.6.1",
+              "title": "多关键字的排序"
+            },
+            {
+              "id": "10.6.2",
+              "title": "链式基数排序"
+            }
+          ]
+        },
+        {
+          "id": "10.7",
+          "title": "各种内部排序方法的比较讨论",
+          "page": 298,
+          "examScope": false,
+          "examScopeReason": "综合比较讨论为总结性内容，考纲外了解。",
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "title": "外部排序",
+      "tocSource": "OCR 正文目录与标题行核实（data-structure-textbook.txt）",
+      "sections": [
+        {
+          "id": "11.1",
+          "title": "外存信息的存取",
+          "page": 303,
+          "examScope": false,
+          "examScopeReason": "外部排序不在 25 考纲点内；外存物理细节考纲外。",
+          "subsections": []
+        },
+        {
+          "id": "11.2",
+          "title": "外部排序的方法",
+          "page": 305,
+          "examScope": false,
+          "examScopeReason": "外部排序不在 25 考纲点内，仅作方法了解。",
+          "subsections": []
+        },
+        {
+          "id": "11.3",
+          "title": "多路平衡归并的实现",
+          "page": 307,
+          "examScope": false,
+          "examScopeReason": "外部排序不在 25 考纲点内。",
+          "subsections": []
+        },
+        {
+          "id": "11.4",
+          "title": "置换-选择排序",
+          "page": 309,
+          "examScope": false,
+          "examScopeReason": "外部排序不在 25 考纲点内。",
+          "subsections": []
+        },
+        {
+          "id": "11.5",
+          "title": "最佳归并树",
+          "page": 314,
+          "examScope": false,
+          "examScopeReason": "外部排序不在 25 考纲点内。",
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "title": "文件",
+      "tocSource": "OCR 正文目录与标题行核实（data-structure-textbook.txt）",
+      "sections": [
+        {
+          "id": "12.1",
+          "title": "有关文件的基本概念",
+          "page": 316,
+          "examScope": false,
+          "examScopeReason": "文件结构不在 25 考纲点内，考纲外了解。",
+          "subsections": []
+        },
+        {
+          "id": "12.2",
+          "title": "顺序文件",
+          "page": 318,
+          "examScope": false,
+          "examScopeReason": "考纲外了解内容。",
+          "subsections": []
+        },
+        {
+          "id": "12.3",
+          "title": "索引文件",
+          "page": 321,
+          "examScope": false,
+          "examScopeReason": "考纲外了解内容。",
+          "subsections": []
+        },
+        {
+          "id": "12.4",
+          "title": "ISAM 文件和 VSAM 文件",
+          "page": 323,
+          "examScope": false,
+          "examScopeReason": "考纲外了解内容。",
+          "subsections": [
+            {
+              "id": "12.4.1",
+              "title": "ISAM 文件"
+            },
+            {
+              "id": "12.4.2",
+              "title": "VSAM 文件"
+            }
+          ]
+        },
+        {
+          "id": "12.5",
+          "title": "直接存取文件(散列文件)",
+          "page": 327,
+          "examScope": false,
+          "examScopeReason": "考纲外了解内容。",
+          "subsections": []
+        },
+        {
+          "id": "12.6",
+          "title": "多关键字文件",
+          "page": 329,
+          "examScope": false,
+          "examScopeReason": "考纲外了解内容。",
+          "subsections": [
+            {
+              "id": "12.6.1",
+              "title": "多重表文件"
+            },
+            {
+              "id": "12.6.2",
+              "title": "倒排文件"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

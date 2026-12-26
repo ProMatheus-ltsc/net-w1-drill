@@ -1,0 +1,1355 @@
+[
+  {
+    "subject": "ds",
+    "moduleId": 9,
+    "title": "树与二叉树基础",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "树的术语：度（孩子个数）、叶子（度0）、双亲/孩子/兄弟/祖先/子孙、层次从根计第1层、深度为最大层次号。"
+      },
+      {
+        "key": "P2",
+        "text": "二叉树定义：每个结点至多两个孩子且严格区分左右子树，即使只有一个孩子也要分清左右；空树也是二叉树。"
+      },
+      {
+        "key": "P3",
+        "text": "性质一：第 i 层最多有 2^(i-1) 个结点（根在第1层）。"
+      },
+      {
+        "key": "P4",
+        "text": "性质二：深度为 k 的二叉树最多 2^k−1 个结点，最少 k 个结点（单支树）。"
+      },
+      {
+        "key": "P5",
+        "text": "性质三：叶子数 n₀ = n₂ + 1（n₂ 为度2结点数），由边数 n−1=n₁+2n₂ 与 n=n₀+n₁+n₂ 联立推出。"
+      },
+      {
+        "key": "P6",
+        "text": "满二叉树/完全二叉树：满树每层达最大；完全二叉树除末层外每层满、末层靠左连续；编号 i 左孩子2i、右孩子2i+1、双亲 ⌊i/2⌋。"
+      }
+    ],
+    "partialCriterion": "只在选项里出现度/叶子/编号等名词而未做计数或公式判别；本模块各要点均由计算题或定义辨析题直接考查。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds9b01",
+          "ds9i10",
+          "ds9c08"
+        ],
+        "P2": [
+          "ds9b02",
+          "ds9c08"
+        ],
+        "P3": [
+          "ds9b03",
+          "ds9i04",
+          "ds9c06"
+        ],
+        "P4": [
+          "ds9b04",
+          "ds9b06",
+          "ds9i07",
+          "ds9i08",
+          "ds9c03",
+          "ds9c06",
+          "ds9c10"
+        ],
+        "P5": [
+          "ds9b05",
+          "ds9i01",
+          "ds9i02",
+          "ds9i03",
+          "ds9i09",
+          "ds9c01",
+          "ds9c02",
+          "ds9c03",
+          "ds9c04",
+          "ds9c09"
+        ],
+        "P6": [
+          "ds9b07",
+          "ds9b08",
+          "ds9b09",
+          "ds9b10",
+          "ds9i05",
+          "ds9i06",
+          "ds9c05",
+          "ds9c07"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "逐题手算复核：层内结点数、满二叉树结点数 2^k−1、n₀=n₂+1、完全二叉树编号 2i/2i+1/⌊i/2⌋ 与叶子数（奇/偶数结点 n₁=0/1）全部与答案、解析一致；未发现超纲、串章或近似重复题。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds9b01",
+          "ds9i10",
+          "ds9c08"
+        ],
+        "P2": [
+          "ds9b02",
+          "ds9c08"
+        ],
+        "P3": [
+          "ds9b03",
+          "ds9i04",
+          "ds9c06"
+        ],
+        "P4": [
+          "ds9b04",
+          "ds9b06",
+          "ds9i07",
+          "ds9i08",
+          "ds9c03",
+          "ds9c06",
+          "ds9c10"
+        ],
+        "P5": [
+          "ds9b05",
+          "ds9i01",
+          "ds9i02",
+          "ds9i03",
+          "ds9i09",
+          "ds9c01",
+          "ds9c02",
+          "ds9c03",
+          "ds9c04",
+          "ds9c09"
+        ],
+        "P6": [
+          "ds9b07",
+          "ds9b08",
+          "ds9b09",
+          "ds9b10",
+          "ds9i05",
+          "ds9i06",
+          "ds9c05",
+          "ds9c07"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "未改题；复算结论同 before，6 个要点全部由三档题直接考查。"
+    },
+    "repairs": []
+  },
+  {
+    "subject": "ds",
+    "moduleId": 10,
+    "title": "二叉树遍历与线索二叉树",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "四种遍历：前序根→左→右、中序左→根→右、后序左→右→根、层序按层从上到下；前三种用递归/栈，层序借助队列。"
+      },
+      {
+        "key": "P2",
+        "text": "序列还原：前序首/后序末是根，用中序划分左右子树；前+中、中+后可唯一确定二叉树，前+后不能唯一确定。"
+      },
+      {
+        "key": "P3",
+        "text": "线索化原因：n 个结点二叉链表共 2n 个指针域，n−1 个被孩子指针占用，剩 n+1 个空指针。"
+      },
+      {
+        "key": "P4",
+        "text": "标志位：ltag=0 左孩子/1 前驱线索；rtag=0 右孩子/1 后继线索。"
+      },
+      {
+        "key": "P5",
+        "text": "中序线索上找前驱后继：rtag=1 右指针即后继，否则后继为右子树最左下结点；ltag=1 左指针即前驱，否则前驱为左子树最右下结点。"
+      },
+      {
+        "key": "P6",
+        "text": "线索可按先/中/后序分别构造，中序线索最常用，可脱离栈和递归完成中序遍历。"
+      }
+    ],
+    "partialCriterion": "只考标志位含义或某一条前驱/后继规则，未涉及“可按多种遍历次序线索化、中序最常用”这一边角要点；该要点仅在卡片陈述、三档题未直接命题。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds10b01",
+          "ds10b02",
+          "ds10b03",
+          "ds10b04",
+          "ds10b10",
+          "ds10i01",
+          "ds10i02",
+          "ds10i03",
+          "ds10i09",
+          "ds10c10"
+        ],
+        "P2": [
+          "ds10b08",
+          "ds10i04",
+          "ds10i05",
+          "ds10i07",
+          "ds10c01",
+          "ds10c05",
+          "ds10c06",
+          "ds10c08"
+        ],
+        "P3": [
+          "ds10b05",
+          "ds10i06",
+          "ds10c02",
+          "ds10c09"
+        ],
+        "P4": [
+          "ds10b06",
+          "ds10b07",
+          "ds10c04"
+        ],
+        "P5": [
+          "ds10b09",
+          "ds10i08",
+          "ds10c03",
+          "ds10c07"
+        ],
+        "P6": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [
+        "P6"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "ds10i09"
+      ],
+      "notes": "独立重画树并复核三种遍历与还原序列：前序 ABDEGCFH/中序 DBGEACHF 还原后后序 DGEBHFCA、后序 dabec/中序 debac 还原后前序 cedba 均与答案一致；唯一存疑为 ds10i09：层序按 A→B,C→D,E 应为 ABCDE（下标0），原答案标 2（ABDCE），解析“先 A 再 B、C 最后 D、E”与其所选选项自相矛盾，判定答案下标误标。P6 为卡片边角要点，三档题未直接命题，记 partial。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds10b01",
+          "ds10b02",
+          "ds10b03",
+          "ds10b04",
+          "ds10b10",
+          "ds10i01",
+          "ds10i02",
+          "ds10i03",
+          "ds10i09",
+          "ds10c10"
+        ],
+        "P2": [
+          "ds10b08",
+          "ds10i04",
+          "ds10i05",
+          "ds10i07",
+          "ds10c01",
+          "ds10c05",
+          "ds10c06",
+          "ds10c08"
+        ],
+        "P3": [
+          "ds10b05",
+          "ds10i06",
+          "ds10c02",
+          "ds10c09"
+        ],
+        "P4": [
+          "ds10b06",
+          "ds10b07",
+          "ds10c04"
+        ],
+        "P5": [
+          "ds10b09",
+          "ds10i08",
+          "ds10c03",
+          "ds10c07"
+        ],
+        "P6": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "partialPoints": [
+        "P6"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "已改正 ds10i09 答案为下标 0（ABCDE）并重写解析；复核层序序列正确。P6 仍为 partial：该“可按多次序线索化、中序最常用”属卡片边角陈述，现有标志位/前驱后继题已覆盖线索化主干，不另占槽位命题。"
+    },
+    "repairs": [
+      {
+        "questionId": "ds10i09",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "层序序列答案下标误标：按 A→B、C→D、E 层序应为 ABCDE（下标0），原标 2（ABDCE）且解析与所选选项自相矛盾；独立重画树复核后改正答案下标并改写解析。",
+        "oldSummary": "A 根、B/C 孩子，D 为 B 右孩子、E 为 C 左孩子，层序序列原答 ABDCE（下标2）。",
+        "newSummary": "同一树层序从上到下、同层从左到右为 ABCDE（下标0）。"
+      }
+    ]
+  },
+  {
+    "subject": "ds",
+    "moduleId": 11,
+    "title": "树、森林与哈夫曼树",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "树的三种存储：双亲表示法（数组记双亲下标）、孩子表示法（孩子链表）、孩子兄弟表示法（二叉链表：左第一孩子、右下一兄弟）。"
+      },
+      {
+        "key": "P2",
+        "text": "树/森林转二叉树：左孩子右兄弟；森林第一棵树作根，其余树根沿右子树链挂接。"
+      },
+      {
+        "key": "P3",
+        "text": "遍历对应：树先根遍历=对应二叉树先序，树后根遍历=对应二叉树中序；森林亦有先序、中序（后根）两套次序。"
+      },
+      {
+        "key": "P4",
+        "text": "哈夫曼构造：每次选权值最小两棵树合并，新根为两权之和；n 个叶子共 2n−1 个结点，无度为1的结点。"
+      },
+      {
+        "key": "P5",
+        "text": "WPL=Σ 叶子权值×路径长度，等于各次合并产生的新根权值之和；独立复算给定权值序列的 WPL。"
+      },
+      {
+        "key": "P6",
+        "text": "哈夫曼编码：左0右1，是前缀编码（任一编码非另一编码前缀）；权值越大离根越近、编码越短。"
+      }
+    ],
+    "partialCriterion": "只在选项中出现前缀码/编码长度名词而未做前缀判别或 WPL 计算；本模块各要点均由构造、计算或编码辨析题直接考查。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds11b01",
+          "ds11b02",
+          "ds11b07",
+          "ds11i07",
+          "ds11c05"
+        ],
+        "P2": [
+          "ds11b08",
+          "ds11i08",
+          "ds11c04"
+        ],
+        "P3": [
+          "ds11i05",
+          "ds11i06",
+          "ds11c08"
+        ],
+        "P4": [
+          "ds11b03",
+          "ds11b04",
+          "ds11b05",
+          "ds11i02",
+          "ds11i04",
+          "ds11c02",
+          "ds11c06",
+          "ds11c09",
+          "ds11c10"
+        ],
+        "P5": [
+          "ds11i01",
+          "ds11i03",
+          "ds11c01",
+          "ds11c03",
+          "ds11c07"
+        ],
+        "P6": [
+          "ds11b06",
+          "ds11i09",
+          "ds11i10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "独立合并最小权值复算 WPL：2/3/4/7 为 30、1/2/3/4/5 为 33、4/5/6/7/8 为 69，均等于合并新权值之和，与答案解析一致；2n−1 结点、无度1结点、前缀码判别（B 组 0/10/110/111 互不为前缀）全部正确，未发现超纲或串章。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds11b01",
+          "ds11b02",
+          "ds11b07",
+          "ds11i07",
+          "ds11c05"
+        ],
+        "P2": [
+          "ds11b08",
+          "ds11i08",
+          "ds11c04"
+        ],
+        "P3": [
+          "ds11i05",
+          "ds11i06",
+          "ds11c08"
+        ],
+        "P4": [
+          "ds11b03",
+          "ds11b04",
+          "ds11b05",
+          "ds11i02",
+          "ds11i04",
+          "ds11c02",
+          "ds11c06",
+          "ds11c09",
+          "ds11c10"
+        ],
+        "P5": [
+          "ds11i01",
+          "ds11i03",
+          "ds11c01",
+          "ds11c03",
+          "ds11c07"
+        ],
+        "P6": [
+          "ds11b06",
+          "ds11i09",
+          "ds11i10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "未改题；复算结论同 before，6 个要点全覆盖。"
+    },
+    "repairs": []
+  },
+  {
+    "subject": "ds",
+    "moduleId": 12,
+    "title": "二叉排序树与平衡二叉树",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "BST 定义：左子树所有结点<根<右子树所有结点，左右子树亦为 BST；中序遍历得到递增有序序列。"
+      },
+      {
+        "key": "P2",
+        "text": "查找与插入：从根比较，小走左大走右，新结点挂叶子位置；平衡良好平均 O(log n)，有序插入退化成单支树最坏 O(n)。"
+      },
+      {
+        "key": "P3",
+        "text": "BST 删除：叶子直接删；单孩子用孩子顶替；两孩子用右子树最左（或左子树最右）结点值替换后再删该后继。"
+      },
+      {
+        "key": "P4",
+        "text": "AVL 定义：首先是 BST，任意结点平衡因子=左子树高−右子树高，只能取 −1、0、1。"
+      },
+      {
+        "key": "P5",
+        "text": "失衡与旋转：自底向上找第一个越界祖先；LL 右旋、RR 左旋、LR 先左旋后右旋、RL 先右旋后左旋。"
+      },
+      {
+        "key": "P6",
+        "text": "AVL 性质：旋转后仍保持 BST 性质且平衡因子不越界，树高 O(log n)，查找/插入/删除均 O(log n)。"
+      }
+    ],
+    "partialCriterion": "只复述 BST 左右大小关系而未做插入路径/退化复杂度辨析；只记旋转方向而未结合平衡因子判定失衡类型。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds12b01",
+          "ds12b02",
+          "ds12b03",
+          "ds12c01"
+        ],
+        "P2": [
+          "ds12b06",
+          "ds12b07",
+          "ds12b08",
+          "ds12i03",
+          "ds12i04",
+          "ds12i05",
+          "ds12i10",
+          "ds12c02",
+          "ds12c07"
+        ],
+        "P3": [
+          "ds12i06",
+          "ds12c06"
+        ],
+        "P4": [
+          "ds12b04",
+          "ds12b05",
+          "ds12i07",
+          "ds12i08",
+          "ds12i09",
+          "ds12c04"
+        ],
+        "P5": [
+          "ds12b09",
+          "ds12i01",
+          "ds12i02",
+          "ds12c03",
+          "ds12c10"
+        ],
+        "P6": [
+          "ds12b07",
+          "ds12b10",
+          "ds12i10",
+          "ds12c05",
+          "ds12c08",
+          "ds12c09"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "按 45/24/53/12/37/93 序列走查 BST 插入路径（37 为 24 右孩子，查找比较 3 次）、按 16/3/7/11/20/18 中序递增排序、对称插入 5/3/8/2/4/7/9 各结点 BF=0，均与答案解析一致；四种旋转方向、平衡因子取值与 O(log n) 复杂度正确，未发现超纲串章。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds12b01",
+          "ds12b02",
+          "ds12b03",
+          "ds12c01"
+        ],
+        "P2": [
+          "ds12b06",
+          "ds12b07",
+          "ds12b08",
+          "ds12i03",
+          "ds12i04",
+          "ds12i05",
+          "ds12i10",
+          "ds12c02",
+          "ds12c07"
+        ],
+        "P3": [
+          "ds12i06",
+          "ds12c06"
+        ],
+        "P4": [
+          "ds12b04",
+          "ds12b05",
+          "ds12i07",
+          "ds12i08",
+          "ds12i09",
+          "ds12c04"
+        ],
+        "P5": [
+          "ds12b09",
+          "ds12i01",
+          "ds12i02",
+          "ds12c03",
+          "ds12c10"
+        ],
+        "P6": [
+          "ds12b07",
+          "ds12b10",
+          "ds12i10",
+          "ds12c05",
+          "ds12c08",
+          "ds12c09"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "未改题；复算结论同 before，6 个要点全覆盖。"
+    },
+    "repairs": []
+  },
+  {
+    "subject": "ds",
+    "moduleId": 13,
+    "title": "B树与B+树",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "B树定义：多路平衡查找树；m 阶 B 树每个结点最多 m−1 个关键字、m 棵子树。"
+      },
+      {
+        "key": "P2",
+        "text": "结点容量：除根外非叶结点 ⌈m/2⌉−1 ≤ k ≤ m−1、至少 ⌈m/2⌉ 棵子树；根若非叶至少 1 个关键字；子树数=关键字数+1。"
+      },
+      {
+        "key": "P3",
+        "text": "分裂与平衡：插入满员后分裂、中间关键字上升父结点；删除低于下限可向兄弟借或合并；所有叶子位于同一层。"
+      },
+      {
+        "key": "P4",
+        "text": "B+树结构：非叶结点只是索引、其关键字为下层叶子副本，全部关键字都出现在最下层叶子。"
+      },
+      {
+        "key": "P5",
+        "text": "叶子链表：B+树叶子按关键字有序用指针连成链表，可从根向下查找，也可沿链表顺序扫描。"
+      },
+      {
+        "key": "P6",
+        "text": "B/B+对比：B树命中可能在内部结点；B+树每次检索都走到叶子层，路径稳定，特别适合区间检索与顺序输出。"
+      }
+    ],
+    "partialCriterion": "只在选项中出现多路/链表等名词而未做阶数—关键字数—子树数换算或 B/B+ 适用场景区分。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds13b02",
+          "ds13b03",
+          "ds13i01",
+          "ds13i07",
+          "ds13i10",
+          "ds13c10"
+        ],
+        "P2": [
+          "ds13b01",
+          "ds13b04",
+          "ds13b06",
+          "ds13b09",
+          "ds13i02",
+          "ds13i03",
+          "ds13c02",
+          "ds13c04",
+          "ds13c06",
+          "ds13c07"
+        ],
+        "P3": [
+          "ds13b10",
+          "ds13i04",
+          "ds13i06",
+          "ds13c01"
+        ],
+        "P4": [
+          "ds13b07",
+          "ds13i05",
+          "ds13c03",
+          "ds13c09"
+        ],
+        "P5": [
+          "ds13b05",
+          "ds13b08",
+          "ds13i05",
+          "ds13i09",
+          "ds13c05",
+          "ds13c08"
+        ],
+        "P6": [
+          "ds13i08",
+          "ds13c03",
+          "ds13c05",
+          "ds13c08"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算阶数换算：5 阶最多 4 关键字/最少 2 关键字/至少 3 子树，7 阶最少 3 关键字，3 阶范围 1≤k≤2；5 阶 5 关键字分裂左2右2、子树数=关键字数+1，均与答案一致；B+树叶子链表、必走叶子层、擅范围检索等对比正确，未发现超纲串章。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds13b02",
+          "ds13b03",
+          "ds13i01",
+          "ds13i07",
+          "ds13i10",
+          "ds13c10"
+        ],
+        "P2": [
+          "ds13b01",
+          "ds13b04",
+          "ds13b06",
+          "ds13b09",
+          "ds13i02",
+          "ds13i03",
+          "ds13c02",
+          "ds13c04",
+          "ds13c06",
+          "ds13c07"
+        ],
+        "P3": [
+          "ds13b10",
+          "ds13i04",
+          "ds13i06",
+          "ds13c01"
+        ],
+        "P4": [
+          "ds13b07",
+          "ds13i05",
+          "ds13c03",
+          "ds13c09"
+        ],
+        "P5": [
+          "ds13b05",
+          "ds13b08",
+          "ds13i05",
+          "ds13i09",
+          "ds13c05",
+          "ds13c08"
+        ],
+        "P6": [
+          "ds13i08",
+          "ds13c03",
+          "ds13c05",
+          "ds13c08"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "未改题；复算结论同 before，6 个要点全覆盖。"
+    },
+    "repairs": []
+  },
+  {
+    "subject": "ds",
+    "moduleId": 14,
+    "title": "图的基本概念与存储",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "图的组成：顶点集合 V、边集合 E；边不标方向为无向图，带方向为有向图（边称弧），边上可附带权值。"
+      },
+      {
+        "key": "P2",
+        "text": "完全图边数：无向完全图 n(n−1)/2，有向完全图 n(n−1)。"
+      },
+      {
+        "key": "P3",
+        "text": "度：无向图顶点度为关联边数，度数之和=2e；有向图度=入度+出度，入度之和=出度之和=e。"
+      },
+      {
+        "key": "P4",
+        "text": "邻接矩阵：n×n 数组，空间 O(n²)，判边 O(1)，无向图矩阵沿主对角线对称。"
+      },
+      {
+        "key": "P5",
+        "text": "邻接表：空间 O(n+e)；无向边在边表出现两次，有向邻接表只存出边，查入度需逆邻接表或扫描全表。"
+      },
+      {
+        "key": "P6",
+        "text": "存储选择：边接近 n² 的稠密图适合邻接矩阵，边很少的稀疏图适合邻接表。"
+      }
+    ],
+    "partialCriterion": "只在度数/存储题中间接区分有向无向，而未直接考查无向/有向图的定义或 V/E、边权等概念组成。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [],
+        "P2": [
+          "ds14b01",
+          "ds14b02",
+          "ds14i01",
+          "ds14i02",
+          "ds14c01"
+        ],
+        "P3": [
+          "ds14b03",
+          "ds14b10",
+          "ds14i03",
+          "ds14i05",
+          "ds14i10",
+          "ds14c02",
+          "ds14c05",
+          "ds14c07",
+          "ds14c09"
+        ],
+        "P4": [
+          "ds14b04",
+          "ds14b06",
+          "ds14b09",
+          "ds14i06",
+          "ds14i07",
+          "ds14i09",
+          "ds14c03",
+          "ds14c06"
+        ],
+        "P5": [
+          "ds14b05",
+          "ds14b07",
+          "ds14b08",
+          "ds14i04",
+          "ds14i05",
+          "ds14i08",
+          "ds14c04",
+          "ds14c07",
+          "ds14c08",
+          "ds14c10"
+        ],
+        "P6": [
+          "ds14b08",
+          "ds14i06",
+          "ds14c06",
+          "ds14c10"
+        ]
+      },
+      "fullPoints": [
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [
+        "P1"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [
+        [
+          "ds14i09",
+          "ds15c09"
+        ]
+      ],
+      "suspectAnswerIds": [],
+      "notes": "复算完全图边数（5 无向10、4 有向12、6 无向15）、度数和（2e=12、入度和=e=8）、矩阵元素 10×10=100、无向边表 2e/有向边表 e、顶点3 与顶点1 度数（3、2），均与答案一致；P1（图的组成/无向有向定义）仅在度与存储题中间接区分、无直接定义题，记 partial。ds14i09 与 ds15c09 题干同为裸题「下列说法正确的是」，跨模块题干撞车，记 duplicatePairs。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds14i10"
+        ],
+        "P2": [
+          "ds14b01",
+          "ds14b02",
+          "ds14i01",
+          "ds14i02",
+          "ds14c01"
+        ],
+        "P3": [
+          "ds14b03",
+          "ds14b10",
+          "ds14i03",
+          "ds14i05",
+          "ds14c02",
+          "ds14c05",
+          "ds14c07",
+          "ds14c09"
+        ],
+        "P4": [
+          "ds14b04",
+          "ds14b06",
+          "ds14b09",
+          "ds14i06",
+          "ds14i07",
+          "ds14i09",
+          "ds14c03",
+          "ds14c06"
+        ],
+        "P5": [
+          "ds14b05",
+          "ds14b07",
+          "ds14b08",
+          "ds14i04",
+          "ds14i05",
+          "ds14i08",
+          "ds14c04",
+          "ds14c07",
+          "ds14c08",
+          "ds14c10"
+        ],
+        "P6": [
+          "ds14b08",
+          "ds14i06",
+          "ds14c06",
+          "ds14c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "ds14i10 由重复度较高的“度=关联边数”题改为无向图定义题，补齐 P1；ds14i09 题干补全为邻接矩阵/邻接表语境，消除与 ds15c09 的裸题干撞车。替换后独立复核：新题正确项为“无向图”，选项互斥无歧义，improve source 仍为过渡题自编，原度概念由 b03/b10/c05 等覆盖。"
+    },
+    "repairs": [
+      {
+        "questionId": "ds14i10",
+        "tier": "improve",
+        "kind": "replace-missing-point",
+        "reason": "卡片 P1（图的组成、无向/有向图定义）三档题未直接命题，原 i10“度=关联边数”与 b03/b10 重复度高；改为无向图定义题补齐要点，source 保留“本节点知识卡·过渡题（自编）”。",
+        "oldSummary": "无向图顶点度为 d，则与 v 关联的边数为 d。",
+        "newSummary": "边不区分方向、两顶点至多一条边的图称为无向图（辨析有向图/完全图/强连通图）。"
+      },
+      {
+        "questionId": "ds14i09",
+        "tier": "improve",
+        "kind": "dedupe",
+        "reason": "题干为裸题「下列说法正确的是」，与 ds15c09 题干撞车；补全为限定邻接矩阵与邻接表语境的题干，选项与答案下标保持不变。",
+        "oldSummary": "下列说法正确的是（ ）（邻接矩阵/邻接表空间与判边效率）。",
+        "newSummary": "关于邻接矩阵与邻接表的存储空间及判边效率，下列说法正确的是（ ）。"
+      }
+    ]
+  },
+  {
+    "subject": "ds",
+    "moduleId": 15,
+    "title": "图的遍历与连通性",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "DFS：一条路走到底再回溯，借助栈或递归；邻接表 O(n+e)，邻接矩阵 O(n²)。"
+      },
+      {
+        "key": "P2",
+        "text": "BFS：按层次由近及远逐层访问，借助队列保存已访问顶点的邻接点。"
+      },
+      {
+        "key": "P3",
+        "text": "访问标记：图含回路，必须用标记数组记录已访问顶点，避免重复进入与死循环。"
+      },
+      {
+        "key": "P4",
+        "text": "生成树：含全部 n 个顶点、只有 n−1 条边的树，分 DFS 生成树与 BFS 生成树。"
+      },
+      {
+        "key": "P5",
+        "text": "连通分量：无向图的极大连通子图；从任一未访问顶点遍历一次得到一个连通分量。"
+      },
+      {
+        "key": "P6",
+        "text": "非连通图需从每个未访问顶点分别出发；有向图中任意两点互相可达的子图为强连通分量。"
+      }
+    ],
+    "partialCriterion": "只复述 DFS/BFS 名称而未给出辅助结构、复杂度或序列；只在选项中出现连通分量名词而未做分量个数判定。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds15b01",
+          "ds15b06",
+          "ds15i01",
+          "ds15i02",
+          "ds15i10",
+          "ds15c01",
+          "ds15c06"
+        ],
+        "P2": [
+          "ds15b02",
+          "ds15b07",
+          "ds15i05",
+          "ds15i09",
+          "ds15c02",
+          "ds15c07"
+        ],
+        "P3": [
+          "ds15b08",
+          "ds15i08",
+          "ds15c09"
+        ],
+        "P4": [
+          "ds15b05",
+          "ds15b10",
+          "ds15i07",
+          "ds15c05",
+          "ds15c08"
+        ],
+        "P5": [
+          "ds15b03",
+          "ds15b04",
+          "ds15i03",
+          "ds15i04",
+          "ds15c03",
+          "ds15c04",
+          "ds15c10"
+        ],
+        "P6": [
+          "ds15b09",
+          "ds15i06",
+          "ds15c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [
+        [
+          "ds14i09",
+          "ds15c09"
+        ]
+      ],
+      "suspectAnswerIds": [],
+      "notes": "按邻接点编号升序手算遍历：边 1-2/1-3/2-4/3-4/4-5，DFS 为 1,2,4,3,5、BFS 为 1,2,3,4,5，与答案一致；连通分量 {1,2,3}/{4,5} 为 2、3+3+2 分量生成树边数和 5、邻接表 O(n+e)/矩阵 O(n²) 均正确；ds15c09 裸题干与 ds14i09 撞车，记 duplicatePairs。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds15b01",
+          "ds15b06",
+          "ds15i01",
+          "ds15i02",
+          "ds15i10",
+          "ds15c01",
+          "ds15c06"
+        ],
+        "P2": [
+          "ds15b02",
+          "ds15b07",
+          "ds15i05",
+          "ds15i09",
+          "ds15c02",
+          "ds15c07"
+        ],
+        "P3": [
+          "ds15b08",
+          "ds15i08",
+          "ds15c09"
+        ],
+        "P4": [
+          "ds15b05",
+          "ds15b10",
+          "ds15i07",
+          "ds15c05",
+          "ds15c08"
+        ],
+        "P5": [
+          "ds15b03",
+          "ds15b04",
+          "ds15i03",
+          "ds15i04",
+          "ds15c03",
+          "ds15c04",
+          "ds15c10"
+        ],
+        "P6": [
+          "ds15b09",
+          "ds15i06",
+          "ds15c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "ds15c09 题干补全为图遍历/访问标记语境，消除与 ds14i09 的裸题干撞车；选项与答案不变。其余复算结论同 before，6 个要点全覆盖。"
+    },
+    "repairs": [
+      {
+        "questionId": "ds15c09",
+        "tier": "challenge",
+        "kind": "dedupe",
+        "reason": "题干为裸题「下列说法正确的是」，与 ds14i09 题干撞车；补全为图的遍历与访问标记语境，选项、答案下标与 syllabusId 保持不变。",
+        "oldSummary": "下列说法正确的是（ ）（图遍历与访问标记）。",
+        "newSummary": "关于图的遍历过程与访问标记，下列说法正确的是（ ）。"
+      }
+    ]
+  },
+  {
+    "subject": "ds",
+    "moduleId": 16,
+    "title": "最小生成树",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "MST 定义：连通全部顶点、只保留 n−1 条边且不成环，边权总和最小；生成树必须包含全部顶点。"
+      },
+      {
+        "key": "P2",
+        "text": "Prim：维护已加入顶点集合，每次挑已选到未选之间权值最小的边；邻接矩阵实现 O(n²)，适合稠密图。"
+      },
+      {
+        "key": "P3",
+        "text": "Kruskal：边按权从小到大排序，两端尚未连通（不成环）才加入，用并查集判环；O(e log e)，适合稀疏图。"
+      },
+      {
+        "key": "P4",
+        "text": "选边纪律：新边两端已在同一连通分量内则加入必成环，必须舍弃；MST 始终保持无环。"
+      },
+      {
+        "key": "P5",
+        "text": "唯一性：边权互异时 MST 唯一；存在等权边时形态可能不同，但最小权值和唯一。"
+      },
+      {
+        "key": "P6",
+        "text": "复杂度对比：Prim 围绕顶点扩张 O(n²) 适合稠密图，Kruskal 围绕边排序 O(e log e) 适合稀疏图。"
+      }
+    ],
+    "partialCriterion": "只记算法名称而未区分顶点扩张/边排序思路、适用图或复杂度；只复述 n−1 边而未做 WPL 式权值和计算。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds16b01",
+          "ds16b06",
+          "ds16b10",
+          "ds16i01",
+          "ds16i08",
+          "ds16c03",
+          "ds16c08"
+        ],
+        "P2": [
+          "ds16b02",
+          "ds16b04",
+          "ds16b07",
+          "ds16i04",
+          "ds16i07",
+          "ds16c02",
+          "ds16c06"
+        ],
+        "P3": [
+          "ds16b03",
+          "ds16b05",
+          "ds16b08",
+          "ds16b09",
+          "ds16i05",
+          "ds16i09",
+          "ds16c05",
+          "ds16c10"
+        ],
+        "P4": [
+          "ds16i08",
+          "ds16c05"
+        ],
+        "P5": [
+          "ds16i02",
+          "ds16i03",
+          "ds16c07",
+          "ds16c09"
+        ],
+        "P6": [
+          "ds16b07",
+          "ds16b08",
+          "ds16i06",
+          "ds16i09",
+          "ds16c06",
+          "ds16c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "Kruskal 手算两条样例：4 顶点 A-B1/B-C1/C-D2 权值和 4；5 顶点 2-3(1)/1-2(2)/4-5(2)/2-4(3) 权值和 8，其余成环边舍弃，与答案一致；Prim 从 {1} 首条跨边 1-2(2)、MST 边数 n−1、等权边形态不同但权值和唯一、O(n²)/O(e log e) 适用图均正确，未发现超纲串章。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": [
+          "ds16b01",
+          "ds16b06",
+          "ds16b10",
+          "ds16i01",
+          "ds16i08",
+          "ds16c03",
+          "ds16c08"
+        ],
+        "P2": [
+          "ds16b02",
+          "ds16b04",
+          "ds16b07",
+          "ds16i04",
+          "ds16i07",
+          "ds16c02",
+          "ds16c06"
+        ],
+        "P3": [
+          "ds16b03",
+          "ds16b05",
+          "ds16b08",
+          "ds16b09",
+          "ds16i05",
+          "ds16i09",
+          "ds16c05",
+          "ds16c10"
+        ],
+        "P4": [
+          "ds16i08",
+          "ds16c05"
+        ],
+        "P5": [
+          "ds16i02",
+          "ds16i03",
+          "ds16c07",
+          "ds16c09"
+        ],
+        "P6": [
+          "ds16b07",
+          "ds16b08",
+          "ds16i06",
+          "ds16i09",
+          "ds16c06",
+          "ds16c10"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "未改题；复算结论同 before，6 个要点全覆盖。"
+    },
+    "repairs": []
+  }
+]

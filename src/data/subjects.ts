@@ -4,6 +4,8 @@ import { DB_ALL_QUESTIONS, DB_MOCK, DB_MODULES } from './db-course';
 import { W2_ALL_QUESTIONS, W2_MODULES } from './network-w2';
 import { W34_ALL_QUESTIONS, W34_MODULES } from './network-w34';
 import { buildMockQuestions } from './mock-build';
+import { attachPrereqs, CS_PREREQS, EN_PREREQS } from './prereqs';
+import { applyCoveragePatches } from './coverage-patches';
 import { MOCK_PAPER_SPECS, type MockEssayQuestion } from './mock-essay';
 import { ENGLISH_ALL_QUESTIONS, ENGLISH_PAPER, ENGLISH_QUESTIONS, type EnglishPaper } from './english';
 import { EN_ALL_QUESTIONS, EN_METHOD_CARDS, EN_NODES } from './english-modules';
@@ -57,6 +59,11 @@ export type TierSubjectId = 'network' | 'ds' | 'db';
 export const TIER_SUBJECTS: TierSubjectId[] = ['network', 'ds', 'db'];
 export const SUBJECT_ORDER: SubjectId[] = ['network', 'ds', 'db', 'english'];
 
+const NETWORK_MODULES = applyCoveragePatches('network', attachPrereqs([...NET_MODULES, ...W2_MODULES, ...W34_MODULES], CS_PREREQS.network));
+const DS_MODULES_P = applyCoveragePatches('ds', attachPrereqs(DS_MODULES, CS_PREREQS.ds));
+const DB_MODULES_P = applyCoveragePatches('db', attachPrereqs(DB_MODULES, CS_PREREQS.db));
+const EN_MODULES_P = attachPrereqs(EN_NODES, EN_PREREQS);
+
 export const SUBJECTS: Record<SubjectId, Subject> = {
   network: {
     id: 'network',
@@ -66,7 +73,7 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     english: 'Computer Networks',
     desc: '网络体系与物理层、数据链路层、网络层路由、传输层、应用层与安全排障；共 18 个知识点节点：01—05 网络概述与体系结构、06—10 数据通信与局域网、11—14 IPv4 地址/子网划分/ARP/ICMP/路由转发、15—18 传输层/应用层/网络安全与无线局域网',
     textbook: '《计算机网络技术》（刘五苟，东北师范大学出版社）',
-    modules: [...NET_MODULES, ...W2_MODULES, ...W34_MODULES],
+    modules: NETWORK_MODULES,
     allQuestions: { ...NET_ALL_QUESTIONS, ...W2_ALL_QUESTIONS, ...W34_ALL_QUESTIONS },
     mock: {
       ...NET_MOCK,
@@ -86,7 +93,7 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     english: 'Data Structures',
     desc: '共 22 个知识点节点（全部按课前预习设计）：复杂度、顺序表、单链表、循环/双向链表、栈与递归、队列、串与模式匹配、数组矩阵与广义表、树与二叉树基础、遍历与线索二叉树、树/森林与哈夫曼树、BST 与 AVL、B 树与 B+ 树、图的概念与存储、图遍历与连通性、最小生成树、最短路径、拓扑排序与关键路径、顺序/折半/分块查找、散列表、插入/交换/选择排序、归并/基数/外部排序',
     textbook: '《数据结构（C 语言版）》（严蔚敏、吴伟民，清华大学出版社）',
-    modules: DS_MODULES,
+    modules: DS_MODULES_P,
     allQuestions: DS_ALL_QUESTIONS,
     mock: DS_MOCK,
     sourceNote:
@@ -99,12 +106,12 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     name: '数据库原理',
     english: 'Database Systems',
     desc: '共 20 个知识点节点（全部按课前预习设计）：数据库系统与数据管理、数据模型与三级模式、关系模型与完整性、关系代数、SQL 数据定义与约束、SQL 单表查询、SQL 分组/连接/子查询、SQL 更新与视图、完整性与触发器、函数依赖与候选键、范式与模式分解、E-R 模型、数据库设计与关系模式转换、索引与存储结构、查询优化、事务与 ACID、并发控制与封锁、死锁与可串行化调度、隔离级别与多粒度封锁、日志/备份与恢复',
-    textbook: '《数据库原理（第四版）》（张红娟、傅婷婷，西安电子科技大学出版社）',
-    modules: DB_MODULES,
+    textbook: '《数据库原理（第三版）》（张红娟、傅婷婷，西安电子科技大学出版社）',
+    modules: DB_MODULES_P,
     allQuestions: DB_ALL_QUESTIONS,
     mock: DB_MOCK,
     sourceNote:
-      '知识卡依据《数据库原理（第四版）》（张红娟、傅婷婷）第 1—9 章整理；共 20 个知识点节点，每节点 3 档 × 10 题 = 600 题，另每节点 1 道知识卡小练；每题标明出处，挑战题含自考 04735 真题与如实标注的知识卡综合应用题（自编）。限时模考：40 道客观题（每题 1 分，共 40 分）+ 3 道综合应用题（每题 20 分，共 60 分）= 100 分，60 分钟，目标 80 分。',
+      '知识卡依据《数据库原理（第三版）》（张红娟、傅婷婷）第 1—9 章整理；共 20 个知识点节点，每节点 3 档 × 10 题 = 600 题，另每节点 1 道知识卡小练；每题标明出处，挑战题含自考 04735 真题与如实标注的知识卡综合应用题（自编）。限时模考：40 道客观题（每题 1 分，共 40 分）+ 3 道综合应用题（每题 20 分，共 60 分）= 100 分，60 分钟，目标 80 分。',
   },
   english: {
     id: 'english',
@@ -112,9 +119,9 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     short: '学位英语',
     name: '学位英语',
     english: 'Degree English',
-    desc: '7 大方法模块拆成 60 个单点知识点节点（按最近发展区 1→60 顺序编排，建议按序学习但无前置锁定），每节点 1 张精炼单点卡 + 三档各 4 题（答对 3 题过关）；另保留模拟卷（二）整卷限时模考 100 分 / 120 分钟（50 客观 + 7 主观，主观题 AI 批改）',
+    desc: '7 大方法模块拆成 60 个单点知识点节点（按最近发展区 1→60 顺序编排，按 ZPD 前置阶梯学习（第 2—60 节点需前一节点基础关达标后解锁，节点内三档不锁定）），每节点 1 张精炼单点卡 + 三档各 4 题（答对 3 题过关）；另保留模拟卷（二）整卷限时模考 100 分 / 120 分钟（50 客观 + 7 主观，主观题 AI 批改）',
     textbook: '《成人高等教育本科生学士学位英语水平考试大纲（非英语专业）第二版》',
-    modules: EN_NODES,
+    modules: EN_MODULES_P,
     allQuestions: { ...EN_ALL_QUESTIONS, ...ENGLISH_ALL_QUESTIONS },
     mock: {
       id: 'mock',

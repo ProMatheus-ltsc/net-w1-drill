@@ -168,7 +168,7 @@
           "source": "本节点·挑战小练（自编，非官方真题）",
           "explain": "① 主句 told 为过去时，从句花园在来年春季建成 → ② 过去将来被动 would be built → ③ will be built 未退档，is built 一般现在被动，has been built 现在完成被动，呼应都不对 → ④ 选 A。",
           "syllabusId": "en-08",
-          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that rainwater ______ down whenever it rained. A few students asked whether they could help, and she said they ______ the tools at the gate.",
+          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that green plants ______ sunlight to grow. A few students asked whether they could help, and she said they ______ the tools at the gate.",
           "passageLabel": "Passage · 节点 11"
         },
         {
@@ -185,24 +185,24 @@
           "source": "本节点·挑战小练（自编，非官方真题）",
           "explain": "① 主句 added 为过去时，批准计划在前一个月 → ② 过去的过去用过去完成 had approved → ③ approve 一般现在、approve now 仍是现在语境、will approve 将来时，都未呼应过去主句 → ④ 选 B。",
           "syllabusId": "en-08",
-          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that rainwater ______ down whenever it rained. A few students asked whether they could help, and she said they ______ the tools at the gate.",
+          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that green plants ______ sunlight to grow. A few students asked whether they could help, and she said they ______ the tools at the gate.",
           "passageLabel": "Passage · 节点 11"
         },
         {
           "id": "en11c03",
           "topic": "时态呼应：主从一致",
-          "q": "the director explained that rainwater ______ down whenever it rained.",
+          "q": "the director explained that green plants ______ sunlight to grow.",
           "options": [
-            "ran",
-            "has run",
-            "runs",
-            "will run"
+            "absorbed",
+            "have absorbed",
+            "absorb",
+            "will absorb"
           ],
           "answer": 2,
           "source": "本节点·挑战小练（自编，非官方真题）",
-          "explain": "① 从句讲雨水流淌的自然规律，属客观事实 → ② 真理例外保留一般现在 runs → ③ ran 一般过去、has run 现在完成、will run 将来时，都误随过去主句改时态 → ④ 选 C。",
+          "explain": "① 主句 explained 虽是过去时，但从句讲植物生长的自然规律，属客观事实 → ② 真理例外保留一般现在 absorb → ③ absorbed 一般过去、have absorbed 现在完成、will absorb 将来时，都误随过去主句改时态 → ④ 选 C。",
           "syllabusId": "en-08",
-          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that rainwater ______ down whenever it rained. A few students asked whether they could help, and she said they ______ the tools at the gate.",
+          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that green plants ______ sunlight to grow. A few students asked whether they could help, and she said they ______ the tools at the gate.",
           "passageLabel": "Passage · 节点 11"
         },
         {
@@ -219,7 +219,7 @@
           "source": "本节点·挑战小练（自编，非官方真题）",
           "explain": "① 主句 said 为过去时，从句表过去语境下的许可 → ② 过去呼应 could collect → ③ collect 一般现在、collected 一般过去未体现许可语气、have collected 现在完成，均不符 → ④ 选 D。",
           "syllabusId": "en-08",
-          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that rainwater ______ down whenever it rained. A few students asked whether they could help, and she said they ______ the tools at the gate.",
+          "passage": "Last Saturday evening, residents gathered at the community center to hear the director's report. She told the crowd that the rooftop garden ______ by the following spring, and she added that most residents ______ the first planting plan the previous month. An elderly resident asked how often the garden would be watered, and the director explained that green plants ______ sunlight to grow. A few students asked whether they could help, and she said they ______ the tools at the gate.",
           "passageLabel": "Passage · 节点 11"
         }
       ]
@@ -500,16 +500,16 @@
         {
           "id": "en13b02",
           "topic": "非谓语三步判形式",
-          "q": "The report ______ by the research team will be published next month.",
+          "q": "The report ______ by the research team at present will be published next month.",
           "options": [
-            "writing",
-            "written",
-            "writes",
-            "write"
+            "compiling",
+            "being compiled",
+            "compiles",
+            "compile"
           ],
           "answer": 1,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 先找句中已有谓语 will be published，空格不再作谓语 → ② report 与 write 是被动关系，用过去分词 written 作定语 → ③ writing 是主动分词，writes/write 是谓语形式，主被动方向或词性不符 → ④ 选 B。",
+          "explain": "① 句中已有谓语 will be published，空格前无连词，先判定为非谓语 → ② report 与 compile 是被动关系，且 at present 表正在进行，用 being compiled → ③ compiling 是主动进行，compiles/compile 是谓语形式，主被动方向或词性不符 → ④ 选 B。",
           "syllabusId": "en-10"
         },
         {
@@ -915,7 +915,7 @@
     "sub": "情态后原形，each/every/everyone 谓语用单数",
     "minutes": "4 分钟",
     "source": "依据学位英语考纲 en-22 常见语法错误与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
-    "content": "<h3>一句话方法</h3><p>挑错时先保证简单句只有一个谓语；情态动词后必须接动词原形；each/every/everyone 类主语谓语用单数。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>Each</em> participant <em>receives</em> a handout before the lecture. → each 作主语视为单数，谓语加 -s；情态 can/must 后接原形。</li><li><b>反例 ❌</b> Everybody <em>have</em> to sign the form, and you must <em>finishing</em> it before noon. → everybody 是单数应用 has；must 后应接原形 finish。</li></ul><h3>判据（做完自问三句）</h3><ol><li>简单句里是不是只留了一个谓语动词，没有两个动词并排？</li><li>情态动词（can/must/should/have to）后面是不是动词原形？</li><li>主语是 each/every/everyone/everybody/nobody/one of 这类单数概念吗？谓语是否一致用单数？</li></ol><div class=\"note-box\"><b>常见错因：</b>被复数插入语迷惑，或把 everybody 当成复数；情态后误加 -s、-ing 或 to。</div><details><summary>想一想</summary><p>One of the reports ______ (need) to be checked again. 谓语用单数还是复数？提示：真正主语是 one。</p></details><h3>下一步</h3><p>接着学第 16 个节点「改错②：连词不并用与平行结构」，再查连词成对与并列成分形式一致。</p>",
+    "content": "<h3>一句话方法</h3><p>挑错时先保证简单句只有一个谓语；情态动词后必须接动词原形；each/every/everyone 类主语谓语用单数。</p><h3>正例 vs 反例</h3><ul><li><b>正例 ✅</b> <em>Each</em> participant <em>receives</em> a handout before the lecture. → each 作主语视为单数，谓语加 -s；情态 can/must 后接原形。</li><li><b>反例 ❌</b> Everybody <em>have</em> to sign the form, and you must <em>finishing</em> it before noon. → everybody 是单数应用 has；must 后应接原形 finish。</li></ul><h3>判据（做完自问三句）</h3><ol><li>简单句里是不是只留了一个谓语动词，没有两个动词并排？</li><li>情态动词（can/must/should/have to）后面是不是动词原形？</li><li>主语是 each/every/everyone/everybody/nobody/one of 这类单数概念吗？谓语是否一致用单数？</li></ol><div class=\"note-box\"><b>常见错因：</b>被复数插入语迷惑，或把 everybody 当成复数；情态后误加 -s、-ing 或 to。</div><details><summary>想一想</summary><p>One of the reports ______ (need) to be checked again. 谓语用单数还是复数？提示：真正主语是 one。</p></details><p><b>挑错清单再补三项：</b>从句时态与主句一致、被动结构 be 与过去分词齐全、非谓语与逻辑主语一致，逐条扫过再定答案。</p>\n<h3>下一步</h3><p>接着学第 16 个节点「改错②：连词不并用与平行结构」，再查连词成对与并列成分形式一致。</p>",
     "tip": "情态后接原形，each/every/everyone 谓语用单数。",
     "mini": {
       "id": "en15m",

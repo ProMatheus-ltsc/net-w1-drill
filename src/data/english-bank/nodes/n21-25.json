@@ -110,7 +110,7 @@
         {
           "id": "en21i02",
           "topic": "名词性从句②：what 缺成分与陈述语序",
-          "q": "The remaining question is ______ the audience liked most in the short film.",
+          "q": "The remaining question is ______ the audience enjoyed the short film enough to recommend it to friends.",
           "options": [
             "that",
             "whether",
@@ -119,7 +119,7 @@
           ],
           "answer": 1,
           "source": "本节点·提升小练（自编，非官方真题）",
-          "explain": "① 表语从句 liked 后缺宾语；② 用 what 指观众最喜欢的部分；③ that 不作成分，whether 表是否，where 作地点状语，均不能补宾语；④ 选 what。",
+          "explain": "① 先抽出表语从句 the audience enjoyed the film enough…，结构完整，不缺主语或宾语；② 句意是「观众是否喜欢到愿意推荐」，用 whether 表是否；③ that 只连接不译、what 需补出宾语、where 表地点，均与本句结构不符；④ 选 whether。",
           "syllabusId": "en-12"
         },
         {
@@ -229,7 +229,7 @@
     "sub": "时间条件连词选逻辑，主将从现、unless=if not",
     "minutes": "4 分钟",
     "source": "依据学位英语考纲 en-13 状语从句与公开学习方法整理；例句与题目全部自编（自编，非官方真题）",
-    "content": "<h3>一句话方法</h3>\n<p>先拆出主从句译出逻辑，再选时间或条件连词；时间、条件从句遵循主将从现，unless 等于 if not。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n  <li><b>正例 ✅</b> You will miss the drill unless you hurry. = If you don't hurry, you will miss the drill；As soon as the bell rings, we start the review.</li>\n  <li><b>反例 ❌</b> If it will rain tomorrow, we stay home. → 条件从句误用将来时，应改 rains；unless 句中再叠 not，双重否定语义反而乱。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>两分句是时间先后还是条件关系？</li><li>从句动作发生在主句之后，从句用一般现在还是将来时？</li><li>unless 是否可以改写成 if not，语义是否一致？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① 条件从句误用一般将来时；② 见到否定就用 unless，忽略 unless 本身已含否定，不再叠 not。</div>\n<details><summary>想一想</summary><p>\"I will call you when the parcel arrives.\" 里 arrives 能否换成 will arrive？提示：时间从句用现在时表将来。</p></details>\n<h3>下一步</h3><p>接着学第 23 个节点「状语从句②：让步/原因/结果」，继续处理另外三类状语连词。</p>",
+    "content": "<h3>一句话方法</h3>\n<p>先拆出主从句译出逻辑，再选时间或条件连词；时间、条件从句遵循主将从现，unless 等于 if not。</p>\n<h3>正例 vs 反例</h3>\n<ul>\n  <li><b>正例 ✅</b> You will miss the drill unless you hurry. = If you don't hurry, you will miss the drill；As soon as the bell rings, we start the review.</li>\n  <li><b>反例 ❌</b> If it will rain tomorrow, we stay home. → 条件从句误用将来时，应改 rains；unless 句中再叠 not，双重否定语义反而乱。</li>\n</ul>\n<h3>判据（做完自问三句）</h3>\n<ol><li>两分句是时间先后还是条件关系？</li><li>从句动作发生在主句之后，从句用一般现在还是将来时？</li><li>unless 是否可以改写成 if not，语义是否一致？</li></ol>\n<div class=\"note-box\"><b>常见错因：</b>① 条件从句误用一般将来时；② 见到否定就用 unless，忽略 unless 本身已含否定，不再叠 not。</div>\n<details><summary>想一想</summary><p>\"I will call you when the parcel arrives.\" 里 arrives 能否换成 will arrive？提示：时间从句用现在时表将来。</p></details>\n<p><b>目的从句：</b>目的状语从句用 so that / in order that，从句常带 can/may；按目的逻辑匹配连词，不与结果从句混选。</p>\n<h3>下一步</h3><p>接着学第 23 个节点「状语从句②：让步/原因/结果」，继续处理另外三类状语连词。</p>",
     "tip": "先译主从句定时间或条件；时间条件从句用现在时表将来；unless 本身含否定，等于 if not，不再叠 not。",
     "mini": {
       "id": "en22m",
@@ -275,7 +275,7 @@
           ],
           "answer": 1,
           "source": "本节点·基础小练（自编，非官方真题）",
-          "explain": "① 句意为「直到最后铃响操场才不空」，条件关系用 unless；② unless 等于 if not；③ if 代入语义反了，because 原因、while 同时均不符；④ 选 unless。",
+          "explain": "① 句意为「如果最后铃不响，操场就一直空着」，是条件关系，用 unless；② unless 等于 if not，代入后语义一致；③ if 代入语义相反，because 原因、while 同时均不符；④ 选 unless。",
           "syllabusId": "en-13"
         },
         {

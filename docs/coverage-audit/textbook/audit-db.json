@@ -1,0 +1,1566 @@
+{
+  "subject": "db",
+  "bookLabel": "张红娟《数据库原理》",
+  "editionNote": "OCR 核查结论：教材封面、扉页（第 1、3 页）与第三版前言（第 5 页）均标注「（第三版）」；版权页 CIP 数据著录为《数据库原理》/ 张红娟、傅婷婷编著，一 3 版，西安：西安电子科技大学出版社，2011 年 6 月，版次为 2011 年 6 月第 3 版、第 9 次印刷，ISBN 978-7-5606-2556-0。知识库 textbookRef 所写「第四版」与实物不符，本审计以第三版真实目录与正文标题为准；全书共 11 章。",
+  "sections": [
+    {
+      "id": "1.1",
+      "chapter": 1,
+      "chapterTitle": "数据库系统概论",
+      "title": "数据库系统的应用",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        1
+      ]
+    },
+    {
+      "id": "1.2",
+      "chapter": 1,
+      "chapterTitle": "数据库系统概论",
+      "title": "数据管理技术的发展",
+      "examScope": false,
+      "coveredByModules": [
+        1
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "数据管理三阶段为开篇背景知识，25 考纲点未单列；模块 1 已完整覆盖，有意不扩展。",
+      "evidencePages": [
+        4
+      ]
+    },
+    {
+      "id": "1.3",
+      "chapter": 1,
+      "chapterTitle": "数据库系统概论",
+      "title": "数据库系统的构成",
+      "examScope": true,
+      "coveredByModules": [
+        1
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "DB/DBMS/DBS/DBA 概念辨析，属三级模式与数据库系统概念的前置基础。",
+      "evidencePages": [
+        8
+      ]
+    },
+    {
+      "id": "1.4",
+      "chapter": 1,
+      "chapterTitle": "数据库系统概论",
+      "title": "数据库系统的结构",
+      "examScope": true,
+      "coveredByModules": [
+        2
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "1.4.3 SQL 中的三级模式结构",
+        "1.4.4 面对用户的数据库系统体系结构",
+        "1.4.5 用户访问数据库的过程"
+      ],
+      "reasonIfUnfull": "已讲三级模式与两级映像、数据独立性；缺 SQL 视图/基本表/存储文件与三级模式的对应、C/S/B/S 体系结构及用户访问数据库的过程。",
+      "evidencePages": [
+        11
+      ]
+    },
+    {
+      "id": "1.5",
+      "chapter": 1,
+      "chapterTitle": "数据库系统概论",
+      "title": "数据库系统研究概述",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        18
+      ]
+    },
+    {
+      "id": "1.6",
+      "chapter": 1,
+      "chapterTitle": "数据库系统概论",
+      "title": "小结",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        18
+      ]
+    },
+    {
+      "id": "2.1",
+      "chapter": 2,
+      "chapterTitle": "建立数据模型",
+      "title": "现实世界的数据化过程",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        20
+      ]
+    },
+    {
+      "id": "2.2",
+      "chapter": 2,
+      "chapterTitle": "建立数据模型",
+      "title": "概念模型",
+      "examScope": true,
+      "coveredByModules": [
+        12
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "2.2.4 多元联系（三个及以上实体参与）的完整标注",
+        "2.2.8 子类和 Is-a 层次联系"
+      ],
+      "reasonIfUnfull": "已讲实体/属性/联系、码属性、简单/复合/单值/多值/派生属性、弱实体，并顺带提到联系自带属性、同一实体集内部的自联系；缺三元及以上多元联系的完整基数标注，以及子类与 Is-a 层次联系。",
+      "evidencePages": [
+        22
+      ]
+    },
+    {
+      "id": "2.3",
+      "chapter": 2,
+      "chapterTitle": "建立数据模型",
+      "title": "E-R 模型的设计方法",
+      "examScope": true,
+      "coveredByModules": [
+        12,
+        13
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "2.3 E-R 模型三条设计原则（相对、一致、简单原则）与属性/实体/联系的划分界限"
+      ],
+      "reasonIfUnfull": "已在集成局部—全局 E-R 图时提及属性/命名/结构冲突；缺 E-R 建模三条设计原则及事物何时归为属性、何时归为实体的判定界限。",
+      "evidencePages": [
+        27
+      ]
+    },
+    {
+      "id": "2.4",
+      "chapter": 2,
+      "chapterTitle": "建立数据模型",
+      "title": "数据模型",
+      "examScope": true,
+      "coveredByModules": [
+        2
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "数据模型三要素（数据结构、数据操作、完整性约束）与概念/逻辑/物理模型层次、常用逻辑模型已完整覆盖。",
+      "evidencePages": [
+        31
+      ]
+    },
+    {
+      "id": "2.5",
+      "chapter": 2,
+      "chapterTitle": "建立数据模型",
+      "title": "关系模型",
+      "examScope": true,
+      "coveredByModules": [
+        3
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "2.5.2 关系模型的数据操作"
+      ],
+      "reasonIfUnfull": "已讲关系术语、键与三类完整性；缺关系模型的数据操作分类（查询、插入、删除、更新）及操作并相容、操作不改变关系性质等特点。",
+      "evidencePages": [
+        33
+      ]
+    },
+    {
+      "id": "2.6",
+      "chapter": 2,
+      "chapterTitle": "建立数据模型",
+      "title": "E-R 模型向关系模型的转化",
+      "examScope": true,
+      "coveredByModules": [
+        13
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "实体及 1:1 / 1:n / m:n 联系向关系模式的转换规则已完整覆盖。",
+      "evidencePages": [
+        36
+      ]
+    },
+    {
+      "id": "2.7",
+      "chapter": 2,
+      "chapterTitle": "建立数据模型",
+      "title": "历史上有影响的数据模型",
+      "examScope": false,
+      "coveredByModules": [
+        2
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "partial",
+      "missingBefore": [],
+      "reasonIfUnfull": "层次模型、网状模型为历史非关系模型，仅作名词对比了解；考纲外内容，有意不展开。",
+      "evidencePages": [
+        38
+      ]
+    },
+    {
+      "id": "2.8",
+      "chapter": 2,
+      "chapterTitle": "建立数据模型",
+      "title": "数据模型与数据库系统的发展",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        40
+      ]
+    },
+    {
+      "id": "2.9",
+      "chapter": 2,
+      "chapterTitle": "建立数据模型",
+      "title": "小结",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        41
+      ]
+    },
+    {
+      "id": "3.1",
+      "chapter": 3,
+      "chapterTitle": "SQL 语言初步",
+      "title": "SQL 简介",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        45
+      ]
+    },
+    {
+      "id": "3.2",
+      "chapter": 3,
+      "chapterTitle": "SQL 语言初步",
+      "title": "基本的数据定义",
+      "examScope": true,
+      "coveredByModules": [
+        5,
+        14
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "3.2.4 创建索引—CREATE INDEX",
+        "3.2.5 删除索引—DROP INDEX"
+      ],
+      "reasonIfUnfull": "已讲 CREATE/ALTER/DROP TABLE 与列级/表级约束；索引概念由模块 14 覆盖，但建表与索引的 DDL 语句（CREATE INDEX、DROP INDEX）未在数据定义节点落卡。",
+      "evidencePages": [
+        47
+      ]
+    },
+    {
+      "id": "3.3",
+      "chapter": 3,
+      "chapterTitle": "SQL 语言初步",
+      "title": "基本的数据操作",
+      "examScope": true,
+      "coveredByModules": [
+        8
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "3.3.4 更新操作与数据库的一致性"
+      ],
+      "reasonIfUnfull": "已讲 INSERT/UPDATE/DELETE 写法与漏写 WHERE 的后果；缺更新操作与数据库一致性的关系：完整性约束如何在写入时自动校验、违反约束为何拒绝整行写入。",
+      "evidencePages": [
+        53
+      ]
+    },
+    {
+      "id": "3.4",
+      "chapter": 3,
+      "chapterTitle": "SQL 语言初步",
+      "title": "数据查询—SELECT",
+      "examScope": true,
+      "coveredByModules": [
+        6,
+        7
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "3.4.7 多个 SELECT 语句的集合操作"
+      ],
+      "reasonIfUnfull": "已讲单表条件查询、分组/聚合、连接与嵌套子查询；缺并（UNION）、交（INTERSECT）、差（EXCEPT/MINUS）集合操作及结果去重、列数与域相容要求。",
+      "evidencePages": [
+        55
+      ]
+    },
+    {
+      "id": "3.5",
+      "chapter": 3,
+      "chapterTitle": "SQL 语言初步",
+      "title": "含有子查询的数据更新",
+      "examScope": true,
+      "coveredByModules": [
+        8
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "3.5.2 UPDATE 与子查询的结合",
+        "3.5.3 DELETE 与子查询的结合"
+      ],
+      "reasonIfUnfull": "已讲 INSERT 可配合子查询批量插入；缺 UPDATE、DELETE 语句中嵌套子查询限定目标行的写法与执行顺序。",
+      "evidencePages": [
+        69
+      ]
+    },
+    {
+      "id": "3.6",
+      "chapter": 3,
+      "chapterTitle": "SQL 语言初步",
+      "title": "视图",
+      "examScope": true,
+      "coveredByModules": [
+        8
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "视图定义/删除/查询/更新限制/作用已完整覆盖，含 WITH CHECK OPTION。",
+      "evidencePages": [
+        71
+      ]
+    },
+    {
+      "id": "3.7",
+      "chapter": 3,
+      "chapterTitle": "SQL 语言初步",
+      "title": "小结",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        76
+      ]
+    },
+    {
+      "id": "4.1",
+      "chapter": 4,
+      "chapterTitle": "完整性和安全性",
+      "title": "完整性约束的 SQL 定义",
+      "examScope": true,
+      "coveredByModules": [
+        5,
+        9
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "4.1.4 约束的更新"
+      ],
+      "reasonIfUnfull": "已讲实体、参照、用户定义三类完整性；缺建表后通过 ALTER TABLE 增加/删除主码、外部码、CHECK 等约束的更新方式。",
+      "evidencePages": [
+        81
+      ]
+    },
+    {
+      "id": "4.2",
+      "chapter": 4,
+      "chapterTitle": "完整性和安全性",
+      "title": "SQL 中的触发器",
+      "examScope": true,
+      "coveredByModules": [
+        9
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "4.2.2 创建触发器语句结构",
+        "4.2.3 触发器创建实例"
+      ],
+      "reasonIfUnfull": "已讲触发器概念、BEFORE/AFTER 时机与行级/语句级分工；缺 CREATE TRIGGER 基本句法（事件、REFERENCING、WHEN、FOR EACH ROW/STATEMENT）与完整创建示例。",
+      "evidencePages": [
+        86
+      ]
+    },
+    {
+      "id": "4.3",
+      "chapter": 4,
+      "chapterTitle": "完整性和安全性",
+      "title": "数据库安全",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "用户标识鉴别、访问控制、强制存取、视图保护、跟踪审计、数据加密属数据库安全内容，25 考纲点未列；考纲外了解，有意不展开。",
+      "evidencePages": [
+        90
+      ]
+    },
+    {
+      "id": "4.4",
+      "chapter": 4,
+      "chapterTitle": "完整性和安全性",
+      "title": "小结",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        97
+      ]
+    },
+    {
+      "id": "5.1",
+      "chapter": 5,
+      "chapterTitle": "数据库编程",
+      "title": "客户机/服务器体系结构",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        100
+      ]
+    },
+    {
+      "id": "5.2",
+      "chapter": 5,
+      "chapterTitle": "数据库编程",
+      "title": "数据库编程方法",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        103
+      ]
+    },
+    {
+      "id": "5.3",
+      "chapter": 5,
+      "chapterTitle": "数据库编程",
+      "title": "嵌入式 SQL 的使用",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        104
+      ]
+    },
+    {
+      "id": "5.4",
+      "chapter": 5,
+      "chapterTitle": "数据库编程",
+      "title": "数据库接口技术",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        113
+      ]
+    },
+    {
+      "id": "5.5",
+      "chapter": 5,
+      "chapterTitle": "数据库编程",
+      "title": "SQL 中的存储过程",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        119
+      ]
+    },
+    {
+      "id": "5.6",
+      "chapter": 5,
+      "chapterTitle": "数据库编程",
+      "title": "SQL 中的用户定义函数",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        123
+      ]
+    },
+    {
+      "id": "5.7",
+      "chapter": 5,
+      "chapterTitle": "数据库编程",
+      "title": "小结",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        127
+      ]
+    },
+    {
+      "id": "6.1",
+      "chapter": 6,
+      "chapterTitle": "关系数据模型及其运算基础",
+      "title": "关系模型的基本概念",
+      "examScope": true,
+      "coveredByModules": [
+        3
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "关系、元组、属性、域、分量、候选码、主属性、外键等基本概念已完整覆盖。",
+      "evidencePages": [
+        130
+      ]
+    },
+    {
+      "id": "6.2",
+      "chapter": 6,
+      "chapterTitle": "关系数据模型及其运算基础",
+      "title": "关系模式",
+      "examScope": true,
+      "coveredByModules": [
+        3
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "关系模式是型、关系是值，型稳定而值动态的概念已覆盖。",
+      "evidencePages": [
+        132
+      ]
+    },
+    {
+      "id": "6.3",
+      "chapter": 6,
+      "chapterTitle": "关系数据模型及其运算基础",
+      "title": "关系代数",
+      "examScope": true,
+      "coveredByModules": [
+        4
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "6.3.5 更名(Rename)运算",
+        "6.3.7 综合运算举例"
+      ],
+      "reasonIfUnfull": "已讲并/差/交/笛卡尔积、选择、投影、θ 连接、自然连接、除法；缺重命名运算 ρ 的作用与写法，以及多步关系代数综合推导的标准步骤。",
+      "evidencePages": [
+        132
+      ]
+    },
+    {
+      "id": "6.4",
+      "chapter": 6,
+      "chapterTitle": "关系数据模型及其运算基础",
+      "title": "包（基于包的关系代数）",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        141
+      ]
+    },
+    {
+      "id": "6.5",
+      "chapter": 6,
+      "chapterTitle": "关系数据模型及其运算基础",
+      "title": "扩展关系代数",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "扩展关系代数（去重、聚集/分组、排序、广义投影）为教材选修节；聚集与分组已在 SQL 分组查询节点覆盖，考纲外部分有意不展开。",
+      "evidencePages": [
+        142
+      ]
+    },
+    {
+      "id": "6.6",
+      "chapter": 6,
+      "chapterTitle": "关系数据模型及其运算基础",
+      "title": "关系演算",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        145
+      ]
+    },
+    {
+      "id": "6.7",
+      "chapter": 6,
+      "chapterTitle": "关系数据模型及其运算基础",
+      "title": "查询优化",
+      "examScope": true,
+      "coveredByModules": [
+        15
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "6.7.2 关系代数等价变换规则",
+        "6.7.4 关系代数表达式的优化算法"
+      ],
+      "reasonIfUnfull": "已讲查询处理步骤、选择/投影下推、小表优先连接等启发式策略；缺常用等价变换规则清单（结合律/交换律/选择串接/投影串接等）与由外到内的表达式优化算法流程。",
+      "evidencePages": [
+        147
+      ]
+    },
+    {
+      "id": "6.8",
+      "chapter": 6,
+      "chapterTitle": "关系数据模型及其运算基础",
+      "title": "关系系统",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        153
+      ]
+    },
+    {
+      "id": "6.9",
+      "chapter": 6,
+      "chapterTitle": "关系数据模型及其运算基础",
+      "title": "小结",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        156
+      ]
+    },
+    {
+      "id": "7.1",
+      "chapter": 7,
+      "chapterTitle": "关系数据库规范化理论",
+      "title": "关系规范化的作用",
+      "examScope": true,
+      "coveredByModules": [
+        11
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "数据冗余与插入、删除、更新三类异常及规范化动机已由范式节点完整覆盖。",
+      "evidencePages": [
+        159
+      ]
+    },
+    {
+      "id": "7.2",
+      "chapter": 7,
+      "chapterTitle": "关系数据库规范化理论",
+      "title": "函数依赖",
+      "examScope": true,
+      "coveredByModules": [
+        10
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "属性间联系、函数依赖、平凡/非平凡、完全/部分/传递依赖、码的定义与属性闭包求法已完整覆盖。",
+      "evidencePages": [
+        161
+      ]
+    },
+    {
+      "id": "7.3",
+      "chapter": 7,
+      "chapterTitle": "关系数据库规范化理论",
+      "title": "关系模式的规范化",
+      "examScope": true,
+      "coveredByModules": [
+        11
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "1NF/2NF/3NF/BCNF 判定顺序、部分与传递依赖消除规则已完整覆盖。",
+      "evidencePages": [
+        164
+      ]
+    },
+    {
+      "id": "7.4",
+      "chapter": 7,
+      "chapterTitle": "关系数据库规范化理论",
+      "title": "多值依赖和第四范式",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "多值依赖与第四范式（4NF）为教材选修内容，25 考纲点只到 BCNF；考纲外了解，有意不展开。",
+      "evidencePages": [
+        169
+      ]
+    },
+    {
+      "id": "7.5",
+      "chapter": 7,
+      "chapterTitle": "关系数据库规范化理论",
+      "title": "关系的规范化程度",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        172
+      ]
+    },
+    {
+      "id": "7.6",
+      "chapter": 7,
+      "chapterTitle": "关系数据库规范化理论",
+      "title": "函数依赖公理系统",
+      "examScope": true,
+      "coveredByModules": [
+        10,
+        11
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "7.6.2 最小函数依赖集"
+      ],
+      "reasonIfUnfull": "已讲属性闭包计算、无损连接与保持函数依赖两个分解特性；缺最小函数依赖集（去掉冗余依赖与冗余属性）的概念与化简方向。",
+      "evidencePages": [
+        173
+      ]
+    },
+    {
+      "id": "7.7",
+      "chapter": 7,
+      "chapterTitle": "关系数据库规范化理论",
+      "title": "小结",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        180
+      ]
+    },
+    {
+      "id": "8.1",
+      "chapter": 8,
+      "chapterTitle": "数据库设计",
+      "title": "数据库设计简介",
+      "examScope": true,
+      "coveredByModules": [
+        13
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "数据库设计六阶段顺序与各阶段定位已完整覆盖。",
+      "evidencePages": [
+        185
+      ]
+    },
+    {
+      "id": "8.2",
+      "chapter": 8,
+      "chapterTitle": "数据库设计",
+      "title": "需求分析",
+      "examScope": true,
+      "coveredByModules": [
+        13
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "8.2.1 需求调查",
+        "8.2.2 需求分析的方法"
+      ],
+      "reasonIfUnfull": "已知需求分析是六阶段之首、产物为数据字典与数据流图；缺需求调查的对象/内容与结构化分析等需求分析方法细节。",
+      "evidencePages": [
+        188
+      ]
+    },
+    {
+      "id": "8.3",
+      "chapter": 8,
+      "chapterTitle": "数据库设计",
+      "title": "概念结构设计",
+      "examScope": true,
+      "coveredByModules": [
+        13
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "局部 E-R 图集成全局 E-R 图、属性/命名/结构三类冲突已覆盖。",
+      "evidencePages": [
+        192
+      ]
+    },
+    {
+      "id": "8.4",
+      "chapter": 8,
+      "chapterTitle": "数据库设计",
+      "title": "逻辑结构设计",
+      "examScope": true,
+      "coveredByModules": [
+        13
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "8.4.1 模式评价",
+        "8.4.2 逻辑模式的修正",
+        "8.4.3 设计用户外模式"
+      ],
+      "reasonIfUnfull": "已讲 E-R 向关系模式转换规则；缺逻辑结构设计阶段的模式评价、逻辑模式修正与面向用户设计外模式的任务。",
+      "evidencePages": [
+        193
+      ]
+    },
+    {
+      "id": "8.5",
+      "chapter": 8,
+      "chapterTitle": "数据库设计",
+      "title": "物理结构设计",
+      "examScope": true,
+      "coveredByModules": [
+        13,
+        14
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "8.5.1 存储记录结构设计",
+        "8.5.2 存储记录布局"
+      ],
+      "reasonIfUnfull": "存取方法/索引选择由模块 14 覆盖；缺存储记录结构、记录在物理块上的布局安排等物理设计内容。",
+      "evidencePages": [
+        196
+      ]
+    },
+    {
+      "id": "8.6",
+      "chapter": 8,
+      "chapterTitle": "数据库设计",
+      "title": "数据库的实施和维护",
+      "examScope": true,
+      "coveredByModules": [
+        13
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "8.6.1 数据库的实施",
+        "8.6.2 数据库的维护"
+      ],
+      "reasonIfUnfull": "已知实施与维护是最后阶段；缺建库、装载数据、编制应用程序、试运行，以及日常监控、备份恢复、性能调整与重构等维护任务清单。",
+      "evidencePages": [
+        198
+      ]
+    },
+    {
+      "id": "8.7",
+      "chapter": 8,
+      "chapterTitle": "数据库设计",
+      "title": "UML 方法规范数据库设计",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "UML 规范数据库设计为教材选讲内容；考纲外了解，有意不展开。",
+      "evidencePages": [
+        202
+      ]
+    },
+    {
+      "id": "8.8",
+      "chapter": 8,
+      "chapterTitle": "数据库设计",
+      "title": "使用 PowerDesigner 工具设计数据库",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "PowerDesigner 工具建模为教材选讲 CASE 工具内容；考纲外了解，有意不展开。",
+      "evidencePages": [
+        208
+      ]
+    },
+    {
+      "id": "8.9",
+      "chapter": 8,
+      "chapterTitle": "数据库设计",
+      "title": "小结",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        212
+      ]
+    },
+    {
+      "id": "9.1",
+      "chapter": 9,
+      "chapterTitle": "事务管理",
+      "title": "事务概述",
+      "examScope": true,
+      "coveredByModules": [
+        16
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "事务概念与原子性、一致性、隔离性、持久性（ACID）及 COMMIT/ROLLBACK 已完整覆盖。",
+      "evidencePages": [
+        216
+      ]
+    },
+    {
+      "id": "9.2",
+      "chapter": 9,
+      "chapterTitle": "事务管理",
+      "title": "并发控制技术",
+      "examScope": true,
+      "coveredByModules": [
+        17,
+        18,
+        19
+      ],
+      "beforeStatus": "partial",
+      "afterStatus": "full",
+      "missingBefore": [
+        "9.2.3 三级封锁协议",
+        "9.2.4 加锁请求的选择策略和活锁"
+      ],
+      "reasonIfUnfull": "已讲四类并发问题、S/X 锁与相容矩阵、两段锁、死锁、可串行化、多粒度与意向锁；缺一级/二级/三级封锁协议逐级保证的性质，以及加锁请求选择策略与活锁（饥饿）概念。",
+      "evidencePages": [
+        220
+      ]
+    },
+    {
+      "id": "9.3",
+      "chapter": 9,
+      "chapterTitle": "事务管理",
+      "title": "数据库恢复技术",
+      "examScope": true,
+      "coveredByModules": [
+        20
+      ],
+      "beforeStatus": "full",
+      "afterStatus": "full",
+      "missingBefore": [],
+      "reasonIfUnfull": "故障种类、日志前像/后像、WAL、UNDO/REDO 判定、检查点、备份分类与介质故障恢复已完整覆盖。",
+      "evidencePages": [
+        229
+      ]
+    },
+    {
+      "id": "9.4",
+      "chapter": 9,
+      "chapterTitle": "事务管理",
+      "title": "小结",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        233
+      ]
+    },
+    {
+      "id": "10.1",
+      "chapter": 10,
+      "chapterTitle": "面向对象和对象-关系数据库",
+      "title": "面向对象数据模型",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        236
+      ]
+    },
+    {
+      "id": "10.2",
+      "chapter": 10,
+      "chapterTitle": "面向对象和对象-关系数据库",
+      "title": "面向对象数据库建模",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        238
+      ]
+    },
+    {
+      "id": "10.3",
+      "chapter": 10,
+      "chapterTitle": "面向对象和对象-关系数据库",
+      "title": "对象-关系数据库",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        242
+      ]
+    },
+    {
+      "id": "10.4",
+      "chapter": 10,
+      "chapterTitle": "面向对象和对象-关系数据库",
+      "title": "小结",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        246
+      ]
+    },
+    {
+      "id": "11.1",
+      "chapter": 11,
+      "chapterTitle": "数据库新技术",
+      "title": "分布式数据库",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        248
+      ]
+    },
+    {
+      "id": "11.2",
+      "chapter": 11,
+      "chapterTitle": "数据库新技术",
+      "title": "并行数据库",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        251
+      ]
+    },
+    {
+      "id": "11.3",
+      "chapter": 11,
+      "chapterTitle": "数据库新技术",
+      "title": "工程数据库",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        254
+      ]
+    },
+    {
+      "id": "11.4",
+      "chapter": 11,
+      "chapterTitle": "数据库新技术",
+      "title": "数据仓库",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        258
+      ]
+    },
+    {
+      "id": "11.5",
+      "chapter": 11,
+      "chapterTitle": "数据库新技术",
+      "title": "小结",
+      "examScope": false,
+      "coveredByModules": [],
+      "beforeStatus": "none",
+      "afterStatus": "none",
+      "missingBefore": [],
+      "reasonIfUnfull": "考纲外了解内容，有意不展开",
+      "evidencePages": [
+        263
+      ]
+    }
+  ],
+  "chapterSummary": [
+    {
+      "chapter": 1,
+      "title": "数据库系统概论",
+      "totalSections": 6,
+      "examSections": 2,
+      "beforeFull": 2,
+      "beforeAny": 3,
+      "afterFull": 3,
+      "afterAny": 3,
+      "afterExamFull": 2
+    },
+    {
+      "chapter": 2,
+      "title": "建立数据模型",
+      "totalSections": 9,
+      "examSections": 5,
+      "beforeFull": 2,
+      "beforeAny": 6,
+      "afterFull": 5,
+      "afterAny": 6,
+      "afterExamFull": 5
+    },
+    {
+      "chapter": 3,
+      "title": "SQL 语言初步",
+      "totalSections": 7,
+      "examSections": 5,
+      "beforeFull": 1,
+      "beforeAny": 5,
+      "afterFull": 5,
+      "afterAny": 5,
+      "afterExamFull": 5
+    },
+    {
+      "chapter": 4,
+      "title": "完整性和安全性",
+      "totalSections": 4,
+      "examSections": 2,
+      "beforeFull": 0,
+      "beforeAny": 2,
+      "afterFull": 2,
+      "afterAny": 2,
+      "afterExamFull": 2
+    },
+    {
+      "chapter": 5,
+      "title": "数据库编程",
+      "totalSections": 7,
+      "examSections": 0,
+      "beforeFull": 0,
+      "beforeAny": 0,
+      "afterFull": 0,
+      "afterAny": 0,
+      "afterExamFull": 0
+    },
+    {
+      "chapter": 6,
+      "title": "关系数据模型及其运算基础",
+      "totalSections": 9,
+      "examSections": 4,
+      "beforeFull": 2,
+      "beforeAny": 4,
+      "afterFull": 4,
+      "afterAny": 4,
+      "afterExamFull": 4
+    },
+    {
+      "chapter": 7,
+      "title": "关系数据库规范化理论",
+      "totalSections": 7,
+      "examSections": 4,
+      "beforeFull": 3,
+      "beforeAny": 4,
+      "afterFull": 4,
+      "afterAny": 4,
+      "afterExamFull": 4
+    },
+    {
+      "chapter": 8,
+      "title": "数据库设计",
+      "totalSections": 9,
+      "examSections": 6,
+      "beforeFull": 2,
+      "beforeAny": 6,
+      "afterFull": 6,
+      "afterAny": 6,
+      "afterExamFull": 6
+    },
+    {
+      "chapter": 9,
+      "title": "事务管理",
+      "totalSections": 4,
+      "examSections": 3,
+      "beforeFull": 2,
+      "beforeAny": 3,
+      "afterFull": 3,
+      "afterAny": 3,
+      "afterExamFull": 3
+    },
+    {
+      "chapter": 10,
+      "title": "面向对象和对象-关系数据库",
+      "totalSections": 4,
+      "examSections": 0,
+      "beforeFull": 0,
+      "beforeAny": 0,
+      "afterFull": 0,
+      "afterAny": 0,
+      "afterExamFull": 0
+    },
+    {
+      "chapter": 11,
+      "title": "数据库新技术",
+      "totalSections": 5,
+      "examSections": 0,
+      "beforeFull": 0,
+      "beforeAny": 0,
+      "afterFull": 0,
+      "afterAny": 0,
+      "afterExamFull": 0
+    }
+  ],
+  "beforeStats": {
+    "totalSections": 71,
+    "examSections": 31,
+    "strictAll": 14,
+    "looseAll": 33,
+    "strictExam": 13,
+    "looseExam": 31,
+    "strictAllText": "严格口径（full/总）：14/71 = 19.7%",
+    "looseAllText": "宽松口径（full+partial/总）：33/71 = 46.5%"
+  },
+  "afterStats": {
+    "totalSections": 71,
+    "examSections": 31,
+    "strictAll": 32,
+    "looseAll": 33,
+    "strictExam": 31,
+    "looseExam": 31,
+    "strictAllText": "严格口径（full/总）：32/71 = 45.1%",
+    "looseAllText": "宽松口径（full+partial/总）：33/71 = 46.5%"
+  },
+  "sourceCorrections": [
+    {
+      "moduleId": 1,
+      "oldSource": "教材第1章1.1—1.3节",
+      "newSource": "第1章 1.1—1.3 节（数据库系统的应用、数据管理技术的发展、数据库系统的构成）",
+      "note": "章号正确；细化节名，覆盖 1.2 三阶段与 1.3 DBS/DBMS/DBA 概念。"
+    },
+    {
+      "moduleId": 2,
+      "oldSource": "教材第1章1.4节、第2章2.5—2.8节",
+      "newSource": "第1章 1.4 节、第2章 2.4 节、2.7 节",
+      "note": "原 source 把 2.5 关系模型划入本节点有误：2.5 由模块 3 覆盖；本节点实际讲数据模型三要素（2.4）与历史模型名词对比（2.7），三级模式对应 1.4。"
+    },
+    {
+      "moduleId": 3,
+      "oldSource": "教材第2章2.5节、第6章6.1—6.2节",
+      "newSource": "第2章 2.5 节、第6章 6.1—6.2 节",
+      "note": "章号正确；对应关系模型术语、关系模式与三类完整性约束。"
+    },
+    {
+      "moduleId": 4,
+      "oldSource": "教材第6章6.3节",
+      "newSource": "第6章 6.3 节（关系代数：集合运算、选择、投影、连接、更名、除法）",
+      "note": "章号正确；补丁补齐 6.3.5 更名运算与 6.3.7 综合举例。"
+    },
+    {
+      "moduleId": 5,
+      "oldSource": "教材第3章3.2节、第4章4.1节",
+      "newSource": "第3章 3.2 节、第4章 4.1 节",
+      "note": "章号正确；补丁补齐 3.2.4/3.2.5 索引 DDL 语句。"
+    },
+    {
+      "moduleId": 6,
+      "oldSource": "教材第3章3.4.1—3.4.4节",
+      "newSource": "第3章 3.4.1—3.4.4 节（无条件/带条件单关系查询、分组查询、排序查询）",
+      "note": "章号正确；分组查询 3.4.3 由模块 7 协同覆盖。"
+    },
+    {
+      "moduleId": 7,
+      "oldSource": "教材第3章3.4.5—3.4.7、3.4.8节",
+      "newSource": "第3章 3.4.3、3.4.5—3.4.7 节（分组聚合、连接查询、嵌套查询、集合操作）",
+      "note": "原 source 中 3.4.8 不存在；补丁补齐 3.4.7 集合操作（并/交/差）。"
+    },
+    {
+      "moduleId": 8,
+      "oldSource": "教材第3章3.3、3.5、3.6节",
+      "newSource": "第3章 3.3、3.5、3.6 节（数据操作、含子查询的数据更新、视图）",
+      "note": "章号正确；补丁补齐 3.3.4 一致性与 3.5.2/3.5.3 子查询更新。"
+    },
+    {
+      "moduleId": 9,
+      "oldSource": "教材第4章4.1—4.2节",
+      "newSource": "第4章 4.1—4.2 节（完整性约束 SQL 定义、触发器）",
+      "note": "章号正确；补丁补齐 4.1.4 约束更新与 4.2.2/4.2.3 触发器句法及实例。"
+    },
+    {
+      "moduleId": 10,
+      "oldSource": "教材第7章7.1—7.2节",
+      "newSource": "第7章 7.1—7.2 节（规范化作用、函数依赖、码的定义、属性闭包）",
+      "note": "章号正确（知识库曾把函数依赖误标第 5 章，实为第 7 章）。"
+    },
+    {
+      "moduleId": 11,
+      "oldSource": "教材第7章7.3—7.6节",
+      "newSource": "第7章 7.3—7.6 节（1NF/2NF/3NF/BCNF、公理系统、模式分解）",
+      "note": "章号正确；补丁补齐 7.6.2 最小函数依赖集。"
+    },
+    {
+      "moduleId": 12,
+      "oldSource": "教材第2章2.2—2.4节",
+      "newSource": "第2章 2.2—2.3 节（概念模型、E-R 图表示、E-R 模型设计方法）",
+      "note": "2.4 数据模型由模块 2 覆盖；本节点聚焦 E-R 概念模型；补丁补齐多元联系、联系属性、自身联系、Is-a 联系。"
+    },
+    {
+      "moduleId": 13,
+      "oldSource": "教材第2章2.6节、第8章8.1—8.6节",
+      "newSource": "第2章 2.6 节、第8章 8.1—8.6 节（E-R 向关系模型转化、数据库设计六阶段）",
+      "note": "章号正确；补丁补齐需求分析、逻辑设计、物理设计、实施维护各阶段细节。"
+    },
+    {
+      "moduleId": 14,
+      "oldSource": "教材第3章3.2.4节、第8章8.5.3节",
+      "newSource": "第3章 3.2.4 节、第8章 8.5.3 节（索引定义语句、存取方法设计）",
+      "note": "章号正确；索引概念与最左前缀、B+ 树等已覆盖。"
+    },
+    {
+      "moduleId": 15,
+      "oldSource": "教材第6章6.7节",
+      "newSource": "第6章 6.7 节（查询优化：处理概述、等价变换规则、一般策略、优化算法）",
+      "note": "章号正确；补丁补齐等价变换规则清单与优化算法流程。"
+    },
+    {
+      "moduleId": 16,
+      "oldSource": "教材第9章9.1节",
+      "newSource": "第9章 9.1 节（事务概述：事务概念与 ACID 特性）",
+      "note": "章号正确（知识库曾把事务误标第 6 章，实为第 9 章）。"
+    },
+    {
+      "moduleId": 17,
+      "oldSource": "教材第9章9.2.1—9.2.4节",
+      "newSource": "第9章 9.2.1—9.2.4 节（并发问题、封锁、三级封锁协议、加锁策略与活锁）",
+      "note": "章号正确；补丁补齐三级封锁协议与活锁。"
+    },
+    {
+      "moduleId": 18,
+      "oldSource": "教材第9章9.2.5—9.2.7节",
+      "newSource": "第9章 9.2.5—9.2.7 节（死锁、并发调度可串行性、两段封锁协议）",
+      "note": "章号正确。"
+    },
+    {
+      "moduleId": 19,
+      "oldSource": "教材第9章9.2.3、9.2.8—9.2.9节",
+      "newSource": "第9章 9.2.3、9.2.8—9.2.9 节（封锁协议、多粒度封锁、意向锁）",
+      "note": "章号正确；隔离级别与三类读问题对应 9.2.1 并发问题，三级封锁协议细节在模块 17 补丁补齐。"
+    },
+    {
+      "moduleId": 20,
+      "oldSource": "教材第9章9.3节",
+      "newSource": "第9章 9.3 节（数据库恢复技术：故障种类、恢复手段、恢复方法）",
+      "note": "章号正确（知识库曾把日志与恢复误标第 7 章，实为第 9 章）。"
+    }
+  ],
+  "contentPatches": [
+    {
+      "moduleId": 2,
+      "coversSections": [
+        "1.4"
+      ],
+      "appendHtml": "<h3>SQL 中的三级模式与用户访问过程</h3><p>三级模式在实际 SQL 产品中的对应关系：<b>内模式</b>对应数据的物理存储文件与存储结构；<b>模式（逻辑模式）</b>对应数据库中一张张基本表（基表），表的结构、列与约束即全局逻辑结构；<b>外模式</b>对应用户可见的视图和部分基表，一个数据库可以有多个外模式。外模式/模式映像保证逻辑独立性：全局基表结构调整时，改映像即可让外模式和应用程序尽量不变；模式/内模式映像保证物理独立性：存储文件或存取路径改变时，模式尽量不受影响。</p><p>面向用户的体系结构由集中式、文件服务器、客户机/服务器（C/S）到浏览器/服务器（B/S）演进：C/S 由服务器完成数据检索与操作，只把查询结果回传客户机，网络传输量小；B/S 是在客户机与数据库服务器之间增加应用服务器（Web 服务器）的三层结构，本质是三层 C/S。用户访问数据库的一般过程：应用程序把数据请求提交给 DBMS，DBMS 进行语法与语义检查、权限校验，通过映像在模式、内模式之间转换存取路径，调用操作系统读取或写入数据，再把结果按外模式返回给用户。</p>",
+      "reason": "补 1.4.3 SQL 三级模式对应、1.4.4 体系结构与 1.4.5 访问过程，使 1.4 节达 full。"
+    },
+    {
+      "moduleId": 3,
+      "coversSections": [
+        "2.5"
+      ],
+      "appendHtml": "<h3>关系模型的数据操作</h3><p>关系模型的数据操作分为两大类：<b>查询</b>（检索满足条件的元组与属性列）和<b>更新</b>（插入、删除、修改元组）。操作的特点是：操作对象和结果都是关系（元组的集合）；查询包括单关系查询与多关系连接、嵌套、集合运算等；更新操作必须服从实体完整性、参照完整性和用户定义完整性约束，违反约束的写入被 DBMS 拒绝。</p><p>参与并、交、差等集合运算的两个关系必须<b>并相容</b>：属性个数相同，对应属性取自同一个域；关系模型要求关系本身是规范化的：每个分量不可再分，不允许重复元组，行序、列序在理论上不影响关系的含义。</p>",
+      "reason": "补 2.5.2 关系模型的数据操作分类、并相容性与操作约束，使 2.5 节达 full。"
+    },
+    {
+      "moduleId": 4,
+      "coversSections": [
+        "6.3"
+      ],
+      "appendHtml": "<h3>更名运算与综合推导步骤</h3><p><b>更名（重命名）运算 ρ</b>：ρ 把关系的名字或属性列改名，记作 ρ<sub>新名(属性列)</sub>(R)。当两个关系要在同一属性上自连接，或中间结果需要独立命名时，先用更名运算把副本与属性区分开，再做连接；更名不改变元组，只改变名字与列名。</p><p>综合运算按固定步骤推导：① 写出两表全部属性名与元组；② 传统集合运算先核对是否并相容；③ 先做选择 σ 筛掉不符合条件的行，再做投影 π 保留所需列；④ 连接先按同名/指定属性配对，等值连接保留两列、自然连接去掉重复列；⑤ 除法按分组核对对应取值集合是否完整覆盖；⑥ 最后核对结果列数、行数与去重情况。</p>",
+      "reason": "补 6.3.5 更名运算与 6.3.7 综合运算举例步骤，使 6.3 节达 full。"
+    },
+    {
+      "moduleId": 5,
+      "coversSections": [
+        "3.2"
+      ],
+      "appendHtml": "<h3>索引的定义与删除语句</h3><p>建表之后可在一列或多列上建立索引以加速检索：<b>创建索引</b>写法为 CREATE INDEX 索引名 ON 表名(列名 [, 列名 …])；多列组成的复合索引按列顺序生效。<b>删除索引</b>写法为 DROP INDEX 索引名；索引是独立于基表的辅助存取结构，删除索引不影响基表数据，只去掉对应的存取路径。</p><p>索引与约束的关系：主键列自动建立唯一索引；UNIQUE 约束对应唯一索引。是否建索引要在检索提速与写入维护代价之间权衡，取值区分度低、很少作为查询条件的列不必建索引。</p>",
+      "reason": "补 3.2.4/3.2.5 索引 DDL 语句，使 3.2 节数据定义覆盖完整。"
+    },
+    {
+      "moduleId": 7,
+      "coversSections": [
+        "3.4"
+      ],
+      "appendHtml": "<h3>多个 SELECT 的集合操作</h3><p>两个查询结果可以用集合运算合并：<b>UNION 并</b>取属于任一结果的元组，默认去掉重复行；<b>INTERSECT 交</b>取同时出现在两个结果中的元组；<b>EXCEPT（MINUS）差</b>取属于前一结果但不属于后一结果的元组。</p><p>参与集合运算的各 SELECT 结果必须列数相同、对应列取自同一个域；结果列名以第一个 SELECT 为准。需要保留全部重复元组时可使用 UNION ALL；集合运算结果可再用 ORDER BY 统一排序。</p>",
+      "reason": "补 3.4.7 并/交/差集合操作与相容要求，使 3.4 节查询覆盖完整。"
+    },
+    {
+      "moduleId": 8,
+      "coversSections": [
+        "3.3",
+        "3.5"
+      ],
+      "appendHtml": "<h3>更新一致性与含子查询的数据更新</h3><p><b>更新与一致性</b>：INSERT/UPDATE/DELETE 写入时 DBMS 自动校验主码唯一非空、外键参照有效、CHECK 等约束；违反约束的整行操作被拒绝，不会写入半成品数据，从而保证库中数据正确、相容。更新前先 SELECT 核对条件命中的行，是防止误改的习惯做法。</p><p><b>子查询结合更新</b>：INSERT 可把另一张表的查询结果批量插入，INSERT INTO 表(列…) SELECT …；UPDATE 中可用子查询限定取值，UPDATE 表 SET 列=值 WHERE 列 IN (SELECT …)；DELETE 同样可嵌套子查询，DELETE FROM 表 WHERE 列 IN (SELECT …)。子查询先于外层更新执行，注意被外键参照的行不能随意删除。</p>",
+      "reason": "补 3.3.4 更新一致性与 3.5.1—3.5.3 子查询更新写法，使 3.3、3.5 节达 full。"
+    },
+    {
+      "moduleId": 9,
+      "coversSections": [
+        "4.1",
+        "4.2"
+      ],
+      "appendHtml": "<h3>约束的更新与触发器创建</h3><p><b>约束更新</b>：建表后可用 ALTER TABLE 增加或删除约束，如 ADD PRIMARY KEY、ADD FOREIGN KEY … REFERENCES、ADD CHECK(…)、DROP CONSTRAINT 约束名；约束随表存在，表被删除时约束一并消失。</p><p><b>触发器创建句法</b>：CREATE TRIGGER 触发器名 BEFORE | AFTER INSERT | DELETE | UPDATE OF 列名 ON 表名 [REFERENCING 临时视图名] [WHEN 触发条件] [FOR EACH ROW | STATEMENT] 触发动作序列。BEFORE 触发器在写入前校验、规范化或改写数据，不合法则阻止写入；AFTER 触发器在写入完成后做跨表联动、归档、审计留痕。FOR EACH ROW 为行级触发器，每影响一行执行一次；FOR EACH STATEMENT 为语句级触发器，整条语句只执行一次（默认方式）。一张表可按不同事件和时机定义多个触发器。</p>",
+      "reason": "补 4.1.4 约束更新与 4.2.2/4.2.3 触发器句法、类型分工及创建示例，使 4.1、4.2 节达 full。"
+    },
+    {
+      "moduleId": 11,
+      "coversSections": [
+        "7.6"
+      ],
+      "appendHtml": "<h3>最小函数依赖集与分解特性复习</h3><p><b>最小函数依赖集</b>：在给定依赖集 F 中去掉冗余的依赖项、去掉依赖左边冗余的属性后，得到的等价最小依赖集 F<sub>min</sub>；化简方向是：先合并右边相同的依赖，再逐条检查某条依赖是否可由其余依赖推出、左边属性是否多余，能去掉就去掉。</p><p><b>模式分解两个特性</b>：<b>无损连接</b>指分解后子模式自然连接能还原原关系，二元分解判定看 R1∩R2 能否决定 R1 或 R2；<b>保持函数依赖</b>指原函数依赖都能由分解后的依赖推出。3NF 分解可同时做到无损连接与保持依赖；BCNF 分解能保证无损，但不一定保持依赖。</p>",
+      "reason": "补 7.6.2 最小函数依赖集，并复习 7.6.3 分解特性，使 7.6 节达 full。"
+    },
+    {
+      "moduleId": 12,
+      "coversSections": [
+        "2.2",
+        "2.3"
+      ],
+      "appendHtml": "<h3>多元联系、子类层次联系与 E-R 设计原则</h3><p>联系自带属性挂在菱形上、同一实体集内部的自联系（如职工上下级）已在前面讲过，这里补足两类易漏点。<b>多元联系</b>：三个或三个以上实体集之间的关联，联系菱形分别连接参与的全部实体，按同样思路在连线旁标注各端基数；判断时逐个实体端核对是 1 还是多，不能只按二元联系套模板。<b>子类与 Is-a 层次联系</b>：实体 A 属于另一实体 B，A 继承 B 的全部属性并有自身特殊属性，记作 Is-a（属于），如经理是职工；子类与父类之间是一对一的层次联系，子类用双矩形或特殊连线表示，区分于普通实体间的关联。</p><p><b>E-R 建模三条原则</b>：相对原则——实体、属性、联系是对同一对象抽象的不同解释；一致原则——同一对象在各业务系统中的抽象保持一致；简单原则——能作为属性对待的尽量归为属性。判定界限：事物不再具有需要描述的性质、不可分，且不再与其他实体有联系时归为属性；否则归为实体。</p>",
+      "reason": "补 2.2.4 多元联系完整标注、2.2.8 子类 Is-a 联系与 2.3 设计原则，使 2.2、2.3 节达 full。"
+    },
+    {
+      "moduleId": 13,
+      "coversSections": [
+        "8.2",
+        "8.4",
+        "8.5",
+        "8.6"
+      ],
+      "appendHtml": "<h3>数据库设计各阶段任务细节</h3><p><b>需求分析</b>：通过调查各部门业务流程、数据与处理要求，明确数据项、数据流与约束，产出数据字典和数据流图；常用结构化分析方法，需求要反复确认，遗漏会放大到后续阶段。</p><p><b>逻辑结构设计</b>：把 E-R 图转换成具体 DBMS 支持的数据模型；先做模式评价，检查关系模式是否合理、有无冗余与异常，再做逻辑模式修正，最后面向各类用户设计对应的外模式（视图）。</p><p><b>物理结构设计</b>：确定存储记录结构（字段顺序、数据项类型）、记录在物理块上的布局安排，以及存取方法（索引、聚簇等），在存取效率与空间开销之间权衡。</p><p><b>实施与维护</b>：实施阶段建库、装载数据、编制并调试应用程序、试运行；维护阶段长期监控运行状态，做备份与恢复、性能统计分析、根据需求变化调整结构，必要时进行数据库重组或重构。</p>",
+      "reason": "补 8.2 需求分析、8.4 逻辑设计、8.5 物理设计、8.6 实施维护的任务细节，使 8.2/8.4/8.5/8.6 节达 full。"
+    },
+    {
+      "moduleId": 15,
+      "coversSections": [
+        "6.7"
+      ],
+      "appendHtml": "<h3>等价变换规则与优化算法流程</h3><p><b>常用等价变换规则</b>：选择运算串接可合并；投影运算串接可合并；选择与投影可串接交换顺序；选择对笛卡尔积、连接有分配律，涉及单表的选择尽量下推到基表；连接满足交换律与结合律；相同关系的重复扫描尽量合并。所有变换必须保持查询语义不变。</p><p><b>优化算法流程</b>：由关系代数表达式出发，先把选择操作尽量向下推近基表，再下推投影，合并串接的选择/投影；按等价变换规则调整连接顺序，优先安排结果集小、连接列有索引的关系；最后按代价估算各候选计划，选择 I/O 与开销较小的执行方案。</p>",
+      "reason": "补 6.7.2 等价变换规则与 6.7.4 优化算法流程，使 6.7 节达 full。"
+    },
+    {
+      "moduleId": 17,
+      "coversSections": [
+        "9.2"
+      ],
+      "appendHtml": "<h3>三级封锁协议、加锁策略与活锁</h3><p><b>三级封锁协议</b>：一级协议——修改数据前加 X 锁，读完/写完释放，防止丢失修改；二级协议——在一级基础上，读数据前加 S 锁、读完即释放，进一步防止读脏数据；三级协议——读数据前加 S 锁、事务结束才释放，修改前加 X 锁到事务结束，可防止不可重复读。协议级别越高，隔离越严，并发度越低。</p><p><b>加锁请求选择策略与活锁</b>：事务申请不到锁时进入等待，可按先来先服务等策略排队，避免后来者插队；<b>活锁（饥饿）</b>指某事务反复被其他事务挤走、一直拿不到所需锁，但等待关系没有形成环路，与死锁的固定循环等待不同。</p>",
+      "reason": "补 9.2.3 三级封锁协议与 9.2.4 加锁策略、活锁，使 9.2 节并发控制覆盖完整。"
+    }
+  ],
+  "notes": "统计单位为二级节 X.Y；严格口径=full 节数/总节数，宽松口径=(full+partial)/总节数，全书与考纲两组口径均由脚本按 sections 实算。考纲外章节（第 5 章数据库编程、第 10 章面向对象与对象-关系数据库、第 11 章数据库新技术，以及各章选修/工具/概述小节）有意不展开，不计入考纲口径。知识库 chapter 字段存在错位：函数依赖/范式实为第 7 章、事务与恢复实为第 9 章，已在 sourceCorrections 中按 OCR 真实章号纠正。"
+}

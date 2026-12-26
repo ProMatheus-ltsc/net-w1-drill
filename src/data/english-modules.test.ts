@@ -194,7 +194,7 @@ describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1
     }
   });
 
-  it('英语科目与 60 节点：EN_MODULES=EN_NODES 长度 60，allQuestions 含 780 道节点题 + 50 道整卷客观题；四科统一无锁定', () => {
+  it('英语科目与 60 节点：EN_MODULES=EN_NODES 长度 60，allQuestions 含 780 道节点题 + 50 道整卷客观题；按 ZPD 前置链解锁、档位内不锁', () => {
     const en = SUBJECTS.english;
     expect(EN_MODULES).toBe(EN_NODES);
     expect(en.modules).toBe(EN_NODES);
@@ -218,8 +218,8 @@ describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1
 
     const base = emptyState();
     expect(nodeUnlocked(base, en.modules, 1)).toBe(true);
-    expect(nodeUnlocked(base, en.modules, 2)).toBe(true);
-    expect(nodeUnlocked(base, en.modules, 60)).toBe(true);
+    expect(nodeUnlocked(base, en.modules, 2)).toBe(false);
+    expect(nodeUnlocked(base, en.modules, 60)).toBe(false);
     expect(tierUnlocked(base, 1, 'basic')).toBe(true);
     expect(tierUnlocked(base, 1, 'improve')).toBe(true);
     expect(tierUnlocked(base, 1, 'challenge')).toBe(true);
@@ -230,7 +230,7 @@ describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1
     expect(tierUnlocked(afterBasic, 1, 'challenge')).toBe(true);
     expect(modulePassedCount(afterBasic, 1)).toBe(1);
     expect(nodeCompleted(afterBasic, 1)).toBe(false);
-    expect(nodeUnlocked(afterBasic, en.modules, 2)).toBe(true);
+    expect(nodeUnlocked(afterBasic, en.modules, 2)).toBe(true); // 节点 1 preview=basic，基础关过即解锁节点 2
     expect(nextTask(afterBasic, en.modules)).toMatchObject({ moduleId: 1, tier: 'improve' });
 
     const afterAll = {
@@ -239,6 +239,7 @@ describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1
     };
     expect(nodeCompleted(afterAll, 1)).toBe(true);
     expect(nodeUnlocked(afterAll, en.modules, 2)).toBe(true);
+    expect(nodeUnlocked(afterAll, en.modules, 3)).toBe(false);
     expect(nextTask(afterAll, en.modules)).toMatchObject({ moduleId: 2, tier: 'basic', to: '/practice/2/basic' });
   });
 

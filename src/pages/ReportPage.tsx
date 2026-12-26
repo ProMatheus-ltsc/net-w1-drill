@@ -119,7 +119,7 @@ function TierReportPage() {
 
       <div className="source-note">
         {subject.id === 'english' ? (
-          <><b>计分说明：</b>{modules.length} 个模块各含基础、提升、挑战三档，60 个单点节点每档 4 题小练答对 3/4 过关，各档位与节点之间均无前置锁定（建议按 1→60 顺序学）；整卷限时模考为自编模拟卷（二），非官方真题：{MOCK.questions.length} 道客观题（{ENGLISH_OBJECTIVE_SCORE} 分）+ {ENGLISH_SUBJECTIVE.length} 道主观题（{ENGLISH_SUBJECTIVE_MAX} 分），满分 {ENGLISH_FULL_SCORE} 分、{MOCK.minutes} 分钟、目标 {MOCK.pass} 分，主观题交卷后由 AI 老师批改。报告仅反映本站已完成练习，不代表正式考试成绩。</>
+          <><b>计分说明：</b>{modules.length} 个模块各含基础、提升、挑战三档，60 个单点节点每档 4 题小练答对 3/4 过关，节点按前置关系逐级解锁、同一节点内三档可直接练习；整卷限时模考为自编模拟卷（二），非官方真题：{MOCK.questions.length} 道客观题（{ENGLISH_OBJECTIVE_SCORE} 分）+ {ENGLISH_SUBJECTIVE.length} 道主观题（{ENGLISH_SUBJECTIVE_MAX} 分），满分 {ENGLISH_FULL_SCORE} 分、{MOCK.minutes} 分钟、目标 {MOCK.pass} 分，主观题交卷后由 AI 老师批改。报告仅反映本站已完成练习，不代表正式考试成绩。</>
         ) : (
           <><b>通过线说明：</b>{modules.length} 个模块各含基础关、提升关、挑战关，每档按题量 80% 过关（如 10 题需答对 8 题），三档无前置解锁限制、建议先练基础关；限时模考 {MOCK.questions.length} 道客观题（每题 1 分）+ {MOCK.essays?.length ?? 0} 道综合应用题（每题 20 分），满分 {MOCK.fullScore ?? 100} 分、{MOCK.minutes} 分钟、目标 {MOCK.pass} 分（客观题参考线 {MOCK.objectivePass ?? 32}/{MOCK.questions.length}）。报告仅反映本科目已完成练习，不代表正式考试成绩。</>
         )}

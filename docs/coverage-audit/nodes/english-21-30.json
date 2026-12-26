@@ -1,0 +1,1071 @@
+[
+  {
+    "subject": "english",
+    "moduleId": 21,
+    "title": "名词性从句②：what 缺成分与陈述语序",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "抽出名词性从句，缺主语或宾语时用 what/who 作成分；that 只起连接作用、不作成分，不能填进缺成分的从句。"
+      },
+      {
+        "key": "P2",
+        "text": "名词性从句一律用陈述语序：疑问词后主语在前、谓语在后，助动词不提前到主语前。"
+      },
+      {
+        "key": "P3",
+        "text": "从句结构完整（不缺主/宾）时，按语义选 whether/that/where 等不补成分的连词。"
+      }
+    ],
+    "partialCriterion": "连接词只在干扰项出现、题干未要求判别从句成分或语序，或从句结构是否完整含混不清，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en21b02",
+          "en21b03",
+          "en21i01",
+          "en21i04",
+          "en21c01",
+          "en21c03",
+          "en21c04"
+        ],
+        "P2": [
+          "en21b01",
+          "en21b04",
+          "en21i03",
+          "en21c02"
+        ],
+        "P3": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [],
+      "missingPoints": [
+        "P3"
+      ],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en21i02"
+      ],
+      "notes": "12 题均属名词性从句范围，无串章/超纲。en21i02 题干 the audience liked most 缺宾语，应选 what（下标 2），但 answer 标 1（whether），解析结论也写 what，答案下标与选项错位；其余 11 题按成分判断与陈述语序独立复算，答案与解析一致。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en21b02",
+          "en21b03",
+          "en21i01",
+          "en21i04",
+          "en21c01",
+          "en21c03",
+          "en21c04"
+        ],
+        "P2": [
+          "en21b01",
+          "en21b04",
+          "en21i03",
+          "en21c02"
+        ],
+        "P3": [
+          "en21i02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "en21i02 改写为结构完整的表语从句（the audience enjoyed the short film enough to recommend it to friends），正确项 whether 保留原 answer 下标 1。独立复算：从句不缺主/宾，whether 表是否；that 只连接不译、what 需补宾语、where 表地点，均排除。"
+    },
+    "repairs": [
+      {
+        "questionId": "en21i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "原题 answer=1 与解析结论 what（下标 2）错位，答案下标与选项不一致。",
+        "oldSummary": "The remaining question is ______ the audience liked most in the short film.（缺宾语应选 what，answer 却标 whether）",
+        "newSummary": "The remaining question is ______ the audience enjoyed the short film enough to recommend it to friends.（结构完整，选 whether，answer 下标 1 不变）"
+      }
+    ],
+    "methodGroup": 3
+  },
+  {
+    "subject": "english",
+    "moduleId": 22,
+    "title": "状语从句①：时间与条件",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "先译主从句判定时间先后还是条件关系，再选 when/as soon as/until/while/if/unless 等连词。"
+      },
+      {
+        "key": "P2",
+        "text": "时间、条件从句遵循主将从现：从句用一般现在时表将来，不用 will。"
+      },
+      {
+        "key": "P3",
+        "text": "unless 等于 if not，本身已含否定，不再叠 not。"
+      }
+    ],
+    "partialCriterion": "连词语义方向只在选项中出现、题干未要求主从句关系判别，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en22m",
+          "en22b02",
+          "en22b03",
+          "en22b04",
+          "en22i02",
+          "en22i04",
+          "en22c01",
+          "en22c02",
+          "en22c03",
+          "en22c04"
+        ],
+        "P2": [
+          "en22b01",
+          "en22i01"
+        ],
+        "P3": [
+          "en22b02",
+          "en22i03",
+          "en22c02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均属时间/条件状语从句。主将从现两题（en22b01、en22i01）从句用一般现在时；unless 三题代入 if not 语义一致。en22b02 解析原表述「直到铃响才不空」偏 until 口径，与 unless 条件口径不完全一致，需理顺。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en22m",
+          "en22b02",
+          "en22b03",
+          "en22b04",
+          "en22i02",
+          "en22i04",
+          "en22c01",
+          "en22c02",
+          "en22c03",
+          "en22c04"
+        ],
+        "P2": [
+          "en22b01",
+          "en22i01"
+        ],
+        "P3": [
+          "en22b02",
+          "en22i03",
+          "en22c02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "en22b02 解析改写为 unless=if not 的条件口径，答案与选项不变；其余题目复算无误。"
+    },
+    "repairs": [
+      {
+        "questionId": "en22b02",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "解析把 unless 句解释成 until「直到…才」口径，与条件连词判定不一致。",
+        "oldSummary": "The playground stays empty ______ the last bell rings.（解析偏 until 语义）",
+        "newSummary": "同题；解析改为「如果铃不响操场就一直空着，unless=if not」，答案 unless 不变。"
+      }
+    ],
+    "methodGroup": 3
+  },
+  {
+    "subject": "english",
+    "moduleId": 23,
+    "title": "状语从句②：让步/原因/结果",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "判定让步关系，选 Although/Though 引导让步从句。"
+      },
+      {
+        "key": "P2",
+        "text": "判定原因关系，选 Because/Since 引导原因从句。"
+      },
+      {
+        "key": "P3",
+        "text": "结果状语：so 后接形容词，such 后接名词短语，再配 that 从句。"
+      },
+      {
+        "key": "P4",
+        "text": "连词并用禁忌：although 后不搭 but，because 后不搭 so。"
+      }
+    ],
+    "partialCriterion": "只在解析中提醒不并用、题干未设置 but/so 并用陷阱让考生判别，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en23b01",
+          "en23i01",
+          "en23c01"
+        ],
+        "P2": [
+          "en23b03",
+          "en23i03",
+          "en23c04"
+        ],
+        "P3": [
+          "en23m",
+          "en23b02",
+          "en23b04",
+          "en23i02",
+          "en23i04",
+          "en23c02",
+          "en23c03"
+        ],
+        "P4": [
+          "en23i01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [
+        "P4"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均属让步/原因/结果状语从句。so/such 辨析 7 题，按空格后形容词或名词短语独立复算一致；P4 并用禁忌仅在 en23i01 解析中提及主句不再加 But，题干未设置并用陷阱，记 partial。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en23b01",
+          "en23i01",
+          "en23c01"
+        ],
+        "P2": [
+          "en23b03",
+          "en23i03",
+          "en23c04"
+        ],
+        "P3": [
+          "en23m",
+          "en23b02",
+          "en23b04",
+          "en23i02",
+          "en23i04",
+          "en23c02",
+          "en23c03"
+        ],
+        "P4": [
+          "en23i01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [
+        "P4"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "覆盖与 before 一致；P4 为卡片错因边角点，现有题目在解析层面覆盖其意识，未单独出并用陷阱题。"
+    },
+    "repairs": [],
+    "methodGroup": 3
+  },
+  {
+    "subject": "english",
+    "moduleId": 24,
+    "title": "虚拟语气①：if 三时公式",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "与现在相反：从句 did/were（be 统一 were），主句 would do。"
+      },
+      {
+        "key": "P2",
+        "text": "与过去相反：从句 had done（被动 had been done），主句 would have done。"
+      },
+      {
+        "key": "P3",
+        "text": "与将来相反：从句 were to do 或 should do，主句 would do。"
+      }
+    ],
+    "partialCriterion": "主从句时态只对一半、未完整套用三时公式，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en24b01",
+          "en24b03",
+          "en24i02",
+          "en24c02"
+        ],
+        "P2": [
+          "en24m",
+          "en24b02",
+          "en24i01",
+          "en24i03",
+          "en24c01",
+          "en24c03"
+        ],
+        "P3": [
+          "en24b04",
+          "en24i04",
+          "en24c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题按现在/过去/将来三时公式逐题复算：现在虚拟主句 would do、过去虚拟主句 would have done、将来虚拟 were to/should do 对应无误；被动 had been delivered 结构正确。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en24b01",
+          "en24b03",
+          "en24i02",
+          "en24c02"
+        ],
+        "P2": [
+          "en24m",
+          "en24b02",
+          "en24i01",
+          "en24i03",
+          "en24c01",
+          "en24c03"
+        ],
+        "P3": [
+          "en24b04",
+          "en24i04",
+          "en24c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复核后无答案/解析错误，题目保持不变。"
+    },
+    "repairs": [],
+    "methodGroup": 3
+  },
+  {
+    "subject": "english",
+    "moduleId": 25,
+    "title": "虚拟语气②：should 型与含蓄条件",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "建议/命令/要求/坚持类动词后，从句用 (should)+动词原形，被动为 (should) be done。"
+      },
+      {
+        "key": "P2",
+        "text": "without/but for 引出含蓄条件，主句配 would do（与现在相反）或 would have done（与过去相反）。"
+      },
+      {
+        "key": "P3",
+        "text": "otherwise 引出含蓄条件，表「否则」的相反假设。"
+      }
+    ],
+    "partialCriterion": "含蓄标志词只在选项出现、主句未要求配 would/could 形式，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en25m",
+          "en25b01",
+          "en25b02",
+          "en25i01",
+          "en25i02",
+          "en25c01",
+          "en25c02"
+        ],
+        "P2": [
+          "en25b03",
+          "en25i03",
+          "en25c03",
+          "en25c04"
+        ],
+        "P3": [
+          "en25b04",
+          "en25i04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题复算：should 型被动原形 be extended/be submitted/be issued/be checked/be returned 齐备；without、but for 题主句 would/would have done 与现在/过去相反对应；otherwise 两题方向正确。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en25m",
+          "en25b01",
+          "en25b02",
+          "en25i01",
+          "en25i02",
+          "en25c01",
+          "en25c02"
+        ],
+        "P2": [
+          "en25b03",
+          "en25i03",
+          "en25c03",
+          "en25c04"
+        ],
+        "P3": [
+          "en25b04",
+          "en25i04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复核后无答案/解析错误，题目保持不变。"
+    },
+    "repairs": [],
+    "methodGroup": 3
+  },
+  {
+    "subject": "english",
+    "moduleId": 26,
+    "title": "倒装与强调",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "否定词/否定频率副词（Never/Seldom/Rarely/Hardly/Not until 等）置句首触发部分倒装，助动词/be/情态动词提到主语前。"
+      },
+      {
+        "key": "P2",
+        "text": "Only+状语置句首触发部分倒装。"
+      },
+      {
+        "key": "P3",
+        "text": "So/Such…that 结构中 So+副词置句首触发部分倒装。"
+      },
+      {
+        "key": "P4",
+        "text": "强调句 It is/was…that：去掉框架后句子仍成分完整，连词用 that，不误选 which/where/when。"
+      },
+      {
+        "key": "P5",
+        "text": "边角陷阱：only 修饰主语时不倒装。"
+      }
+    ],
+    "partialCriterion": "倒装触发词只在选项出现、未要求判别部分/全倒装或强调框架，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en26m",
+          "en26b01",
+          "en26b04",
+          "en26i01",
+          "en26i04",
+          "en26c01",
+          "en26c04"
+        ],
+        "P2": [
+          "en26b02",
+          "en26c03"
+        ],
+        "P3": [
+          "en26i02"
+        ],
+        "P4": [
+          "en26b03",
+          "en26i03",
+          "en26c02"
+        ],
+        "P5": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [
+        "P5"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题复算：部分倒装题均把助动词/be/情态提前到主语前，全倒装干扰项排除；强调句三题去框架后句子完整，that 连词正确。P5（only 修饰主语不倒装）为卡片错因边角点，未单独出题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en26m",
+          "en26b01",
+          "en26b04",
+          "en26i01",
+          "en26i04",
+          "en26c01",
+          "en26c04"
+        ],
+        "P2": [
+          "en26b02",
+          "en26c03"
+        ],
+        "P3": [
+          "en26i02"
+        ],
+        "P4": [
+          "en26b03",
+          "en26i03",
+          "en26c02"
+        ],
+        "P5": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [
+        "P5"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "覆盖与 before 一致；P5 为边角陷阱，未单独命题。"
+    },
+    "repairs": [],
+    "methodGroup": 3
+  },
+  {
+    "subject": "english",
+    "moduleId": 27,
+    "title": "主谓一致",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "先划掉 with/as well as/together with 等插入短语，谓语跟真主语一致。"
+      },
+      {
+        "key": "P2",
+        "text": "neither…nor / either…or 按就近原则看齐紧邻主语。"
+      },
+      {
+        "key": "P3",
+        "text": "the number of 作整体用单数，a number of 后接复数名词用复数。"
+      },
+      {
+        "key": "P4",
+        "text": "边角规则：each of、介词短语后真主语单复数判定。"
+      }
+    ],
+    "partialCriterion": "插入短语/就近对象只在选项出现、未要求划短语或看齐紧邻主语，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en27m",
+          "en27b04",
+          "en27i02",
+          "en27c02",
+          "en27c04"
+        ],
+        "P2": [
+          "en27b01",
+          "en27i01",
+          "en27i03",
+          "en27c03"
+        ],
+        "P3": [
+          "en27b02",
+          "en27b03",
+          "en27i04"
+        ],
+        "P4": [
+          "en27c01",
+          "en27c02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P3"
+      ],
+      "partialPoints": [
+        "P4"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en27i03"
+      ],
+      "notes": "12 题均属主谓一致。en27i03 就近紧邻主语 textbooks 应为复数 do，但选项把 do 放在下标 1、answer 标 3（was），答案错位；其余插入语、就近、number of 题复算一致。P4 边角规则由 en27c01（each of）、en27c02（the list of）覆盖。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en27m",
+          "en27b04",
+          "en27i02",
+          "en27c02",
+          "en27c04"
+        ],
+        "P2": [
+          "en27b01",
+          "en27i01",
+          "en27i03",
+          "en27c03"
+        ],
+        "P3": [
+          "en27b02",
+          "en27b03",
+          "en27i04"
+        ],
+        "P4": [
+          "en27c01",
+          "en27c02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [
+        "P4"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "en27i03 选项重排：do 归位下标 3，answer 下标不变；就近 textbooks 复数用 do。P4 仍为边角覆盖。"
+    },
+    "repairs": [
+      {
+        "questionId": "en27i03",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "原题选项 does/do/has/was 中正确项 do 在下标 1，answer 却标 3（was），答案错位。",
+        "oldSummary": "Neither the teacher nor the textbooks ___ mention that irregular verb form.（do 被放在下标 1，answer=3）",
+        "newSummary": "同题；选项重排为 does/has/was/do，do 归位下标 3，answer=3 不变。"
+      }
+    ],
+    "methodGroup": 3
+  },
+  {
+    "subject": "english",
+    "moduleId": 28,
+    "title": "首句定主题抓基调",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "精读首句，圈出主角、场景与核心事件。"
+      },
+      {
+        "key": "P2",
+        "text": "判断首句褒贬情感基调，选项与情感方向一致。"
+      },
+      {
+        "key": "P3",
+        "text": "话题不符的选项先排除。"
+      }
+    ],
+    "partialCriterion": "基调词只在选项出现、未依据首句事件/情感方向判别，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en28b03",
+          "en28c01"
+        ],
+        "P2": [
+          "en28m",
+          "en28b01",
+          "en28b02",
+          "en28i01",
+          "en28i02",
+          "en28i03",
+          "en28i04",
+          "en28c02",
+          "en28c03"
+        ],
+        "P3": [
+          "en28b01",
+          "en28b04",
+          "en28c04"
+        ]
+      },
+      "fullPoints": [
+        "P1"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en28b04",
+        "en28i01"
+      ],
+      "notes": "12 题均属完形首句定调。en28b04 正确项 a worn-out local landmark 在下标 1、answer 标 3（a sports stadium）；en28i01 正确项 careful and earnest 在下标 0、answer 标 2（nervous and hostile），两题答案与选项错位。其余首句基调/话题排除题复算一致。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en28b03",
+          "en28c01"
+        ],
+        "P2": [
+          "en28m",
+          "en28b01",
+          "en28b02",
+          "en28i01",
+          "en28i02",
+          "en28i03",
+          "en28i04",
+          "en28c02",
+          "en28c03"
+        ],
+        "P3": [
+          "en28b01",
+          "en28b04",
+          "en28c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "en28b04、en28i01 选项分别重排，正确项归位原 answer 下标（3、2），答案不变；独立复算：百年老桥对应老旧地标，记笔记细节对应认真恳切。"
+    },
+    "repairs": [
+      {
+        "questionId": "en28b04",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "正确项 landmark 在下标 1，answer 却标 3（stadium），答案错位。",
+        "oldSummary": "The old wooden bridge had stood over the river for nearly a hundred years. The topic is most likely ___.（landmark 在下标 1，answer=3）",
+        "newSummary": "同题；选项重排为 mall/airport/stadium/landmark，landmark 归位下标 3，answer=3 不变。"
+      },
+      {
+        "questionId": "en28i01",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确项 careful and earnest 在下标 0，answer 却标 2（nervous and hostile），答案错位。",
+        "oldSummary": "六十岁学员把每一步记进小本子，Which word best fits the overall mood?（earnest 在下标 0，answer=2）",
+        "newSummary": "同题；选项重排为 careless/nervous-hostile/careful-earnest/proud-dismissive，earnest 归位下标 2，answer=2 不变。"
+      }
+    ],
+    "methodGroup": 4
+  },
+  {
+    "subject": "english",
+    "moduleId": 29,
+    "title": "逻辑关系词判定",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "前后方向相反用转折 but/however/although。"
+      },
+      {
+        "key": "P2",
+        "text": "前后因果相承用 because/so/therefore。"
+      },
+      {
+        "key": "P3",
+        "text": "同向补充递进用 besides。"
+      },
+      {
+        "key": "P4",
+        "text": "具体展开举例用 for example。"
+      }
+    ],
+    "partialCriterion": "连接词方向只在选项出现、未核对前后两句语义方向，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en29m",
+          "en29b01",
+          "en29b03",
+          "en29i01",
+          "en29i02",
+          "en29c01"
+        ],
+        "P2": [
+          "en29b02",
+          "en29i04",
+          "en29c03",
+          "en29c04"
+        ],
+        "P3": [
+          "en29b04",
+          "en29i03"
+        ],
+        "P4": [
+          "en29c02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题复算：转折/因果/递进/举例四类连接词与前后句方向一致；en29c03 Therefore 为承接推断，选项间方向可区分。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en29m",
+          "en29b01",
+          "en29b03",
+          "en29i01",
+          "en29i02",
+          "en29c01"
+        ],
+        "P2": [
+          "en29b02",
+          "en29i04",
+          "en29c03",
+          "en29c04"
+        ],
+        "P3": [
+          "en29b04",
+          "en29i03"
+        ],
+        "P4": [
+          "en29c02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复核后无答案/解析错误，题目保持不变。"
+    },
+    "repairs": [],
+    "methodGroup": 4
+  },
+  {
+    "subject": "english",
+    "moduleId": 30,
+    "title": "上下文复现线索",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "代词 it/they/them/this 等与先行词单复数、人称、人/物概念一致。"
+      },
+      {
+        "key": "P2",
+        "text": "凭原词、同义/反义复现锁定同指对象。"
+      },
+      {
+        "key": "P3",
+        "text": "把选项代回原句验证指代清楚、语义连贯。"
+      }
+    ],
+    "partialCriterion": "复现线索只在解析提及、题干未要求代回验证，记 partial。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en30m",
+          "en30b01",
+          "en30b02",
+          "en30b03",
+          "en30b04",
+          "en30i01",
+          "en30i02",
+          "en30i03",
+          "en30c01",
+          "en30c02",
+          "en30c03"
+        ],
+        "P2": [
+          "en30i04",
+          "en30c04"
+        ],
+        "P3": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题复算：代词 it/they/them 与先行词单复数、人/物一致；en30i04 useful 与 useless 构成反义复现。P3 代回验证步骤隐含在各题解析中，无独立题，记 partial。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en30m",
+          "en30b01",
+          "en30b02",
+          "en30b03",
+          "en30b04",
+          "en30i01",
+          "en30i02",
+          "en30i03",
+          "en30c01",
+          "en30c02",
+          "en30c03"
+        ],
+        "P2": [
+          "en30i04",
+          "en30c04"
+        ],
+        "P3": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "覆盖与 before 一致；P3 为验证步骤，由解析承载，未单独命题。"
+    },
+    "repairs": [],
+    "methodGroup": 4
+  }
+]

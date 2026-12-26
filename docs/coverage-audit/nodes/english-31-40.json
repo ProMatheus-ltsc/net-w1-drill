@@ -1,0 +1,1189 @@
+[
+  {
+    "subject": "english",
+    "moduleId": 31,
+    "title": "固定搭配与短语动词锁定",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "看到空格先盯前后介词、宾语与句型框架，按固定搭配框架锁定词，再看语义是否通顺。"
+      },
+      {
+        "key": "P2",
+        "text": "掌握 take part in / be proud of / take place / take turns / give up / put on / put up / catch one's breath / pay close attention to 等常见词块。"
+      },
+      {
+        "key": "P3",
+        "text": "所选词代入后语义与语境一致，搭配对象吻合。"
+      },
+      {
+        "key": "P4",
+        "text": "look forward to 等结构中 to 是介词，后接动名词，不能只按中文词义选动词原形。"
+      }
+    ],
+    "partialCriterion": "搭配介词或词块只在干扰项出现、未直接要求判别框架；动名词介词规则仅在单题出现未扩展。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en31b01",
+          "en31b02",
+          "en31b03",
+          "en31b04",
+          "en31i02",
+          "en31i04",
+          "en31c01",
+          "en31c02",
+          "en31c03",
+          "en31c04"
+        ],
+        "P2": [
+          "en31b01",
+          "en31b02",
+          "en31b03",
+          "en31b04",
+          "en31i01",
+          "en31i02",
+          "en31i03",
+          "en31i04",
+          "en31c02",
+          "en31c03",
+          "en31c04"
+        ],
+        "P3": [
+          "en31b03",
+          "en31i01",
+          "en31i03"
+        ],
+        "P4": [
+          "en31c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均在固定搭配/短语动词范围内，无超纲串章。逐题核对搭配框架：take part in、be proud of、put on、take place、catch one's breath、take turns、give up、pay close attention to、put up 与 look forward to doing 均成立；三档答案分布 0/1/2/3 各一次，解析与答案索引一致。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en31b01",
+          "en31b02",
+          "en31b03",
+          "en31b04",
+          "en31i02",
+          "en31i04",
+          "en31c01",
+          "en31c02",
+          "en31c03",
+          "en31c04"
+        ],
+        "P2": [
+          "en31b01",
+          "en31b02",
+          "en31b03",
+          "en31b04",
+          "en31i01",
+          "en31i02",
+          "en31i03",
+          "en31i04",
+          "en31c02",
+          "en31c03",
+          "en31c04"
+        ],
+        "P3": [
+          "en31b03",
+          "en31i01",
+          "en31i03"
+        ],
+        "P4": [
+          "en31c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题按介词/宾语框架锁定正确项，动名词、介词词块与短语动词均二次核对；本节点未改题，覆盖与 before 一致。"
+    },
+    "repairs": [],
+    "methodGroup": 4
+  },
+  {
+    "subject": "english",
+    "moduleId": 32,
+    "title": "完形近义词按语境定",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "四个近义选项先比语义轻重、感情色彩、搭配对象与词义范围，逐项排除再定答案。"
+      },
+      {
+        "key": "P2",
+        "text": "分清搭配对象是人还是物、及物不及物，锁定符合句型框架的词。"
+      },
+      {
+        "key": "P3",
+        "text": "-ed/-ing 形容词修饰对象不反用：-ing 修饰事物，-ed 描述人的感受。"
+      },
+      {
+        "key": "P4",
+        "text": "褒贬方向与 but/though/although 标示的转折一致。"
+      }
+    ],
+    "partialCriterion": "近义词辨析仅在选项词义层面带过，未要求比较轻重或范围；-ed/-ing 修饰对象只在单题考查。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en32b01",
+          "en32i01",
+          "en32i02",
+          "en32i03",
+          "en32i04",
+          "en32c04"
+        ],
+        "P2": [
+          "en32b01",
+          "en32b02",
+          "en32b04",
+          "en32c01",
+          "en32c03"
+        ],
+        "P3": [
+          "en32b03"
+        ],
+        "P4": [
+          "en32i01",
+          "en32i03",
+          "en32c02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en32b01",
+        "en32c03"
+      ],
+      "notes": "12 题在近义词辨析范围内。en32b01 干扰项 supplied 可构成 supply sb with sth，与正确项 provide sb with sth 框架重叠，唯一度不足；en32c03 干扰项 supplied 同样可接 supply sth to sb，框架与 offer 接近，区分度不够。其余 remind sb of sth、offer one's seat、boring、rise/arise、suitable for、annoyed、study、show sb around、impressed 等搭配与色彩均核对成立。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en32b01",
+          "en32i01",
+          "en32i02",
+          "en32i03",
+          "en32i04",
+          "en32c04"
+        ],
+        "P2": [
+          "en32b01",
+          "en32b02",
+          "en32b04",
+          "en32c01",
+          "en32c03"
+        ],
+        "P3": [
+          "en32b03"
+        ],
+        "P4": [
+          "en32i01",
+          "en32i03",
+          "en32c02"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：en32b01 将 supplied 改为 repaid（repay 后接 for，不接 with），en32c03 将 supplied 改为 fetched（fetch 搭配 for，不接 to sb），正确项 provided/offered 框架唯一；两题答案索引保持不变，三档分布仍为 0/1/2/3。"
+    },
+    "repairs": [
+      {
+        "questionId": "en32b01",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "干扰项 supplied 可构成 supply sb with sth，与正确项 provide sb with sth 框架重叠，答案不唯一。",
+        "oldSummary": "The community center ______ the tired visitors with a map（provided/offered/supplied/afforded）。",
+        "newSummary": "同题干，supplied 改为 repaid，repay 后接 for，不构成 with 框架，provided 唯一。"
+      },
+      {
+        "questionId": "en32c03",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "干扰项 supplied 可接 supply sth to sb，与 offer sth to sb 框架接近，区分度不足。",
+        "oldSummary": "The museum shop ______ a free bookmark to every guest（supplied/offered/presented/provided）。",
+        "newSummary": "同题干，supplied 改为 fetched，fetch 搭配 for，offer sth to sb 成为唯一正确框架。"
+      }
+    ],
+    "methodGroup": 4
+  },
+  {
+    "subject": "english",
+    "moduleId": 33,
+    "title": "先易后难＋代入复核",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "第一遍只填有把握的空，难题做标记后靠上下文线索回填。"
+      },
+      {
+        "key": "P2",
+        "text": "填完全文通读复核主谓一致：主语单复数与谓语匹配。"
+      },
+      {
+        "key": "P3",
+        "text": "全段时态统一，过去式不混进现在故事。"
+      },
+      {
+        "key": "P4",
+        "text": "指代清晰：it/she/they 能回指明确对象，无两可指代。"
+      }
+    ],
+    "partialCriterion": "回填策略只在选项层面带过，未给难题标记流程；主谓/时态/指代三条复核未在同一题综合考查。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en33b04"
+        ],
+        "P2": [
+          "en33b02",
+          "en33i01",
+          "en33c01",
+          "en33c03"
+        ],
+        "P3": [
+          "en33b02",
+          "en33i01",
+          "en33i04"
+        ],
+        "P4": [
+          "en33b01",
+          "en33b03",
+          "en33i02",
+          "en33i03",
+          "en33c02",
+          "en33c03",
+          "en33c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [
+        "en33i04"
+      ],
+      "notes": "12 题在复核流程范围内。en33i04 解析推出的正确项为“A past-tense verb in a present-tense story”，原位于选项 2，但 answer 记为 3，选项 3 实为干扰项“A repeated topic word in the first sentence”，答案索引错位。其余主谓（members meet / piano produces / each member he）、指代（they 主格、he 两可、you 人称链条）与时态判断均核对成立。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en33b04"
+        ],
+        "P2": [
+          "en33b02",
+          "en33i01",
+          "en33c01",
+          "en33c03"
+        ],
+        "P3": [
+          "en33b02",
+          "en33i01",
+          "en33i04"
+        ],
+        "P4": [
+          "en33b01",
+          "en33b03",
+          "en33i02",
+          "en33i03",
+          "en33c02",
+          "en33c03",
+          "en33c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：en33i04 将选项 2 与选项 3 文本互换，使时态冲突项落在原 answer=3 位置，答案索引不变、解析与选项一致；三档分布仍为 0/1/2/3。"
+    },
+    "repairs": [
+      {
+        "questionId": "en33i04",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "正确项（过去式混进现在故事）原在选项 2，answer 误记为 3，解析与答案索引错位。",
+        "oldSummary": "Which mismatch signals a likely error? 选项2 为过去式冲突项，选项3 为首句主题词复现，answer=3。",
+        "newSummary": "互换选项 2/3 文本：主题词复现项移到 2，过去式冲突项移到 3，answer 保持 3，解析指向一致。"
+      }
+    ],
+    "methodGroup": 4
+  },
+  {
+    "subject": "english",
+    "moduleId": 34,
+    "title": "细节题：先题后文圈定位词",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "先读题干，圈出专名、数字、年份、大写词作定位词，优先选只出现一次的词。"
+      },
+      {
+        "key": "P2",
+        "text": "按题文同序回原文找句，定位句段落与题目顺序一致。"
+      },
+      {
+        "key": "P3",
+        "text": "找到的句子能直接回答题干疑问，不靠跳读太远的段落。"
+      }
+    ],
+    "partialCriterion": "题文同序只在单句定位中间接体现，未直接考查段落顺序判断；定位唯一性原则未与普通动词/代词定位对比命题。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en34b01",
+          "en34b02",
+          "en34b03",
+          "en34b04",
+          "en34i01",
+          "en34i02",
+          "en34i03",
+          "en34i04",
+          "en34c01",
+          "en34c02",
+          "en34c03",
+          "en34c04"
+        ],
+        "P2": [
+          "en34c01",
+          "en34c02",
+          "en34c03",
+          "en34c04"
+        ],
+        "P3": [
+          "en34b01",
+          "en34b02",
+          "en34b03",
+          "en34b04",
+          "en34i01",
+          "en34i02",
+          "en34i03",
+          "en34i04",
+          "en34c01",
+          "en34c02",
+          "en34c03",
+          "en34c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P3"
+      ],
+      "partialPoints": [
+        "P2"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均为细节定位题，已通读短篇章核对：third floor、twenty minutes、April 18、front desk、1920、second prize、volunteers from the nearby college、main hall being painted、May 12、Ms. Liu、about sixty volunteers、donated to a nearby primary school 均能在定位句直接找到；数字/地点/人物干扰项与原文不符。P2 题文同序只在长篇章四题中隐含，未单独命题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en34b01",
+          "en34b02",
+          "en34b03",
+          "en34b04",
+          "en34i01",
+          "en34i02",
+          "en34i03",
+          "en34i04",
+          "en34c01",
+          "en34c02",
+          "en34c03",
+          "en34c04"
+        ],
+        "P2": [
+          "en34c01",
+          "en34c02",
+          "en34c03",
+          "en34c04"
+        ],
+        "P3": [
+          "en34b01",
+          "en34b02",
+          "en34b03",
+          "en34b04",
+          "en34i01",
+          "en34i02",
+          "en34i03",
+          "en34i04",
+          "en34c01",
+          "en34c02",
+          "en34c03",
+          "en34c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P3"
+      ],
+      "partialPoints": [
+        "P2"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题回原文定位句核对数字、人物、地点与去向，答案唯一；本节点未改题。"
+    },
+    "repairs": [],
+    "methodGroup": 5
+  },
+  {
+    "subject": "english",
+    "moduleId": 35,
+    "title": "细节题：三行窗口比对同义替换",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "定位后只读前后一两句的三行窗口，把原文说法与选项逐项做同义替换比对。"
+      },
+      {
+        "key": "P2",
+        "text": "范围、频率词不被扩大或绝对化（most/all、usually/always、rarely/seldom 等对齐）。"
+      },
+      {
+        "key": "P3",
+        "text": "答案落在定位句前后一两句窗口内，不跨段找依据。"
+      }
+    ],
+    "partialCriterion": "窗口边界未设跨段干扰项，三行窗口纪律只在单句替换中间接考查。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en35b01",
+          "en35b02",
+          "en35b03",
+          "en35b04",
+          "en35i01",
+          "en35i02",
+          "en35i03",
+          "en35i04",
+          "en35c01",
+          "en35c02",
+          "en35c03",
+          "en35c04"
+        ],
+        "P2": [
+          "en35b01",
+          "en35b03",
+          "en35i01",
+          "en35c04"
+        ],
+        "P3": [
+          "en35b01",
+          "en35b02",
+          "en35b03",
+          "en35b04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题均在窗口同义替换范围内。已核对替换链：finish/complete、before dinner/evening meal、short/brief、last/previous lesson、rarely/seldom、serve/offer、nearly half/about half、reduce/cut down、book/reserve、in advance/ahead of time、efficiently/efficient、form/build careful habit、occasionally/sometimes；all/never/every morning 等绝对化干扰项均被排除。P3 未设置跨段依据干扰项。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en35b01",
+          "en35b02",
+          "en35b03",
+          "en35b04",
+          "en35i01",
+          "en35i02",
+          "en35i03",
+          "en35i04",
+          "en35c01",
+          "en35c02",
+          "en35c03",
+          "en35c04"
+        ],
+        "P2": [
+          "en35b01",
+          "en35b03",
+          "en35i01",
+          "en35c04"
+        ],
+        "P3": [
+          "en35b01",
+          "en35b02",
+          "en35b03",
+          "en35b04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题比对原文与选项的同义替换及范围词，答案唯一；本节点未改题。"
+    },
+    "repairs": [],
+    "methodGroup": 5
+  },
+  {
+    "subject": "english",
+    "moduleId": 36,
+    "title": "细节题：干扰项四套路",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "核对动作发出者与承受者，排除偷换对象的干扰项。"
+      },
+      {
+        "key": "P2",
+        "text": "识别范围扩大与绝对化：some/most/often 被改成 all/always/never。"
+      },
+      {
+        "key": "P3",
+        "text": "排除原文无依据、靠常识补出的无中生有项。"
+      },
+      {
+        "key": "P4",
+        "text": "排除选项在文中出现却回答别的问题的答非所问项。"
+      }
+    ],
+    "partialCriterion": "四套路中某一类仅以单题干扰项出现，未要求逐项识别；答非所问与无中生有边界在个别题含混。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en36b01",
+          "en36b02",
+          "en36b04",
+          "en36i01",
+          "en36i02",
+          "en36c01",
+          "en36c02"
+        ],
+        "P2": [
+          "en36b03",
+          "en36i01",
+          "en36i04"
+        ],
+        "P3": [
+          "en36b01",
+          "en36i03",
+          "en36c03"
+        ],
+        "P4": [
+          "en36i02",
+          "en36c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题覆盖四类干扰套路。已通读三篇短篇章核对：sort paper/glass/metal、separate locked box、about forty households、own aprons、Tuesdays and Thursdays、science teacher、computer programming not yet included、about half returned、signed with a phone number、painted three times、read notices at the bakery、job offers next year 均与原文对应；偷换对象、all/every day 绝对化、无依据场所与答非所问干扰项均能在定位句排除。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en36b01",
+          "en36b02",
+          "en36b04",
+          "en36i01",
+          "en36i02",
+          "en36c01",
+          "en36c02"
+        ],
+        "P2": [
+          "en36b03",
+          "en36i01",
+          "en36i04"
+        ],
+        "P3": [
+          "en36b01",
+          "en36i03",
+          "en36c03"
+        ],
+        "P4": [
+          "en36i02",
+          "en36c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题回定位句核对对象、范围词与依据，排除偷换/绝对化/无中生有/答非所问；本节点未改题。"
+    },
+    "repairs": [],
+    "methodGroup": 5
+  },
+  {
+    "subject": "english",
+    "moduleId": 37,
+    "title": "主旨题①：首尾段＋段首句",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "略读首段、末段与每段首句，逐段写一句话笔记串起主干。"
+      },
+      {
+        "key": "P2",
+        "text": "主旨覆盖全篇主干，不被某段例子、物件或细节带走。"
+      },
+      {
+        "key": "P3",
+        "text": "判断首尾段是引入话题还是收束结论，末段态度是收束还是转折。"
+      }
+    ],
+    "partialCriterion": "首尾段引入/收束作用未单独命题，只在主旨选项中间接体现；段首句笔记法未与段落推进过程对照。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en37i01",
+          "en37i02",
+          "en37i03",
+          "en37i04",
+          "en37c01",
+          "en37c02",
+          "en37c03",
+          "en37c04"
+        ],
+        "P2": [
+          "en37b01",
+          "en37b02",
+          "en37b03",
+          "en37b04",
+          "en37i01",
+          "en37c01"
+        ],
+        "P3": [
+          "en37i04",
+          "en37c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题为主旨及配套细节题。已核对长篇章：港口修缮与捕鱼/游览平衡待观察、钟楼修缮与未决问题为主干；居民分歧、访客目的、未决问题、木架变形、聚会标记、夜间照明等细节题答案均能在对应段落定位；地图外售、工具史、渔船史、全国钟表史等局部或过宽干扰项排除。P3 首尾段功能未单独命题。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en37i01",
+          "en37i02",
+          "en37i03",
+          "en37i04",
+          "en37c01",
+          "en37c02",
+          "en37c03",
+          "en37c04"
+        ],
+        "P2": [
+          "en37b01",
+          "en37b02",
+          "en37b03",
+          "en37b04",
+          "en37i01",
+          "en37c01"
+        ],
+        "P3": [
+          "en37i04",
+          "en37c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：按首尾段与段首句串主干核对各主旨项，细节题回段落定位；本节点未改题。"
+    },
+    "repairs": [],
+    "methodGroup": 5
+  },
+  {
+    "subject": "english",
+    "moduleId": 38,
+    "title": "主旨题②：高频词与范围",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "圈反复出现的核心高频词，候选标题须含这些高频词。"
+      },
+      {
+        "key": "P2",
+        "text": "排除只摘某段例子或问题的以偏概全项。"
+      },
+      {
+        "key": "P3",
+        "text": "排除大到把文章未谈的背景、全国情况包进来的过宽标题。"
+      }
+    ],
+    "partialCriterion": "高频词与标题对齐只在选项层面对照，未要求先圈词再筛；过宽项仅在两篇长篇章出现。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en38b01",
+          "en38b02",
+          "en38b03",
+          "en38b04",
+          "en38i01",
+          "en38c01"
+        ],
+        "P2": [
+          "en38b01",
+          "en38b02",
+          "en38b03",
+          "en38b04",
+          "en38i01",
+          "en38i02",
+          "en38i03",
+          "en38i04",
+          "en38c01",
+          "en38c02",
+          "en38c03",
+          "en38c04"
+        ],
+        "P3": [
+          "en38i01",
+          "en38c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题为主旨及配套细节题。已核对：食堂轻食菜单、交换项目、公交线路时刻修订、屋檐棋盘角、成长中的学生报社社团、重开的灯塔与未卜用途为主干；全国校报史、夏季屋史、度假者会议等过宽项与采访方法、预算、每期内容等局部细节项均排除。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en38b01",
+          "en38b02",
+          "en38b03",
+          "en38b04",
+          "en38i01",
+          "en38c01"
+        ],
+        "P2": [
+          "en38b01",
+          "en38b02",
+          "en38b03",
+          "en38b04",
+          "en38i01",
+          "en38i02",
+          "en38i03",
+          "en38i04",
+          "en38c01",
+          "en38c02",
+          "en38c03",
+          "en38c04"
+        ],
+        "P3": [
+          "en38i01",
+          "en38c01"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：用高频词与文章实际范围双重核对各主旨项，细节题回原句定位；本节点未改题。"
+    },
+    "repairs": [],
+    "methodGroup": 5
+  },
+  {
+    "subject": "english",
+    "moduleId": 39,
+    "title": "推断题①：只推一步",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "先找证据句，把明写事实圈出来作为推断依据。"
+      },
+      {
+        "key": "P2",
+        "text": "从证据只做一步合乎逻辑的延伸，不追加额外假设。"
+      },
+      {
+        "key": "P3",
+        "text": "排除需跨多步、与原文相反或把可能说成必然的选项。"
+      },
+      {
+        "key": "P4",
+        "text": "排除把原文直接明写的句子当推断答案的选项。"
+      }
+    ],
+    "partialCriterion": "跨步假设与明写句未设专门干扰项，只在单题选项层面带过；一步推断边界未与多步延伸对照命题。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en39b01",
+          "en39b02",
+          "en39b03",
+          "en39b04",
+          "en39i01",
+          "en39i02",
+          "en39i03",
+          "en39i04",
+          "en39c01",
+          "en39c02",
+          "en39c03",
+          "en39c04"
+        ],
+        "P2": [
+          "en39b01",
+          "en39b02",
+          "en39b03",
+          "en39b04",
+          "en39i01",
+          "en39i02",
+          "en39i03",
+          "en39i04",
+          "en39c01",
+          "en39c03",
+          "en39c04"
+        ],
+        "P3": [
+          "en39i03",
+          "en39c03"
+        ],
+        "P4": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3",
+        "P4"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题为一步推断题。已核对证据句：洗衣房比平时冷清、车站暖和可脱外套、周末补上架、碎石使湿段可通行、货源陈列尚不稳、顾客多为街坊、衣物可取的理由、周日开门待定挂钩客流、首场到场人数可观、翻看入口海报、需求强于预期、担心观众待家未应验；相反与无依据项均排除。P3 跨步/必然化干扰较弱，P4 未设明写句干扰项。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en39b01",
+          "en39b02",
+          "en39b03",
+          "en39b04",
+          "en39i01",
+          "en39i02",
+          "en39i03",
+          "en39i04",
+          "en39c01",
+          "en39c02",
+          "en39c03",
+          "en39c04"
+        ],
+        "P2": [
+          "en39b01",
+          "en39b02",
+          "en39b03",
+          "en39b04",
+          "en39i01",
+          "en39i02",
+          "en39i03",
+          "en39i04",
+          "en39c01",
+          "en39c03",
+          "en39c04"
+        ],
+        "P3": [
+          "en39i03",
+          "en39c03"
+        ],
+        "P4": []
+      },
+      "fullPoints": [
+        "P1",
+        "P2"
+      ],
+      "partialPoints": [
+        "P3",
+        "P4"
+      ],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题确认推断只跨一步、紧贴证据句，排除相反与无依据项；P3/P4 为边角判别要点，现有题在干扰项层面部分覆盖，未补专门题；本节点未改题。"
+    },
+    "repairs": [],
+    "methodGroup": 5
+  },
+  {
+    "subject": "english",
+    "moduleId": 40,
+    "title": "推断题②：态度与写作目的",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "盯 but、however 后的褒贬形容词与副词，判断作者真实倾向。"
+      },
+      {
+        "key": "P2",
+        "text": "分清作者立场与文中家长、顾客、评论者等他人观点。"
+      },
+      {
+        "key": "P3",
+        "text": "判断作者是赞扬、批评、提建议还是中立陈述双方观点。"
+      },
+      {
+        "key": "P4",
+        "text": "由证据推断作者写作目的（指出问题、提条件、建议改进等）。"
+      }
+    ],
+    "partialCriterion": "他人观点转述与作者表态的区分只在部分题出现；中立/建议目的未与赞扬批评类型逐项对照。",
+    "before": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en40b01",
+          "en40i01"
+        ],
+        "P2": [
+          "en40b02",
+          "en40i03",
+          "en40c01",
+          "en40c02",
+          "en40c03"
+        ],
+        "P3": [
+          "en40b01",
+          "en40b02",
+          "en40b03",
+          "en40i01",
+          "en40c01",
+          "en40c04"
+        ],
+        "P4": [
+          "en40b04",
+          "en40i04",
+          "en40c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "12 题为态度与目的推断题。已核对：线上选项有可取处也有弱点、舞蹈片段受作者赞赏（老年评论者仅为他人观点）、中立呈现双方、指出问题并提所需条件、谨慎肯定并指遗留问题、保留暂不表态、家长抱怨汗渍（他人观点）、校服面料价格未变、耐用与 affordability 待后续判断；转折后褒贬与他人观点均已区分。"
+    },
+    "after": {
+      "totalTierQuestions": 12,
+      "pointCoverage": {
+        "P1": [
+          "en40b01",
+          "en40i01"
+        ],
+        "P2": [
+          "en40b02",
+          "en40i03",
+          "en40c01",
+          "en40c02",
+          "en40c03"
+        ],
+        "P3": [
+          "en40b01",
+          "en40b02",
+          "en40b03",
+          "en40i01",
+          "en40c01",
+          "en40c04"
+        ],
+        "P4": [
+          "en40b04",
+          "en40i04",
+          "en40c04"
+        ]
+      },
+      "fullPoints": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 12,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算：逐题区分转折后作者倾向与他人观点，核对赞扬/批评/建议/中立及写作目的；本节点未改题。"
+    },
+    "repairs": [],
+    "methodGroup": 5
+  }
+]

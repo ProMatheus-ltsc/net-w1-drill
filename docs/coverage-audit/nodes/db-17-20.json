@@ -1,0 +1,384 @@
+[
+  {
+    "subject": "db",
+    "moduleId": 17,
+    "title": "并发控制与封锁",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "四类并发异常识别：丢失修改（基于同一旧值写回互相覆盖）、读脏数据（读到未提交后被回滚的数据）、不可重复读（同一行两次读之间被改）、幻读（范围结果集因新增/删除行而改变）。"
+      },
+      {
+        "key": "P2",
+        "text": "S 共享锁（读锁，持锁期不能改）与 X 排他锁（独占读写）；相容矩阵仅 S–S 相容，S–X、X–S、X–X 均不相容，后申请者等待。"
+      },
+      {
+        "key": "P3",
+        "text": "两段锁协议（2PL）：扩展阶段只申请锁、收缩阶段只释放锁，放锁后不得再申请；遵守 2PL 的调度冲突可串行化，但 2PL 不能避免死锁。"
+      }
+    ],
+    "partialCriterion": "要点只在干扰项出现名词、或只复述定义而未做场景/调度辨析，记部分覆盖；可串行化等属于其它模块定义的概念仅在此处作为 2PL 结论被带一句，按部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": ["db17b01", "db17b02", "db17b03", "db17b04", "db17i05", "db17i06", "db17i08", "db17c01", "db17c05", "db17c08", "db17c10"],
+        "P2": ["db17b05", "db17b06", "db17b07", "db17b08", "db17i01", "db17i02", "db17i07", "db17c03", "db17c07", "db17c09"],
+        "P3": ["db17b09", "db17b10", "db17i03", "db17i09", "db17c04", "db17c06"]
+      },
+      "fullPoints": ["P1", "P2", "P3"],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 28,
+      "outOfScopeIds": [],
+      "crossChapterIds": ["db17i04", "db17c02"],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "三档 30 题逐题复算：四类异常辨析、S/X 相容、2PL 阶段判定答案与解析一致。db17i04 考“封锁粒度与并发度”，属模块 19 多粒度封锁主题，本卡片未讲；db17c02 第二问混入“最宽松隔离级别（读未提交）”，属模块 19 隔离级别内容。db17i10 考“可串行化”定义，主体属模块 18，本卡片仅在 2PL 结论处提及，记部分覆盖。干扰项 db17b06-D、db17c10-C 出现“意向锁/隔离级别”等模块 19 名词，未单独判串章。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": ["db17b02", "db17b03", "db17b04", "db17i05", "db17i06", "db17i08", "db17c01", "db17c02", "db17c05", "db17c08", "db17c10"],
+        "P2": ["db17b05", "db17b06", "db17b07", "db17b08", "db17i01", "db17i02", "db17i04", "db17i07", "db17c03", "db17c07", "db17c09"],
+        "P3": ["db17b09", "db17b10", "db17i03", "db17i09", "db17c04", "db17c06"]
+      },
+      "fullPoints": ["P1", "P2", "P3"],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "复算确认：替换后的 db17i04 考 S 锁持锁期间只能读不能改（P2），db17c02 用调度序列辨析脏读并与不可重复读、幻读对照（P1）；2PL 序列题 db17c04 独立复算：unlock(A) 已进入收缩阶段，其后 lock(C) 违反 2PL，答案下标 3 与解析一致；db17c07 A 上 S–X、B 上 X–S 均不相容，T2 两项均等待，答案 2 正确。三类要点均有直接判别/应用题覆盖。"
+    },
+    "repairs": [
+      {
+        "questionId": "db17i04",
+        "tier": "improve",
+        "kind": "replace-cross-chapter",
+        "reason": "原题考封锁粒度与并发度，属模块 19 多粒度封锁主题，本卡片未讲授。",
+        "oldSummary": "关于封锁粒度与并发度的关系：粒度越小并发度越高。",
+        "newSummary": "事务持 S 锁期间只能读取 A、不能在持 S 锁期间修改，需写须升级或改持 X 锁。"
+      },
+      {
+        "questionId": "db17c02",
+        "tier": "challenge",
+        "kind": "replace-cross-chapter",
+        "reason": "原题第二问混入模块 19 的隔离级别命名（读未提交），本卡片只讲并发异常现象。",
+        "oldSummary": "脏读及其对应的最宽松隔离级别（读未提交）。",
+        "newSummary": "调度中 T1:W(A) 未提交、T2 读取新值后 T1 回滚，辨析该现象为读脏数据，并与不可重复读、幻读对照。"
+      },
+      {
+        "questionId": "db17b06",
+        "tier": "basic",
+        "kind": "replace-cross-chapter",
+        "reason": "干扰项 D 出现本卡片未讲的“意向锁”名词，改为与 S/X 相容相关的干扰项。",
+        "oldSummary": "干扰项“只与意向锁相容”。",
+        "newSummary": "干扰项“只在事务提交后才与其他锁相容”。"
+      },
+      {
+        "questionId": "db17c10",
+        "tier": "challenge",
+        "kind": "replace-cross-chapter",
+        "reason": "干扰项 C 出现本卡片未讲的“降低事务隔离级别”，改为不涉及隔离级别的干扰项。",
+        "oldSummary": "干扰项“降低事务隔离级别”。",
+        "newSummary": "干扰项“把修改数据的写操作改为只读查询”。"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 18,
+    "title": "死锁与可串行化调度",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "死锁定义：事务互相等待对方已占有 的锁形成循环等待；用事务等待图检测，事务为结点、等待关系为有向边，出现回路即死锁。"
+      },
+      {
+        "key": "P2",
+        "text": "死锁预防：一次封锁法（一次申请全部所需锁）、顺序封锁法（按资源编号固定顺序申请）、超时法（等待超时回滚重试）。"
+      },
+      {
+        "key": "P3",
+        "text": "死锁诊断与解除：选择回滚代价较小的牺牲事务撤销并回滚，释放其持有的全部锁。"
+      },
+      {
+        "key": "P4",
+        "text": "活锁：事务未形成循环等待回路，却反复排队得不到锁、偶尔仍可推进；与死锁的区别是等待图不成环。"
+      },
+      {
+        "key": "P5",
+        "text": "冲突条件：同一数据、不同事务、至少一个是写操作；两个读操作不冲突。"
+      },
+      {
+        "key": "P6",
+        "text": "可串行化调度与优先图：冲突操作在先者指向在后者；优先图无环 ⟺ 冲突可串行化，拓扑序即等价串行顺序；优先图判可串行化，等待图判死锁，二者不可混用。"
+      }
+    ],
+    "partialCriterion": "仅复述死锁/可串行化名词而未做成环判定、冲突边构造或两图用途区分，记部分覆盖；涉及其它模块概念（如 2PL）按串章处理。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": ["db18b01", "db18b02", "db18b03", "db18i04", "db18i09", "db18c01", "db18c09"],
+        "P2": ["db18b04", "db18b05", "db18i03", "db18c03", "db18c05"],
+        "P3": ["db18b06", "db18i05", "db18c07"],
+        "P4": ["db18b10", "db18i04"],
+        "P5": ["db18b09", "db18i08"],
+        "P6": ["db18b07", "db18b08", "db18i01", "db18i02", "db18i06", "db18i10", "db18c02", "db18c04", "db18c06", "db18c08", "db18c10"]
+      },
+      "fullPoints": ["P1", "P2", "P3", "P4", "P5", "P6"],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 29,
+      "outOfScopeIds": [],
+      "crossChapterIds": ["db18i07"],
+      "duplicatePairs": [],
+      "suspectAnswerIds": ["db18i07"],
+      "notes": "独立复算：db18c02 调度 T1:R(A)→T2:R(B)→T1:W(B)→T2:W(A)，A 上 T1 R 先于 T2 W 加 T1→T2，B 上 T2 R 先于 T1 W 加 T2→T1，双向边成环，不可串行化，答案 2 正确；db18c10 同理双向边成环；db18c09 等待图 T1⇄T2 成环、T3→T1 不在环内，答案 0 正确。db18i07 考 2PL 与死锁关系，属模块 17 内容，且答案下标 2 指向错误选项（正确应为下标 1 的“2PL 只保证可串行化，仍可能死锁”）。db18c05 把超时法标注为“诊断与解除”，与卡片把超时法列入预防/处理的口径不一致；干扰项 db18b06-D、db18c03-B/C、db18c05-D 出现隔离级别、日志重做、检查点等其它模块名词。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": ["db18b01", "db18b02", "db18b03", "db18i04", "db18i07", "db18i09", "db18c01", "db18c09"],
+        "P2": ["db18b04", "db18b05", "db18i03", "db18c03", "db18c05"],
+        "P3": ["db18b06", "db18i05", "db18c07"],
+        "P4": ["db18b10", "db18i04"],
+        "P5": ["db18b09", "db18i08"],
+        "P6": ["db18b07", "db18b08", "db18i01", "db18i02", "db18i06", "db18i07", "db18i10", "db18c02", "db18c04", "db18c06", "db18c08", "db18c10"]
+      },
+      "fullPoints": ["P1", "P2", "P3", "P4", "P5", "P6"],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "替换后的 db18i07 辨析等待图（判死锁）与优先图（判冲突可串行化）的用途区分，同时覆盖 P1/P6。复算两条优先图双向边调度（db18c02、db18c10）均成环不可串行化，db18c06 单边 T1→T2 等价 T1 先于 T2，答案与解析一致；db18c05 选项与解析对齐卡片口径：超时法属预防/处理手段，检查点属故障恢复机制。六类要点均有直接判别/应用题覆盖。"
+    },
+    "repairs": [
+      {
+        "questionId": "db18i07",
+        "tier": "improve",
+        "kind": "replace-cross-chapter",
+        "reason": "原题考 2PL 与死锁的关系，2PL 属模块 17 主题；且原答案下标指向错误选项。",
+        "oldSummary": "两段锁协议与死锁：2PL 是唯一的死锁解除方法（答案标 2，错误）。",
+        "newSummary": "等待图判断是否形成死锁、优先图判断是否冲突可串行化，两图用途不能混用（答案 1）。"
+      },
+      {
+        "questionId": "db18c05",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "超时法归类口径与卡片不一致，选项“超时法诊断与解除”易被理解为单纯诊断解除手段；选项中检查点恢复为其它模块干扰项。",
+        "oldSummary": "顺序封锁/超时法诊断与解除/一次封锁法/检查点恢复，答案 1。",
+        "newSummary": "顺序封锁法/超时法/一次封锁法/检查点恢复，答案 1；解析说明超时法属预防与处理手段，检查点属故障恢复机制。"
+      },
+      {
+        "questionId": "db18b06",
+        "tier": "basic",
+        "kind": "replace-cross-chapter",
+        "reason": "干扰项 D“提高事务隔离级别”属模块 19 名词，改为与本节点无关但不引入其它模块主题的干扰项。",
+        "oldSummary": "干扰项“提高事务隔离级别”。",
+        "newSummary": "干扰项“为相关数据建立 B+ 树索引”。"
+      },
+      {
+        "questionId": "db18c03",
+        "tier": "challenge",
+        "kind": "replace-cross-chapter",
+        "reason": "干扰项 B“提高隔离级别与加索引”、C“备份与日志重做”分别属模块 19、模块 20 主题，改为不跨章的干扰项。",
+        "oldSummary": "干扰项：提高隔离级别与加索引；备份与日志重做。",
+        "newSummary": "干扰项：把所有事务排成一队串行执行；先写日志再写数据。"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 19,
+    "title": "隔离级别与多粒度封锁",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "四级隔离级别由低到高：读未提交→读已提交→可重复读→串行化；级别越高数据越安全，但并发度越低、加锁开销越大。"
+      },
+      {
+        "key": "P2",
+        "text": "级别—读问题对应（SQL 标准口径）：读未提交可能脏读、不可重复读、幻读；读已提交避免脏读；可重复读避免脏读和不可重复读；串行化三类全避免。"
+      },
+      {
+        "key": "P3",
+        "text": "不可重复读与幻读区别：前者是同一行内容两次读之间被改变，后者是范围结果集因新增/删除行而改变（行数变了）。"
+      },
+      {
+        "key": "P4",
+        "text": "多粒度封锁：粒度可为数据库、表、页、行、列；粒度越大并发度越低、加锁开销越小，粒度越小并发度越高、开销越大。"
+      },
+      {
+        "key": "P5",
+        "text": "意向锁：加显式锁前先在祖先结点登记；IS 表示下层将加 S 锁，IX 表示下层将加 X 锁，SIX 表示整体读该结点并打算修改某些子结点。"
+      },
+      {
+        "key": "P6",
+        "text": "意向锁相容要点：IS 与 IS、IX、S 相容；IX 与 IS、IX 相容；S 与 IS、S 相容；SIX、X 与其他锁基本不相容。"
+      }
+    ],
+    "partialCriterion": "只在选项中出现级别或意向锁名词而未做级别—问题、锁型—用途或相容关系判别，记部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": ["db19b01", "db19b04", "db19b10", "db19c10"],
+        "P2": ["db19b02", "db19b03", "db19i01", "db19i02", "db19i09", "db19c01", "db19c02", "db19c07", "db19c09"],
+        "P3": ["db19b05", "db19i07"],
+        "P4": ["db19b06", "db19i10"],
+        "P5": ["db19b07", "db19b08", "db19b09", "db19i03", "db19i08", "db19c06"],
+        "P6": ["db19i04", "db19i05", "db19i06", "db19c03", "db19c05", "db19c06", "db19c08"]
+      },
+      "fullPoints": ["P1", "P2", "P3", "P4", "P5", "P6"],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": ["db19b03"],
+      "notes": "三档题均在本节点范围内。独立复算级别—问题对应：db19b03 题干“可重复读能够避免的是”，正确选项为下标 1“读脏数据和不可重复读”，原答案标 2（“全部并发问题”）与解析“避免脏读和不可重复读、仍可能幻读”矛盾，属答案下标错误。其余题目：db19i04 IS 与 IX 相容、db19i05/db19c05 S 与 IX 不相容、db19c03 SIX 与 IX 不相容、db19c04 粒度层次数据库—表—页—行，答案与卡片相容规则一致。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": ["db19b01", "db19b04", "db19b10", "db19c10"],
+        "P2": ["db19b02", "db19b03", "db19i01", "db19i02", "db19i09", "db19c01", "db19c02", "db19c07", "db19c09"],
+        "P3": ["db19b05", "db19i07"],
+        "P4": ["db19b06", "db19i10"],
+        "P5": ["db19b07", "db19b08", "db19b09", "db19i03", "db19i08", "db19c06"],
+        "P6": ["db19i04", "db19i05", "db19i06", "db19c03", "db19c05", "db19c06", "db19c08"]
+      },
+      "fullPoints": ["P1", "P2", "P3", "P4", "P5", "P6"],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "修正 db19b03 答案下标 2→1 后，答案与解析“可重复读避免脏读和不可重复读”一致。六类要点复核：级别排序与权衡、级别—问题对应、不可重复读/幻读区分、粒度与并发度/开销、IS/IX/SIX 含义、意向锁相容关系均有直接题目覆盖；相容关系逐题对照卡片要点表复核无误。"
+    },
+    "repairs": [
+      {
+        "questionId": "db19b03",
+        "tier": "basic",
+        "kind": "fix-answer",
+        "reason": "答案下标错误：可重复读避免脏读和不可重复读，对应下标 1，原标 2（“全部并发问题”）与解析矛盾。",
+        "oldSummary": "可重复读级别能够避免的是，答案 2（全部并发问题）。",
+        "newSummary": "答案改为 1（读脏数据和不可重复读），解析不变。"
+      }
+    ]
+  },
+  {
+    "subject": "db",
+    "moduleId": 20,
+    "title": "日志、备份与恢复",
+    "cardPoints": [
+      {
+        "key": "P1",
+        "text": "日志记录内容：事务标识、操作类型、数据旧值（before image）与新值（after image），分别支持 UNDO 与 REDO。"
+      },
+      {
+        "key": "P2",
+        "text": "先写日志原则（WAL）：修改写回数据库之前必须先把日志写入稳定存储器，否则故障后无法撤销或重做。"
+      },
+      {
+        "key": "P3",
+        "text": "UNDO/REDO 判定：未提交（有 BEGIN 无 COMMIT）→ UNDO 用旧值撤销；已提交但修改未落盘 → REDO 用新值重放。"
+      },
+      {
+        "key": "P4",
+        "text": "检查点：定期把主存中已提交事务修改写回磁盘并记入日志；恢复时只扫描检查点之后的日志，减少重做工作量。"
+      },
+      {
+        "key": "P5",
+        "text": "备份分类：按是否停机分静态（脱机）/动态（联机）备份；按范围分海量（全量）/增量备份（只备上次备份后变化部分）。"
+      },
+      {
+        "key": "P6",
+        "text": "故障类型恢复：事务故障只做 UNDO；系统故障既要 UNDO 也要 REDO；介质故障先装最近备份副本，再用日志重做故障前已提交事务。"
+      }
+    ],
+    "partialCriterion": "只出现日志/备份名词而未做 UNDO/REDO 判定、备份分类或恢复步骤排序，记部分覆盖。",
+    "before": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": ["db20b04"],
+        "P2": ["db20b01", "db20i03", "db20c05"],
+        "P3": ["db20b02", "db20b03", "db20b10", "db20i01", "db20i02", "db20i06", "db20i08", "db20c01", "db20c07"],
+        "P4": ["db20b05", "db20i04", "db20i09", "db20c04", "db20c09"],
+        "P5": ["db20b07", "db20b08", "db20b09", "db20i07", "db20c06"],
+        "P6": ["db20b06", "db20i05", "db20i10", "db20c02", "db20c03", "db20c08", "db20c10"]
+      },
+      "fullPoints": ["P1", "P2", "P3", "P4", "P5", "P6"],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 29,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [["db20i10", "db7c02"]],
+      "suspectAnswerIds": ["db20i02", "db20c02", "db20c10"],
+      "notes": "三档题均在本节点范围内。独立复算日志恢复：db20c01 T1 有 COMMIT、T2 无 COMMIT、T3 有 COMMIT，应 REDO T1/T3、UNDO T2，答案 0 正确；db20c07 未提交写记录用旧值 UNDO，答案 2 正确。三处答案下标错误：db20i02 REDO 依据应为下标 0“日志中的提交记录和新值”（原标 1“数据页中的旧值”）；db20c02 事务故障只 UNDO、系统故障还要 REDO 应为下标 0（原标 1“二者都只做 REDO”）；db20c10 介质恢复第一步是装入备份副本并重放日志，应为下标 0（原标 1“仅靠日志重做，不装备份”）。db20i10 题干为泛化的“下列说法正确的是”，与模块 7 的 db7c02 题干雷同（选项不同），记近似重复。"
+    },
+    "after": {
+      "totalTierQuestions": 30,
+      "pointCoverage": {
+        "P1": ["db20b04"],
+        "P2": ["db20b01", "db20i03", "db20c05"],
+        "P3": ["db20b02", "db20b03", "db20b10", "db20i01", "db20i02", "db20i06", "db20i08", "db20c01", "db20c07"],
+        "P4": ["db20b05", "db20i04", "db20i09", "db20c04", "db20c09"],
+        "P5": ["db20b07", "db20b08", "db20b09", "db20i07", "db20c06"],
+        "P6": ["db20b06", "db20i05", "db20i10", "db20c02", "db20c03", "db20c08", "db20c10"]
+      },
+      "fullPoints": ["P1", "P2", "P3", "P4", "P5", "P6"],
+      "partialPoints": [],
+      "missingPoints": [],
+      "inScopeCount": 30,
+      "outOfScopeIds": [],
+      "crossChapterIds": [],
+      "duplicatePairs": [],
+      "suspectAnswerIds": [],
+      "notes": "三处 fix-answer 修正后逐题复核：db20i02 选日志提交记录和新值（REDO 依据），db20c02 选事务故障只 UNDO、系统故障还要 REDO，db20c10 选装入备份副本+重放故障前已提交事务日志，均与解析一致。db20i10 题干改为介质故障恢复分工专属表述，与 db7c02 不再雷同。六类要点复核：日志内容、WAL、UNDO/REDO 判定与旧/新值使用、检查点作用、备份分类、三类故障恢复步骤均有直接题目覆盖。"
+    },
+    "repairs": [
+      {
+        "questionId": "db20i02",
+        "tier": "improve",
+        "kind": "fix-answer",
+        "reason": "答案下标错误：REDO 依据是日志中的提交记录和新值（下标 0），原标 1（数据页中的旧值）。",
+        "oldSummary": "系统重启后已提交未落盘事务 REDO 的依据，答案 1（数据页中的旧值）。",
+        "newSummary": "答案改为 0（日志中的提交记录和新值），解析不变。"
+      },
+      {
+        "questionId": "db20c02",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "答案下标错误：事务故障只 UNDO、系统故障还要 REDO 已提交未落盘事务，对应下标 0，原标 1（二者都只做 REDO）。",
+        "oldSummary": "事务故障与系统故障恢复处理的区别，答案 1（二者都只做 REDO）。",
+        "newSummary": "答案改为 0（事务故障只 UNDO，系统故障还要 REDO 已提交未落盘事务），解析不变。"
+      },
+      {
+        "questionId": "db20c10",
+        "tier": "challenge",
+        "kind": "fix-answer",
+        "reason": "答案下标错误：介质恢复先装入备份副本再重放日志，对应下标 0，原标 1（仅靠日志重做，不装备份）。",
+        "oldSummary": "动态备份加日志下介质故障的恢复步骤，答案 1（仅靠日志重做，不装备份）。",
+        "newSummary": "答案改为 0（装入备份副本，重放日志中故障前已提交事务的修改），解析不变。"
+      },
+      {
+        "questionId": "db20i10",
+        "tier": "improve",
+        "kind": "dedupe",
+        "reason": "题干为泛化的“下列说法正确的是”，与模块 7 db7c02 题干雷同，需专属化避免跨模块重复。",
+        "oldSummary": "下列说法正确的是（ ）。",
+        "newSummary": "关于介质故障恢复与备份、日志的分工，下列说法正确的是（ ）。"
+      }
+    ]
+  }
+]
