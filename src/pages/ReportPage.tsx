@@ -137,7 +137,7 @@ function PaperReport() {
       <div className="topline">
         <div>
           <h2>{subject.name} · 学习报告 · 弱项诊断</h2>
-          <p>只统计你已经做过的客观题；数据来自按部分练习、错题重练与限时模考（主观题不判分）。</p>
+          <p>只统计你已经做过的客观题；数据来自按部分练习、错题重练与限时模考。主观题在「主观题」页作答，由 AI 老师单独批改。</p>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
           <Link className="btn ghost small" to="/practice">去练习</Link>
@@ -193,15 +193,16 @@ function PaperReport() {
             <div className="advice">
               <b>{weak.length ? `优先补：${weak[0].name}` : state.mockBest < MOCK.pass ? '先去整卷限时模考' : '客观题已达目标线'}</b><br />
               {weak.length
-                ? `先回「模拟卷练习」做对应部分，把错题重练到连续答对 2 次；再整卷限时模考检验。主观题用纸质 PDF 完成，对照《答案与解析》自评。`
+                ? `先回「模拟卷练习」做对应部分，把错题重练到连续答对 2 次；再整卷限时模考检验。主观题到「主观题」页在线作答，提交后由 AI 老师批改。`
                 : state.mockBest < MOCK.pass
-                  ? `按部分练习后，用 ${MOCK.minutes} 分钟做一次整卷限时模考，目标 ${MOCK.pass}/${MOCK.questions.length}（及格参考）；错题进错题本后及时清掉。`
-                  : `继续用错题复习保持手感；主观题（汉译英、英译汉、短文写作）用纸质 PDF 限时完成并对照答案自评。`}
+                  ? `按部分练习后，用 ${MOCK.minutes} 分钟做一次整卷限时模考（含主观题，标准考试时间 120 分钟），客观题目标 ${MOCK.pass}/${MOCK.questions.length}；错题进错题本后及时清掉。`
+                  : `继续用错题复习保持手感；主观题（汉译英、英译汉、短文写作）到「主观题」页在线作答，提交后由 AI 老师批改并回显得分与点评。`}
               {weak.length > 1 && <><br />其他正确率偏低：{weak.slice(1).map((t) => t.name).join('、')}。</>}
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
               <Link className="btn ghost small" to="/practice">按部分练习</Link>
               <Link className="btn ghost small" to="/wrong">清错题</Link>
+              <Link className="btn ghost small" to="/subjective">主观题作答</Link>
               <Link className="btn ghost small" to="/mock">整卷限时模考</Link>
             </div>
           </div>
@@ -227,7 +228,7 @@ function PaperReport() {
       )}
 
       <div className="source-note">
-        <b>计分说明：</b>本卷为自编模拟卷（二），非官方真题；网站只统计 {MOCK.questions.length} 道客观题，正确率、错题与模考成绩均按正确题数计（不折算卷面分），主观题 60 分不判分。报告仅反映本站已完成练习，不代表正式考试成绩。
+        <b>计分说明：</b>本卷为自编模拟卷（二），非官方真题；本报告统计 {MOCK.questions.length} 道客观题的正确率、错题与模考成绩（按正确题数计），主观题 60 分由 AI 老师在「主观题」页单独批改，两者不混算。报告仅反映本站已完成练习，不代表正式考试成绩。
       </div>
     </div>
   );

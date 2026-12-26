@@ -90,7 +90,7 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     short: '学位英语',
     name: '学位英语',
     english: 'Degree English',
-    desc: '模拟卷（二）客观题：Part I 词汇与语法 20 题、Part II 阅读理解 4 篇 20 题、Part III 完形填空 10 题；翻译与写作为线下主观题',
+    desc: '模拟卷（二）整卷 100 分：客观题 50 道（Part I 词汇与语法、Part II 阅读理解、Part III 完形填空）+ 主观题 7 道（汉译英、英译汉、短文写作，在线作答由 AI 老师批改）',
     textbook: '《成人高等教育本科生学士学位英语水平考试大纲（非英语专业）第二版》',
     modules: [],
     allQuestions: ENGLISH_ALL_QUESTIONS,
@@ -103,7 +103,7 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     },
     paper: ENGLISH_PAPER,
     sourceNote:
-      '《学位英语全真模拟卷（二）》为自编模拟卷（非西北大学官方真题），题型按学位办确认结构（2026-11-08 用户提供）整理，难度参考 CET-4；网站收录 50 道客观题（满分 40 分），每题附解析并如实标注来源；Part IV 汉译英、Part V 英译汉、Part VI 短文写作（60 分）为主观题，不收录在网站，使用纸质 PDF 线下完成并对照《答案与解析》自评。',
+      '《学位英语全真模拟卷（二）》为自编模拟卷（非西北大学官方真题），题型按学位办确认结构（2026-11-08 用户提供）整理，难度参考 CET-4；整卷 100 分、标准考试时间 120 分钟：50 道客观题（满分 40 分）每题附解析并如实标注来源；Part IV 汉译英、Part V 英译汉、Part VI 短文写作共 7 道主观题（60 分）可在网站在线作答，提交后由 AI 老师按答案与解析的给分点批改，得分与点评回显在网站。',
   },
 };
 

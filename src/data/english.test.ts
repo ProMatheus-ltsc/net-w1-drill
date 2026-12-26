@@ -12,7 +12,8 @@ describe('学位英语模拟卷（二）固定题库', () => {
     expect(ENGLISH_PAPER.questionIds).toEqual(ENGLISH_QUESTIONS.map((q) => q.id));
     expect(ENGLISH_PAPER.parts.map((p) => p.questionIds.length)).toEqual([20, 20, 10]);
     expect(ENGLISH_PAPER.parts.flatMap((p) => p.questionIds)).toEqual(ENGLISH_PAPER.questionIds);
-    expect(ENGLISH_PAPER.minutes).toBe(70);
+    expect(ENGLISH_PAPER.minutes).toBe(120);
+    expect(ENGLISH_PAPER.parts.reduce((n, p) => n + p.minutes, 0)).toBe(70);
     expect(ENGLISH_PAPER.pass).toBe(30);
     expect(ENGLISH_PAPER.offline.map((o) => o.name)).toEqual(['Part IV 汉译英', 'Part V 英译汉', 'Part VI 短文写作']);
   });
@@ -54,7 +55,7 @@ describe('学位英语模拟卷（二）固定题库', () => {
     expect(en.kind).toBe('paper');
     expect(en.modules).toEqual([]);
     expect(en.mock.questions).toEqual(ENGLISH_QUESTIONS);
-    expect(en.mock.minutes).toBe(70);
+    expect(en.mock.minutes).toBe(120);
     expect(en.mock.pass).toBe(30);
     expect(Object.keys(en.allQuestions)).toHaveLength(50);
     expect(en.sourceNote).toContain('自编模拟卷');

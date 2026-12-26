@@ -450,3 +450,53 @@ h1,h2,h3,h4,p { margin-top: 0; }
 .ri-passage-wrap { margin-top: 6px; font-size: 11.5px; color: var(--muted); }
 .ri-passage-wrap summary { cursor: pointer; color: var(--teal); font-weight: 700; }
 .ri-passage { margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: #f8faf9; border: 1px solid var(--line); white-space: pre-wrap; line-height: 1.7; color: #33424c; }
+
+
+/* 学位英语主观题：在线作答、批改结果回显 */
+.subjective-list { display: grid; gap: 12px; }
+.subjective-card { padding: 16px 18px; }
+.subj-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.subj-head h3 { margin: 4px 0 0; font-size: 15px; color: var(--navy); }
+.subj-score { flex: 0 0 auto; padding: 4px 10px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+.subj-prompt { margin: 0 0 10px; padding: 11px 13px; border-radius: 12px; background: #f8faf9; border: 1px solid var(--line); color: #2c3b46; font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
+.subj-prompt.en { font-family: Georgia, "Times New Roman", serif; font-size: 14.5px; }
+.subj-textarea { width: 100%; min-height: 76px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; line-height: 1.7; resize: vertical; outline: none; }
+.subj-textarea:focus { border-color: var(--teal-light); box-shadow: 0 0 0 3px rgba(91, 169, 164, .16); }
+.subj-meta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.subj-meta .ok { color: var(--green); font-weight: 800; }
+.subj-comment { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: var(--orange-soft); border: 1px solid #f1d9c7; color: #6b4428; font-size: 13px; line-height: 1.7; }
+.subj-ref { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.subj-ref summary { cursor: pointer; color: var(--teal); font-weight: 800; }
+.subj-ref-body { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: #f8faf9; border: 1px solid var(--line); color: #33424c; line-height: 1.7; }
+.subj-ref-body p { margin: 0 0 6px; }
+.subj-ref-body ul { margin: 0 0 6px; padding-left: 18px; }
+.subj-ref-body li { margin-bottom: 4px; }
+.subj-answer-item { margin-bottom: 10px; }
+.subj-answer-item pre { margin: 4px 0 0; white-space: pre-wrap; word-break: break-word; font: inherit; font-size: 13px; color: #2c3b46; }
+.subj-submit { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 16px; padding: 16px 18px; }
+.subj-submit p { margin: 4px 0 0; font-size: 12px; }
+.form-error { margin: 6px 0 0; color: var(--red); font-size: 12.5px; font-weight: 700; }
+.grading-panel { margin: 0 0 14px; padding: 16px 18px; border-color: #cfe5e2; background: #fbfefd; }
+.grading-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.grading-head h3 { margin: 0 0 4px; font-size: 17px; color: var(--navy); }
+.grading-head .muted { margin: 0; font-size: 12px; }
+.grading-total { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; padding: 8px 14px; border-radius: 14px; background: var(--teal-soft); }
+.grading-total span { font-size: 11px; color: var(--teal); font-weight: 800; }
+.grading-total b { font-size: 26px; line-height: 1.15; color: var(--navy); }
+.grading-total b small { font-size: 12px; color: var(--muted); font-weight: 700; }
+.grading-total > small { font-size: 11px; color: var(--muted); }
+.grading-summary { margin: 12px 0 10px; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: #33424c; }
+.grading-items { display: grid; gap: 8px; margin-top: 12px; }
+.grading-item { padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.gi-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; font-size: 12.5px; color: var(--navy); }
+.gi-head span { color: var(--teal); font-weight: 800; white-space: nowrap; }
+.grading-item p { margin: 0; font-size: 12.5px; line-height: 1.7; color: #3d4d59; }
+.mock-subjective-result { margin: 4px 0 14px; }
+.mock-subjective-result .grading-panel { margin-bottom: 10px; }
+.subjective-answers { margin-top: 8px; font-size: 12px; color: var(--muted); }
+.subjective-answers summary { cursor: pointer; color: var(--teal); font-weight: 800; }
+@media (max-width: 640px) {
+  .subj-submit { flex-direction: column; align-items: stretch; }
+  .subj-submit .btn { width: 100%; }
+  .grading-total { align-items: flex-start; }
+}

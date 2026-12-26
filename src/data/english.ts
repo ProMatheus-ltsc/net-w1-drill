@@ -22,7 +22,9 @@ export type EnglishPaper = {
   title: string;
   subtitle: string;
   notice: string;
+  /** 整卷标准考试时长（分钟），含主观题 */
   minutes: number;
+  /** 整卷参考目标（客观题答对题数，按 50 题计） */
   pass: number;
   parts: EnglishPart[];
   offline: EnglishOfflinePart[];
@@ -35,8 +37,8 @@ export const ENGLISH_PAPER: EnglishPaper = {
   id: 'english-mock-2',
   title: '学位英语全真模拟卷（二）',
   subtitle: '按学位办确认题型结构 · CET-4 难度参考 · 自编模拟卷（非官方真题）',
-  notice: '网站收录满分 40 分的客观题（Part I 词汇与语法 20 题、Part II 阅读理解 20 题、Part III 完形填空 10 题）；Part IV 汉译英、Part V 英译汉、Part VI 短文写作（共 60 分）为主观题，请用纸质 PDF 线下完成并对照《答案与解析》自评。',
-  minutes: 70,
+  notice: '整卷满分 100 分、标准考试时间 120 分钟：Part I—III 为 50 道客观题（40 分，建议 70 分钟），Part IV 汉译英、Part V 英译汉、Part VI 短文写作共 7 道主观题（60 分，建议 50 分钟）可在线作答，提交后由 AI 老师批改并在网站回显得分与点评。',
+  minutes: 120,
   pass: 30,
   parts: [
     { id: 'part1', no: 'Part I', name: '选择题（词汇与语法）', brief: '20 题 × 0.5 分 = 10 分 · 建议 20 分钟', minutes: 20, questionIds: ["en2-01", "en2-02", "en2-03", "en2-04", "en2-05", "en2-06", "en2-07", "en2-08", "en2-09", "en2-10", "en2-11", "en2-12", "en2-13", "en2-14", "en2-15", "en2-16", "en2-17", "en2-18", "en2-19", "en2-20"] },
@@ -44,9 +46,9 @@ export const ENGLISH_PAPER: EnglishPaper = {
     { id: 'part3', no: 'Part III', name: '完形填空', brief: '10 题 × 1 分 = 10 分 · 建议 15 分钟', minutes: 15, questionIds: ["en2-41", "en2-42", "en2-43", "en2-44", "en2-45", "en2-46", "en2-47", "en2-48", "en2-49", "en2-50"] },
   ],
   offline: [
-    { name: 'Part IV 汉译英', score: '4 题 × 5 分 = 20 分', desc: '线下在答题纸上完成，再对照答案给分点自评。' },
-    { name: 'Part V 英译汉', score: '2 题 × 10 分 = 20 分', desc: '线下在答题纸上完成，对照参考译文标出漏译。' },
-    { name: 'Part VI 短文写作', score: '1 题 × 20 分', desc: '按 3 个要点写 120 词左右，对照参考框架自评。' },
+    { name: 'Part IV 汉译英', score: '4 题 × 5 分 = 20 分', desc: '4 句中文译成英文，网站内在线作答，提交后由 AI 老师按给分点批改。' },
+    { name: 'Part V 英译汉', score: '2 题 × 10 分 = 20 分', desc: '2 段英文译成中文，网站内在线作答，提交后由 AI 老师按给分点批改。' },
+    { name: 'Part VI 短文写作', score: '1 题 × 20 分', desc: '按 3 个要点写 120 词左右，网站内在线作答，提交后由 AI 老师按内容、结构、语言批改。' },
   ],
   questionIds: [...["en2-01", "en2-02", "en2-03", "en2-04", "en2-05", "en2-06", "en2-07", "en2-08", "en2-09", "en2-10", "en2-11", "en2-12", "en2-13", "en2-14", "en2-15", "en2-16", "en2-17", "en2-18", "en2-19", "en2-20"], ...["en2-21", "en2-22", "en2-23", "en2-24", "en2-25", "en2-26", "en2-27", "en2-28", "en2-29", "en2-30", "en2-31", "en2-32", "en2-33", "en2-34", "en2-35", "en2-36", "en2-37", "en2-38", "en2-39", "en2-40"], ...["en2-41", "en2-42", "en2-43", "en2-44", "en2-45", "en2-46", "en2-47", "en2-48", "en2-49", "en2-50"]],
 };

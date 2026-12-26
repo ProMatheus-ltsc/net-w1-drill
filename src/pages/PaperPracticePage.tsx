@@ -233,18 +233,19 @@ function PaperOverview() {
         <div>
           <h2>{subject.name} · 模拟卷练习</h2>
           <p>{paper.title} · {paper.subtitle}</p>
-          <p className="muted">按部分练习：选完立即看解析，答错自动进错题本；也可以去「限时模考」一次完成整卷 50 道客观题。主观题（翻译、写作）在线下完成。</p>
+          <p className="muted">按部分练习：选完立即看解析，答错自动进错题本；也可以去「限时模考」按标准 120 分钟完成整卷。主观题（翻译、写作）在「主观题」页在线作答，提交后由 AI 老师批改。</p>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <Link className="btn ghost small" to="/wrong">错题本 {wc ? `(${wc})` : ''}</Link>
-          <Link className="btn primary small" to="/mock">整卷限时模考</Link>
+          <Link className="btn ghost small" to="/subjective">主观题在线作答</Link>
+          <Link className="btn primary small" to="/mock">整卷限时模考（{paper.minutes} 分钟）</Link>
         </div>
       </div>
 
       <div className="preview-summary card">
         <div>
-          <b>本卷客观题 {paper.questionIds.length} 题（卷面 40 分）· 建议 {paper.minutes} 分钟</b>
-          <span>Part I 词汇与语法 20 题（20 分钟）→ Part II 阅读理解 4 篇 20 题（35 分钟）→ Part III 完形填空 10 题（15 分钟）；限时模考按正确题数计，目标 {paper.pass}/{paper.questionIds.length}。</span>
+          <b>本卷客观题 {paper.questionIds.length} 题（卷面 40 分）· 建议 {paper.parts.reduce((n, p) => n + p.minutes, 0)} 分钟 · 整卷标准 {paper.minutes} 分钟 / 100 分</b>
+          <span>Part I 词汇与语法 20 题（20 分钟）→ Part II 阅读理解 4 篇 20 题（35 分钟）→ Part III 完形填空 10 题（15 分钟）；限时模考按正确题数计，客观题参考线 {paper.pass}/{paper.questionIds.length}。</span>
         </div>
       </div>
 
@@ -275,7 +276,7 @@ function PaperOverview() {
 
       <div className="preview-summary card" style={{ marginTop: 14 }}>
         <div>
-          <b>主观题（60 分）在线下完成</b>
+          <b>主观题（60 分）在线作答，提交后由 AI 老师批改</b>
           <span>{paper.notice}</span>
         </div>
       </div>
@@ -289,7 +290,10 @@ function PaperOverview() {
                 <p>{o.score}</p>
               </div>
             </div>
-            <div className="kp-foot"><span className="kp-req">{o.desc}</span></div>
+            <div className="kp-foot">
+              <span className="kp-req">{o.desc}</span>
+              <Link className="btn ghost small" to="/subjective">去作答</Link>
+            </div>
           </article>
         ))}
       </div>

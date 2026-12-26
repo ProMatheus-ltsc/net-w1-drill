@@ -3,7 +3,7 @@ import { HashRouter, Route, Routes, useLocation, useNavigate } from 'react-route
 import { Layout } from '@shared/core/components/Layout';
 import { ToastContainer } from '@shared/core/components/Toast';
 import { useToast } from '@shared/core/hooks/useToast';
-import { BarChart3, BookOpen, GraduationCap, Home, ListChecks, LogIn, RotateCcw, Timer } from 'lucide-react';
+import { BarChart3, BookOpen, FileText, GraduationCap, Home, ListChecks, LogIn, RotateCcw, Timer } from 'lucide-react';
 import { useStudy } from './state/StudyContext';
 import { SUBJECT_ORDER, SUBJECTS, type SubjectId } from './data/subjects';
 import { HomePage } from './pages/HomePage';
@@ -13,6 +13,7 @@ import { WrongPage } from './pages/WrongPage';
 import { MockPage } from './pages/MockPage';
 import { ReportPage } from './pages/ReportPage';
 import { LoginPage } from './pages/LoginPage';
+import { SubjectivePage } from './pages/SubjectivePage';
 
 function SubjectBar() {
   const { subjectId, setSubjectId } = useStudy();
@@ -25,6 +26,7 @@ function SubjectBar() {
     setSubjectId(id);
     // 保留当前页面：练习详情页可换成该科练习列表，其余页面原地刷新为所选科目
     if (location.pathname.startsWith('/practice/')) navigate('/practice', { replace: true });
+    if (location.pathname === '/subjective' && id !== 'english') navigate('/', { replace: true });
   };
 
   return (
@@ -69,6 +71,7 @@ function Shell() {
     { to: '/', icon: Home, label: '首页', end: true },
     ...(isPaper ? [] : [{ to: '/learn', icon: BookOpen, label: '知识点' }]),
     { to: '/practice', icon: ListChecks, label: isPaper ? '模拟卷练习' : '专项练习' },
+    ...(isPaper ? [{ to: '/subjective', icon: FileText, label: '主观题' }] : []),
     { to: '/wrong', icon: RotateCcw, label: '错题本' },
     { to: '/mock', icon: Timer, label: '限时模考' },
     { to: '/report', icon: BarChart3, label: '学习报告' },
@@ -95,6 +98,7 @@ function Shell() {
             <Route path="/practice/wrong" element={<PracticePage />} />
             <Route path="/practice/:moduleId/:level" element={<PracticePage />} />
             <Route path="/practice/:legacy" element={<PracticePage />} />
+            <Route path="/subjective" element={<SubjectivePage />} />
             <Route path="/wrong" element={<WrongPage />} />
             <Route path="/mock" element={<MockPage />} />
             <Route path="/report" element={<ReportPage />} />
