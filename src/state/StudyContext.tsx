@@ -16,6 +16,8 @@ type StudyContextValue = {
   setSubjectId: (id: SubjectId) => void;
   state: StudyState;
   commit: (updater: (prev: StudyState) => StudyState) => void;
+  /** 指定科目写入（如打卡页跨科目写英语 dailyTaskSnapshot，不切换当前选中科目） */
+  commitSubject: (id: SubjectId, updater: (prev: StudyState) => StudyState) => void;
   /** 跨科目每日打卡记录与更新入口（写入后走同一份本地/云端 /state 同步） */
   checkins: CheckinMap;
   patchCheckins: (updater: (prev: CheckinMap) => CheckinMap) => void;
@@ -96,10 +98,9 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     [persist, user],
   );
 
-  const commit = useCallback(
-    (updater: (prev: StudyState) => StudyState) => {
+  const commitSubject = useCallback(
+    (id: SubjectId, updater: (prev: StudyState) => StudyState) => {
       const current = rootRef.current;
-      const id = current.activeSubject;
       const nextSubject = normalizeState(updater(current.subjects[id]));
       const nextRoot: RootState = {
         ...current,
@@ -110,6 +111,13 @@ export function StudyProvider({ children }: { children: ReactNode }) {
       persist(nextRoot, user);
     },
     [persist, user],
+  );
+
+  const commit = useCallback(
+    (updater: (prev: StudyState) => StudyState) => {
+      commitSubject(rootRef.current.activeSubject, updater);
+    },
+    [commitSubject],
   );
 
   const setSubjectId = useCallback(
@@ -233,6 +241,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
         setSubjectId,
         state,
         commit,
+        commitSubject,
         checkins: root.checkins ?? {},
         patchCheckins,
         subjectStatesSnapshot: () => rootRef.current.subjects,

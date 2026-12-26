@@ -20,6 +20,7 @@ import {
   missedItems,
   planDayNumber,
   planProgress,
+  resolveEnglishTasksForDate,
   weekendMakeupList,
   type ProgressLookup,
 } from './daily-plan';
@@ -29,7 +30,8 @@ for (const n of PLAN_NODES) {
   allPass[n.subject] = allPass[n.subject] ?? {};
   allPass[n.subject]![n.moduleId] = { basic: true, improve: true, challenge: true };
 }
-for (let id = 1; id <= 60; id += 1) allPass.english![id] = { basic: true, improve: true, challenge: true };
+for (let id = 1; id <= 200; id += 1) allPass.english![id] = { basic: true, improve: true, challenge: true };
+allPass.submittedPaperIds = ['english-mock-2', 'english-mock-3', 'english-mock-4', 'english-mock-5'];
 
 describe('60 天每日计划数据', () => {
   it('日期连续 60 天，2026-12-27 起至 2027-02-24 止', () => {
@@ -130,7 +132,7 @@ describe('缺卡判定 / 周末补卡 / 进度对比', () => {
   });
 
   function getRestStatus() {
-    return dayStateFor('2027-01-03', '2027-01-05', {}, {})!.status;
+    return dayStateFor('2026-12-28', '2027-01-05', {}, {})!.status;
   }
 
   it('进度对比：计划应完成 vs 实际完成节点数（超前/落后）', () => {
@@ -151,34 +153,32 @@ describe('缺卡判定 / 周末补卡 / 进度对比', () => {
 });
 
 describe('英语 60 单点节点每日任务 + 分组/全日打卡 + 两组缺卡与补卡', () => {
-  it('2026-12-27 至 2027-02-24 共 60 天每天 1 个英语单点节点（moduleId 1→60 含周日），title 用真实节点标题，三档全过（各 3/4）达标', () => {
+  it('滚动队列模型静态排期：除春节豁免日外每天 0—1 个英语任务，已配置周六排对应周卷，任务带滚动 kind 编码', () => {
     const allEn = PLAN_DAYS.flatMap((d) => d.englishTasks);
-    expect(allEn).toHaveLength(60);
-    expect(new Set(allEn.map((t) => t.key)).size).toBe(60);
-    PLAN_DAYS.forEach((day, i) => {
+    expect(PLAN_DAYS).toHaveLength(60);
+    expect(allEn).toHaveLength(59); // 仅 2027-02-06 春节豁免 0 任务
+    for (const day of PLAN_DAYS) {
+      if (day.date === '2027-02-06') {
+        expect(day.englishTasks).toHaveLength(0);
+        continue;
+      }
       expect(day.englishTasks).toHaveLength(1);
       const t = day.englishTasks[0];
       expect(t.subject).toBe('english');
-      expect(t.moduleId).toBe(i + 1); // 1→60 与 day.index 一一对应
-      expect(t.title).toContain('·');
-      expect(t.mode).toBe('station');
-      expect(t.tier).toBe('all');
-      expect(t.minutes).toBeGreaterThanOrEqual(15);
-      expect(t.minutes).toBeLessThanOrEqual(20);
-      expect(t.standard).toContain('3/4');
-      expect(t.suggestion).toBeTruthy(); // 配套周作业转为非强制文字建议
+      expect(t.key).toBe(`english:${day.date}`);
       expect(day.totalMinutes).toBe(day.minutes + day.englishMinutes);
-    });
+      if (t.kind === 'weeklyMock') {
+        expect(['english-mock-3', 'english-mock-4', 'english-mock-5']).toContain(t.paperId);
+        expect(day.date).toMatch(/^2027-01-(02|09|16)$/);
+      }
+    }
     expect(PLAN_NODES).toHaveLength(60);
-    expect(PLAN_NODES.filter((n) => n.subject === 'network')).toHaveLength(18);
-    expect(PLAN_NODES.filter((n) => n.subject === 'ds')).toHaveLength(22);
-    expect(PLAN_NODES.filter((n) => n.subject === 'db')).toHaveLength(20);
   });
 
   it('两组都完成才能全日打卡：英语需三档全部过关（basic+improve+challenge）才判英语任务达标', () => {
-    const date = '2026-12-28'; // 周一，day.index=2 → moduleId=2
+    const date = '2026-12-28'; // 周一，静态队列首个未过提分专题
     const day = PLAN_DAYS.find((d) => d.date === date)!;
-    expect(day.englishTasks[0].moduleId).toBe(2);
+    expect(day.englishTasks[0].moduleId).toBeGreaterThanOrEqual(61);
     const csOnlyPass: ProgressLookup = { network: {} };
     for (const n of day.nodes) {
       csOnlyPass.network![n.moduleId] = { basic: true, improve: true, challenge: true };
@@ -214,24 +214,25 @@ describe('英语 60 单点节点每日任务 + 分组/全日打卡 + 两组缺�
     expect(missedItems('2026-12-30', checkins, fullPass).some((m) => m.date === date)).toBe(false);
   });
 
-  it('suggestion 选做建议不影响 canCheckin；周日也有 1 个英语节点任务且未打卡过天算缺卡（CS 组无新节点自动满足）', () => {
-    const sun = '2027-01-03'; // 周日，day.index=8 → moduleId=8
-    const day = PLAN_DAYS.find((d) => d.date === sun)!;
-    expect(day.kind).toBe('review');
-    expect(day.englishTasks).toHaveLength(1);
-    expect(day.englishTasks[0].moduleId).toBe(8);
-    const enPass: ProgressLookup = { english: { 8: { basic: true, improve: true, challenge: true } } };
+  it('提分专题建议文案不替代三档达标；考后空档期周日过渡回炉任务 nonBlocking 不产生英语缺卡', () => {
+    // 首考前普通日（2026-12-28）静态任务为提分专题：手动勾选 englishDone 也认已确认（旧兼容口径保留于 entry.englishDone）
+    const d28 = '2026-12-28';
+    const day = PLAN_DAYS.find((d) => d.date === d28)!;
+    const t = day.englishTasks[0];
+    const manualCk = withManualEnglishDone({}, d28, t.key, true, 100);
+    expect(isEnglishTaskMet(t, {}, manualCk[d28])).toBe(true);
 
-    // 只确认 englishDone（手动兜底）也视为任务已达标
-    const manualCk = withManualEnglishDone({}, sun, day.englishTasks[0].key, true, 100);
-    expect(isEnglishTaskMet(day.englishTasks[0], {}, manualCk[sun])).toBe(true);
-    expect(canGroupCheckin('english', sun, sun, manualCk, {})).toBe(true);
-
-    // 周日过天未打卡 → missed；英语组打卡后即完成（CS 无新节点视为满足）
-    expect(dayStateFor(sun, '2027-01-05', {}, {})!.status).toBe('missed');
-    const sunCk = { [sun]: makeGroupCheckinEntry('english', sun, '2027-01-05', {}, 200) };
-    expect(dayStateFor(sun, '2027-01-05', sunCk, enPass)!.checked).toBe(true);
-    expect(dayStateFor(sun, '2027-01-05', sunCk, enPass)!.status).toBe('makeup');
+    // 2027-01-03 为卷三考后空档期，动态解析给出最近模拟错题回炉（nonBlocking）
+    const sun = '2027-01-03';
+    const dyn = resolveEnglishTasksForDate(sun, { today: '2027-01-05', progress: {}, snapshot: {} });
+    expect(dyn.tasks).toHaveLength(1);
+    expect(dyn.tasks[0].kind).toBe('mockReview');
+    expect(dyn.tasks[0].nonBlocking).toBe(true);
+    const ctx = { progress: {} as ProgressLookup, snapshot: dyn.snapshot, today: '2027-01-05' };
+    const st = dayStateFor(sun, '2027-01-05', {}, {}, ctx)!;
+    expect(st.englishAllMet).toBe(true);
+    expect(st.englishChecked).toBe(true); // nonBlocking 任务自动满足英语组，不卡人、不制造缺卡
+    expect(st.status).toBe('rest');
   });
 
   it('英语节点任务未打卡进入缺卡与周末补卡清单（含真实节点标题），周末补完显示已补卡并保留 makeupFrom', () => {

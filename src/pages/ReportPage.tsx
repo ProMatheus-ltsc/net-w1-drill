@@ -7,6 +7,7 @@ import '../styles-english-history.css';
 import { EnglishMockHistory } from '../components/EnglishMockHistory';
 import { listEnglishSubmissions } from '../api/english';
 import { ENGLISH_FULL_SCORE, ENGLISH_OBJECTIVE_SCORE, ENGLISH_SUBJECTIVE, ENGLISH_SUBJECTIVE_MAX, type EnglishSubmission } from '../data/english-subjective';
+import { ALL_ENGLISH_MOCKS } from '../data/english-weekly-mocks';
 import { last7, learnedCount, nextAdvice, nextTask, passedCount, totalTiers, weakTopics, wrongCount } from '../state/selectors';
 
 function TierReportPage() {
@@ -119,7 +120,7 @@ function TierReportPage() {
 
       <div className="source-note">
         {subject.id === 'english' ? (
-          <><b>计分说明：</b>{modules.length} 个模块各含基础、提升、挑战三档，60 个单点节点每档 4 题小练答对 3/4 过关，节点按前置关系逐级解锁、同一节点内三档可直接练习；整卷限时模考为自编模拟卷（二），非官方真题：{MOCK.questions.length} 道客观题（{ENGLISH_OBJECTIVE_SCORE} 分）+ {ENGLISH_SUBJECTIVE.length} 道主观题（{ENGLISH_SUBJECTIVE_MAX} 分），满分 {ENGLISH_FULL_SCORE} 分、{MOCK.minutes} 分钟、目标 {MOCK.pass} 分，主观题交卷后由 AI 老师批改。报告仅反映本站已完成练习，不代表正式考试成绩。</>
+          <><b>计分说明：</b>{modules.length} 个模块各含基础、提升、挑战三档，提分专题（id 61—70 及后续 71+）每档 4 题、答对 3 题过关，60 个基础单点按需查漏（34/37/38/52 已掌握免重复）；整卷限时模考包含卷二（随时可考、可重做，{MOCK.minutes} 分钟不变）与周模拟卷（三/四/五…，每周六 14:00 定时解锁、各 120 分钟、平行难度自编模拟卷非官方真题）：每套 {MOCK.questions.length} 道客观题（{ENGLISH_OBJECTIVE_SCORE} 分）+ 7 道主观题（{ENGLISH_SUBJECTIVE_MAX} 分），满分 {ENGLISH_FULL_SCORE} 分，主观题交卷后由 AI 老师批改；不同试卷成绩按 paperId 分开统计。报告仅反映本站已完成练习，不代表正式考试成绩。</>
         ) : (
           <><b>通过线说明：</b>{modules.length} 个模块各含基础关、提升关、挑战关，每档按题量 80% 过关（如 10 题需答对 8 题），三档无前置解锁限制、建议先练基础关；限时模考 {MOCK.questions.length} 道客观题（每题 1 分）+ {MOCK.essays?.length ?? 0} 道综合应用题（每题 20 分），满分 {MOCK.fullScore ?? 100} 分、{MOCK.minutes} 分钟、目标 {MOCK.pass} 分（客观题参考线 {MOCK.objectivePass ?? 32}/{MOCK.questions.length}）。报告仅反映本科目已完成练习，不代表正式考试成绩。</>
         )}
@@ -146,8 +147,32 @@ function EnglishReportExtras() {
     <div className="report-card card" style={{ marginTop: 16 }}>
       <h3>学位英语附加 · 主观题批改状态与模考历史</h3>
       <p className="muted" style={{ fontSize: 12.5 }}>
-        整卷模考主观题（汉译英、英译汉、短文写作共 60 分）由 AI 老师按给分点批改。{!user ? '登录后可自动同步历次模考与主观题批改记录。' : records.length === 0 ? '还没有整卷模考记录。' : '展开下方任意一次模考，可查看 AI 批改详情与客观题作答回顾。'}
+        各套试卷按 paperId 独立统计成绩（卷二提交不会让周模拟卷三/四/五显示已完成）。整卷主观题（汉译英、英译汉、短文写作共 60 分）由 AI 老师按给分点批改。{!user ? '登录后可自动同步历次模考与主观题批改记录。' : ''}
       </p>
+      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, margin: '8px 0 12px' }}>
+        <thead>
+          <tr style={{ textAlign: 'left', borderBottom: '2px solid #e2e8f0' }}>
+            <th style={{ padding: 6 }}>试卷</th><th style={{ padding: 6 }}>开启规则</th><th style={{ padding: 6 }}>交卷次数</th><th style={{ padding: 6 }}>最近一次成绩</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ALL_ENGLISH_MOCKS.map((cfg) => {
+            const rows = records.filter((r) => (r.paperId || 'english-mock-2') === cfg.paperId);
+            const last = rows[0];
+            const total = last && last.objective && last.grading && last.status === 'graded'
+              ? `${Math.round((last.objective.score + last.grading.total) * 10) / 10} / 100（客观 ${last.objective.score} + 主观 ${last.grading.total}）`
+              : last ? `客观 ${last.objective?.score ?? 0}/40 · 主观待 AI 批改` : '未交卷';
+            return (
+              <tr key={cfg.paperId} style={{ borderBottom: '1px solid #eef2f6' }}>
+                <td style={{ padding: 6 }}><b>{cfg.title}</b></td>
+                <td style={{ padding: 6 }}>{cfg.windowLabel}</td>
+                <td style={{ padding: 6 }}>{rows.length}</td>
+                <td style={{ padding: 6 }}>{total}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
       <EnglishMockHistory submissions={records} />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
         <Link className="btn ghost small" to="/mock">去「限时模考」页作答与批改</Link>

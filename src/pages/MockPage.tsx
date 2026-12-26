@@ -1,19 +1,28 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, formatSeconds, percent, recordTopic, type Attempt, type MockLast } from '../state/study';
 import { TagChips } from '../components/TagChips';
 import { PassageBlock } from '../components/PassageBlock';
 import { GradingPanel } from '../components/GradingPanel';
+import { WeeklyMockReminderBar } from '../components/WeeklyMockReminderBar';
+import { useWeeklyMockSync } from '../state/useWeeklyMockSync';
 import { EnglishMockHistory } from '../components/EnglishMockHistory';
 import { listEnglishSubmissions, submitEnglishAnswers } from '../api/english';
+import {
+  ALL_ENGLISH_MOCKS,
+  ENGLISH_MOCK_2_CONFIG,
+  WEEKLY_MOCK_PAPERS,
+  isPaperUnlocked,
+  mockConfigForPaper,
+  thisSaturdayMockConfig,
+} from '../data/english-weekly-mocks';
 import { submitMockSubmission, type MockPaperId, type MockSubmission } from '../api/mock';
 import {
   ENGLISH_FULL_MINUTES,
   ENGLISH_FULL_SCORE,
   ENGLISH_OBJECTIVE_SCORE,
   ENGLISH_PASS_SCORE,
-  ENGLISH_SUBJECTIVE,
   ENGLISH_SUBJECTIVE_MAX,
   SUBJECTIVE_PART_MAP,
   objectiveScoreOf,
@@ -27,14 +36,35 @@ function essayWords(text: string) {
 }
 
 export function MockPage() {
-  const { state, commit, subject, user } = useStudy();
+  const { state, commit, commitSubject, subject, user, setSubjectId } = useStudy();
   const MOCK = subject.mock;
   const isPaper = Boolean(subject.paper);
-  const subjItems = isPaper ? ENGLISH_SUBJECTIVE : [];
+  const [searchParams] = useSearchParams();
+  const initialPaperParam = searchParams.get('paper');
+  const defaultPaperId = isPaper
+    ? (initialPaperParam && mockConfigForPaper(initialPaperParam) ? initialPaperParam : 'english-mock-2')
+    : '';
+  const [activePaperId, setActivePaperId] = useState<string>(defaultPaperId);
+  useEffect(() => {
+    if (isPaper && initialPaperParam && mockConfigForPaper(initialPaperParam)) {
+      setActivePaperId(initialPaperParam);
+    }
+  }, [isPaper, initialPaperParam]);
+  const activeCfg = isPaper ? (mockConfigForPaper(activePaperId) ?? ENGLISH_MOCK_2_CONFIG) : undefined;
+  const activeQuestions = isPaper ? (activeCfg?.questions ?? []) : MOCK.questions;
+  const activeMinutes = isPaper ? (activeCfg?.paper.minutes ?? 120) : MOCK.minutes;
+  const subjItems = isPaper ? (activeCfg?.subjective ?? []) : [];
   const essays = MOCK.essays ?? [];
-  const hasEssays = essays.length > 0;
-  const objectiveFull = MOCK.objectiveScore ?? MOCK.questions.length;
+  const hasEssays = !isPaper && essays.length > 0;
+  const objectiveFull = isPaper ? 40 : (MOCK.objectiveScore ?? activeQuestions.length);
+  const { submittedPaperIds } = useWeeklyMockSync();
+  const [nowMs, setNowMs] = useState(() => Date.now());
   const [mode, setMode] = useState<Mode>('idle');
+  useEffect(() => {
+    if (!isPaper || mode !== 'idle') return undefined;
+    const id = window.setInterval(() => setNowMs(Date.now()), 30000);
+    return () => window.clearInterval(id);
+  }, [isPaper, mode]);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Array<number | null>>(new Array(MOCK.questions.length).fill(null));
   const [texts, setTexts] = useState<Record<string, string>>({});
@@ -47,7 +77,7 @@ export function MockPage() {
   const [submitError, setSubmitError] = useState('');
   const submitGuard = useRef(false);
 
-  const totalItems = MOCK.questions.length + (hasEssays ? essays.length : subjItems.length);
+  const totalItems = activeQuestions.length + (hasEssays ? essays.length : subjItems.length);
 
   // 学位英语只保留限时模考：进入页面时读取历次模考提交（最新在前），用于回显历次成绩、学生作答与批改结果
   useEffect(() => {
@@ -60,11 +90,12 @@ export function MockPage() {
       .then((list) => {
         if (cancelled) return;
         setHistory(list);
-        setSubmission(list[0] ?? null);
+        const matched = activePaperId ? list.filter((x) => (x.paperId || 'english-mock-2') === activePaperId) : list;
+        setSubmission(matched[0] ?? null);
       })
       .catch(() => { /* 未拉到记录不影响开始模考 */ });
     return () => { cancelled = true; };
-  }, [isPaper, user]);
+  }, [isPaper, user, activePaperId]);
 
   useEffect(() => {
     if (mode !== 'running') return undefined;
@@ -74,24 +105,24 @@ export function MockPage() {
 
   const finishMock = () => {
     if (mode !== 'running') return;
-    const used = Math.max(1, MOCK.minutes * 60 - secondsLeft);
-    const flags = MOCK.questions.map((q, i) => answers[i] === q.answer);
+    const used = Math.max(1, activeMinutes * 60 - secondsLeft);
+    const flags = activeQuestions.map((q, i) => answers[i] === q.answer);
     const correct = flags.filter(Boolean).length;
     const objectiveScore = objectiveScoreOf(flags);
     const auto = secondsLeft <= 0;
     setUsedSeconds(used);
     setMode('result');
     commit((prev) => {
-      let next = { ...prev, mockBest: Math.max(prev.mockBest, correct) };
-      MOCK.questions.forEach((q, i) => {
+      let next = { ...prev, mockBest: (!isPaper || activePaperId === 'english-mock-2') ? Math.max(prev.mockBest, correct) : prev.mockBest };
+      activeQuestions.forEach((q, i) => {
         const ok = answers[i] === q.answer;
         next = recordTopic(next, q.topic, ok);
         if (answers[i] !== null && !ok) next = addWrong(next, q.id);
       });
-      for (let i = 0; i < MOCK.questions.length; i += 1) next = bumpDaily(next);
+      for (let i = 0; i < activeQuestions.length; i += 1) next = bumpDaily(next);
       const now = Date.now();
-      const last: MockLast = { score: correct, total: MOCK.questions.length, seconds: Math.max(1, used), at: now, auto };
-      const attempt: Attempt = { type: 'mock', score: correct, total: MOCK.questions.length, seconds: Math.max(1, used), at: now };
+      const last: MockLast = { score: correct, total: activeQuestions.length, seconds: Math.max(1, used), at: now, auto };
+      const attempt: Attempt = { type: 'mock', score: correct, total: activeQuestions.length, seconds: Math.max(1, used), at: now };
       next = {
         ...next,
         mockLast: last,
@@ -108,15 +139,16 @@ export function MockPage() {
         return;
       }
       const objectiveAnswers: Record<string, number | null> = {};
-      MOCK.questions.forEach((q, i) => { objectiveAnswers[q.id] = answers[i] ?? null; });
+      activeQuestions.forEach((q, i) => { objectiveAnswers[q.id] = answers[i] ?? null; });
       setSubmitting(true);
       setSubmitError('');
       submitEnglishAnswers({
         source: 'mock',
+        paperId: activePaperId,
         answers: texts,
         objective: {
           correct,
-          total: MOCK.questions.length,
+          total: activeQuestions.length,
           score: objectiveScore,
           maxScore: ENGLISH_OBJECTIVE_SCORE,
           seconds: Math.max(1, used),
@@ -127,6 +159,10 @@ export function MockPage() {
         .then((sub) => {
           setSubmission(sub);
           setHistory((prev) => [sub, ...prev.filter((x) => x.id !== sub.id)]);
+          commitSubject('english', (prev) => ({
+            ...prev,
+            weeklyMockSubmittedAt: { ...(prev.weeklyMockSubmittedAt ?? {}), [activePaperId]: sub.submittedAt },
+          }));
         })
         .catch((e) => setSubmitError(e instanceof Error ? e.message : '提交失败，请稍后再试'))
         .finally(() => setSubmitting(false));
@@ -136,7 +172,7 @@ export function MockPage() {
     if (hasEssays && !submitGuard.current) {
       submitGuard.current = true;
       const objectiveAnswers: Record<string, number | null> = {};
-      MOCK.questions.forEach((q, i) => { objectiveAnswers[q.id] = answers[i] ?? null; });
+      activeQuestions.forEach((q, i) => { objectiveAnswers[q.id] = answers[i] ?? null; });
       const filled: Record<string, string> = {};
       essays.forEach((e) => {
         const v = (texts[e.id] ?? '').trim();
@@ -156,7 +192,7 @@ export function MockPage() {
         paperId: MOCK.id as MockPaperId,
         objective: {
           correct,
-          total: MOCK.questions.length,
+          total: activeQuestions.length,
           score: correct,
           maxScore: objectiveFull,
           seconds: Math.max(1, used),
@@ -176,15 +212,25 @@ export function MockPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [secondsLeft, mode]);
 
-  const start = () => {
+  const start = (targetPaperId?: string) => {
+    if (isPaper) {
+      const pid = targetPaperId ?? activePaperId;
+      // 防御判断：未解锁绝不进入开考状态
+      if (!isPaperUnlocked(pid, Date.now())) {
+        setSubmitError('本套模拟卷尚未到开启时间，请于周六 14:00 定时开启后再进入');
+        return;
+      }
+      setActivePaperId(pid);
+      setSubmission(null);
+    }
     submitGuard.current = false;
-    setAnswers(new Array(MOCK.questions.length).fill(null));
+    const qCount = isPaper ? (mockConfigForPaper(targetPaperId ?? activePaperId)?.questions.length ?? 50) : activeQuestions.length;
+    setAnswers(new Array(qCount).fill(null));
     setTexts({});
-    setSubmission(null);
     setMockSub(null);
     setSubmitError('');
     setIndex(0);
-    setSecondsLeft(MOCK.minutes * 60);
+    setSecondsLeft(activeMinutes * 60);
     setUsedSeconds(0);
     setMode('running');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -192,7 +238,7 @@ export function MockPage() {
 
   const pick = (option: number) => {
     // 模考进行中允许改选：误点某一项后，点其他选项即可换成新答案（以最后一次选择为准）
-    if (mode !== 'running' || index >= MOCK.questions.length) return;
+    if (mode !== 'running' || index >= activeQuestions.length) return;
     const next = answers.slice();
     next[index] = option;
     setAnswers(next);
@@ -211,60 +257,129 @@ export function MockPage() {
   }, [answers, subjItems, essays, isPaper, texts]);
 
   const correct = useMemo(
-    () => MOCK.questions.reduce((n, q, i) => n + (answers[i] === q.answer ? 1 : 0), 0),
-    [answers, MOCK],
+    () => activeQuestions.reduce((n, q, i) => n + (answers[i] === q.answer ? 1 : 0), 0),
+    [answers, activeQuestions],
   );
   const objectiveScore = useMemo(
-    () => objectiveScoreOf(MOCK.questions.map((q, i) => answers[i] === q.answer)),
-    [answers, MOCK],
+    () => objectiveScoreOf(activeQuestions.map((q, i) => answers[i] === q.answer)),
+    [answers, activeQuestions],
   );
 
   if (mode === 'idle') {
+    if (isPaper) {
+      const timedUnlocked = WEEKLY_MOCK_PAPERS.filter((w) => nowMs >= Date.parse(w.unlockAt));
+      const latestUnlockedId = timedUnlocked.length ? timedUnlocked[timedUnlocked.length - 1].paperId : '';
+      const thisSatPaper = thisSaturdayMockConfig(nowMs);
+      const wrongBankCount = Object.keys(state.wrong).filter((id) => id.startsWith('en')).length;
+      return (
+        <div className="page">
+          <div className="mock-intro card" style={{ maxWidth: 920, margin: '0 auto' }}>
+            <p className="eyebrow">全卷限时模考 · 标准 {ENGLISH_FULL_MINUTES} 分钟 · 满分 {ENGLISH_FULL_SCORE} 分</p>
+            <h2>{subject.name} · 周模拟与平行卷列表</h2>
+            <WeeklyMockReminderBar />
+            <p>
+              所有模拟卷统一按学位办确认题型结构：Part I 词汇语法（10 分）、Part II 阅读（20 分）、Part III 完形（10 分）、Part IV 汉译英（20 分）、Part V 英译汉（20 分）、Part VI 写作（20 分，120 词左右）。
+              限时 {activeMinutes} 分钟；每周六 14:00（北京时间）定时解锁一套新平行模拟卷，均为平行难度自编模拟卷（非官方真题）。未解锁试卷不会显示题干或文章。
+            </p>
+            <div className="mock-facts">
+              <div className="mock-fact"><span>每套题量</span><b>57 题（客观 50 + 主观 7）</b></div>
+              <div className="mock-fact"><span>时限</span><b>120 分钟（标准）</b></div>
+              <div className="mock-fact"><span>满分</span><b>{ENGLISH_FULL_SCORE} 分</b></div>
+              <div className="mock-fact"><span>周卷开启</span><b>每周六 14:00</b></div>
+            </div>
+            {submitError && <div className="note-box" style={{ marginBottom: 12 }}>{submitError}</div>}
+            {!thisSatPaper && (
+              <div className="note-box" style={{ marginBottom: 12 }}>
+                本周新模拟卷按最近模考结果定制中，专题学习照常进行（未预置新卷的周六不记模考缺卡）。
+              </div>
+            )}
+            <div className="mock-paper-grid" style={{ display: 'grid', gap: 12, marginTop: 14 }}>
+              {ALL_ENGLISH_MOCKS.map((cfg) => {
+                const unlocked = isPaperUnlocked(cfg.paperId, nowMs);
+                const paperDone = submittedPaperIds.includes(cfg.paperId);
+                const doneSub = history.filter((h) => (h.paperId || 'english-mock-2') === cfg.paperId)[0];
+                const isLatestUnlocked = cfg.paperId === latestUnlockedId;
+                const isPastDue = cfg.timed && unlocked && !isLatestUnlocked;
+                const unlockLabel = cfg.unlockAt ? `${cfg.unlockAt.slice(0, 10)} 14:00` : '';
+                const msLeft = cfg.unlockAt ? Math.max(0, Date.parse(cfg.unlockAt) - nowMs) : 0;
+                const daysLeft = Math.floor(msLeft / 86400000);
+                const hoursLeft = Math.floor((msLeft % 86400000) / 3600000);
+                const minsLeft = Math.floor((msLeft % 3600000) / 60000);
+                return (
+                  <div key={cfg.paperId} className="mock-paper-card card" data-paper-id={cfg.paperId} style={{ padding: 14, border: isLatestUnlocked && unlocked && !paperDone ? '2px solid var(--teal, #0f766e)' : undefined }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                      <b>{cfg.title}</b>
+                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                        {!cfg.timed && <span className="ck-mini-status info">随时可考 · 可重做</span>}
+                        {cfg.timed && !unlocked && <span className="ck-mini-status pending">🔒 未解锁</span>}
+                        {cfg.timed && unlocked && paperDone && <span className="ck-mini-status ok">✓ 已交卷</span>}
+                        {cfg.timed && unlocked && !paperDone && isLatestUnlocked && <span className="ck-mini-status info">已解锁，请安排 120 分钟一次完成</span>}
+                        {isPastDue && !paperDone && <span className="ck-mini-status warn">往期补做 / 往期卷 · 可考</span>}
+                      </div>
+                    </div>
+                    <p className="muted" style={{ margin: '6px 0' }}>{cfg.windowLabel} · 满分 100 分 / 120 分钟 · 平行难度自编模拟卷（非官方真题）</p>
+                    {cfg.timed && !unlocked && (
+                      <p className="muted" style={{ margin: '4px 0 8px' }}>🔒 周六 14:00 定时开启 · {unlockLabel}（倒计时约 {daysLeft} 天 {hoursLeft} 小时 {minsLeft} 分）</p>
+                    )}
+                    {paperDone && doneSub && (
+                      <p className="muted" style={{ margin: '4px 0' }}>
+                        最近交卷：{doneSub.status === 'graded' && doneSub.grading && doneSub.objective
+                          ? `整卷 ${Math.round((doneSub.objective.score + doneSub.grading.total) * 10) / 10} / 100`
+                          : `客观 ${doneSub.objective?.score ?? 0}/40 · 主观待 AI 批改`}
+                      </p>
+                    )}
+                    <div style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
+                      <button type="button" className="btn primary small" disabled={!unlocked} onClick={() => start(cfg.paperId)}>
+                        {unlocked ? (paperDone ? '再考一次' : '开始模考') : '定时解锁后开考'}
+                      </button>
+                      {cfg.paperId === activePaperId && <span className="ck-mini-status info">当前选中</span>}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
+              <Link className="btn ghost" to="/practice" onClick={() => setSubjectId('english')}>先去练提分专题</Link>
+              <Link className="btn ghost" to="/wrong">看英语错题本（{wrongBankCount}）</Link>
+            </div>
+            <div className="source-note" style={{ marginTop: 16 }}>
+              全部试卷为固定平行难度自编题库（非官方真题，非西北大学官方真题）。整卷参考目标 {ENGLISH_PASS_SCORE}/{ENGLISH_FULL_SCORE}（合格线以正式通知为准）。已交卷后可在下方历次模考记录展开逐题回顾与 AI 批改结果。
+            </div>
+            {history.length > 0 && <EnglishMockHistory submissions={history} />}
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="page">
         <div className="mock-intro card" style={{ maxWidth: 820, margin: '0 auto' }}>
-          {isPaper ? (
-            <>
-              <p className="eyebrow">全卷限时模考 · 标准 {ENGLISH_FULL_MINUTES} 分钟 · 满分 {ENGLISH_FULL_SCORE} 分</p>
-              <h2>{subject.name} · {subject.paper!.title}</h2>
-              <p>
-                {subject.paper!.subtitle}。整卷按正式考试结构：Part I 词汇与语法 20 题、Part II 阅读理解 20 题、Part III 完形填空 10 题（共 50 道客观题，{ENGLISH_OBJECTIVE_SCORE} 分，建议 70 分钟）；Part IV 汉译英 4 题、Part V 英译汉 2 题、Part VI 短文写作 1 篇（共 7 道主观题，{ENGLISH_SUBJECTIVE_MAX} 分，建议 50 分钟）。
-                限时 {MOCK.minutes} 分钟（与标准考试时间一致）；交卷后客观题立即出分并显示逐题解析，答错进入错题本；主观题提交后由 AI 老师批改，得分与点评在本页回显（批改后刷新本页查看）。
-              </p>
-            </>
-          ) : (
-            <>
-              <p className="eyebrow">标准考试时长 · {MOCK.minutes} 分钟 · 满分 {MOCK.fullScore ?? 100} 分 · 目标 {MOCK.pass} 分</p>
-              <h2>{subject.name} · 标准限时模考</h2>
-              <p>按西北大学学士学位业务课笔试标准设计（每科 1 小时，三科连续 3 小时）：{MOCK.questions.length} 道客观题（每题 1 分，共 {objectiveFull} 分）+ {essays.length} 道综合应用题（每题 20 分，共 {MOCK.essayScore ?? 60} 分）= {MOCK.fullScore ?? 100} 分。覆盖 {subject.modules.length} 个知识点节点。交卷后客观题立即出分、显示逐题解析并自动回看综合题参考答案与评分点，答错会进入错题本；登录后综合题提交 AI 老师按评分点批改。建议先完成三档练习再模考。</p>
-            </>
-          )}
+          <p className="eyebrow">标准考试时长 · {activeMinutes} 分钟 · 满分 {MOCK.fullScore ?? 100} 分 · 目标 {MOCK.pass} 分</p>
+          <h2>{subject.name} · 标准限时模考</h2>
+          <p>按西北大学学士学位业务课笔试标准设计（每科 1 小时，三科连续 3 小时）：{activeQuestions.length} 道客观题（每题 1 分，共 {objectiveFull} 分）+ {essays.length} 道综合应用题（每题 20 分，共 {MOCK.essayScore ?? 60} 分）= {MOCK.fullScore ?? 100} 分。覆盖 {subject.modules.length} 个知识点节点。交卷后客观题立即出分、显示逐题解析并自动回看综合题参考答案与评分点，答错会进入错题本；登录后综合题提交 AI 老师按评分点批改。建议先完成三档练习再模考。</p>
           <div className="mock-facts">
-            <div className="mock-fact"><span>题量</span><b>{isPaper ? `${totalItems} 题（客观 ${MOCK.questions.length} + 主观 ${subjItems.length}）` : `${totalItems} 题（客观 ${MOCK.questions.length} + 综合 ${essays.length}）`}</b></div>
-            <div className="mock-fact"><span>时限</span><b>{MOCK.minutes} 分钟（标准）</b></div>
-            <div className="mock-fact"><span>{isPaper ? '满分' : '满分 / 目标'}</span><b>{isPaper ? `${ENGLISH_FULL_SCORE} 分` : `${MOCK.fullScore ?? 100} 分 / ${MOCK.pass} 分`}</b></div>
-            <div className="mock-fact"><span>最佳（客观）</span><b>{state.mockBest}/{MOCK.questions.length}</b></div>
+            <div className="mock-fact"><span>题量</span><b>{totalItems} 题（客观 {activeQuestions.length} + 综合 {essays.length}）</b></div>
+            <div className="mock-fact"><span>时限</span><b>{activeMinutes} 分钟（标准）</b></div>
+            <div className="mock-fact"><span>满分 / 目标</span><b>{MOCK.fullScore ?? 100} 分 / {MOCK.pass} 分</b></div>
+            <div className="mock-fact"><span>最佳（客观）</span><b>{state.mockBest}/{activeQuestions.length}</b></div>
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="button" className="btn primary" onClick={start}>开始模考</button>
-            <Link className="btn ghost" to="/practice">{isPaper ? '先去练三档专项' : '先去练专项'}</Link>
+            <button type="button" className="btn primary" onClick={() => start()}>开始模考</button>
+            <Link className="btn ghost" to="/practice">先去练专项</Link>
           </div>
           <div className="source-note" style={{ marginTop: 16 }}>
-            {isPaper
-              ? `题目为固定题库：自编模拟卷（二），非官方真题。整卷参考目标 ${ENGLISH_PASS_SCORE}/${ENGLISH_FULL_SCORE}（合格线以正式通知为准）；客观题答题后统一显示解析，主观题交卷后由 AI 老师批改。`
-              : `题目为固定题库，来源同三档练习；答题后统一显示解析。时限按官方 2027 年学位业务课笔试每科 1 小时设置；整卷 100 分 = 客观 40 分 + 综合应用 3 题 × 20 分，目标线 80 分（客观题参考线 ${MOCK.objectivePass ?? 32}/40）。综合应用题为原创自编、严格限教材范围，不是官方真题。`}
+            题目为固定题库，来源同三档练习；答题后统一显示解析。时限按官方 2027 年学位业务课笔试每科 1 小时设置；整卷 100 分 = 客观 40 分 + 综合应用 3 题 × 20 分，目标线 80 分（客观题参考线 {MOCK.objectivePass ?? 32}/40）。综合应用题为原创自编、严格限教材范围，不是官方真题。
           </div>
-          {isPaper && history.length > 0 && <EnglishMockHistory submissions={history} />}
         </div>
       </div>
     );
   }
 
   if (mode === 'running') {
-    const isSubjective = index >= MOCK.questions.length;
-    const q = isSubjective ? null : MOCK.questions[index];
-    const item = isSubjective && isPaper ? subjItems[index - MOCK.questions.length] : null;
-    const essay = isSubjective && hasEssays ? essays[index - MOCK.questions.length] : null;
+    const isSubjective = index >= activeQuestions.length;
+    const q = isSubjective ? null : activeQuestions[index];
+    const item = isSubjective && isPaper ? subjItems[index - activeQuestions.length] : null;
+    const essay = isSubjective && hasEssays ? essays[index - activeQuestions.length] : null;
     const picked = q ? answers[index] : null;
     const answered = picked !== null;
     const warn = secondsLeft <= (MOCK.minutes >= 60 ? 300 : 60);
@@ -361,11 +476,11 @@ export function MockPage() {
             </div>
           </div>
           <div className="mock-sheet" aria-label="答题卡">
-            {MOCK.questions.map((qItem, i) => (
+            {activeQuestions.map((qItem, i) => (
               <button key={qItem.id} type="button" className={`${answers[i] !== null ? 'answered' : ''} ${i === index ? 'current' : ''}`} onClick={() => setIndex(i)}>{i + 1}</button>
             ))}
             {isPaper && subjItems.map((sItem, i) => {
-              const sheetIndex = MOCK.questions.length + i;
+              const sheetIndex = activeQuestions.length + i;
               return (
                 <button
                   key={sItem.id}
@@ -378,7 +493,7 @@ export function MockPage() {
               );
             })}
             {hasEssays && essays.map((eItem, i) => {
-              const sheetIndex = MOCK.questions.length + i;
+              const sheetIndex = activeQuestions.length + i;
               return (
                 <button
                   key={eItem.id}
@@ -400,7 +515,7 @@ export function MockPage() {
   const pass = correct >= objectivePass;
   const essayScore = mockSub?.grading?.essayScore ?? null;
   const totalScore = essayScore != null ? correct + essayScore : null;
-  const wrongItems = MOCK.questions.map((q, i) => ({ q, selected: answers[i], i })).filter((x) => x.selected !== x.q.answer);
+  const wrongItems = activeQuestions.map((q, i) => ({ q, selected: answers[i], i })).filter((x) => x.selected !== x.q.answer);
   const textsHaveContent = subjItems.some((item) => (texts[item.id] ?? '').trim().length > 0);
 
   return (
@@ -410,24 +525,24 @@ export function MockPage() {
           <>
             <div className="result-head">
               <div className="result-score">{objectiveScore}<small> / {ENGLISH_OBJECTIVE_SCORE}</small></div>
-              <h2>客观题得分（答对 {correct} / {MOCK.questions.length} 题）</h2>
+              <h2>{activeCfg?.title} · 客观题得分（答对 {correct} / {activeQuestions.length} 题）</h2>
               <p>
-                整卷满分 {ENGLISH_FULL_SCORE} 分，参考目标 {ENGLISH_PASS_SCORE} 分（合格线以正式通知为准）；客观题参考线 {MOCK.pass}/{MOCK.questions.length} 题。
+                整卷满分 {ENGLISH_FULL_SCORE} 分，参考目标 {ENGLISH_PASS_SCORE} 分（合格线以正式通知为准）；客观题参考线 {MOCK.pass}/{activeQuestions.length} 题。
                 {pass ? ' 客观题达到参考线。' : ' 客观题还没到参考线，先看错题回看。'} 主观题 {ENGLISH_SUBJECTIVE_MAX} 分{user ? '已提交 AI 老师批改，结果见下方（批改后刷新「限时模考」页查看）。' : '未提交，登录后重新开始模考即可提交给 AI 老师批改。'}
               </p>
             </div>
             <div className="result-stats">
               <div className="result-stat"><span>客观题得分</span><b>{objectiveScore} / {ENGLISH_OBJECTIVE_SCORE}</b></div>
-              <div className="result-stat"><span>客观题正确率</span><b>{percent(correct, MOCK.questions.length)}%</b></div>
+              <div className="result-stat"><span>客观题正确率</span><b>{percent(correct, activeQuestions.length)}%</b></div>
               <div className="result-stat"><span>用时</span><b>{formatSeconds(usedSeconds)}</b></div>
             </div>
           </>
         ) : (
           <>
             <div className="result-head">
-              <div className="result-score">{correct}<small> / {MOCK.questions.length} 客观</small></div>
+              <div className="result-score">{correct}<small> / {activeQuestions.length} 客观</small></div>
               <h2>{totalScore != null ? (totalScore >= MOCK.pass ? '整卷达标' : '整卷还没到目标线') : (pass ? '客观题达到参考线' : '客观题还没到参考线')}</h2>
-              <p>整卷 {MOCK.fullScore ?? 100} 分 = 客观 {objectiveFull} 分 + 综合 {MOCK.essayScore ?? 60} 分，目标 {MOCK.pass} 分；客观题参考线 {objectivePass}/{MOCK.questions.length}。{pass
+              <p>整卷 {MOCK.fullScore ?? 100} 分 = 客观 {objectiveFull} 分 + 综合 {MOCK.essayScore ?? 60} 分，目标 {MOCK.pass} 分；客观题参考线 {objectivePass}/{activeQuestions.length}。{pass
                 ? ' 客观题已达到参考线，综合题请对照参考答案补齐评分点。'
                 : ' 客观题还没到参考线，先看错题回看，再回对应知识点复习后重考。'}{totalScore != null ? ` 本次 AI 批改综合题 ${essayScore} 分，整卷 ${totalScore}/${MOCK.fullScore ?? 100} 分。` : (mockSub ? ' 综合题已提交，等待 AI 老师批改（批改后刷新本页查看）。' : '')}</p>
             </div>
@@ -531,7 +646,7 @@ export function MockPage() {
           </div>
         )}
 
-        <div className="note-box"><b>今日完成：</b>{isPaper ? `整卷模考客观题 ${objectiveScore}/${ENGLISH_OBJECTIVE_SCORE} 分（答对 ${correct}/${MOCK.questions.length} 题）` : hasEssays ? `模考客观题 ${correct}/${MOCK.questions.length} 分${totalScore != null ? `，综合题 ${essayScore} 分，整卷 ${totalScore}/${MOCK.fullScore ?? 100} 分` : '（综合题待批改）'}` : `模考成绩 ${correct}/${MOCK.questions.length}`}；错题已加入错题本，弱项诊断可在“学习报告”查看。</div>
+        <div className="note-box"><b>今日完成：</b>{isPaper ? `整卷模考客观题 ${objectiveScore}/${ENGLISH_OBJECTIVE_SCORE} 分（答对 ${correct}/${activeQuestions.length} 题）` : hasEssays ? `模考客观题 ${correct}/${activeQuestions.length} 分${totalScore != null ? `，综合题 ${essayScore} 分，整卷 ${totalScore}/${MOCK.fullScore ?? 100} 分` : '（综合题待批改）'}` : `模考成绩 ${correct}/${activeQuestions.length}`}；错题已加入错题本，弱项诊断可在“学习报告”查看。</div>
         <h3 style={{ fontSize: 14, color: 'var(--navy)', margin: '0 0 7px' }}>错题回看</h3>
         {wrongItems.length > 0 ? (
           <div className="review-list">
@@ -554,7 +669,7 @@ export function MockPage() {
           <div className="note-box" style={{ background: 'var(--green-soft)', borderColor: '#cfe7da', color: '#2c5e47' }}>全对！保持这个状态。</div>
         )}
         <div className="result-actions">
-          <button type="button" className="btn primary" onClick={start}>再考一次</button>
+          <button type="button" className="btn primary" onClick={() => start()}>再考一次</button>
           <Link className="btn ghost" to="/report">查看学习报告</Link>
           <Link className="btn ghost" to="/wrong">看错题本</Link>
         </div>

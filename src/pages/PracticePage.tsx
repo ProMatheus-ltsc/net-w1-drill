@@ -8,6 +8,7 @@ import { TagChips } from '../components/TagChips';
 import { PassageBlock } from '../components/PassageBlock';
 import { CheckinReminderBar } from '../components/CheckinReminderBar';
 import { ENGLISH_SUBJECTIVE } from '../data/english-subjective';
+import { CURRENT_TOPIC_QUEUE, EN_BASE_MASTERED_IDS } from '../data/english-boost';
 
 type Round = {
   moduleId: number | null;
@@ -278,18 +279,26 @@ function PracticeOverview() {
   const isEnglish = subject.id === 'english';
   const focusParam = Number(searchParams.get('module') || '');
   const focusMod = Number.isFinite(focusParam) && focusParam > 0 ? modules.find((m) => m.id === focusParam) ?? null : null;
+  const baseModules = isEnglish ? modules.filter((m) => m.id <= 60) : modules;
   const methodGroups = isEnglish
-    ? Array.from(new Map(modules.map((m) => {
+    ? Array.from(new Map(baseModules.map((m) => {
       const mm = m as unknown as { moduleNo: string; moduleTitle: string };
       return [mm.moduleNo, mm.moduleTitle] as const;
     })).entries())
     : [];
+  const queueIds = new Set(CURRENT_TOPIC_QUEUE.map((q) => q.moduleId));
+  const queueMods = CURRENT_TOPIC_QUEUE.map((q) => modules.find((m) => m.id === q.moduleId)).filter((m): m is Module => Boolean(m));
+  const queuePassedCount = queueMods.filter((m) => modulePassedCount(state, m.id) === 3).length;
+  const historyBoostMods = modules.filter((m) => m.id > 60 && !queueIds.has(m.id) && modulePassedCount(state, m.id) === 3);
+  const extraBoostMods = modules.filter((m) => m.id > 60 && !queueIds.has(m.id) && modulePassedCount(state, m.id) !== 3);
 
   const renderCard = (mod: Module) => {
+    const isMastered = isEnglish && EN_BASE_MASTERED_IDS.includes(mod.id);
+    const isBoost = isEnglish && mod.id > 60;
     const mp = getModuleProgress(state, mod.id);
     const done = modulePassedCount(state, mod.id);
-    const mm = isEnglish ? (mod as unknown as { moduleNo: string; moduleTitle: string }) : null;
-    const unlocked = nodeUnlocked(state, modules, mod.id);
+    const mm = isEnglish && mod.id <= 60 ? (mod as unknown as { moduleNo: string; moduleTitle: string }) : null;
+    const unlocked = isMastered || nodeUnlocked(state, modules, mod.id);
     const unmet = unmetPrereqs(state, modules, mod);
     const unmetShort = unmet.slice(0, 2).map((u) => u.title).join('、') + (unmet.length > 2 ? ` 等${unmet.length}项` : '');
     return (
@@ -301,6 +310,8 @@ function PracticeOverview() {
             <p>{mod.sub}</p>
           </div>
           <div className="kp-badges">
+            {isBoost && <span className="pill boost-pill">提分</span>}
+            {isMastered && <span className="pill mastered-pill">已掌握 · 免重复</span>}
             {!unlocked && <span className="pill lock-badge">🔒 未解锁 · 需先过：{unmetShort}</span>}
             {mm && <span className="pill gray">方法 {mm.moduleNo}</span>}
             <span className={`pill ${mod.preview === 'full' ? '' : 'gray'}`}>
@@ -353,7 +364,7 @@ function PracticeOverview() {
           <h2>{subject.name} · 专项练习 · 按知识点三档通关</h2>
           <p>共 {modules.length} 个模块，每模块基础、提升、挑战三档练习；每档过关线按本档题量计算（10 题需答对 8 题，4 题小练需答对 3 题）。同一知识点内部三档均可直接练习；知识点之间按前置关系解锁：有前置且前置未达标的知识点锁定置灰并标明「需先过」哪些前置，无前置或前置已达标的知识点不置灰、可直接进入。</p>
           <p className="muted">「重点 · 三档全通关」模块建议三档全部完成，「基础 · 基础关必过」模块基础关必过，提升/挑战档可按需随时加练。{isEnglish
-            ? `60 个单点节点按 7 大方法模块分组、按 1→60 前置顺序逐级解锁（第 1 个节点直接开放，其余需前一节点达标）；三档共 ${totalQuestions} 题（另有 60 道知识卡 mini 小练，合计 780 题）均为四选一客观题，每题附来源与考点；整卷限时模考（含主观题在线作答与 AI 批改）在「限时模考」。`
+            ? `优先从上方「当前提分专题队列」按优先级练提分专题（每档 4 题 · 答对 3 题过关，三档全过为专题通关；考点重复的新错点会合并进原专题，不重复开新卡）。60 个基础单点按需查漏：34/37/38/52 据 12-26 模考证据标「已掌握 · 免重复」，前置链跳过已掌握单点，其余基础单点建议按非 mastered 顺序逐级解锁。整卷限时模考（含主观题在线作答与 AI 批改）在「限时模考」（卷二随时可考，周模拟每周六 14:00 定时解锁）。`
             : `三档共 ${totalQuestions} 题：基础关为教材同步练习，提升关为牛客网专项过渡题与知识卡补齐题，挑战关为 408、04735 历年真题与综合应用题，题源标注在每道题下方。`}</p>
           {isEnglish && <div style={{ marginTop: 8 }}><Link className="btn ghost small" to="/method">查看 7 大方法总览</Link></div>}
         </div>
@@ -384,14 +395,36 @@ function PracticeOverview() {
       {focusMod ? (
         <div className="kp-grid">{renderCard(focusMod)}</div>
       ) : isEnglish ? (
-        methodGroups.map(([gNo, gTitle]) => (
-          <section key={gNo} className="method-group-block">
-            <div className="module-group-head big">方法模块 {gNo} · {gTitle}</div>
-            <div className="kp-grid">
-              {modules.filter((m) => (m as unknown as { moduleNo: string }).moduleNo === gNo).map(renderCard)}
-            </div>
+        <>
+          <section className="method-group-block queue-section">
+            <div className="module-group-head big">① 当前提分专题队列（按最近模拟优先级排序，共 {queueMods.length} 个 · 已过 {queuePassedCount} 个）</div>
+            <p className="muted" style={{ margin: '6px 0 10px' }}>提分技巧专题优先，标签含首轮/延续/新增/合并来源；每档 4 题 · 答对 3 题过关。下一轮模拟考后：未过关专题延续保留，已过关出队，重复考点合并进原专题，新角度以 71+ 新 id 补入。</p>
+            <div className="kp-grid">{queueMods.map(renderCard)}</div>
           </section>
-        ))
+          {extraBoostMods.length > 0 && (
+            <section className="method-group-block">
+              <div className="module-group-head big">考后新提分专题（id 71—150 预留，去重后尚未排入当前队列）</div>
+              <div className="kp-grid">{extraBoostMods.map(renderCard)}</div>
+            </section>
+          )}
+          {historyBoostMods.length > 0 && (
+            <section className="method-group-block">
+              <div className="module-group-head big">已过关 / 历史提分专题（已完成出队，可随时复习）</div>
+              <div className="kp-grid">{historyBoostMods.map(renderCard)}</div>
+            </section>
+          )}
+          <details className="card base-points-fold" style={{ marginTop: 14, padding: '12px 14px' }}>
+            <summary style={{ cursor: 'pointer', fontWeight: 600 }}>基础单点按需查漏（非本轮队列任务）· 60 个（34/37/38/52 已掌握 · 免重复）</summary>
+            {methodGroups.map(([gNo, gTitle]) => (
+              <section key={gNo} className="method-group-block" style={{ marginTop: 10 }}>
+                <div className="module-group-head">方法模块 {gNo} · {gTitle}</div>
+                <div className="kp-grid">
+                  {baseModules.filter((m) => (m as unknown as { moduleNo: string }).moduleNo === gNo).map(renderCard)}
+                </div>
+              </section>
+            ))}
+          </details>
+        </>
       ) : (
         <div className="kp-grid">{modules.map(renderCard)}</div>
       )}

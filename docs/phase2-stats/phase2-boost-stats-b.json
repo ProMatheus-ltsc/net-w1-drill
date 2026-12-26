@@ -1,0 +1,345 @@
+{
+  "generatedAt": "2026-12-26T18:01:22.687Z",
+  "modules": [
+    {
+      "id": 66,
+      "no": "66",
+      "title": "阅读观点态度题：褒贬词定位与选项词库",
+      "contentChineseChars": 1274,
+      "contentChineseRange": [
+        1100,
+        1450
+      ],
+      "hasSvg": true,
+      "hasTable": true,
+      "h3Count": 4,
+      "questionCount": 13,
+      "answerDistribution": {
+        "0": 4,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "minExplainChineseChars": 61,
+      "passageWordCounts": [
+        114,
+        114,
+        110,
+        112,
+        117,
+        111,
+        112,
+        116,
+        101,
+        121,
+        113,
+        117,
+        108
+      ],
+      "essayWordCount": null,
+      "dedupCollisions": 0,
+      "questionIds": [
+        "eb66m",
+        "eb66b01",
+        "eb66b02",
+        "eb66b03",
+        "eb66b04",
+        "eb66i01",
+        "eb66i02",
+        "eb66i03",
+        "eb66i04",
+        "eb66c01",
+        "eb66c02",
+        "eb66c03",
+        "eb66c04"
+      ],
+      "tierAnswers": {
+        "mini": [
+          0
+        ],
+        "basic": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "improve": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "challenge": [
+          1,
+          2,
+          3,
+          0
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": 67,
+      "no": "67",
+      "title": "英译汉：四层剥洋葱断句与短语意译",
+      "contentChineseChars": 1161,
+      "contentChineseRange": [
+        1100,
+        1450
+      ],
+      "hasSvg": true,
+      "hasTable": true,
+      "h3Count": 4,
+      "questionCount": 13,
+      "answerDistribution": {
+        "0": 4,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "minExplainChineseChars": 58,
+      "passageWordCounts": [],
+      "essayWordCount": null,
+      "dedupCollisions": 0,
+      "questionIds": [
+        "eb67m",
+        "eb67b01",
+        "eb67b02",
+        "eb67b03",
+        "eb67b04",
+        "eb67i01",
+        "eb67i02",
+        "eb67i03",
+        "eb67i04",
+        "eb67c01",
+        "eb67c02",
+        "eb67c03",
+        "eb67c04"
+      ],
+      "tierAnswers": {
+        "mini": [
+          0
+        ],
+        "basic": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "improve": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "challenge": [
+          1,
+          2,
+          3,
+          0
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": 68,
+      "no": "68",
+      "title": "写作 120 词扩容术：观点＋原因＋例子三步扩",
+      "contentChineseChars": 1158,
+      "contentChineseRange": [
+        1100,
+        1450
+      ],
+      "hasSvg": true,
+      "hasTable": true,
+      "h3Count": 4,
+      "questionCount": 13,
+      "answerDistribution": {
+        "0": 4,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "minExplainChineseChars": 43,
+      "passageWordCounts": [],
+      "essayWordCount": 126,
+      "dedupCollisions": 0,
+      "questionIds": [
+        "eb68m",
+        "eb68b01",
+        "eb68b02",
+        "eb68b03",
+        "eb68b04",
+        "eb68i01",
+        "eb68i02",
+        "eb68i03",
+        "eb68i04",
+        "eb68c01",
+        "eb68c02",
+        "eb68c03",
+        "eb68c04"
+      ],
+      "tierAnswers": {
+        "mini": [
+          0
+        ],
+        "basic": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "improve": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "challenge": [
+          1,
+          2,
+          3,
+          0
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": 69,
+      "no": "69",
+      "title": "写作零失误检查清单与高频替换词块",
+      "contentChineseChars": 1117,
+      "contentChineseRange": [
+        1100,
+        1450
+      ],
+      "hasSvg": true,
+      "hasTable": true,
+      "h3Count": 4,
+      "questionCount": 13,
+      "answerDistribution": {
+        "0": 4,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "minExplainChineseChars": 45,
+      "passageWordCounts": [],
+      "essayWordCount": null,
+      "dedupCollisions": 0,
+      "questionIds": [
+        "eb69m",
+        "eb69b01",
+        "eb69b02",
+        "eb69b03",
+        "eb69b04",
+        "eb69i01",
+        "eb69i02",
+        "eb69i03",
+        "eb69i04",
+        "eb69c01",
+        "eb69c02",
+        "eb69c03",
+        "eb69c04"
+      ],
+      "tierAnswers": {
+        "mini": [
+          0
+        ],
+        "basic": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "improve": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "challenge": [
+          1,
+          2,
+          3,
+          0
+        ]
+      },
+      "flags": []
+    },
+    {
+      "id": 70,
+      "no": "70",
+      "title": "完形三步定位法与 120 分钟考场时间表",
+      "contentChineseChars": 1167,
+      "contentChineseRange": [
+        1100,
+        1450
+      ],
+      "hasSvg": true,
+      "hasTable": true,
+      "h3Count": 4,
+      "questionCount": 13,
+      "answerDistribution": {
+        "0": 4,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "minExplainChineseChars": 40,
+      "passageWordCounts": [
+        55,
+        55,
+        55,
+        55,
+        42
+      ],
+      "essayWordCount": null,
+      "dedupCollisions": 0,
+      "questionIds": [
+        "eb70m",
+        "eb70b01",
+        "eb70b02",
+        "eb70b03",
+        "eb70b04",
+        "eb70i01",
+        "eb70i02",
+        "eb70i03",
+        "eb70i04",
+        "eb70c01",
+        "eb70c02",
+        "eb70c03",
+        "eb70c04"
+      ],
+      "tierAnswers": {
+        "mini": [
+          0
+        ],
+        "basic": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "improve": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "challenge": [
+          1,
+          2,
+          3,
+          0
+        ]
+      },
+      "flags": []
+    }
+  ],
+  "checks": {
+    "allPass": true,
+    "minExplainChineseChars": 40,
+    "totalDedupCollisions": 0
+  }
+}

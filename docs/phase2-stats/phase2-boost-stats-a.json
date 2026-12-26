@@ -1,0 +1,238 @@
+{
+  "generatedAt": "2026-12-26T17:59:41.393Z",
+  "moduleCount": 5,
+  "questionCount": 65,
+  "totalCollisions": 0,
+  "allPassed": true,
+  "problems": [],
+  "modules": [
+    {
+      "id": 61,
+      "no": "61",
+      "title": "汉译英四步法与“绝不空题”保命术",
+      "contentChineseChars": 1163,
+      "contentChineseRange": [
+        1100,
+        1450
+      ],
+      "hasSvg": true,
+      "hasTable": true,
+      "h3Count": 4,
+      "questionCount": 13,
+      "questionIds": [
+        "eb61m",
+        "eb61b01",
+        "eb61b02",
+        "eb61b03",
+        "eb61b04",
+        "eb61i01",
+        "eb61i02",
+        "eb61i03",
+        "eb61i04",
+        "eb61c01",
+        "eb61c02",
+        "eb61c03",
+        "eb61c04"
+      ],
+      "answerDistribution": {
+        "0": 4,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "minExplainChineseChars": 63,
+      "passageWordCounts": [],
+      "essayWordCount": null,
+      "dedupCollisions": 0,
+      "flags": []
+    },
+    {
+      "id": 62,
+      "no": "62",
+      "title": "高频固定搭配词块与词性排除速选",
+      "contentChineseChars": 1106,
+      "contentChineseRange": [
+        1100,
+        1450
+      ],
+      "hasSvg": true,
+      "hasTable": true,
+      "h3Count": 4,
+      "questionCount": 13,
+      "questionIds": [
+        "eb62m",
+        "eb62b01",
+        "eb62b02",
+        "eb62b03",
+        "eb62b04",
+        "eb62i01",
+        "eb62i02",
+        "eb62i03",
+        "eb62i04",
+        "eb62c01",
+        "eb62c02",
+        "eb62c03",
+        "eb62c04"
+      ],
+      "answerDistribution": {
+        "0": 4,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "minExplainChineseChars": 43,
+      "passageWordCounts": [],
+      "essayWordCount": null,
+      "dedupCollisions": 0,
+      "flags": []
+    },
+    {
+      "id": 63,
+      "no": "63",
+      "title": "语法三剑客：被动语态、宾语从句语序、wish 虚拟",
+      "contentChineseChars": 1119,
+      "contentChineseRange": [
+        1100,
+        1450
+      ],
+      "hasSvg": true,
+      "hasTable": true,
+      "h3Count": 4,
+      "questionCount": 13,
+      "questionIds": [
+        "eb63m",
+        "eb63b01",
+        "eb63b02",
+        "eb63b03",
+        "eb63b04",
+        "eb63i01",
+        "eb63i02",
+        "eb63i03",
+        "eb63i04",
+        "eb63c01",
+        "eb63c02",
+        "eb63c03",
+        "eb63c04"
+      ],
+      "answerDistribution": {
+        "0": 4,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "minExplainChineseChars": 68,
+      "passageWordCounts": [],
+      "essayWordCount": null,
+      "dedupCollisions": 0,
+      "flags": []
+    },
+    {
+      "id": 64,
+      "no": "64",
+      "title": "阅读推断题：一步推导法与“原文原句”陷阱",
+      "contentChineseChars": 1126,
+      "contentChineseRange": [
+        1100,
+        1450
+      ],
+      "hasSvg": true,
+      "hasTable": true,
+      "h3Count": 4,
+      "questionCount": 13,
+      "questionIds": [
+        "eb64m",
+        "eb64b01",
+        "eb64b02",
+        "eb64b03",
+        "eb64b04",
+        "eb64i01",
+        "eb64i02",
+        "eb64i03",
+        "eb64i04",
+        "eb64c01",
+        "eb64c02",
+        "eb64c03",
+        "eb64c04"
+      ],
+      "answerDistribution": {
+        "0": 4,
+        "1": 3,
+        "2": 3,
+        "3": 3
+      },
+      "minExplainChineseChars": 89,
+      "passageWordCounts": [
+        80,
+        70,
+        70,
+        60,
+        80,
+        71,
+        61,
+        71,
+        76,
+        63,
+        65,
+        66,
+        72
+      ],
+      "essayWordCount": null,
+      "dedupCollisions": 0,
+      "flags": []
+    },
+    {
+      "id": 65,
+      "no": "65",
+      "title": "阅读词义猜测题：上下文五大线索法",
+      "contentChineseChars": 1125,
+      "contentChineseRange": [
+        1100,
+        1450
+      ],
+      "hasSvg": true,
+      "hasTable": true,
+      "h3Count": 4,
+      "questionCount": 13,
+      "questionIds": [
+        "eb65m",
+        "eb65b01",
+        "eb65b02",
+        "eb65b03",
+        "eb65b04",
+        "eb65i01",
+        "eb65i02",
+        "eb65i03",
+        "eb65i04",
+        "eb65c01",
+        "eb65c02",
+        "eb65c03",
+        "eb65c04"
+      ],
+      "answerDistribution": {
+        "0": 3,
+        "1": 4,
+        "2": 3,
+        "3": 3
+      },
+      "minExplainChineseChars": 70,
+      "passageWordCounts": [
+        65,
+        72,
+        75,
+        68,
+        75,
+        71,
+        73,
+        76,
+        72,
+        73,
+        78,
+        75,
+        80
+      ],
+      "essayWordCount": null,
+      "dedupCollisions": 0,
+      "flags": []
+    }
+  ]
+}

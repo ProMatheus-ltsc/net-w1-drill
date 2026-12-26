@@ -1,5 +1,5 @@
 import '../styles-english-history.css';
-import { ENGLISH_QUESTIONS } from '../data/english';
+import { mockConfigForPaper, objectiveForPaper } from '../data/english-weekly-mocks';
 import { PassageBlock } from './PassageBlock';
 import { GradingPanel, formatDateTime } from './GradingPanel';
 import { formatSeconds } from '../state/study';
@@ -25,10 +25,11 @@ function ObjectiveReview({ submission }: { submission: EnglishSubmission }) {
       </p>
     );
   }
+  const questions = objectiveForPaper(submission.paperId);
   let correct = 0;
   let wrong = 0;
   let blank = 0;
-  for (const q of ENGLISH_QUESTIONS) {
+  for (const q of questions) {
     const picked = pickedMap[q.id];
     if (picked === null || picked === undefined) blank += 1;
     else if (picked === q.answer) correct += 1;
@@ -38,10 +39,10 @@ function ObjectiveReview({ submission }: { submission: EnglishSubmission }) {
     <div className="obj-review">
       <div className="obj-review-head">
         <b>客观题逐题作答回顾</b>
-        <span>对 {correct} · 错 {wrong} · 未答 {blank}（共 {ENGLISH_QUESTIONS.length} 题，点击题号看题干与解析）</span>
+        <span>对 {correct} · 错 {wrong} · 未答 {blank}（共 {questions.length} 题，点击题号看题干与解析）</span>
       </div>
       <div className="obj-list">
-        {ENGLISH_QUESTIONS.map((q, i) => {
+        {questions.map((q, i) => {
           const picked = pickedMap[q.id];
           const blanked = picked === null || picked === undefined;
           const ok = !blanked && picked === q.answer;
@@ -88,12 +89,14 @@ export function EnglishMockHistory({ submissions }: { submissions: EnglishSubmis
         const obj = sub.objective;
         const g = sub.grading;
         const graded = sub.status === 'graded' && g != null;
+        const paperTitle = mockConfigForPaper(sub.paperId)?.title ?? '学位英语全真模拟卷（二）';
         const fullTotal = graded && obj ? Math.round((obj.score + g.total) * 10) / 10 : null;
         const objMax = obj?.maxScore ?? ENGLISH_OBJECTIVE_SCORE;
         return (
           <details key={sub.id} className="mh-item" open={idx === 0}>
             <summary>
               <span className="mh-date">{formatDateTime(sub.submittedAt)} 交卷</span>
+              <span className="mh-paper-title">{paperTitle}</span>
               <span className={`mh-badge ${graded ? '' : 'pending'}`}>
                 {graded ? `整卷 ${fullTotal} / 100` : '主观题待 AI 批改'}
               </span>

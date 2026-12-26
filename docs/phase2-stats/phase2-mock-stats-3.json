@@ -1,0 +1,190 @@
+{
+  "paper": {
+    "id": "english-mock-3",
+    "title": "学位英语全真模拟卷（三）",
+    "minutes": 120,
+    "pass": 30,
+    "objectiveQuestionCount": 50,
+    "subjectiveQuestionCount": 7
+  },
+  "readingPassages": [
+    {
+      "label": "Passage 1",
+      "wordCount": 212,
+      "sentenceCount": 12,
+      "avgSentenceLength": 17.7,
+      "paragraphCount": 4
+    },
+    {
+      "label": "Passage 2",
+      "wordCount": 213,
+      "sentenceCount": 12,
+      "avgSentenceLength": 17.8,
+      "paragraphCount": 4
+    },
+    {
+      "label": "Passage 3",
+      "wordCount": 202,
+      "sentenceCount": 11,
+      "avgSentenceLength": 18.4,
+      "paragraphCount": 4
+    },
+    {
+      "label": "Passage 4",
+      "wordCount": 214,
+      "sentenceCount": 12,
+      "avgSentenceLength": 17.8,
+      "paragraphCount": 4
+    }
+  ],
+  "cloze": {
+    "label": "Cloze · 完形填空",
+    "wordCount": 220,
+    "blanks": [
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50"
+    ]
+  },
+  "readingTopicCount": {
+    "阅读理解·主旨题": 3,
+    "阅读理解·细节题": 11,
+    "阅读理解·词义猜测": 2,
+    "阅读理解·推断题": 3,
+    "阅读理解·观点态度": 1
+  },
+  "translation": {
+    "en3-55": {
+      "wordCount": 73
+    },
+    "en3-56": {
+      "wordCount": 75
+    }
+  },
+  "essay": {
+    "id": "en3-57",
+    "referenceWordCount": 130,
+    "minWords": 120
+  },
+  "answerDistribution": {
+    "A": 13,
+    "B": 12,
+    "C": 13,
+    "D": 12
+  },
+  "answerDistributionTotal": 50,
+  "questionIds": [
+    "en3-01",
+    "en3-02",
+    "en3-03",
+    "en3-04",
+    "en3-05",
+    "en3-06",
+    "en3-07",
+    "en3-08",
+    "en3-09",
+    "en3-10",
+    "en3-11",
+    "en3-12",
+    "en3-13",
+    "en3-14",
+    "en3-15",
+    "en3-16",
+    "en3-17",
+    "en3-18",
+    "en3-19",
+    "en3-20",
+    "en3-21",
+    "en3-22",
+    "en3-23",
+    "en3-24",
+    "en3-25",
+    "en3-26",
+    "en3-27",
+    "en3-28",
+    "en3-29",
+    "en3-30",
+    "en3-31",
+    "en3-32",
+    "en3-33",
+    "en3-34",
+    "en3-35",
+    "en3-36",
+    "en3-37",
+    "en3-38",
+    "en3-39",
+    "en3-40",
+    "en3-41",
+    "en3-42",
+    "en3-43",
+    "en3-44",
+    "en3-45",
+    "en3-46",
+    "en3-47",
+    "en3-48",
+    "en3-49",
+    "en3-50"
+  ],
+  "subjective": [
+    {
+      "id": "en3-51",
+      "partId": "part4",
+      "no": 51,
+      "maxScore": 5
+    },
+    {
+      "id": "en3-52",
+      "partId": "part4",
+      "no": 52,
+      "maxScore": 5
+    },
+    {
+      "id": "en3-53",
+      "partId": "part4",
+      "no": 53,
+      "maxScore": 5
+    },
+    {
+      "id": "en3-54",
+      "partId": "part4",
+      "no": 54,
+      "maxScore": 5
+    },
+    {
+      "id": "en3-55",
+      "partId": "part5",
+      "no": 55,
+      "maxScore": 10
+    },
+    {
+      "id": "en3-56",
+      "partId": "part5",
+      "no": 56,
+      "maxScore": 10
+    },
+    {
+      "id": "en3-57",
+      "partId": "part6",
+      "no": 57,
+      "maxScore": 20
+    }
+  ],
+  "subjectiveMaxScoreTotal": 60,
+  "checks": {
+    "readingPassageWordsInRange": true,
+    "readingAvgSentenceLengthInRange": true,
+    "clozeWordsInRange": true,
+    "translationWordsInRange": true,
+    "essayWordsInRange": true,
+    "answerDistributionInRange": true,
+    "readingTopicCountMatches": true,
+    "subjectiveMaxScoreTotalIs60": true
+  }
+}

@@ -4,11 +4,14 @@ import { DB_ALL_QUESTIONS, DB_MOCK, DB_MODULES } from './db-course';
 import { W2_ALL_QUESTIONS, W2_MODULES } from './network-w2';
 import { W34_ALL_QUESTIONS, W34_MODULES } from './network-w34';
 import { buildMockQuestions } from './mock-build';
-import { attachPrereqs, CS_PREREQS, EN_PREREQS } from './prereqs';
+import { attachPrereqs, CS_PREREQS, attachEnglishPrereqs } from './prereqs';
 import { applyCoveragePatches } from './coverage-patches';
 import { MOCK_PAPER_SPECS, type MockEssayQuestion } from './mock-essay';
 import { ENGLISH_ALL_QUESTIONS, ENGLISH_PAPER, ENGLISH_QUESTIONS, type EnglishPaper } from './english';
 import { EN_ALL_QUESTIONS, EN_METHOD_CARDS, EN_NODES } from './english-modules';
+import { EN_BOOST_MODULES } from './english-boost';
+import { EN_BOOST_NEXT_MODULES } from './english-boost-next';
+import { WEEKLY_MOCK_PAPERS } from './english-weekly-mocks';
 import type { Question, TierId } from './types';
 
 export { LEVELS, TIER_ORDER, passLine, EN_METHOD_CARDS, EN_NODES };
@@ -62,7 +65,17 @@ export const SUBJECT_ORDER: SubjectId[] = ['network', 'ds', 'db', 'english'];
 const NETWORK_MODULES = applyCoveragePatches('network', attachPrereqs([...NET_MODULES, ...W2_MODULES, ...W34_MODULES], CS_PREREQS.network));
 const DS_MODULES_P = applyCoveragePatches('ds', attachPrereqs(DS_MODULES, CS_PREREQS.ds));
 const DB_MODULES_P = applyCoveragePatches('db', attachPrereqs(DB_MODULES, CS_PREREQS.db));
-const EN_MODULES_P = attachPrereqs(EN_NODES, EN_PREREQS);
+const EN_MODULES_P = attachEnglishPrereqs([...EN_BOOST_NEXT_MODULES, ...EN_BOOST_MODULES, ...EN_NODES]);
+const boostQuestionMap: Record<string, Question> = {};
+for (const mod of [...EN_BOOST_NEXT_MODULES, ...EN_BOOST_MODULES]) {
+  for (const q of [mod.mini, ...mod.levels.basic, ...mod.levels.improve, ...mod.levels.challenge]) {
+    boostQuestionMap[q.id] = q;
+  }
+}
+const weeklyMockObjectiveMap: Record<string, Question> = {};
+for (const w of WEEKLY_MOCK_PAPERS) {
+  for (const q of w.questions) weeklyMockObjectiveMap[q.id] = q;
+}
 
 export const SUBJECTS: Record<SubjectId, Subject> = {
   network: {
@@ -119,10 +132,10 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     short: '学位英语',
     name: '学位英语',
     english: 'Degree English',
-    desc: '7 大方法模块拆成 60 个单点知识点节点（按最近发展区 1→60 顺序编排，按 ZPD 前置阶梯学习（第 2—60 节点需前一节点基础关达标后解锁，节点内三档不锁定）），每节点 1 张精炼单点卡 + 三档各 4 题（答对 3 题过关）；另保留模拟卷（二）整卷限时模考 100 分 / 120 分钟（50 客观 + 7 主观，主观题 AI 批改）',
+    desc: `12-26 模考 58 分失分诊断定制：${EN_BOOST_NEXT_MODULES.length ? '定制新专题 + ' : ''}${EN_BOOST_MODULES.length} 个提分技巧专题优先推进（每专题三档各 4 题、答对 3 题过关）+ 60 个方法单点（4 个已掌握标「免重复」，其余按非 mastered 前置链可选查漏）；每周六 14:00 定时开启平行周模拟卷（三/四/五…），并保留卷二随时重练`,
     textbook: '《成人高等教育本科生学士学位英语水平考试大纲（非英语专业）第二版》',
     modules: EN_MODULES_P,
-    allQuestions: { ...EN_ALL_QUESTIONS, ...ENGLISH_ALL_QUESTIONS },
+    allQuestions: { ...EN_ALL_QUESTIONS, ...boostQuestionMap, ...ENGLISH_ALL_QUESTIONS, ...weeklyMockObjectiveMap },
     mock: {
       id: 'mock',
       name: '模拟卷（二）客观题限时模考',
@@ -132,8 +145,7 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     },
     paper: ENGLISH_PAPER,
     sourceNote:
-      '《学位英语全真模拟卷（二）》为自编模拟卷（非西北大学官方真题），题型按学位办确认结构（2026-11-08 用户提供）整理，难度参考 CET-4；整卷 100 分、标准考试时间 120 分钟：50 道客观题（满分 40 分）每题附解析并如实标注来源；Part IV 汉译英、Part V 英译汉、Part VI 短文写作共 7 道主观题（60 分）只在整卷限时模考中在线作答，交卷后由 AI 老师按答案与解析的给分点批改，得分与点评在「限时模考」页回显。单点知识点与三档小练：7 大方法模块（EN_METHOD_CARDS 方法总览）拆成 60 个单点知识点节点（按最近发展区 1→60 顺序编排），每节点 1 张精炼单点卡（一句话方法 + 正例/反例 + 判据自问 + 常见错因 + 下一步）+ 1 道读后小练 + 基础/提升/挑战三档各 4 题 = 60×13 = 780 题（答对 3/4 过关）；考纲 28 个考点（en-02…en-29）全部覆盖，全部为自编模拟题（非官方真题），不复用模拟卷（二）题目。每日打卡中英语组每天排 1 个单点节点（1→60 对应 60 天），完成该节点三档即达标。',
-
+      '学位英语模拟卷（二）及周模拟卷（三/四/五…）均为按学位办确认题型结构（词汇语法 10 分、阅读 20 分、完形 10 分、汉译英 20 分、英译汉 20 分、写作 20 分）编写的平行难度自编模拟卷（非官方真题，难度参考 CET-4），满分 100 分、标准考试时间 120 分钟；Part IV—VI 共 7 道主观题在整卷限时模考中在线作答，交卷后由 AI 老师按给分点批改。提分技巧专题 61—70 与考后定制专题（id 71+，EN_BOOST_NEXT_MODULES）全部为新编客观题（非官方真题）；60 个基础单点按最近发展区顺序链排，其中 34/37/38/52 据 12-26 模考证据标「已掌握·免重复」，前置链跳过 mastered 节点，其余基础单点按需查漏。周模拟每周六 14:00（+08:00）定时解锁，重复考点用 mergeBoostTopics 合并进原专题、真正新角度以 71+ 新 id 入 EN_BOOST_NEXT_MODULES。',
   },
 };
 

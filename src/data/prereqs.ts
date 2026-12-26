@@ -74,10 +74,32 @@ export const CS_PREREQS: Record<'network' | 'ds' | 'db', Record<number, number[]
   },
 };
 
-/** 学位英语 60 单点：按 ZPD 1→60 阶梯，除第 1 个节点外前置均为前一节点（节点 1 无前置） */
-export const EN_PREREQS: Record<number, number[]> = Object.fromEntries(
-  Array.from({ length: 60 }, (_, i) => [i + 1, i === 0 ? [] : [i]]),
+/**
+ * 学位英语前置规则（与「已掌握免重复」+ 滚动提分专题一致）：
+ * - 提分专题（首轮 61—70 及后续定制 71+）恒无前置 `[]`，直接可练；
+ * - `mastered` 基础单点（34/37/38/52，标「已掌握·免重复」）`prereq: []`，永不阻塞后续节点；
+ * - 其余 56 个非 mastered 基础单点按 id 升序链式指向前一个非 mastered 节点（第 1 个非 mastered 即节点 1 为 `[]`），跳过 mastered 防死锁。
+ */
+import { EN_BASE_MASTERED_IDS } from './english-boost';
+
+const EN_NON_MASTERED_IDS = Array.from({ length: 60 }, (_, i) => i + 1).filter(
+  (id) => !EN_BASE_MASTERED_IDS.includes(id),
 );
+
+export const EN_PREREQS: Record<number, number[]> = {
+  ...Object.fromEntries(
+    EN_NON_MASTERED_IDS.map((id, idx) => [id, idx === 0 ? [] : [EN_NON_MASTERED_IDS[idx - 1]]]),
+  ),
+  ...Object.fromEntries(EN_BASE_MASTERED_IDS.map((id) => [id, []])),
+};
+
+/** 为英语模块列表（NEXT 定制专题 + 首轮 61—70 + 60 基础单点）原地挂载 prereq */
+export function attachEnglishPrereqs(modules: Module[]): Module[] {
+  for (const m of modules) {
+    m.prereq = m.id > 60 ? [] : (EN_PREREQS[m.id] ?? []).slice();
+  }
+  return modules;
+}
 
 /** 在静态模块配置对象上挂载 prereq（原地赋值保持对象引用一致，避免影响引用相等断言） */
 export function attachPrereqs(modules: Module[], table: Record<number, number[]>): Module[] {

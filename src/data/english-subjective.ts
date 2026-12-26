@@ -189,6 +189,8 @@ export type MockObjectiveResult = {
 
 export type EnglishSubmission = {
   id: string;
+  /** 所属试卷编号（旧提交缺省视为 english-mock-2） */
+  paperId?: string;
   source: SubmissionSource;
   answers: Record<string, string>;
   objective: MockObjectiveResult | null;

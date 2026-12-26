@@ -1,3 +1,5 @@
+import { WEEKLY_MOCK_PAPERS } from './english-weekly-mocks';
+import { EN_BOOST_MODULES } from './english-boost';
 import { describe, expect, it } from 'vitest';
 import { ENGLISH_PAPER, ENGLISH_QUESTIONS } from './english';
 import { SUBJECTS } from './subjects';
@@ -50,15 +52,16 @@ describe('学位英语模拟卷（二）固定题库', () => {
     expect(new Set(reading.map((q) => q.topic)).size).toBeGreaterThanOrEqual(4);
   });
 
-  it('英语科目挂载：60 个单点知识点节点（每档 4 题）+ 整卷模考 50 题；allQuestions 同时包含三档题库与整卷客观题', () => {
+  it('英语科目挂载：提分专题 + 60 个单点知识点节点（每档 4 题）+ 整卷模考；allQuestions 合并节点题、提分题与各套客观题', () => {
     const en = SUBJECTS.english;
     expect(en.kind).toBe('tiers');
-    expect(en.modules).toHaveLength(60);
+    expect(en.modules).toHaveLength(60 + EN_BOOST_MODULES.length);
+    expect(en.modules.slice(EN_BOOST_MODULES.length)).toEqual(en.modules.filter((m) => m.id <= 60));
     expect(en.mock.questions).toEqual(ENGLISH_QUESTIONS);
     expect(en.mock.minutes).toBe(120);
     expect(en.mock.pass).toBe(30);
     expect(en.paper?.questionIds).toEqual(ENGLISH_PAPER.questionIds);
-    expect(Object.keys(en.allQuestions)).toHaveLength(60 * 13 + 50);
+    expect(Object.keys(en.allQuestions)).toHaveLength(en.modules.length * 13 + 50 + WEEKLY_MOCK_PAPERS.length * 50);
     // 三档题库与整卷客观题不共用题号：整卷题目保持 en2-xx，三档为 en{两位节点}{档}{序号} 与 en{两位节点}m
     expect(ENGLISH_QUESTIONS.every((q) => /^en2-\d{2}$/.test(q.id))).toBe(true);
     for (const mod of en.modules) {

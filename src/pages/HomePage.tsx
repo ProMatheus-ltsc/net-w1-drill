@@ -3,6 +3,10 @@ import { BookOpen, CalendarCheck, ListChecks, RotateCcw, Timer, BarChart3 } from
 import { useStudy } from '../state/StudyContext';
 import { LEVELS, TIER_ORDER, passLine } from '../data/subjects';
 import { SubjectGrid } from '../components/SubjectGrid';
+import { WeeklyMockReminderBar } from '../components/WeeklyMockReminderBar';
+import { useWeeklyMockSync } from '../state/useWeeklyMockSync';
+import { CURRENT_TOPIC_QUEUE, EN_BASE_MASTERED_IDS } from '../data/english-boost';
+import { WEEKLY_MOCK_PAPERS } from '../data/english-weekly-mocks';
 import {
   ENGLISH_FULL_SCORE,
   ENGLISH_OBJECTIVE_SCORE,
@@ -32,6 +36,7 @@ import {
 
 export function HomePage() {
   const { state, user, subject, checkins, subjectStates } = useStudy();
+  const { submittedPaperIds } = useWeeklyMockSync();
   // 四科统一走同一套首页布局，不再为学位英语单独返回整页
   const isEnglish = subject.id === 'english';
   const modules = subject.modules;
@@ -46,10 +51,12 @@ export function HomePage() {
   const preDone = previewDoneCount(state, modules);
   const taskTotal = modules.find((m) => m.id === task.moduleId)?.levels[task.tier].length ?? 0;
   const todayKey = dateKeyOf(new Date());
-  const lookup = lookupFromStudyStates(subjectStates);
-  const todayPlan = todayKey >= PLAN_START && todayKey <= PLAN_END ? dayStateFor(todayKey, todayKey, checkins, lookup) : null;
-  const planStat = planProgress(todayKey, checkins, lookup);
-  const missedSummary = missedKnowledgeSummary(todayKey, checkins, lookup);
+  const baseLookup = lookupFromStudyStates(subjectStates);
+  const lookup = { ...baseLookup, submittedPaperIds };
+  const enCtx = { progress: lookup, snapshot: subjectStates.english.dailyTaskSnapshot, today: todayKey };
+  const todayPlan = todayKey >= PLAN_START && todayKey <= PLAN_END ? dayStateFor(todayKey, todayKey, checkins, lookup, enCtx) : null;
+  const planStat = planProgress(todayKey, checkins, lookup, enCtx);
+  const missedSummary = missedKnowledgeSummary(todayKey, checkins, lookup, enCtx);
 
   const mockSub = isEnglish
     ? `${subject.mock.questions.length} 道客观题（${ENGLISH_OBJECTIVE_SCORE} 分）+ ${ENGLISH_SUBJECTIVE.length} 道主观题（${ENGLISH_SUBJECTIVE_MAX} 分，含汉译英/英译汉/短文写作） · 满分 ${ENGLISH_FULL_SCORE} · ${subject.mock.minutes} 分钟`
@@ -120,6 +127,7 @@ export function HomePage() {
       )}
 
       <SubjectGrid />
+      {isEnglish && <WeeklyMockReminderBar />}
 
       <section className="hero">
         <div className="hero-copy">
@@ -173,11 +181,56 @@ export function HomePage() {
         </div>
       </section>
 
-      {isEnglish && (
-        <div className="source-note en-home-note">
-          <b>学位英语说明：</b>{subject.textbook}。7 大方法模块（词汇与搭配、语法基石、从句与句式、完形、阅读、翻译、写作与策略）细分为 60 个单点知识点节点，每个节点配单点卡、1 道 mini 与三档各 4 题小练（答对 3/4 过关），与 60 天计划每天 1 个节点对应；整卷限时模考采用《学位英语全真模拟卷（二）》（自编模拟卷、非官方真题）：{subject.mock.questions.length} 道客观题（{ENGLISH_OBJECTIVE_SCORE} 分）+ {ENGLISH_SUBJECTIVE.length} 道主观题（{ENGLISH_SUBJECTIVE_MAX} 分，含汉译英、英译汉、短文写作），满分 {ENGLISH_FULL_SCORE} 分、{subject.mock.minutes} 分钟、目标 {subject.mock.pass} 分；主观题在线作答后由 AI 老师按给分点批改，得分与点评在「限时模考」页回显。
-        </div>
-      )}
+      {isEnglish && (() => {
+        const budgetRows = [
+          ['词汇与语法', 6, 7, 8, '搭配词块 62、语法三剑客 63'],
+          ['阅读理解', 12, 14, 17, '推断 64、词义 65、态度 66（主旨已掌握免重复）'],
+          ['完形填空', 6, 7, 8, '完形定位与考场时间 70'],
+          ['汉译英', 8, 12, 16, '四步法与绝不空题 61（最大失分 −12，先消灭空题）'],
+          ['英译汉', 13, 15, 18, '断句与短语意译 67'],
+          ['短文写作', 13, 15, 18, '120 词扩容 68、零失误检查 69'],
+        ];
+        const nextBoost = CURRENT_TOPIC_QUEUE.find((q) => {
+          const mp = state.progress[String(q.moduleId)];
+          return !(mp?.basic.passed && mp?.improve.passed && mp?.challenge.passed);
+        });
+        const nowMs = Date.now();
+        const latestWeekly = [...WEEKLY_MOCK_PAPERS].reverse().find((w) => Date.parse(w.unlockAt) <= nowMs) ?? WEEKLY_MOCK_PAPERS[0];
+        return (
+          <section className="card en-boost-card" style={{ padding: 18, margin: '18px 0' }}>
+            <h3 style={{ margin: '0 0 6px' }}>王依然专属英语提分路线 · 58 → 70 → 85 分</h3>
+            <p className="muted" style={{ margin: '0 0 10px', fontSize: 13 }}>
+              依据：2026-12-26 模考（二）（自编平行参考卷，非官方真题）58/100（客观 24/40、主观 34/60，用时 119 分 32 秒）。
+              <b>失分 Top3</b>：① 汉译英（8/20，−12，其中第 54 题 0/5 空题，先练四步法与「绝不空题」）；② 阅读理解（12/20，−8，主旨 3/3 已掌握，失分在推断 1/3、词义 0/2、态度 0/1）；③ 写作约 80 词未达 120 词要求（13/20，−7）与英译汉（13/20，−7）并列。
+            </p>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+                <thead>
+                  <tr style={{ textAlign: 'left', borderBottom: '2px solid #e2e8f0' }}>
+                    <th style={{ padding: 6 }}>板块（满分）</th><th style={{ padding: 6 }}>12-26 现状</th><th style={{ padding: 6 }}>阶段目标</th><th style={{ padding: 6 }}>最终目标</th><th style={{ padding: 6 }}>主练提分专题</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {budgetRows.map(([label, cur, mid, goal, tip]) => (
+                    <tr key={String(label)} style={{ borderBottom: '1px solid #eef2f6' }}>
+                      <td style={{ padding: 6 }}><b>{label}</b>（满分 {label === '词汇与语法' || label === '完形填空' ? 10 : 20}）</td><td style={{ padding: 6 }}>{cur} 分</td><td style={{ padding: 6 }}>{mid} 分</td><td style={{ padding: 6 }}>{goal} 分</td><td style={{ padding: 6 }}>{tip}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="muted" style={{ fontSize: 12, margin: '8px 0' }}>注：六板块现状分合计 58（6+12+6+8+13+13），阶段预算合计 70（7+14+7+12+15+15），最终预算合计 85（8+17+8+16+18+18）；分数为训练预算，不作提分承诺。</p>
+            <p style={{ fontSize: 13, margin: '6px 0' }}>
+              <b>免重复与前置：</b>基础单点 {EN_BASE_MASTERED_IDS.join('/')}（细节 8/11、主旨 3/3、写作三段式已会）标「已掌握 · 免重复」，不置灰且跳过其前置链位置；其余 56 个单点按需查漏。提分专题每档 4 题、答对 3 题过关；每次周模拟考后按最新失分重排滚动专题队列，重复考点合并进原专题。
+            </p>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+              {nextBoost && <Link className="btn primary small" to={`/practice/${nextBoost.moduleId}/basic?subject=english`}>直达当前优先专题：{modules.find((m) => m.id === nextBoost.moduleId)?.title ?? nextBoost.moduleId} →</Link>}
+              <Link className="btn ghost small" to={`/mock?paper=${latestWeekly.paperId}`}>最新周测 / 周模拟列表 →</Link>
+              <Link className="btn ghost small" to="/practice?subject=english">查看当前提分专题队列</Link>
+            </div>
+          </section>
+        );
+      })()}
 
       <div className="stat-row">
         <div className="stat"><span>预习要求达标</span><strong>{preDone}<small>/ {modules.length} 个</small></strong></div>
@@ -220,7 +273,7 @@ export function HomePage() {
         <Link className="module-card card" to="/checkin">
           <div className="module-icon"><CalendarCheck size={17} /></div>
           <h3>每日打卡 · 60 天计划</h3>
-          <p>{PLAN_START}—{PLAN_END} 共 60 天：计网 18 + 数据结构 22 + 数据库 20 个节点，配学位英语每周 E1—E7 拆出的每日英语任务；Mon—Sat 英语每天 1 项，周日复盘与补卡缓冲，缺卡含英语并自动进周末补卡清单。</p>
+          <p>{PLAN_START}—{PLAN_END} 共 60 天：计网 18 + 数据结构 22 + 数据库 20 个节点，学位英语由滚动提分专题队列驱动（普通日队列首个未通关专题，周六 14:00 定时模考，春节豁免与过渡回炉不计缺卡），缺卡自动进周末补卡清单。</p>
           <div className="mc-link">已完成 {planStat.completedNodes}/60 节点 · 英语 {planStat.completedEnglish} 项{missedSummary.totalItems ? ` · 缺卡待补 ${missedSummary.totalItems} 项` : ''} →</div>
         </Link>
         <Link className="module-card card" to="/practice">

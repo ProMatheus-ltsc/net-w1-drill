@@ -63,7 +63,7 @@ describe('四科前置关系表：合法、无环、有初始开放节点、同�
     expect(countLocked0('network')).toBe(16); // 18 个中 1、3 初始开放
     expect(countLocked0('ds')).toBe(21);
     expect(countLocked0('db')).toBe(19);
-    expect(countLocked0('english')).toBe(59);
+    expect(countLocked0('english')).toBe(55); // 70 模块中 55 个非 mastered 后续节点锁定；10 提分 + 4 mastered + 节点1 初始开放
     expect(EN_PREREQS[2]).toEqual([1]);
     expect(EN_PREREQS[60]).toEqual([59]);
     // 前置指向同层多条分支，不全部串成一条链

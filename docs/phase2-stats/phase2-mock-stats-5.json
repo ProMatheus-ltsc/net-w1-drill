@@ -1,0 +1,128 @@
+{
+  "paperId": "english-mock-5",
+  "paperTitle": "学位英语全真模拟卷（五）",
+  "objectiveCount": 50,
+  "subjectiveCount": 7,
+  "subjectiveMaxScoreTotal": 60,
+  "questionIds": [
+    "en5-01",
+    "en5-02",
+    "en5-03",
+    "en5-04",
+    "en5-05",
+    "en5-06",
+    "en5-07",
+    "en5-08",
+    "en5-09",
+    "en5-10",
+    "en5-11",
+    "en5-12",
+    "en5-13",
+    "en5-14",
+    "en5-15",
+    "en5-16",
+    "en5-17",
+    "en5-18",
+    "en5-19",
+    "en5-20",
+    "en5-21",
+    "en5-22",
+    "en5-23",
+    "en5-24",
+    "en5-25",
+    "en5-26",
+    "en5-27",
+    "en5-28",
+    "en5-29",
+    "en5-30",
+    "en5-31",
+    "en5-32",
+    "en5-33",
+    "en5-34",
+    "en5-35",
+    "en5-36",
+    "en5-37",
+    "en5-38",
+    "en5-39",
+    "en5-40",
+    "en5-41",
+    "en5-42",
+    "en5-43",
+    "en5-44",
+    "en5-45",
+    "en5-46",
+    "en5-47",
+    "en5-48",
+    "en5-49",
+    "en5-50"
+  ],
+  "subjectiveItems": [
+    {
+      "id": "en5-51",
+      "partId": "part4",
+      "no": 51,
+      "maxScore": 5
+    },
+    {
+      "id": "en5-52",
+      "partId": "part4",
+      "no": 52,
+      "maxScore": 5
+    },
+    {
+      "id": "en5-53",
+      "partId": "part4",
+      "no": 53,
+      "maxScore": 5
+    },
+    {
+      "id": "en5-54",
+      "partId": "part4",
+      "no": 54,
+      "maxScore": 5
+    },
+    {
+      "id": "en5-55",
+      "partId": "part5",
+      "no": 55,
+      "maxScore": 10
+    },
+    {
+      "id": "en5-56",
+      "partId": "part5",
+      "no": 56,
+      "maxScore": 10
+    },
+    {
+      "id": "en5-57",
+      "partId": "part6",
+      "no": 57,
+      "maxScore": 20
+    }
+  ],
+  "answerDistribution": {
+    "0": 13,
+    "1": 13,
+    "2": 12,
+    "3": 12
+  },
+  "readingTopicDistribution": {
+    "阅读理解·主旨题": 3,
+    "阅读理解·细节题": 11,
+    "阅读理解·词义猜测": 2,
+    "阅读理解·推断题": 3,
+    "阅读理解·观点态度": 1
+  },
+  "passageWordCounts": {
+    "Passage 1": 210,
+    "Passage 2": 214,
+    "Passage 3": 211,
+    "Passage 4": 215
+  },
+  "clozeWordCount": 213,
+  "englishToChineseWordCounts": {
+    "en5-55": 73,
+    "en5-56": 57
+  },
+  "essayEnglishWordCount": 128
+}

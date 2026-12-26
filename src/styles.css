@@ -672,3 +672,11 @@ h1,h2,h3,h4,p { margin-top: 0; }
 .lock-banner p { margin: 6px 0 4px; font-weight: 600; }
 .lock-banner small { display: block; color: #52616b; line-height: 1.5; }
 .lock-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+.boost-pill { background: #eef6ff; color: #1d4ed8; border-color: #bfdbfe; }
+.mastered-pill { background: #ecfdf3; color: #15803d; border-color: #bbf7d0; }
+.base-points-details { margin-top: 10px; border-top: 1px solid var(--line, #e2e8f0); padding-top: 8px; }
+.base-points-details .module-btn { margin-left: 0; }
+.weekly-mock-reminder { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.weekly-mock-reminder a { margin-left: auto; font-weight: 600; }
+.mh-paper-title { font-size: 12px; color: var(--teal, #0f766e); font-weight: 600; }

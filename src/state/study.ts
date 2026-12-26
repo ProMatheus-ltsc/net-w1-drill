@@ -32,6 +32,10 @@ export type StudyState = {
   mockLast: MockLast | null;
   /** 学位英语节点题库结构版本：60 = 60 个单点节点（每档 4 题）；缺省为旧 7 模块，加载时只重置节点进度、保留模考与错题统计 */
   nodeSchema?: number;
+  /** 英语周模拟交卷标记：paperId → 首次确认交卷的 ISO 时间（与 D1 english_submissions 双向核对，跨刷新保留） */
+  weeklyMockSubmittedAt?: Record<string, string>;
+  /** 每日英语任务快照：YYYY-MM-DD → 编码（如 b:61 / m:english-mock-3 / r:english-mock-3 / c:done），仅固化今天及过去日期 */
+  dailyTaskSnapshot?: Record<string, string>;
 };
 
 export type SubjectId = 'network' | 'ds' | 'db' | 'english';
@@ -152,12 +156,28 @@ export function normalizeState(value: unknown): StudyState {
   const progress: Record<string, ModuleProgress> = {};
   if (d.progress && typeof d.progress === 'object') {
     for (const [key, value] of Object.entries(d.progress)) {
-      if (/^(?:[1-9]|[1-5][0-9]|60)$/.test(key)) progress[key] = normalizeModuleProgress(value);
+      if (/^(?:[1-9]|[1-9][0-9]|1[0-9]{2}|200)$/.test(key)) progress[key] = normalizeModuleProgress(value);
+    }
+  }
+  const weeklyMockSubmittedAt: Record<string, string> = {};
+  if (d.weeklyMockSubmittedAt && typeof d.weeklyMockSubmittedAt === 'object') {
+    for (const [pid, ts] of Object.entries(d.weeklyMockSubmittedAt)) {
+      if (/^english-mock-\d+$/.test(pid) && typeof ts === 'string' && ts.length > 0) weeklyMockSubmittedAt[pid] = ts;
+    }
+  }
+  const dailyTaskSnapshot: Record<string, string> = {};
+  if (d.dailyTaskSnapshot && typeof d.dailyTaskSnapshot === 'object') {
+    for (const [date, code] of Object.entries(d.dailyTaskSnapshot)) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(date) && typeof code === 'string' && /^(b:\d+|m:english-mock-\d+|r:english-mock-\d+|c:done)$/.test(code)) {
+        dailyTaskSnapshot[date] = code;
+      }
     }
   }
   return {
     ...base,
     ...(d.nodeSchema === 60 ? { nodeSchema: 60 } : {}),
+    ...(Object.keys(weeklyMockSubmittedAt).length ? { weeklyMockSubmittedAt } : {}),
+    ...(Object.keys(dailyTaskSnapshot).length ? { dailyTaskSnapshot } : {}),
     learned,
     mini,
     progress,

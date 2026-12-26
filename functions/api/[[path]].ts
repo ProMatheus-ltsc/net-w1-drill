@@ -378,9 +378,13 @@ app.put("/state", async (c) => {
   return c.json(ok({ saved: true, updatedAt: iso() }));
 });
 
+const paperIdPattern = /^english-mock-([2-9]|[1-9]\d+)$/;
+
 const englishSubmissionSchema = z.object({
   source: z.enum(["subjective", "mock"]).optional(),
-  answers: z.record(z.string().regex(/^en2-5[1-7]$/, "题目编号不正确"), z.string().max(4000, "单题作答过长")).default({}),
+  /** 英语试卷编号：english-mock-2（卷二）或 english-mock-N（周模拟卷），缺省 english-mock-2 */
+  paperId: z.string().regex(paperIdPattern, "试卷编号不正确").optional(),
+  answers: z.record(z.string().regex(/^en\d+-5[1-7]$/, "题目编号不正确"), z.string().max(4000, "单题作答过长")).default({}),
   objective: z.object({
     correct: z.number().int().min(0).max(50),
     total: z.number().int().min(1).max(50),
@@ -391,13 +395,14 @@ const englishSubmissionSchema = z.object({
   }).optional(),
   /** 整卷模考 50 道客观题的逐题作答：题号 -> 所选选项下标（0—3），未作答为 null */
   objectiveAnswers: z.record(
-    z.string().regex(/^en2-(0[1-9]|[1-4][0-9]|50)$/, "客观题编号不正确"),
+    z.string().regex(/^en\d+-(0[1-9]|[1-4][0-9]|50)$/, "客观题编号不正确"),
     z.number().int().min(0).max(3).nullable(),
   ).optional(),
 });
 
 type SubmissionRow = {
   id: string;
+  paperId?: string | null;
   source: string;
   answersJson: string;
   objectiveJson: string | null;
@@ -420,6 +425,7 @@ function parseJsonSafe<T>(raw: string | null, fallback: T): T {
 function serializeSubmission(row: SubmissionRow) {
   return {
     id: row.id,
+    paperId: row.paperId || "english-mock-2",
     source: row.source,
     answers: parseJsonSafe<Record<string, string>>(row.answersJson, {}),
     objective: parseJsonSafe<Record<string, unknown> | null>(row.objectiveJson, null),
@@ -431,7 +437,7 @@ function serializeSubmission(row: SubmissionRow) {
   };
 }
 
-const SUBMISSION_COLUMNS = "id,source,answers_json AS answersJson,objective_json AS objectiveJson,objective_answers_json AS objectiveAnswersJson,status,grading_json AS gradingJson,submitted_at AS submittedAt,graded_at AS gradedAt";
+const SUBMISSION_COLUMNS = "id,paper_id AS paperId,source,answers_json AS answersJson,objective_json AS objectiveJson,objective_answers_json AS objectiveAnswersJson,status,grading_json AS gradingJson,submitted_at AS submittedAt,graded_at AS gradedAt";
 
 // 学位英语主观题作答提交：只保存学生答案与（模考）客观题得分，等 AI 老师批改后把 grading_json 回写。
 app.post("/english/submissions", async (c) => {
@@ -442,6 +448,12 @@ app.post("/english/submissions", async (c) => {
     if (trimmed) answers[key] = trimmed;
   }
   const source = body.source ?? "subjective";
+  const paperId = body.paperId ?? "english-mock-2";
+  const expectedPrefix = `${paperId.replace(/^english-mock-/, "en")}-`;
+  const badAnswerKey = [...Object.keys(answers), ...Object.keys(body.objectiveAnswers ?? {})].find((k) => !k.startsWith(expectedPrefix));
+  if (badAnswerKey) {
+    return c.json(fail("PAPER_MISMATCH", `题号 ${badAnswerKey} 与试卷 ${paperId}（前缀 ${expectedPrefix}）不一致`), 400);
+  }
   if (source === "subjective" && Object.keys(answers).length === 0) {
     return c.json(fail("EMPTY_ANSWERS", "请先作答至少一道主观题"), 400);
   }
@@ -451,10 +463,11 @@ app.post("/english/submissions", async (c) => {
   const objectiveAnswers = body.objectiveAnswers && Object.keys(body.objectiveAnswers).length > 0 ? body.objectiveAnswers : null;
   await c.env.DB.prepare(
     "INSERT INTO english_submissions(id,user_id,paper_id,source,answers_json,objective_json,objective_answers_json,status,submitted_at) VALUES(?,?,?,?,?,?,?,?,?)",
-  ).bind(id, c.get("userId"), "english-mock-2", source, JSON.stringify(answers), objective ? JSON.stringify(objective) : null, objectiveAnswers ? JSON.stringify(objectiveAnswers) : null, "pending", now).run();
+  ).bind(id, c.get("userId"), paperId, source, JSON.stringify(answers), objective ? JSON.stringify(objective) : null, objectiveAnswers ? JSON.stringify(objectiveAnswers) : null, "pending", now).run();
   return c.json(ok({
     submission: {
       id,
+      paperId,
       source,
       answers,
       objective,
@@ -470,23 +483,29 @@ app.post("/english/submissions", async (c) => {
 // 历次整卷模考记录（含主观题作答、批改结果与逐题客观作答），最新在前，最多 20 次
 app.get("/english/submissions", async (c) => {
   const source = c.req.query("source");
-  const rows = source === "subjective" || source === "mock"
-    ? await c.env.DB.prepare(`SELECT ${SUBMISSION_COLUMNS} FROM english_submissions WHERE user_id=? AND source=? ORDER BY submitted_at DESC, rowid DESC LIMIT 20`)
-      .bind(c.get("userId"), source).all<SubmissionRow>()
-    : await c.env.DB.prepare(`SELECT ${SUBMISSION_COLUMNS} FROM english_submissions WHERE user_id=? ORDER BY submitted_at DESC, rowid DESC LIMIT 20`)
-      .bind(c.get("userId")).all<SubmissionRow>();
+  const paperIdRaw = c.req.query("paperId");
+  const paperId = paperIdRaw && paperIdPattern.test(paperIdRaw) ? paperIdRaw : undefined;
+  const conds = ["user_id=?"];
+  const params: (string | number)[] = [c.get("userId")];
+  if (source === "subjective" || source === "mock") { conds.push("source=?"); params.push(source); }
+  if (paperId) { conds.push("paper_id=?"); params.push(paperId); }
+  const rows = await c.env.DB.prepare(
+    `SELECT ${SUBMISSION_COLUMNS} FROM english_submissions WHERE ${conds.join(" AND ")} ORDER BY submitted_at DESC, rowid DESC LIMIT 20`,
+  ).bind(...params).all<SubmissionRow>();
   return c.json(ok({ submissions: (rows.results ?? []).map(serializeSubmission) }));
 });
 
 app.get("/english/submissions/latest", async (c) => {
   const source = c.req.query("source");
-  const row = source === "subjective" || source === "mock"
-    ? await c.env.DB.prepare(`SELECT ${SUBMISSION_COLUMNS} FROM english_submissions WHERE user_id=? AND source=? ORDER BY submitted_at DESC, rowid DESC LIMIT 1`)
-      .bind(c.get("userId"), source)
-      .first<SubmissionRow>()
-    : await c.env.DB.prepare(`SELECT ${SUBMISSION_COLUMNS} FROM english_submissions WHERE user_id=? ORDER BY submitted_at DESC, rowid DESC LIMIT 1`)
-      .bind(c.get("userId"))
-      .first<SubmissionRow>();
+  const paperIdRaw = c.req.query("paperId");
+  const paperId = paperIdRaw && paperIdPattern.test(paperIdRaw) ? paperIdRaw : undefined;
+  const conds = ["user_id=?"];
+  const params: (string | number)[] = [c.get("userId")];
+  if (source === "subjective" || source === "mock") { conds.push("source=?"); params.push(source); }
+  if (paperId) { conds.push("paper_id=?"); params.push(paperId); }
+  const row = await c.env.DB.prepare(
+    `SELECT ${SUBMISSION_COLUMNS} FROM english_submissions WHERE ${conds.join(" AND ")} ORDER BY submitted_at DESC, rowid DESC LIMIT 1`,
+  ).bind(...params).first<SubmissionRow>();
   return c.json(ok({ submission: row ? serializeSubmission(row) : null }));
 });
 

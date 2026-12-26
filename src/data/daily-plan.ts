@@ -3,7 +3,15 @@
 // 每天 1—2 个节点（其中 8 天排 2 个，错开分布）；除开始当天（12-27）外的周日不排新节点，作为「周复盘 + 补卡缓冲日」。
 // 学位英语每日任务：按课表 extraSessions（E1—E7 hw）与 policy.homework 拆到每周 Mon—Sat 各 1 项（15—25 分钟），周日为英语复盘/补卡缓冲日不排新任务。
 import type { CheckinEntry, CheckinMap } from '../state/study';
-import { EN_NODES } from './english-modules';
+import {
+  CURRENT_QUEUE_SOURCE_MOCK,
+  CURRENT_TOPIC_QUEUE,
+  WEEKLY_TOPIC_QUEUES,
+  EN_BOOST_MODULES,
+  type QueueTopicRef,
+} from './english-boost';
+import { EN_BOOST_NEXT_MODULES } from './english-boost-next';
+import { WEEKLY_MOCK_PAPERS, mockConfigForPaper, unlockBeijingDate } from './english-weekly-mocks';
 
 export type PlanSubject = 'network' | 'ds' | 'db' | 'english';
 
@@ -48,6 +56,12 @@ export type PlanEnglishTask = {
   standard: string;
   /** 配套周作业建议（选做文字建议，不计入硬性打卡与缺卡判定，避免英语负担翻倍） */
   suggestion?: string;
+  /** 任务类型：首轮/队列提分专题、周六周模拟、错题复盘回炉、队列全过关完成态 */
+  kind?: 'boostTopic' | 'weeklyMock' | 'mockReview' | 'queueComplete';
+  /** 周模拟任务对应的 paperId（如 'english-mock-3'） */
+  paperId?: string;
+  /** 过渡衔接或提前达标任务：不计入缺卡（勾选确认按钮仍可用） */
+  nonBlocking?: boolean;
 };
 
 export type PlanItem = PlanNode | PlanEnglishTask;
@@ -203,162 +217,226 @@ function buildPlan(): PlanDay[] {
     cursor += take;
   }
   for (const day of days) {
-    day.englishTasks = buildEnglishTasksFor(day.date, day.weekday, day.index);
+    day.englishTasks = resolveEnglishTasksForDate(day.date, { today: day.date }).tasks;
     day.englishMinutes = day.englishTasks.reduce((sum, t) => sum + t.minutes, 0);
     day.totalMinutes = day.minutes + day.englishMinutes;
   }
   return days;
 }
 
-type EnglishSeed = [moduleId: number, title: string, mode: 'station' | 'manual', tier: 'basic' | 'improve' | null, minutes: number, requirement: string];
+/** 春节豁免日期：2027-02-06 不排英语强制任务、不计英语缺卡 */
+export const ENGLISH_EXEMPT_DATES: ReadonlySet<string> = new Set(['2027-02-06']);
 
-/** 每周 Mon—Sat 6 项英语作业模板，取自课表 extraSessions 各周 slots.hw 与 policy.homework */
-const ENGLISH_WEEKS: Array<{ label: string; monday: string; hwRef: string; slots: EnglishSeed[] }> = [
-  {
-    label: 'E1（12-27 模拟测讲评与汉译英四步法）',
-    monday: '2026-12-28',
-    hwRef: '课表 E1 hw：高频词或搭配25个15分钟×5天；两次各2句汉译英；阅读1篇计时15分钟；旧错题与旧词滚动',
-    slots: [
-      [1, '高频词与词组搭配 25 个', 'station', 'basic', 20, '词汇模块基础关达到 8/10 过关'],
-      [6, '汉译英 2 句（第 1 次：定主干→时态语态→补搭配→查清单）', 'manual', null, 15, '2 句主干完整、时态语态与搭配拼写合格，已对照知识卡订正'],
-      [5, '阅读 1 篇计时 15 分钟 + 标每题定位句', 'station', 'basic', 25, '阅读模块基础关达到 8/10 过关，并已在纸面标出定位句'],
-      [1, '高频词滚动复习 + 词汇错题归因', 'station', 'improve', 20, '词汇模块提升关达到 8/10 过关'],
-      [6, '汉译英 2 句（第 2 次换题）+ 旧词滚动 10 分钟', 'manual', null, 20, '换题 2 句四步法自查合格，旧词回忆已滚动'],
-      [6, '旧错题回炉与旧词复盘（E1 错题表）', 'manual', null, 20, 'E1 错题逐题写出错因与正确依据，旧词已回顾'],
-    ],
-  },
-  {
-    label: 'E2（01-03 阅读理解）',
-    monday: '2027-01-04',
-    hwRef: '课表 E2 hw：阅读2篇约35分钟标定位句；高频词25个15分钟×5天；汉译英2句10分钟；policy.homework 每周至少1篇计时阅读',
-    slots: [
-      [1, '高频词与词组搭配 25 个（E2 周滚动）', 'station', 'basic', 20, '词汇模块基础关达到 8/10 过关'],
-      [5, '阅读第 1 篇限时 15 分钟（细节定位）', 'station', 'basic', 20, '阅读模块基础关达到 8/10 过关'],
-      [6, '汉译英 2 句 + 高频词 10 分钟', 'manual', null, 20, '2 句主干/时态/搭配合格并记录漏译或错译词'],
-      [5, '阅读第 2 篇限时 15 分钟（推断与词义猜测）', 'station', 'improve', 20, '阅读模块提升关达到 8/10 过关'],
-      [5, '阅读错题复盘：每题写出定位依据或推断链', 'manual', null, 20, '本周阅读错题已逐题写出原文依据，不凭感觉选'],
-      [6, '本周旧词与旧错题回炉（E1—E2 滚动）', 'manual', null, 15, '旧词与错题完成一轮回忆自测，标出仍未掌握项'],
-    ],
-  },
-  {
-    label: 'E3（01-10 词汇与语法）',
-    monday: '2027-01-11',
-    hwRef: '课表 E3 hw：语法20题约20分钟写考点依据；高频词或搭配25个15分钟×5天；短写作60—80词15分钟；旧错题滚动；policy.homework 每周20题语法复测',
-    slots: [
-      [1, '高频搭配与近义词辨析', 'station', 'basic', 20, '词汇模块基础关达到 8/10 过关'],
-      [2, '语法 20 题专项：时态、被动语态与非谓语', 'station', 'basic', 20, '语法基石模块基础关达到 8/10（10 题组两轮对应 20 题考点）过关'],
-      [3, '宾语从句语序、虚拟语气与主谓一致专项', 'station', 'basic', 20, '从句与特殊句式模块基础关达到 8/10 过关'],
-      [2, '语法错题复盘：逐题写考点与正确依据', 'manual', null, 15, '语法错题已写明考点、错因和正确规则，能口述 4 题以上'],
-      [7, '短写作 60—80 词一次（词数、搭配、时态检查）', 'manual', null, 20, '达到 60—80 词，已逐项检查词数、固定搭配与时态'],
-      [1, '高频词搭配滚动与本周旧错题复盘', 'manual', null, 15, '本周 25 个高频词/搭配回忆通过，旧错题已重看'],
-    ],
-  },
-  {
-    label: 'E4（01-17 完形填空）',
-    monday: '2027-01-18',
-    hwRef: '课表 E4 hw：完形1篇15分钟标每空依据；搭配复习15分钟；汉译英2句10分钟；滚动旧错题；policy.homework 每周至少1篇计时篇章练习',
-    slots: [
-      [1, '搭配复习：高频词组与固定搭配', 'station', 'basic', 20, '词汇模块基础关达到 8/10 过关'],
-      [4, '完形填空第 1 篇限时 15 分钟（逻辑/复现/搭配）', 'station', 'basic', 20, '完形填空模块基础关达到 8/10 过关'],
-      [6, '汉译英 2 句 + 词组搭配自查', 'manual', null, 15, '2 句主干、时态语态和搭配合格'],
-      [4, '完形填空提升训练（换篇巩固原词复现线索）', 'station', 'improve', 20, '完形填空模块提升关达到 8/10 过关'],
-      [4, '完形错题逐空标依据（逻辑/复现/搭配）', 'manual', null, 20, '每道完形错题能说出所依据的上下文线索或搭配'],
-      [6, '旧错题与汉译英薄弱句重译', 'manual', null, 20, '本周错题已重做并订正，薄弱句换纸重译合格'],
-    ],
-  },
-  {
-    label: 'E5（01-24 英译汉）',
-    monday: '2027-01-25',
-    hwRef: '课表 E5 hw：英译汉2段约20分钟标漏译；60—80词英文短段15分钟；高频短语15分钟；滚动旧错题',
-    slots: [
-      [1, '高频短语与固定搭配专项', 'station', 'basic', 20, '词汇模块基础关达到 8/10 过关'],
-      [6, '英译汉第 1 段：断句、找主干、定词义', 'manual', null, 20, '第 1 段主干完整、无明显漏译，已标出原漏译处'],
-      [6, '英译汉第 2 段：while 对比结构与语序调整', 'manual', null, 20, '第 2 段对比结构译准、语序通顺，要点无遗漏'],
-      [5, '60—80 词英文短段精读（长难句切分）', 'station', 'basic', 20, '阅读模块基础关达到 8/10 过关'],
-      [6, '翻译专项四选一训练（英译汉与汉译英对照）', 'station', 'improve', 20, '翻译模块提升关达到 8/10 过关'],
-      [6, '漏译清单复盘与同难度短段改译', 'manual', null, 15, '本周两段漏译点全部修正，完成一段换题复译'],
-    ],
-  },
-  {
-    label: 'E6（01-31 汉译英与写作提纲）',
-    monday: '2027-02-01',
-    hwRef: '课表 E6 hw：汉译英4句15分钟；写作提纲10分钟；高频词和错题滚动20分钟；policy.holidayEnglish 春节轻量维护',
-    slots: [
-      [1, '高频词与词汇错题滚动', 'station', 'basic', 20, '词汇模块基础关达到 8/10 过关'],
-      [6, '汉译英第 1—2 句（基本句型与时态语态）', 'manual', null, 15, '前 2 句主干、时态语态合格，拼写无误'],
-      [6, '汉译英第 3—4 句（主谓一致、连词、固定表达）', 'manual', null, 20, '4 句累计至少 3 句完全合格，不合格句已换纸重写'],
-      [7, '写作提纲训练（三段结构、要点与连接词）', 'manual', null, 15, '写出完整三段提纲、每段主题句与至少 3 个连接词'],
-      [1, '春节轻量维护：旧词回忆 + 1 句汉译英（顺延对齐）', 'manual', null, 15, '旧词回忆 10 分钟 + 1 句汉译英完成四步法自查（春节轻量维护）'],
-      [6, 'E6 错题与高频词周复盘（春节轻量维护）', 'manual', null, 15, '本周汉译英错句与高频词错题已回炉（春节轻量维护）'],
-    ],
-  },
-  {
-    label: '春节顺延周（对齐 2/5—2/13 假期顺延与 E7 前维护）',
-    monday: '2027-02-08',
-    hwRef: '课表 policy.holidayEnglish（2/5—2/13 轻量维护、E7 开头回收）与 policy.homework 顺延对齐：旧词回忆、汉译英短句、旧错题滚动',
-    slots: [
-      [1, '春节顺延 1/6：旧词与高频搭配回忆', 'manual', null, 15, '旧词与搭配回忆 15 分钟，标出仍生疏的 10 个词'],
-      [6, '春节顺延 2/6：汉译英短句 1—2 句', 'manual', null, 15, '完成 1—2 句汉译英并按四步法自查'],
-      [2, '春节顺延 3/6：旧语法错题回炉', 'station', 'basic', 15, '语法基石模块基础关达到 8/10 过关（或重练旧错题达标）'],
-      [6, '春节顺延 4/6：汉译英固定表达复盘', 'manual', null, 15, '整理并默写 10 个高频固定表达'],
-      [7, '春节顺延 5/6：写作连接词与三段框架默想', 'manual', null, 15, '口述三段作文框架并写出 8 个常用连接词'],
-      [5, '春节顺延 6/6：轻量阅读与 E6 旧词回收', 'manual', null, 15, '完成一段短阅读并回收本周旧词，衔接 2/21 E7 课堂'],
-    ],
-  },
-  {
-    label: 'E7 课前衔接周（2/15—2/20，policy.homework 每周最低任务）',
-    monday: '2027-02-15',
-    hwRef: '课表 policy.homework：每周词汇/搭配15分钟×5天、20题语法或错题复测、至少1篇计时阅读、两次汉译英与一次英译汉/短写作',
-    slots: [
-      [1, '高频词与搭配周启动复习', 'station', 'improve', 20, '词汇模块提升关达到 8/10 过关'],
-      [2, '20 题语法与错题复测（时态语态/从句）', 'station', 'improve', 20, '语法基石模块提升关达到 8/10 过关'],
-      [5, '每周至少 1 篇计时阅读（主旨与观点态度）', 'station', 'basic', 20, '阅读模块基础关达到 8/10 过关'],
-      [6, '汉译英 2 句（第 1 次：衔接词与固定表达）', 'manual', null, 15, '2 句按四步法完成，逻辑连接词使用准确'],
-      [6, '英译汉 1 段（要点、主干、通顺度自查）', 'manual', null, 20, '1 段英译汉主干完整、语序通顺，漏译已补'],
-      [7, '本周错题汇总与 E7 写作素材准备', 'manual', null, 15, '整理本周高频错题与 5 个写作素材句，为 E7 课堂做准备'],
-    ],
-  },
-  {
-    label: 'E7（02-21 短文写作与高频词）',
-    monday: '2027-02-22',
-    hwRef: '课表 E7 hw：120词作文15分钟按要点/结构/语言三栏自查；高频词15分钟×5天；滚动E6错题（后段进入 02-25 冲刺期）',
-    slots: [
-      [7, 'E7 回收 E6：写作提纲与 120 词作文成文', 'manual', null, 20, '完成三段提纲与 120 词成文，要点齐全'],
-      [1, '高频词与写作句型滚动', 'station', 'improve', 20, '词汇模块提升关达到 8/10 过关'],
-      [7, '120 词限时作文与三栏自查（要点/结构/语言）', 'manual', null, 20, '120 词三要点齐、结构完整，至少找出并改正 4 处基础错误'],
-      [6, '汉译英 2 句与 E6 错题复测（冲刺衔接）', 'manual', null, 20, '2 句汉译英合格，E6 错题无重复错因'],
-      [5, '冲刺衔接：阅读错题回炉与定位复测', 'station', 'improve', 20, '阅读模块提升关达到 8/10 过关'],
-      [1, '冲刺衔接：高频词与短语总复习', 'manual', null, 20, '高频词表完成一轮自测，薄弱词单独标记'],
-    ],
-  },
-];
+export type EnglishTaskContext = {
+  progress?: ProgressLookup;
+  /** StudyState.dailyTaskSnapshot（YYYY-MM-DD → 任务编码） */
+  snapshot?: Record<string, string>;
+  /** 今天（YYYY-MM-DD），默认取本地今日；只有 date <= today 的日期才读写快照 */
+  today?: string;
+};
 
-function buildEnglishTasksFor(date: string, weekday: number, dayIndex: number): PlanEnglishTask[] {
-  // 每天（含周日）1 个英语单点节点：moduleId 1→60 与 60 天一一对应；周日同时保留专业课复盘/补卡缓冲属性
-  const node = EN_NODES[dayIndex - 1];
-  if (!node) return [];
-  // 从课表 E1—E7 hw 与 policy.homework 模板中取当日配套文字建议（选做，不参与硬判缺卡）
-  let suggestion = '周日配套建议（选做、不计入缺卡）：复盘本周英语节点错题与未掌握搭配，或补做本周纸面翻译/写作任务。';
-  for (const week of ENGLISH_WEEKS) {
-    const offset = diffDays(week.monday, date);
-    if (offset >= 0 && offset <= 5 && weekday !== 0) {
-      const s = week.slots[offset];
-      suggestion = `配套周作业建议（选做、不计入硬性缺卡）：${s[1]}（约 ${s[4]} 分钟）— 要求：${s[5]}。来源：${week.hwRef}`;
-    }
+/** 把 task 编码解析成可读任务（纯函数，按 code 还原，保证快照固化后不随进度变化而改题） */
+function buildTaskFromCode(date: string, code: string, queue: QueueTopicRef[], isPassed: (id: number) => boolean, sourceMockLabel: string): PlanEnglishTask {
+  const key = `english:${date}`;
+  if (code.startsWith('m:')) {
+    const paperId = code.slice(2);
+    const cfg = WEEKLY_MOCK_PAPERS.find((w) => w.paperId === paperId) ?? mockConfigForPaper(paperId);
+    const title = cfg?.title ?? '仿真模拟周测';
+    const win = cfg && 'windowLabel' in cfg ? (cfg as { windowLabel: string }).windowLabel : '';
+    return {
+      key,
+      subject: 'english',
+      kind: 'weeklyMock',
+      paperId,
+      moduleId: 0,
+      no: '周测',
+      title: `完成周六 14:00 仿真模拟：${title}`,
+      source: `周模拟卷（${win || '周六 14:00 解锁'}）· 120 分钟一次完成`,
+      minutes: 120,
+      mode: 'station',
+      tier: 'all',
+      standard: '14:00 解锁 · 建议 14:00—16:00 一次完成；交卷后主观题由 AI 按给分点批改，交卷即判完成',
+      suggestion: '本周仿真模拟按周六 14:00 定时开启；未在 14:00 前点击开始不会渲染题干。',
+    };
   }
-  return [{
-    key: `english:${date}`,
+  if (code.startsWith('r:')) {
+    const paperId = code.slice(2);
+    const cfg = mockConfigForPaper(paperId);
+    const ptitle = cfg?.title ?? '最近一次模拟卷';
+    return {
+      key,
+      subject: 'english',
+      kind: 'mockReview',
+      paperId,
+      moduleId: 0,
+      no: '复盘',
+      title: `最新模拟错题复盘回炉：${ptitle}（新提分队列按本次失分生成后自动替换）`,
+      source: '周模拟错题回炉过渡任务（不预排剩余旧专题、不留空窗）',
+      minutes: 20,
+      mode: 'manual',
+      nonBlocking: true,
+      standard: '重练本次模拟卷错题并订正错因后勾选「我已完成」；此过渡任务不计缺卡',
+      suggestion: `新提分专题将根据本次模考失分生成后自动更新后续任务；此阶段先完成本次试卷错题重练（不预排剩余旧专题）。入口：限时模考页 → 错题回顾 / 错题本。`,
+    };
+  }
+  if (code === 'c:done') {
+    return {
+      key,
+      subject: 'english',
+      kind: 'queueComplete',
+      moduleId: 0,
+      no: '达标',
+      title: '当前提分专题队列已全部过关 · 错题复习与 120 分钟时间自测',
+      source: '提分队列全部过关 · 提前达标完成态',
+      minutes: 20,
+      mode: 'manual',
+      nonBlocking: true,
+      standard: '队列全部三档过关已自动达标，不卡人；可自愿复习错题或按时间表自测',
+      suggestion: '提前达标！建议到「错题本」清理累计错题或按 120 分钟硬时间表做一次模拟自测。',
+    };
+  }
+  const moduleId = Number(code.replace(/^b:/, ''));
+  const mod = ALL_ENGLISH_TOPIC_MODULES.find((m) => m.id === moduleId);
+  const item = queue.find((q) => q.moduleId === moduleId);
+  const doneCount = queue.filter((q) => isPassed(q.moduleId)).length;
+  const total = queue.length;
+  const preFirstMock = date < '2027-01-03';
+  const titlePrefix = preFirstMock ? '本轮提分专题' : item && item.origin !== 'initial' ? '模考后定制专题' : '本周提分专题';
+  return {
+    key,
     subject: 'english',
-    moduleId: node.id,
-    no: `英${String(node.id).padStart(2, '0')}`,
-    title: `${String(node.id).padStart(2, '0')} · ${node.title}`,
-    source: `学位英语单点节点（所属方法模块 ${node.moduleNo}「${node.moduleTitle}」· 考纲点 ${node.syllabusId} ${node.syllabusName}）· 每日 1 个新节点 1→60`,
-    minutes: 18,
+    kind: 'boostTopic',
+    moduleId,
+    no: mod?.no ?? String(moduleId),
+    title: `${titlePrefix}：${mod?.title ?? `专题 ${moduleId}`}`,
+    source: mod?.source ?? '失分提分技巧专题（非官方真题）',
+    minutes: 25,
     mode: 'station',
     tier: 'all',
-    standard: '完成基础/提升/挑战三档（每档 4 题，各答对 3/4）即达标（站内自动判定；每日学习含 1 张单点卡 + 1 道读后小练）',
-    suggestion,
-  }];
+    standard: '完成基础/提升/挑战三档（每档 4 题，各答对 3/4）即达标（站内自动判定）',
+    suggestion: preFirstMock
+      ? `推进 ${total} 个提分专题，当前快照已完成 ${doneCount}/${total}，按优先级推进（当日任务已固定，练完不跳）`
+      : `本周提分队列（合并去重后共 ${total} 个）已完成 ${doneCount}/${total} · ${sourceMockLabel}按模拟优先级排序`,
+  };
+}
+
+const ALL_ENGLISH_TOPIC_MODULES = [...EN_BOOST_NEXT_MODULES, ...EN_BOOST_MODULES];
+
+function isTopicPassedInProgress(id: number, progress?: ProgressLookup): boolean {
+  const f = progress?.english?.[id];
+  return Boolean(f?.basic && f?.improve && f?.challenge);
+}
+
+function queueForDate(date: string, weekday: number): QueueTopicRef[] {
+  const weekStart = addDays(date, -weekday);
+  const wq = WEEKLY_TOPIC_QUEUES[weekStart];
+  return wq && wq.length > 0 ? wq : CURRENT_TOPIC_QUEUE;
+}
+
+/** 该日期之前最近一次已举行的周模拟（用于考后错题回炉与「按哪场模考排序」文案） */
+function latestPriorWeeklyMock(date: string) {
+  const prior = WEEKLY_MOCK_PAPERS.filter((w) => unlockBeijingDate(w.unlockAt) < date).sort((a, b) =>
+    unlockBeijingDate(a.unlockAt) < unlockBeijingDate(b.unlockAt) ? -1 : 1,
+  );
+  return prior.length ? prior[prior.length - 1] : undefined;
+}
+
+function formatMockShortLabel(unlockAt: string): string {
+  const [, m, d] = unlockBeijingDate(unlockAt).split('-').map(Number);
+  return `${m}月${d}日`;
+}
+
+export type ResolvedEnglishTasks = {
+  tasks: PlanEnglishTask[];
+  /** 合并了本日新快照后的字典（仅 date <= today 时新增/固化；未来日期绝不写入快照） */
+  snapshot: Record<string, string>;
+  snapshotChanged: boolean;
+  code?: string;
+};
+
+/**
+ * 滚动专题队列驱动的每日英语任务（所有天统一模型，0 或 1 个任务）：
+ * - 春节豁免日（2027-02-06）返回 0 个任务，不计英语缺卡；
+ * - 有注册表的周六（1月2日卷三、1月9日卷四、1月16日卷五）排该周六 14:00 解锁的模拟卷；
+ * - 普通日（含首考前 12-27—01-01 与考后普通日、以及未配置新卷的周六降级日）：
+ *   有针对最近模拟更新的队列时 → 队列第一个未过关专题（当日 snapshot 固定）；
+ *   考后新队列尚未生成部署的空档期 → 最近一场模拟错题复盘回炉（nonBlocking 不制造缺卡）。
+ */
+export function resolveEnglishTasksForDate(date: string, ctx: EnglishTaskContext = {}): ResolvedEnglishTasks {
+  const today = ctx.today ?? dateKeyOf(new Date());
+  const weekday = parseDateKey(date).getDay();
+  const prevSnap = ctx.snapshot ?? {};
+  const progress = ctx.progress;
+
+  if (ENGLISH_EXEMPT_DATES.has(date)) {
+    return { tasks: [], snapshot: prevSnap, snapshotChanged: false };
+  }
+
+  // 只有今天及过去日期使用已固化的快照；未来日期每次重算，保证更新队列部署后未来任务立刻切换
+  if (date <= today && prevSnap[date]) {
+    const tasks = [buildTaskFromCode(date, prevSnap[date], queueForDate(date, weekday), (id) => isTopicPassedInProgress(id, progress), '')];
+    return { tasks, snapshot: prevSnap, snapshotChanged: false, code: prevSnap[date] };
+  }
+
+  const isPassed = (id: number) => isTopicPassedInProgress(id, progress);
+  let code: string;
+
+  // 周六模考日判定：注册表中 unlockAt 的北京日期恰为该日
+  const mockOnThisSaturday =
+    weekday === 6 ? WEEKLY_MOCK_PAPERS.find((w) => unlockBeijingDate(w.unlockAt) === date) : undefined;
+
+  if (mockOnThisSaturday) {
+    code = `m:${mockOnThisSaturday.paperId}`;
+  } else {
+    const queue = queueForDate(date, weekday);
+    const priorMock = latestPriorWeeklyMock(date);
+    const weekStart = addDays(date, -weekday);
+    const weekQueueExplicit = Boolean(WEEKLY_TOPIC_QUEUES[weekStart]?.length);
+    const queueChangedFromInitial = (() => {
+      const sig = CURRENT_TOPIC_QUEUE.map((q) => `${q.moduleId}:${q.origin}`).join(',');
+      const init = [61, 62, 64, 65, 68, 69, 67, 66, 63, 70].map((id) => `${id}:initial`).join(',');
+      return sig !== init;
+    })();
+    // 「新队列已更新部署」识别三种任一信号：按周入表 WEEKLY_TOPIC_QUEUES、显式标记来源卷 CURRENT_QUEUE_SOURCE_MOCK、
+    // 或直接替换重排后的 CURRENT_TOPIC_QUEUE（避免自动化只替换数组而漏改来源常量时卡在错题回炉）
+    const queueReadyForLatest =
+      date < '2027-01-03' ||
+      (priorMock !== undefined &&
+        (weekQueueExplicit || queueChangedFromInitial || CURRENT_QUEUE_SOURCE_MOCK === priorMock.paperId));
+
+    if (!queueReadyForLatest && priorMock) {
+      code = `r:${priorMock.paperId}`;
+    } else {
+      const nextUnpassed = queue.find((q) => !isPassed(q.moduleId));
+      code = nextUnpassed ? `b:${nextUnpassed.moduleId}` : 'c:done';
+    }
+  }
+
+  const sourceMockLabel = (() => {
+    if (code.startsWith('b:')) {
+      const prior = latestPriorWeeklyMock(date);
+      return prior && date >= '2027-01-03' ? `${formatMockShortLabel(prior.unlockAt)} 模拟` : '当前诊断';
+    }
+    return '';
+  })();
+  const task = buildTaskFromCode(date, code, queueForDate(date, weekday), isPassed, sourceMockLabel);
+
+  const nextSnapshot = { ...prevSnap };
+  if (date <= today) nextSnapshot[date] = code;
+  return {
+    tasks: [task],
+    snapshot: nextSnapshot,
+    snapshotChanged: nextSnapshot[date] !== prevSnap[date],
+    code,
+  };
+}
+
+/** 动态应用某日的英语任务到 PlanDay（ctx 未传时保持静态 PLAN_DAYS 兼容旧测试） */
+export function dayWithEnglishContext(day: PlanDay, ctx?: EnglishTaskContext): PlanDay {
+  if (!ctx) return day;
+  const { tasks } = resolveEnglishTasksForDate(day.date, ctx);
+  const englishMinutes = tasks.reduce((s, t) => s + t.minutes, 0);
+  return { ...day, englishTasks: tasks, englishMinutes, totalMinutes: day.minutes + englishMinutes };
 }
 
 /** 60 天计划（2026-12-27 — 2027-02-24） */
@@ -376,7 +454,10 @@ export function planDayNumber(today: string): number {
 
 /** 各科模块达标情况：progress[subject][moduleId] = 三档是否已通过（含 english 1—7） */
 export type TierPassFlags = { basic?: boolean; improve?: boolean; challenge?: boolean };
-export type ProgressLookup = Partial<Record<PlanSubject, Record<number, TierPassFlags>>>;
+export type ProgressLookup = Partial<Record<PlanSubject, Record<number, TierPassFlags>>> & {
+  /** 已交卷的英语试卷 paperId 集合（由本地 weeklyMockSubmittedAt 与 D1 mock 提交汇总） */
+  submittedPaperIds?: string[];
+};
 
 /** 从四科 StudyState 构造统一 ProgressLookup（不按当前科目过滤） */
 export function lookupFromStudyStates(states: Record<string, { progress?: Record<string, Record<string, { passed: boolean } | undefined>> } | undefined>): ProgressLookup {
@@ -407,7 +488,12 @@ export function isNodeRequirementMet(node: PlanNode, progress: ProgressLookup): 
 
 /** 英语任务是否达标：站内任务看对应模块档位通过；纸面/口练任务看 englishDone 手动确认（或已随英语分组打卡确认） */
 export function isEnglishTaskMet(task: PlanEnglishTask, progress: ProgressLookup, entry?: CheckinEntry): boolean {
+  if (task.nonBlocking) return true;
   if (entry?.englishDone?.includes(task.key)) return true;
+  if (task.kind === 'weeklyMock') {
+    // 周模拟完成只认对应 paperId 的交卷记录，卷二提交绝不让卷三误判完成
+    return Boolean(task.paperId && progress.submittedPaperIds?.includes(task.paperId));
+  }
   if (task.mode === 'manual') return false;
   const flags = progress.english?.[task.moduleId];
   if (!flags) return false;
@@ -444,14 +530,17 @@ export type DayState = {
 
 /** 分组打卡标志：有显式 csChecked/englishChecked 时按显式值；旧版 {at,nodes,makeupFrom} 视为两组均已打卡 */
 function groupFlagsFor(day: Pick<PlanDay, 'nodes' | 'englishTasks' | 'kind'>, rec?: CheckinEntry): { cs: boolean; english: boolean } {
-  if (!rec) return { cs: false, english: false };
+  const nonBlockingOnly = day.englishTasks.length > 0 && day.englishTasks.every((t) => t.nonBlocking);
+  if (!rec) return { cs: false, english: nonBlockingOnly };
   const explicit = rec.csChecked !== undefined || rec.englishChecked !== undefined;
   if (!explicit) return { cs: true, english: true };
   return {
     cs: day.nodes.length === 0 || Boolean(rec.csChecked),
     english: day.englishTasks.length === 0
       ? (day.kind === 'review' ? Boolean(rec.englishChecked) : true)
-      : Boolean(rec.englishChecked),
+      : nonBlockingOnly
+        ? true
+        : Boolean(rec.englishChecked),
   };
 }
 
@@ -463,9 +552,10 @@ function groupFlagsFor(day: Pick<PlanDay, 'nodes' | 'englishTasks' | 'kind'>, re
  * - 昨天及更早的学习日未按规则打卡完成（专业课或英语未完成/未打卡/未确认）→ missed（缺卡）
  * - 周日专业课复盘日若排了英语单点节点任务，未达标/未打卡英语同样判缺卡 missed（CS 复盘本身不作强制新节点）
  */
-export function dayStateFor(date: string, today: string, checkins: CheckinMap, progress: ProgressLookup): DayState | null {
-  const day = getPlanDay(date);
-  if (!day) return null;
+export function dayStateFor(date: string, today: string, checkins: CheckinMap, progress: ProgressLookup, ctx?: EnglishTaskContext): DayState | null {
+  const baseDay = getPlanDay(date);
+  if (!baseDay) return null;
+  const day = dayWithEnglishContext(baseDay, ctx ? { ...ctx, today } : undefined);
   const rec = checkins[date];
   const metCount = day.nodes.filter((n) => isNodeRequirementMet(n, progress)).length;
   const nodeCount = day.nodes.length;
@@ -477,7 +567,7 @@ export function dayStateFor(date: string, today: string, checkins: CheckinMap, p
   const checked = groups.cs && groups.english;
   let status: DayStatus;
   if (checked) status = rec?.makeupFrom ? 'makeup' : 'done';
-  else if (day.kind === 'review' && day.englishTasks.length === 0) status = date > today ? 'upcoming' : date === today ? 'today' : 'rest';
+  else if (day.kind === 'review' && day.nodes.length === 0 && (day.englishTasks.length === 0 || day.englishTasks.every((t) => t.nonBlocking))) status = date > today ? 'upcoming' : date === today ? 'today' : 'rest';
   else if (date > today) status = 'upcoming';
   else if (date === today) status = 'today';
   else status = 'missed';
@@ -501,14 +591,14 @@ export function dayStateFor(date: string, today: string, checkins: CheckinMap, p
 
 export type DayStateList = DayState[];
 
-export function allDayStates(today: string, checkins: CheckinMap, progress: ProgressLookup): DayStateList {
-  return PLAN_DAYS.map((d) => dayStateFor(d.date, today, checkins, progress)!).filter(Boolean);
+export function allDayStates(today: string, checkins: CheckinMap, progress: ProgressLookup, ctx?: EnglishTaskContext): DayStateList {
+  return PLAN_DAYS.map((d) => dayStateFor(d.date, today, checkins, progress, ctx)!).filter(Boolean);
 }
 
 /** 某天全日打卡是否允许：两组任务全部达标/确认且尚未完成全日打卡（周日复盘日可直接打卡） */
-export function canCheckin(date: string, today: string, checkins: CheckinMap, progress: ProgressLookup): boolean {
+export function canCheckin(date: string, today: string, checkins: CheckinMap, progress: ProgressLookup, ctx?: EnglishTaskContext): boolean {
   if (date > today) return false;
-  const st = dayStateFor(date, today, checkins, progress);
+  const st = dayStateFor(date, today, checkins, progress, ctx);
   if (!st || st.checked) return false;
   return (st.day.kind === 'review' && st.day.englishTasks.length === 0) || (st.allMet && st.englishAllMet);
 }
@@ -516,9 +606,9 @@ export function canCheckin(date: string, today: string, checkins: CheckinMap, pr
 export type CheckinGroup = 'cs' | 'english';
 
 /** 分组打卡是否允许：日期不晚于今天、该组尚未打卡，且该组任务全部达标/确认 */
-export function canGroupCheckin(group: CheckinGroup, date: string, today: string, checkins: CheckinMap, progress: ProgressLookup): boolean {
+export function canGroupCheckin(group: CheckinGroup, date: string, today: string, checkins: CheckinMap, progress: ProgressLookup, ctx?: EnglishTaskContext): boolean {
   if (date > today) return false;
-  const st = dayStateFor(date, today, checkins, progress);
+  const st = dayStateFor(date, today, checkins, progress, ctx);
   if (!st) return false;
   if (group === 'cs') return !st.csChecked && st.allMet && st.day.nodes.length > 0;
   return !st.englishChecked && st.englishAllMet;
@@ -535,8 +625,10 @@ export function makeGroupCheckinEntry(
   today: string,
   checkins: CheckinMap,
   at: number = Date.now(),
+  ctx?: EnglishTaskContext,
 ): CheckinEntry {
-  const day = getPlanDay(date);
+  const baseDay = getPlanDay(date);
+  const day = baseDay ? dayWithEnglishContext(baseDay, ctx ? { ...ctx, today } : undefined) : undefined;
   const prev = checkins[date];
   const cur = groupFlagsFor(day ?? { nodes: [], englishTasks: [], kind: 'study' }, prev);
   const csChecked = group === 'cs' ? true : cur.cs;
@@ -554,9 +646,10 @@ export function makeGroupCheckinEntry(
 }
 
 /** 手动确认/取消纸面英语任务完成状态（不改变各组打卡标志，便于先确认再分组或全日打卡） */
-export function withManualEnglishDone(checkins: CheckinMap, date: string, taskKey: string, done: boolean, at: number = Date.now()): CheckinMap {
+export function withManualEnglishDone(checkins: CheckinMap, date: string, taskKey: string, done: boolean, at: number = Date.now(), today: string = date, ctx?: EnglishTaskContext): CheckinMap {
   const prev = checkins[date];
-  const day = getPlanDay(date);
+  const baseDay = getPlanDay(date);
+  const day = baseDay ? dayWithEnglishContext(baseDay, ctx ? { ...ctx, today } : undefined) : undefined;
   const cur = groupFlagsFor(day ?? { nodes: [], englishTasks: [], kind: 'study' }, prev);
   const prevKeys = prev?.englishDone ?? [];
   const englishDone = done ? unionUnique(prevKeys, [taskKey]) : prevKeys.filter((k) => k !== taskKey);
@@ -594,13 +687,14 @@ export type MissedItem = {
 };
 
 /** 昨天及更早未按规则完成打卡的计划日 → 缺卡清单（按日期升序；今天的进行中与未来日期都不算） */
-export function missedItems(today: string, checkins: CheckinMap, progress: ProgressLookup): MissedItem[] {
+export function missedItems(today: string, checkins: CheckinMap, progress: ProgressLookup, ctx?: EnglishTaskContext): MissedItem[] {
   const out: MissedItem[] = [];
-  for (const day of PLAN_DAYS) {
+  for (const baseDay of PLAN_DAYS) {
+    const day = dayWithEnglishContext(baseDay, ctx ? { ...ctx, today } : undefined);
     if (day.date >= today) continue;
     if (day.kind !== 'study' && day.englishTasks.length === 0) continue;
-    const st = dayStateFor(day.date, today, checkins, progress);
-    if (!st || st.checked) continue;
+    const st = dayStateFor(day.date, today, checkins, progress, ctx);
+    if (!st || st.checked || st.status === 'rest') continue;
     const rec = checkins[day.date];
     const csGroupOk = st.csChecked || day.nodes.length === 0;
     const enGroupOk = st.englishChecked || day.englishTasks.length === 0;
@@ -638,7 +732,7 @@ function unionEnglish(all: PlanEnglishTask[], preferred: PlanEnglishTask[]): Pla
 }
 
 /** 缺卡知识点/英语任务汇总（按任务 key 去重计数，附名称预览，供首页与提醒条使用） */
-export function missedKnowledgeSummary(today: string, checkins: CheckinMap, progress: ProgressLookup): {
+export function missedKnowledgeSummary(today: string, checkins: CheckinMap, progress: ProgressLookup, ctx?: EnglishTaskContext): {
   totalItems: number;
   csCount: number;
   englishCount: number;
@@ -646,7 +740,7 @@ export function missedKnowledgeSummary(today: string, checkins: CheckinMap, prog
   englishTitles: string[];
   previewTitles: string[];
 } {
-  const missed = missedItems(today, checkins, progress);
+  const missed = missedItems(today, checkins, progress, ctx);
   const csMap = new Map<string, string>();
   const enMap = new Map<string, string>();
   for (const m of missed) {
@@ -688,8 +782,8 @@ export type WeekendMakeup = {
 };
 
 /** 周末补卡清单：所有缺卡日期的未完成/未打卡专业课节点与英语任务自动汇入最近一个周末的待补清单（平日也持续显示） */
-export function weekendMakeupList(today: string, checkins: CheckinMap, progress: ProgressLookup): WeekendMakeup {
-  const items = missedItems(today, checkins, progress);
+export function weekendMakeupList(today: string, checkins: CheckinMap, progress: ProgressLookup, ctx?: EnglishTaskContext): WeekendMakeup {
+  const items = missedItems(today, checkins, progress, ctx);
   const sorted = [...items].sort((a, b) => Number(b.onWeekend) - Number(a.onWeekend) || (a.date < b.date ? -1 : 1));
   const wd = parseDateKey(today).getDay();
   const totalNodes = sorted.reduce((s, it) => s + it.unmetNodes.length, 0);
@@ -724,17 +818,18 @@ export type PlanProgress = {
 };
 
 /** 第 X/60 天：专业课节点与英语任务分别统计计划完成与实际完成 */
-export function planProgress(today: string, checkins: CheckinMap, progress: ProgressLookup): PlanProgress {
+export function planProgress(today: string, checkins: CheckinMap, progress: ProgressLookup, ctx?: EnglishTaskContext): PlanProgress {
   const dayNumber = planDayNumber(today);
-  const plannedNodes = PLAN_DAYS.filter((d) => d.date <= today).reduce((s, d) => s + d.nodes.length, 0);
+  const days = PLAN_DAYS.map((d) => dayWithEnglishContext(d, ctx ? { ...ctx, today } : undefined));
+  const plannedNodes = days.filter((d) => d.date <= today).reduce((s, d) => s + d.nodes.length, 0);
   const completedNodes = PLAN_NODES.filter((n) => isNodeRequirementMet(n, progress)).length;
-  const allEnglish = PLAN_DAYS.flatMap((d) => d.englishTasks);
-  const plannedEnglish = PLAN_DAYS.filter((d) => d.date <= today).reduce((s, d) => s + d.englishTasks.length, 0);
+  const allEnglish = days.flatMap((d) => d.englishTasks);
+  const plannedEnglish = days.filter((d) => d.date <= today).reduce((s, d) => s + d.englishTasks.length, 0);
   const completedEnglish = allEnglish.filter((t) => {
     const rec = checkins[t.key.slice('english:'.length)];
     return isEnglishTaskMet(t, progress, rec);
   }).length;
-  const missed = missedItems(today, checkins, progress);
+  const missed = missedItems(today, checkins, progress, ctx);
   const pendingMakeupNodes = missed.reduce((s, it) => s + it.unmetNodes.length, 0);
   const pendingMakeupEnglish = missed.reduce((s, it) => s + it.pendingEnglish.length, 0);
   return {
@@ -764,8 +859,9 @@ export function makeCheckinEntry(date: string, today: string, nodes: PlanNode[],
 }
 
 /** 全日打卡记录：显式写入两组已打卡，并记录所有专业课节点 key 与已达标英语任务 key */
-export function makeFullCheckinEntry(date: string, today: string, checkins: CheckinMap, progress: ProgressLookup, at: number = Date.now()): CheckinEntry {
-  const day = getPlanDay(date);
+export function makeFullCheckinEntry(date: string, today: string, checkins: CheckinMap, progress: ProgressLookup, at: number = Date.now(), ctx?: EnglishTaskContext): CheckinEntry {
+  const baseDay = getPlanDay(date);
+  const day = baseDay ? dayWithEnglishContext(baseDay, ctx ? { ...ctx, today } : undefined) : undefined;
   const prev = checkins[date];
   const recLike: CheckinEntry = prev ? { ...prev } : { at, nodes: [] };
   const englishDone = (day?.englishTasks ?? []).filter((t) => isEnglishTaskMet(t, progress, recLike)).map((t) => t.key);

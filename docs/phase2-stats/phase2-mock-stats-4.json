@@ -1,0 +1,218 @@
+{
+  "paperId": "english-mock-4",
+  "title": "学位英语全真模拟卷（四）",
+  "subtitle": "按学位办确认题型结构 · 每周六 14:00 定时平行模拟卷 · 非官方真题",
+  "minutes": 120,
+  "pass": 30,
+  "generatedAt": "2026-12-26T17:56:53.614Z",
+  "readingPassages": [
+    {
+      "label": "Passage 1",
+      "words": 209,
+      "paragraphs": 4,
+      "sentences": 12,
+      "avgSentenceLength": 17.42
+    },
+    {
+      "label": "Passage 2",
+      "words": 210,
+      "paragraphs": 4,
+      "sentences": 13,
+      "avgSentenceLength": 16.15
+    },
+    {
+      "label": "Passage 3",
+      "words": 210,
+      "paragraphs": 4,
+      "sentences": 11,
+      "avgSentenceLength": 19
+    },
+    {
+      "label": "Passage 4",
+      "words": 214,
+      "paragraphs": 4,
+      "sentences": 12,
+      "avgSentenceLength": 17.83
+    }
+  ],
+  "cloze": {
+    "topic": "完形填空",
+    "wordsExcludingBlankMarkers": 198,
+    "blankCount": 10,
+    "blankMarkers": [
+      "____41____",
+      "____42____",
+      "____43____",
+      "____44____",
+      "____45____",
+      "____46____",
+      "____47____",
+      "____48____",
+      "____49____",
+      "____50____"
+    ]
+  },
+  "translations": [
+    {
+      "id": "en4-55",
+      "words": 73,
+      "sentences": 4,
+      "hasWhile": true
+    },
+    {
+      "id": "en4-56",
+      "words": 65,
+      "sentences": 4,
+      "hasWhile": false
+    }
+  ],
+  "essay": {
+    "id": "en4-57",
+    "englishWords": 135,
+    "minWords": 120
+  },
+  "readingTopicCounts": {
+    "阅读理解·主旨题": 3,
+    "阅读理解·细节题": 11,
+    "阅读理解·词义猜测": 2,
+    "阅读理解·推断题": 3,
+    "阅读理解·观点态度": 1
+  },
+  "answerDistribution": {
+    "A": 12,
+    "B": 13,
+    "C": 12,
+    "D": 13
+  },
+  "objectiveQuestionIds": [
+    "en4-01",
+    "en4-02",
+    "en4-03",
+    "en4-04",
+    "en4-05",
+    "en4-06",
+    "en4-07",
+    "en4-08",
+    "en4-09",
+    "en4-10",
+    "en4-11",
+    "en4-12",
+    "en4-13",
+    "en4-14",
+    "en4-15",
+    "en4-16",
+    "en4-17",
+    "en4-18",
+    "en4-19",
+    "en4-20",
+    "en4-21",
+    "en4-22",
+    "en4-23",
+    "en4-24",
+    "en4-25",
+    "en4-26",
+    "en4-27",
+    "en4-28",
+    "en4-29",
+    "en4-30",
+    "en4-31",
+    "en4-32",
+    "en4-33",
+    "en4-34",
+    "en4-35",
+    "en4-36",
+    "en4-37",
+    "en4-38",
+    "en4-39",
+    "en4-40",
+    "en4-41",
+    "en4-42",
+    "en4-43",
+    "en4-44",
+    "en4-45",
+    "en4-46",
+    "en4-47",
+    "en4-48",
+    "en4-49",
+    "en4-50"
+  ],
+  "subjectiveItems": [
+    {
+      "id": "en4-51",
+      "no": 51,
+      "partId": "part4",
+      "maxScore": 5
+    },
+    {
+      "id": "en4-52",
+      "no": 52,
+      "partId": "part4",
+      "maxScore": 5
+    },
+    {
+      "id": "en4-53",
+      "no": 53,
+      "partId": "part4",
+      "maxScore": 5
+    },
+    {
+      "id": "en4-54",
+      "no": 54,
+      "partId": "part4",
+      "maxScore": 5
+    },
+    {
+      "id": "en4-55",
+      "no": 55,
+      "partId": "part5",
+      "maxScore": 10
+    },
+    {
+      "id": "en4-56",
+      "no": 56,
+      "partId": "part5",
+      "maxScore": 10
+    },
+    {
+      "id": "en4-57",
+      "no": 57,
+      "partId": "part6",
+      "maxScore": 20
+    }
+  ],
+  "subjectiveMaxScoreTotal": 60,
+  "checks": {
+    "objectiveQuestionCount": {
+      "expected": 50,
+      "actual": 50,
+      "pass": true
+    },
+    "subjectiveItemCount": {
+      "expected": 7,
+      "actual": 7,
+      "pass": true
+    },
+    "passageWordCountsInRange190to215": true,
+    "passageParagraphsInRange4to5": true,
+    "passageAvgSentenceLengthInRange16to22": true,
+    "clozeWordCountInRange190to220": true,
+    "translationWordCountsInRange55to75": true,
+    "translationSentenceCountsInRange3to4": true,
+    "essayEnglishWordCountInRange125to135": true,
+    "readingTopicDistributionExpected": true,
+    "answerDistributionEach12to13": true,
+    "subjectiveMaxScoreTotalIs60": true,
+    "sourceAllContainNonOfficial": true,
+    "noBareOfficialTrueExam": true,
+    "partMinutes": [
+      18,
+      33,
+      13
+    ],
+    "offlineSuggestedMinutes": [
+      14,
+      20,
+      20
+    ]
+  }
+}

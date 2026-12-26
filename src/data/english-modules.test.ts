@@ -1,3 +1,6 @@
+import { WEEKLY_MOCK_PAPERS } from './english-weekly-mocks';
+import { EN_BOOST_MODULES } from './english-boost';
+import { EN_BOOST_NEXT_MODULES } from './english-boost-next';
 import { describe, expect, it } from 'vitest';
 import {
   EN_ALL_QUESTIONS,
@@ -197,12 +200,15 @@ describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1
   it('英语科目与 60 节点：EN_MODULES=EN_NODES 长度 60，allQuestions 含 780 道节点题 + 50 道整卷客观题；按 ZPD 前置链解锁、档位内不锁', () => {
     const en = SUBJECTS.english;
     expect(EN_MODULES).toBe(EN_NODES);
-    expect(en.modules).toBe(EN_NODES);
-    expect(en.modules).toHaveLength(60);
+    // 英语装配顺序：EN_BOOST_NEXT_MODULES（预留 71+）→ EN_BOOST_MODULES（61—70 提分专题）→ EN_NODES（60 基础单点）
+    const expectedModules = [...EN_BOOST_NEXT_MODULES, ...EN_BOOST_MODULES, ...EN_NODES];
+    expect(en.modules).toHaveLength(expectedModules.length);
+    en.modules.forEach((m, i) => expect(m).toBe(expectedModules[i]));
+    expect(EN_NODES).toHaveLength(60);
     expect(en.allQuestions['en01b01']).toBe(EN_NODES[0].levels.basic[0]);
     expect(en.allQuestions['en60c04']).toBe(EN_NODES[59].levels.challenge[3]);
     expect(en.allQuestions['en2-01']).toBe(ENGLISH_QUESTIONS[0]);
-    expect(Object.keys(en.allQuestions)).toHaveLength(60 * 13 + 50);
+    expect(Object.keys(en.allQuestions)).toHaveLength(en.modules.length * 13 + 50 + WEEKLY_MOCK_PAPERS.length * 50);
     expect(en.mock.questions).toHaveLength(50);
     expect(en.mock.minutes).toBe(120);
     for (const node of en.modules) {
@@ -223,7 +229,9 @@ describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1
     expect(tierUnlocked(base, 1, 'basic')).toBe(true);
     expect(tierUnlocked(base, 1, 'improve')).toBe(true);
     expect(tierUnlocked(base, 1, 'challenge')).toBe(true);
-    expect(nextTask(base, en.modules)).toMatchObject({ moduleId: 1, tier: 'basic', to: '/practice/1/basic' });
+    // 提分专题无前置、排最前，初始推荐首个提分专题；基础单点链本身 nextTask 仍从节点 1 起算
+    expect(nextTask(base, en.modules)).toMatchObject({ moduleId: en.modules[0].id, tier: 'basic' });
+    expect(nextTask(base, EN_NODES)).toMatchObject({ moduleId: 1, tier: 'basic', to: '/practice/1/basic' });
 
     const afterBasic = { ...base, progress: { '1': { ...emptyModuleProgress(), basic: passTier('basic') } } };
     expect(tierUnlocked(afterBasic, 1, 'improve')).toBe(true);
@@ -231,7 +239,7 @@ describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1
     expect(modulePassedCount(afterBasic, 1)).toBe(1);
     expect(nodeCompleted(afterBasic, 1)).toBe(false);
     expect(nodeUnlocked(afterBasic, en.modules, 2)).toBe(true); // 节点 1 preview=basic，基础关过即解锁节点 2
-    expect(nextTask(afterBasic, en.modules)).toMatchObject({ moduleId: 1, tier: 'improve' });
+    expect(nextTask(afterBasic, EN_NODES)).toMatchObject({ moduleId: 1, tier: 'improve' });
 
     const afterAll = {
       ...base,
@@ -240,7 +248,7 @@ describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1
     expect(nodeCompleted(afterAll, 1)).toBe(true);
     expect(nodeUnlocked(afterAll, en.modules, 2)).toBe(true);
     expect(nodeUnlocked(afterAll, en.modules, 3)).toBe(false);
-    expect(nextTask(afterAll, en.modules)).toMatchObject({ moduleId: 2, tier: 'basic', to: '/practice/2/basic' });
+    expect(nextTask(afterAll, EN_NODES)).toMatchObject({ moduleId: 2, tier: 'basic', to: '/practice/2/basic' });
   });
 
   it('旧 7 模块状态（无 nodeSchema）只重置节点进度，保留模考/打卡/统计；新 60 节点状态原样保留', () => {

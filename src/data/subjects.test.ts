@@ -1,3 +1,4 @@
+import { WEEKLY_MOCK_PAPERS } from './english-weekly-mocks';
 import { describe, expect, it } from 'vitest';
 import { SUBJECT_ORDER, SUBJECTS, TIER_ORDER, TIER_SUBJECTS } from './subjects';
 import { SYLLABUS } from './syllabus';
@@ -67,7 +68,7 @@ describe('multi-subject fixed question bank（三科 60 节点 + 40 客观 + 3 �
     // 学位英语：60 个单点节点 × 3 档 × 4 题 + 每节点 1 道 mini = 780 题，另保留模拟卷（二）整卷限时模考 50 题
     const en = SUBJECTS.english;
     expect(en.kind).toBe('tiers');
-    expect(en.modules).toHaveLength(60);
+    expect(en.modules).toHaveLength(60 + WEEKLY_MOCK_PAPERS.length * 0 + 10);
     for (const mod of en.modules) {
       for (const tier of TIER_ORDER) expect(mod.levels[tier]).toHaveLength(4);
       expect(mod.mini.options).toHaveLength(4);
@@ -75,7 +76,7 @@ describe('multi-subject fixed question bank（三科 60 节点 + 40 客观 + 3 �
     }
     expect(en.mock.questions).toHaveLength(50);
     expect(en.mock.minutes).toBe(120);
-    expect(Object.values(en.allQuestions)).toHaveLength(60 * 13 + 50);
+    expect(Object.values(en.allQuestions)).toHaveLength(en.modules.length * 13 + 50 + WEEKLY_MOCK_PAPERS.length * 50);
     expect(en.paper!.questionIds).toHaveLength(50);
     expect(en.paper!.parts.map((p) => p.questionIds.length)).toEqual([20, 20, 10]);
     for (const q of Object.values(en.allQuestions)) {

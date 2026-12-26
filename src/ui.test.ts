@@ -136,7 +136,7 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     expect(checkinPageSource).toContain('setSubjectId(');
     // LearnPage 已挂载时同步 ?module=N
     expect(learnSource).toContain('useEffect');
-    expect(learnSource).toContain('setActive(Math.min(Math.max(n - 1, 0), modules.length - 1))');
+    expect(learnSource).toContain('modules.findIndex((m) => m.id === n)');
   });
 
   it('学位英语：历次模考记录汇总整卷总分/客观/主观/用时/交卷时间，展开可看题目、学生作答与客观题逐题回顾', () => {

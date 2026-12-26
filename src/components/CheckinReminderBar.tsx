@@ -8,7 +8,11 @@ export function CheckinReminderBar() {
   const { checkins, subjectStates } = useStudy();
   const today = dateKeyOf(new Date());
   const lookup = lookupFromStudyStates(subjectStates);
-  const summary = missedKnowledgeSummary(today, checkins, lookup);
+  const summary = missedKnowledgeSummary(today, checkins, lookup, {
+    progress: lookup,
+    snapshot: subjectStates.english.dailyTaskSnapshot,
+    today,
+  });
   if (summary.totalItems === 0) return null;
   return (
     <div className="ck-reminder-bar" role="status">

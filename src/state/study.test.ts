@@ -108,7 +108,7 @@ describe('旧版独立「计网W2」状态一次性迁移到 network 模块 06�
 });
 
 describe('模块进度 1—60 与每日打卡 checkins 的规范化', () => {
-  it('normalizeState 保留模块 id 1—60 的三档进度（兼容 CS 1—22 与英语 1—60），超出范围或非法键丢弃', () => {
+  it('normalizeState 保留模块 id 1—200 的三档进度（兼容 CS 1—22、英语 1—60 及提分专题 61—150 与预留至 200），超出范围或非法键丢弃', () => {
     const raw = {
       ...emptyState(),
       progress: {
@@ -119,12 +119,15 @@ describe('模块进度 1—60 与每日打卡 checkins 的规范化', () => {
         '30': w2Progress1,
         '60': w2Progress1,
         '61': w2Progress1,
+        '71': w2Progress1,
+        '200': w2Progress1,
+        '201': w2Progress1,
         '0': w2Progress1,
         'x': w2Progress1,
       },
     };
     const st = normalizeState(raw);
-    expect(Object.keys(st.progress).sort((a, b) => Number(a) - Number(b))).toEqual(['1', '10', '11', '22', '30', '60']);
+    expect(Object.keys(st.progress).sort((a, b) => Number(a) - Number(b))).toEqual(['1', '10', '11', '22', '30', '60', '61', '71', '200']);
     expect(st.progress['11']).toEqual(w2Progress1);
     expect(st.progress['22']).toEqual(w2Progress1);
     expect(st.progress['30']).toEqual(w2Progress1);
