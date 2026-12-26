@@ -6,7 +6,7 @@ const CARD_TITLES = ['数据通信与性能指标', '传输介质与复用', '�
 const TIERS = ['basic', 'improve', 'challenge'] as const;
 const norm = (s: string) => s.replace(/\s+/g, '');
 
-/** W2 五张知识卡已并入「计算机网络技术」，作为该科目模块 06—10（id 6—10，标题带「W2 ·」前缀）。 */
+/** W2 五张知识卡已并入「计算机网络技术」，作为该科目模块 06—10（id 6—10，标题不含周次前缀）。 */
 const w2Modules = SUBJECTS.network.modules.filter((m) => m.id >= 6 && m.id <= 10);
 
 describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 2027-01-02 课前讲义 5 张知识卡）', () => {
@@ -25,9 +25,9 @@ describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 202
     expect(net.modules.slice(10).map((m) => m.id)).toEqual([11, 12, 13, 14, 15, 16, 17, 18]);
   });
 
-  it('对齐 W2 五张知识卡：模块 06—10 同序同名（W2 · 前缀），每模块三档各 10 题且都挂在计网科目下', () => {
+  it('对齐五张知识卡：模块 06—10 同序同名（无 W 前缀），每模块三档各 10 题且都挂在计网科目下', () => {
     expect(w2Modules).toHaveLength(5);
-    expect(w2Modules.map((m) => m.title)).toEqual(CARD_TITLES.map((t) => `W2 · ${t}`));
+    expect(w2Modules.map((m) => m.title)).toEqual(CARD_TITLES);
     expect(w2Modules.map((m) => m.no)).toEqual(['06', '07', '08', '09', '10']);
     // 三档全过按知识点难度定：02/03 挑战关为卡内自编概念题→三档全过；01/04/05 含 408 计算/图题→课前只要求基础关
     expect(w2Modules.map((m) => m.preview)).toEqual(['basic', 'full', 'full', 'basic', 'basic']);
@@ -108,7 +108,7 @@ describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 202
     for (const mod of w2Modules) {
       const cov = W2_COVERAGE[String(mod.id)];
       expect(cov, `missing W2 coverage for module ${mod.id}`).toBeTruthy();
-      expect(mod.title).toBe(`W2 · ${cov.title}`);
+      expect(mod.title).toBe(cov.title);
       const kpIds = new Set(cov.kps.map((k) => k.id));
       expect([...kpIds].sort()).toEqual(['K1', 'K2', 'K3', 'K4', 'K5']);
       for (const tier of TIERS) {

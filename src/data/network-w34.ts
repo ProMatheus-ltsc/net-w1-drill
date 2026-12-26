@@ -3,11 +3,10 @@ import { NET_W4_MODULES } from './network-w4';
 import type { Module } from './course';
 import type { Question } from './types';
 
-/** W3—W4 细分 8 个节点（id 11—18）：W3 = 11—14，W4 = 15—18 */
-// 与 W1/W2 标题风格保持一致：W3 节点 11—14 加“W3 · ”前缀，W4 节点 15—18 加“W4 · ”前缀
+/** 细分节点 11—18（11—14 网络层地址与路由，15—18 传输层/应用层/安全与无线） */
 export const W34_MODULES: Module[] = [
-  ...NET_W3_MODULES.map((m) => ({ ...m, title: `W3 · ${m.title}` })),
-  ...NET_W4_MODULES.map((m) => ({ ...m, title: `W4 · ${m.title}` })),
+  ...NET_W3_MODULES,
+  ...NET_W4_MODULES,
 ];
 
 export const W34_ALL_QUESTIONS: Record<string, Question> = {};

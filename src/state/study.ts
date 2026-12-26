@@ -122,6 +122,21 @@ function normalizeModuleProgress(value: unknown): ModuleProgress {
   };
 }
 
+/** 主题统计键去掉旧版「W1 · 」「W2 · 」等周次前缀，同名合并计数。 */
+function normalizeTopicStats(raw: unknown): Record<string, { correct: number; total: number }> {
+  const out: Record<string, { correct: number; total: number }> = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const [key, stat] of Object.entries(raw as Record<string, { correct: number; total: number }>)) {
+    if (!stat || typeof stat !== 'object') continue;
+    const clean = key.replace(/^W\d+ · /, '');
+    const prev = out[clean];
+    out[clean] = prev
+      ? { correct: prev.correct + (stat.correct || 0), total: prev.total + (stat.total || 0) }
+      : { correct: stat.correct || 0, total: stat.total || 0 };
+  }
+  return out;
+}
+
 export function normalizeState(value: unknown): StudyState {
   const base = emptyState();
   if (!value || typeof value !== 'object') return base;
@@ -148,7 +163,7 @@ export function normalizeState(value: unknown): StudyState {
     progress,
     wrong: d.wrong && typeof d.wrong === 'object' ? d.wrong : {},
     attempts: Array.isArray(d.attempts) ? d.attempts.slice(0, 30) : [],
-    topicStats: d.topicStats && typeof d.topicStats === 'object' ? d.topicStats : {},
+    topicStats: normalizeTopicStats(d.topicStats),
     daily,
     mockBest: Number(d.mockBest) || 0,
     mockLast: d.mockLast ?? null,
@@ -205,7 +220,7 @@ export function mergeW2IntoNetwork(network: StudyState, w2: StudyState): StudySt
   const attempts = [...network.attempts, ...w2Attempts].sort((a, b) => b.at - a.at).slice(0, 30);
   const topicStats = { ...network.topicStats };
   for (const [topic, stat] of Object.entries(w2.topicStats)) {
-    const mapped = topic.startsWith('W2 · ') ? topic : `W2 · ${topic}`;
+    const mapped = topic.replace(/^W\d+ · /, '');
     const prev = topicStats[mapped];
     topicStats[mapped] = prev ? { correct: prev.correct + stat.correct, total: prev.total + stat.total } : stat;
   }

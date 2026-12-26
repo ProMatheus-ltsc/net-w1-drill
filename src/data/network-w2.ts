@@ -12,7 +12,7 @@ const RAW: RawModule[] = [
  {
   "id": 6,
   "no": "06",
-  "title": "W2 · 数据通信与性能指标",
+  "title": "数据通信与性能指标",
   "preview": "basic",
   "sub": "波特率、比特率、带宽、误码率、时延与信道容量",
   "minutes": "4 分钟",
@@ -21,7 +21,7 @@ const RAW: RawModule[] = [
   "tip": "先分清“码元数”和“比特数”：由状态数算出 k，再乘波特率；MB 换 Mbit 要乘 8。奈氏看无噪声 C=2H·log₂N，香农看带噪 C=H·log₂(1+S/N)，30 dB 即 S/N=1000。",
   "mini": {
    "id": "w2m1",
-   "topic": "W2 · 数据通信与性能指标",
+   "topic": "数据通信与性能指标",
    "q": "某通信系统波特率为 500 Baud，每个码元有 16 种有效状态，其比特率为（ ）。",
    "options": [
     "500 bit/s",
@@ -465,7 +465,7 @@ const RAW: RawModule[] = [
  {
   "id": 7,
   "no": "07",
-  "title": "W2 · 传输介质与复用",
+  "title": "传输介质与复用",
   "preview": "full",
   "sub": "双绞线、同轴、光纤、无线；FDM/TDM/WDM/CDM",
   "minutes": "4 分钟",
@@ -474,7 +474,7 @@ const RAW: RawModule[] = [
   "tip": "双绞线最大 100 m；光纤单模长距、多模短距；复用记“频、时、波、码”。",
   "mini": {
    "id": "w2m2",
-   "topic": "W2 · 传输介质与复用",
+   "topic": "传输介质与复用",
    "q": "双绞线在局域网布线中的最大传输距离约为（ ）。",
    "options": [
     "50 m",
@@ -918,7 +918,7 @@ const RAW: RawModule[] = [
  {
   "id": 8,
   "no": "08",
-  "title": "W2 · 数据交换：电路、报文、分组",
+  "title": "数据交换：电路、报文、分组",
   "preview": "full",
   "sub": "三种交换方式的核心机制与适用场景",
   "minutes": "4 分钟",
@@ -927,7 +927,7 @@ const RAW: RawModule[] = [
   "tip": "电路“先通后发”，报文“整块转发”，分组“切块转发”；电话→电路、电报→报文、网页/文件→分组。分组交换又分数据报（独立选路、可能乱序）和虚电路（先建逻辑连接、按序传送）。",
   "mini": {
    "id": "w2m3",
-   "topic": "W2 · 数据交换：电路、报文、分组",
+   "topic": "数据交换：电路、报文、分组",
    "q": "传统固定电话通话最适合的交换方式是（ ）。",
    "options": [
     "电路交换",
@@ -1371,7 +1371,7 @@ const RAW: RawModule[] = [
  {
   "id": 9,
   "no": "09",
-  "title": "W2 · 网络互联设备与层次",
+  "title": "网络互联设备与层次",
   "preview": "basic",
   "sub": "网卡、中继器、集线器、交换机与网桥、路由器、网关",
   "minutes": "4 分钟",
@@ -1380,7 +1380,7 @@ const RAW: RawModule[] = [
   "tip": "判断设备层次只问“它看什么”：比特→物理层，MAC/帧→数据链路层，IP/分组→网络层，协议转换→网关。交换机=多端口网桥；直通读到目的 MAC 就转发，存储转发收完整帧并校验 CRC，丢弃不足 64 B 的短帧。",
   "mini": {
    "id": "w2m4",
-   "topic": "W2 · 网络互联设备与层次",
+   "topic": "网络互联设备与层次",
    "q": "交换机在 OSI 参考模型中所处的层次是（ ）。",
    "options": [
     "物理层",
@@ -1827,7 +1827,7 @@ const RAW: RawModule[] = [
  {
   "id": 10,
   "no": "10",
-  "title": "W2 · 以太网、CSMA/CD 与 VLAN",
+  "title": "以太网、CSMA/CD 与 VLAN",
   "preview": "basic",
   "sub": "共享式以太网冲突处理、交换机转发与 VLAN 逻辑隔离",
   "minutes": "4 分钟",
@@ -1836,7 +1836,7 @@ const RAW: RawModule[] = [
   "tip": "CSMA/CD 记“先听、边发边听、冲突停、随机重发”；VLAN 记“逻辑广播域、4 字节标签、广播不跨 VLAN、跨 VLAN 要三层设备”。",
   "mini": {
    "id": "w2m5",
-   "topic": "W2 · 以太网、CSMA/CD 与 VLAN",
+   "topic": "以太网、CSMA/CD 与 VLAN",
    "q": "VLAN 的主要作用是（ ）。",
    "options": [
     "提高物理链路传输速率",

@@ -58,7 +58,7 @@ describe('旧版独立「计网W2」状态一次性迁移到 network 模块 06�
     // 做题记录：W2 的 moduleId +5，且较新的排在前面
     expect(n.attempts.map((a) => [a.moduleId, a.at])).toEqual([[6, 2000], [1, 1000]]);
     // 知识点统计：旧 W2 主题名映射到新模块标题「W2 · …」，W1 主题原样保留
-    expect(n.topicStats).toEqual({ 网络体系结构: { correct: 1, total: 1 }, 'W2 · 数据通信与性能指标': { correct: 4, total: 5 } });
+    expect(n.topicStats).toEqual({ 网络体系结构: { correct: 1, total: 1 }, '数据通信与性能指标': { correct: 4, total: 5 } });
     expect(n.daily).toEqual({ '2026-12-23': 5, '2026-12-24': 1 });
     expect(n.mockBest).toBe(14);
     expect(n.mockLast?.at).toBe(1500);
@@ -72,7 +72,7 @@ describe('旧版独立「计网W2」状态一次性迁移到 network 模块 06�
       learned: [6],
       progress: { '6': progressOf(tier(7, false, 2)) },
       wrong: { w2n1b01: { count: 1, streak: 1, due: 500, last: 500, tag: 'A' } },
-      topicStats: { 'W2 · 数据通信与性能指标': { correct: 1, total: 2 } },
+      topicStats: { '数据通信与性能指标': { correct: 1, total: 2 } },
       daily: { '2026-12-24': 1 },
       mockBest: 12,
       mockLast: { score: 12, total: 20, seconds: 300, at: 1000, auto: false },
@@ -92,7 +92,7 @@ describe('旧版独立「计网W2」状态一次性迁移到 network 模块 06�
     expect(n.learned).toEqual([6]);
     expect(n.progress['6'].basic).toEqual({ best: 8, passed: true, attempts: 3 });
     expect(n.wrong.w2n1b01).toMatchObject({ count: 3, streak: 1, due: 500, last: 500, tag: 'A' });
-    expect(n.topicStats['W2 · 数据通信与性能指标']).toEqual({ correct: 5, total: 7 });
+    expect(n.topicStats['数据通信与性能指标']).toEqual({ correct: 5, total: 7 });
     expect(n.daily['2026-12-24']).toBe(3);
     expect(n.mockBest).toBe(15);
     expect(n.mockLast?.score).toBe(15);

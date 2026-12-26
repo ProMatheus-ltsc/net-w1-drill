@@ -56,7 +56,7 @@ export function passLine(total: number): number {
 
 export const MODULES: Module[] = [
   {
-    id: 1, no: '01', title: 'W1 · 网络概念与协议', preview: 'full', sub: '定义、组成、功能与协议三要素', minutes: '3 分钟', source: '教材第1章1.2节（1.2.1 定义、1.2.4 组成）、1.3.1节（功能）；第3章3.1.2.1节（协议）',
+    id: 1, no: '01', title: '网络概念与协议', preview: 'full', sub: '定义、组成、功能与协议三要素', minutes: '3 分钟', source: '教材第1章1.2节（1.2.1 定义、1.2.4 组成）、1.3.1节（功能）；第3章3.1.2.1节（协议）',
     content: `
       <h3>先打个比方</h3>
       <p>把计算机网络想成“几个人用对讲机聊天”：每个人都能自己说话（<b>独立的计算机</b>），中间要有对讲机和信号（<b>通信设备和线路</b>），还要约好“谁先说、说什么、怎么回”（<b>协议</b>）。三样缺一不可，所以“能上网、能打开网页”不等于网络的定义。</p>
@@ -76,11 +76,11 @@ export const MODULES: Module[] = [
       <div class="note-box">协议既不是软件也不是硬件，而是双方共同遵守的<b>规则</b>；联网也不要求所有电脑装同一个操作系统。</div>
       `,
     tip: '判断网络定义先找三样：独立电脑、连线和设备、协议；记住协议三问：说什么（语义）、怎么说（语法）、什么时候说（时序）。',
-    mini: { id: 'm1', topic: 'W1 · 网络概念与协议', q: 'TCP/IP 协议是 Internet 中计算机之间通信所必须共同遵循的一种（ ）。', options: ['信息资源', '通信规定', '软件', '硬件'], answer: 1, source: '牛客博客《计算机网络试题库》1.77', explain: 'TCP/IP 是通信双方共同遵守的协议集合，属于通信规定，不是软件或硬件。' },
+    mini: { id: 'm1', topic: '网络概念与协议', q: 'TCP/IP 协议是 Internet 中计算机之间通信所必须共同遵循的一种（ ）。', options: ['信息资源', '通信规定', '软件', '硬件'], answer: 1, source: '牛客博客《计算机网络试题库》1.77', explain: 'TCP/IP 是通信双方共同遵守的协议集合，属于通信规定，不是软件或硬件。' },
     levels: MODULE_QUESTIONS[1],
   },
   {
-    id: 2, no: '02', title: 'W1 · 网络分类与拓扑', preview: 'basic', sub: 'LAN / MAN / WAN、其他分类与四种常见拓扑', minutes: '3 分钟', source: '教材第1章1.2.2节（按覆盖范围、传输介质、传输技术、使用对象分类）、1.4节',
+    id: 2, no: '02', title: '网络分类与拓扑', preview: 'basic', sub: 'LAN / MAN / WAN、其他分类与四种常见拓扑', minutes: '3 分钟', source: '教材第1章1.2.2节（按覆盖范围、传输介质、传输技术、使用对象分类）、1.4节',
     content: `
       <h3>按覆盖范围分：从小到大</h3>
       <p>按“能覆盖多大地方”从小到大排：<b>局域网 LAN &lt; 城域网 MAN &lt; 广域网 WAN</b>（反过来就是从大到小）。</p>
@@ -117,11 +117,11 @@ export const MODULES: Module[] = [
       <div class="note-box">星型“中心节点故障”影响全网，“单条支路故障”只影响该支路；教材也不按“接入计算机多少”分类。</div>
       `,
     tip: '先记 LAN < MAN < WAN；再看拓扑像什么：星型像插线板，坏中心全网瘫，坏一条支路只伤一台。',
-    mini: { id: 'm2', topic: 'W1 · 网络分类与拓扑', q: '一座大楼内的一个计算机网络系统，属于（ ）。', options: ['PAN', 'LAN', 'MAN', 'WAN'], answer: 1, source: '牛客博客《计算机网络试题库》1.39', explain: '一栋楼、校园等范围通常属于局域网（LAN）。' },
+    mini: { id: 'm2', topic: '网络分类与拓扑', q: '一座大楼内的一个计算机网络系统，属于（ ）。', options: ['PAN', 'LAN', 'MAN', 'WAN'], answer: 1, source: '牛客博客《计算机网络试题库》1.39', explain: '一栋楼、校园等范围通常属于局域网（LAN）。' },
     levels: MODULE_QUESTIONS[2],
   },
   {
-    id: 3, no: '03', title: 'W1 · 性能指标与计算', preview: 'basic', sub: '带宽、发送时延、传播时延', minutes: '4 分钟', source: '教材第1章1.5.1—1.5.3节',
+    id: 3, no: '03', title: '性能指标与计算', preview: 'basic', sub: '带宽、发送时延、传播时延', minutes: '4 分钟', source: '教材第1章1.5.1—1.5.3节',
     content: `
       <h3>先分清“带宽”和“文件大小”</h3>
       <p><b>带宽（发送速率）</b>是每秒能发多少个二进制位，单位 bit/s（也叫 bps）。<b>100 Mbps</b> = 每秒发 100×10⁶ bit，不是每秒 100 MB。</p>
@@ -137,11 +137,11 @@ export const MODULES: Module[] = [
       <div class="note-box">高频错法：直接列 20 ÷ 100 = 0.2 s（把 MB 当成了 Mbit，漏乘 8）。固定三步：<b>先换单位 → 再代公式 → 写清单位</b>。</div>
       `,
     tip: '做题两步走：MB 先乘 8 变 Mbit，再除以 Mbps；发送时延看“文件和网速”，传播时延只看“距离”。',
-    mini: { id: 'm3', topic: 'W1 · 性能指标与计算', q: '传播时延的计算公式是（ ）。', options: ['数据量 ÷ 发送速率', '信道长度 ÷ 传播速度', '数据量 × 发送速率', '信道长度 × 传播速度'], answer: 1, source: '教材第1章1.5.2节', explain: '传播时延 = 信道长度 ÷ 传播速度；发送时延 = 数据量 ÷ 发送速率。' },
+    mini: { id: 'm3', topic: '性能指标与计算', q: '传播时延的计算公式是（ ）。', options: ['数据量 ÷ 发送速率', '信道长度 ÷ 传播速度', '数据量 × 发送速率', '信道长度 × 传播速度'], answer: 1, source: '教材第1章1.5.2节', explain: '传播时延 = 信道长度 ÷ 传播速度；发送时延 = 数据量 ÷ 发送速率。' },
     levels: MODULE_QUESTIONS[3],
   },
   {
-    id: 4, no: '04', title: 'W1 · OSI 七层与 TCP/IP 四层', preview: 'full', sub: '层名、顺序、职责与对应关系', minutes: '4 分钟', source: '教材第3章3.1.1、3.1.3节（体系结构）、3.2.3节、3.3节、3.4节',
+    id: 4, no: '04', title: 'OSI 七层与 TCP/IP 四层', preview: 'full', sub: '层名、顺序、职责与对应关系', minutes: '4 分钟', source: '教材第3章3.1.1、3.1.3节（体系结构）、3.2.3节、3.3节、3.4节',
     content: `
       <h3>OSI 七层（从下到上）</h3>
       <div class="osi">
@@ -188,11 +188,11 @@ export const MODULES: Module[] = [
       <p><b>网络体系结构</b>=层次+各层协议+层间接口/服务，只管做什么、不管内部实现；分层为拆小复杂问题，<b>层次不是越多越好</b>。</p>
       `,
     tip: '先背物数网传会表应；上三层并应用、下两层并接口；体系结构=层次+协议+层间接口。',
-    mini: { id: 'm4', topic: 'W1 · OSI 七层与 TCP/IP 四层', q: '中继器处于 OSI 的（ ）。', options: ['物理层', '数据链路层', '网络层', '高层'], answer: 0, source: '牛客博客《计算机网络试题库》1.41', explain: '中继器在物理层对信号进行再生和放大。' },
+    mini: { id: 'm4', topic: 'OSI 七层与 TCP/IP 四层', q: '中继器处于 OSI 的（ ）。', options: ['物理层', '数据链路层', '网络层', '高层'], answer: 0, source: '牛客博客《计算机网络试题库》1.41', explain: '中继器在物理层对信号进行再生和放大。' },
     levels: MODULE_QUESTIONS[4],
   },
   {
-    id: 5, no: '05', title: 'W1 · 封装与设备归层', preview: 'basic', sub: '封装顺序、设备归层三步', minutes: '3 分钟', source: '教材第3章3.3节、3.4节；牛客题库设备题',
+    id: 5, no: '05', title: '封装与设备归层', preview: 'basic', sub: '封装顺序、设备归层三步', minutes: '3 分钟', source: '教材第3章3.3节、3.4节；牛客题库设备题',
     content: `
       <h3>封装：发快递前一层层套袋子</h3>
       <div class="fig encap-fig" role="img" aria-label="封装示意：报文、报文段、分组、帧逐层增加首部">
@@ -231,7 +231,7 @@ export const MODULES: Module[] = [
       <div class="note-box">交换机认 MAC 地址，属<b>数据链路层</b>；按 IP 选路的是路由器。记住：<b>看比特→物理层，看 MAC→数据链路层，看 IP→网络层</b>。</div>
       `,
     tip: '看比特是物理层，看 MAC 是数据链路层，看 IP 是网络层；物理层只送比特不加首部，传输效率=有效数据÷封装后总长度。',
-    mini: { id: 'm5', topic: 'W1 · 封装与设备归层', q: '数据链路层封装得到的数据单位是（ ）。', options: ['比特', '帧', '分组', '报文段'], answer: 1, source: '教材第3章3.3节', explain: '数据链路层把比特流组织成帧，在相邻节点间传输；网络层是分组，传输层是报文段。' },
+    mini: { id: 'm5', topic: '封装与设备归层', q: '数据链路层封装得到的数据单位是（ ）。', options: ['比特', '帧', '分组', '报文段'], answer: 1, source: '教材第3章3.3节', explain: '数据链路层把比特流组织成帧，在相邻节点间传输；网络层是分组，传输层是报文段。' },
     levels: MODULE_QUESTIONS[5],
   },
 ];

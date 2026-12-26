@@ -13,10 +13,10 @@ describe('multi-subject fixed question bank（三科 60 节点 + 40 客观 + 3 �
 
     // 计网 18 个节点：W1 01—05、W2 06—10、W3 11—14、W4 15—18
     expect(SUBJECTS.network.modules.map((m) => m.id)).toEqual(Array.from({ length: 18 }, (_, i) => i + 1));
-    expect(SUBJECTS.network.modules.slice(0, 5).every((m) => m.title.startsWith('W1 · '))).toBe(true);
-    expect(SUBJECTS.network.modules.slice(5, 10).every((m) => m.title.startsWith('W2 · '))).toBe(true);
-    expect(SUBJECTS.network.modules.slice(10, 14).every((m) => m.title.startsWith('W3 · '))).toBe(true);
-    expect(SUBJECTS.network.modules.slice(14).every((m) => m.title.startsWith('W4 · '))).toBe(true);
+    // 模块标题不带 W1/W2/W3/W4 周次前缀，四科统一
+    for (const subj of Object.values(SUBJECTS)) {
+      expect(subj.modules.every((m) => !/^W\d+/.test(m.title))).toBe(true);
+    }
 
     // 数据结构 22 个节点、数据库 20 个节点，id 连续
     expect(SUBJECTS.ds.modules.map((m) => m.id)).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
