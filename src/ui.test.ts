@@ -98,6 +98,16 @@ describe('导航与首页：三科专业课 + 学位英语整卷，无「计网W
     expect(reportPageSource).toContain('交卷时间');
   });
 
+  it('学位英语模考：客观题误点后可以改选，以最后一次选择为准；交卷前不锁死首次选择', () => {
+    const pickStart = mockPageSource.indexOf('const pick =');
+    const pickBlock = mockPageSource.slice(pickStart, mockPageSource.indexOf('const setText =', pickStart));
+    expect(pickBlock).not.toContain('answers[index] !== null');
+    expect(pickBlock).toContain('next[index] = option');
+    expect(pickBlock).toContain('允许改选');
+    expect(mockPageSource).toContain('点其他选项即可改选');
+    expect(mockPageSource).toContain('以最后一次选择为准');
+  });
+
   it('切换当前科目时留在当前页面，不强制跳回首页', () => {
     const switchBlock = appSource.slice(appSource.indexOf('const switchTo ='), appSource.indexOf('return (', appSource.indexOf('const switchTo =')));
     expect(switchBlock).toContain('setSubjectId(id)');

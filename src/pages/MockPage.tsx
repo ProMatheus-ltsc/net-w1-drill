@@ -147,7 +147,8 @@ export function MockPage() {
   };
 
   const pick = (option: number) => {
-    if (mode !== 'running' || index >= MOCK.questions.length || answers[index] !== null) return;
+    // 模考进行中允许改选：误点某一项后，点其他选项即可换成新答案（以最后一次选择为准）
+    if (mode !== 'running' || index >= MOCK.questions.length) return;
     const next = answers.slice();
     next[index] = option;
     setAnswers(next);
@@ -254,7 +255,7 @@ export function MockPage() {
               {answered && (
                 <div className="feedback ok" style={{ background: 'var(--teal-soft)', borderColor: '#cfe5e2', color: '#275b59' }}>
                   <b>已选 {String.fromCharCode(65 + picked)}</b>
-                  <p>模考中不显示对错；可以修改答案，交卷后统一看解析。</p>
+                  <p>模考中不显示对错；点其他选项即可改选（以最后一次选择为准），交卷后统一看解析。</p>
                 </div>
               )}
             </>
