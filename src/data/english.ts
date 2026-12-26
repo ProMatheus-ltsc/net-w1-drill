@@ -37,7 +37,7 @@ export const ENGLISH_PAPER: EnglishPaper = {
   id: 'english-mock-2',
   title: '学位英语全真模拟卷（二）',
   subtitle: '按学位办确认题型结构 · CET-4 难度参考 · 自编模拟卷（非官方真题）',
-  notice: '整卷满分 100 分、标准考试时间 120 分钟：Part I—III 为 50 道客观题（40 分，建议 70 分钟），Part IV 汉译英、Part V 英译汉、Part VI 短文写作共 7 道主观题（60 分，建议 50 分钟）可在线作答，提交后由 AI 老师批改并在网站回显得分与点评。',
+  notice: '整卷满分 100 分、标准考试时间 120 分钟：Part I—III 为 50 道客观题（40 分，建议 70 分钟），Part IV 汉译英、Part V 英译汉、Part VI 短文写作共 7 道主观题（60 分，建议 50 分钟）在整卷限时模考中在线作答，交卷后由 AI 老师批改，得分与点评在「限时模考」页回显。',
   minutes: 120,
   pass: 30,
   parts: [

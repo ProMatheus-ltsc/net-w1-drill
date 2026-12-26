@@ -5,7 +5,6 @@ import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, emptyModuleProgress, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
 import { getModuleProgress, isPreviewTier, modulePassedCount, previewDoneCount, tierUnlocked } from '../state/selectors';
 import { TagChips } from '../components/TagChips';
-import { PaperPracticePage } from './PaperPracticePage';
 
 type Round = {
   moduleId: number | null;
@@ -409,9 +408,7 @@ function ResultView({ round, onRetry, onNext, nextTier }: {
   );
 }
 
-/** 三科专业课走知识点模块三档练习；整卷型科目（学位英语）走模拟卷按部分练习 */
+/** 专项练习仅供三科专业课使用；学位英语只保留整卷限时模考（/practice 在整卷型科目下重定向到 /mock） */
 export function PracticePage() {
-  const { subject } = useStudy();
-  if (subject.kind === 'paper') return <PaperPracticePage />;
   return <TierPracticePage />;
 }

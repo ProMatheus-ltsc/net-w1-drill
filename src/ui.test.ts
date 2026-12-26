@@ -5,8 +5,6 @@ import learnSource from './pages/LearnPage.tsx?raw';
 import practiceSource from './pages/PracticePage.tsx?raw';
 import subjectGridSource from './components/SubjectGrid.tsx?raw';
 import englishHomeSource from './pages/EnglishHome.tsx?raw';
-import paperPracticeSource from './pages/PaperPracticePage.tsx?raw';
-import subjectivePageSource from './pages/SubjectivePage.tsx?raw';
 import mockPageSource from './pages/MockPage.tsx?raw';
 import { SUBJECT_ORDER, TIER_SUBJECTS } from './data/subjects';
 
@@ -16,26 +14,30 @@ describe('导航与首页：三科专业课 + 学位英语整卷，无「计网W
     expect(TIER_SUBJECTS).toEqual(['network', 'ds', 'db']);
   });
 
-  it('左侧导航只保留 首页 / 知识点 / 专项练习 / 错题本 / 限时模考 / 学习报告（+ 未登录时的登录入口），无「考纲覆盖」', () => {
+  it('左侧导航：三科专业课保留 首页 / 知识点 / 专项练习 / 错题本 / 限时模考 / 学习报告；学位英语只保留 首页 / 错题本 / 限时模考 / 学习报告，无「考纲覆盖」', () => {
     expect(appSource).not.toContain('考纲覆盖');
     expect(appSource).not.toContain('/syllabus');
     expect(appSource).not.toContain('SyllabusPage');
     expect(appSource).not.toContain('BookMarked');
-    for (const label of ['首页', '知识点', '错题本', '限时模考', '学习报告']) {
+    for (const label of ['首页', '知识点', '专项练习', '错题本', '限时模考', '学习报告']) {
       expect(appSource, `nav missing ${label}`).toContain(`label: '${label}'`);
     }
-    // 专项练习在整卷型科目下改名为「模拟卷练习」
-    expect(appSource).toContain("'模拟卷练习' : '专项练习'");
     const navBlock = appSource.slice(appSource.indexOf('const navItems = ['), appSource.indexOf('...(user ? [] :'));
-    expect(navBlock.match(/label: '/g)?.length).toBe(6);
-    expect(navBlock).toContain("label: isPaper ? '模拟卷练习' : '专项练习'");
-    expect(navBlock).toContain("isPaper ? [] : [{ to: '/learn'");
-    expect(navBlock).toContain("...(isPaper ? [{ to: '/subjective', icon: FileText, label: '主观题' }] : [])");
-    expect(navBlock.match(/to: '\/[a-z]*'/g)).toEqual(["to: '/'", "to: '/learn'", "to: '/practice'", "to: '/subjective'", "to: '/wrong'", "to: '/mock'", "to: '/report'"]);
+    // 首页 / 错题本 / 限时模考 / 学习报告 4 项常驻；知识点与专项练习只在非整卷科目出现
+    // 去掉只在非整卷科目显示的「知识点 / 专项练习」两行后，英语常驻导航正好 4 项
+    const alwaysNavLines = navBlock.split('\n').filter((l) => l.includes("label: '") && !l.includes("label: '知识点'") && !l.includes("label: '专项练习'"));
+    expect(alwaysNavLines.length).toBe(4);
+    expect(navBlock).toContain('...(isPaper ? [] : [');
+    expect(navBlock).toContain("{ to: '/learn'");
+    expect(navBlock).toContain("{ to: '/practice'");
+    expect(navBlock).not.toContain('/subjective');
+    expect(navBlock).not.toContain('主观题');
+    expect(navBlock).not.toContain('模拟卷练习');
+    expect(alwaysNavLines.join('\n').match(/to: '\/[a-z]*'/g)).toEqual(["to: '/'", "to: '/wrong'", "to: '/mock'", "to: '/report'"]);
   });
 
   it('首页科目卡片由 SUBJECT_ORDER 渲染四张卡，三科专业课 + 学位英语，且不出现独立「计网W2」/「W2 专项」/ 考纲入口', () => {
-    expect(subjectGridSource).toContain('三科专业课各配知识点与三档题库，学位英语为模拟卷（二）客观题练习 + 主观题在线作答与 AI 批改；账号共用，切换科目不影响彼此进度。');
+    expect(subjectGridSource).toContain('三科专业课各配知识点与三档题库，学位英语为模拟卷（二）整卷限时模考（含主观题在线作答与 AI 批改）；账号共用，切换科目不影响彼此进度。');
     expect(subjectGridSource).toContain('SUBJECT_ORDER.map');
     expect(subjectGridSource).not.toContain('计网W2');
     expect(subjectGridSource).not.toContain('W2 专项');
@@ -48,21 +50,29 @@ describe('导航与首页：三科专业课 + 学位英语整卷，无「计网W
     }
   });
 
-  it('学位英语：非官方真题声明、50 道客观题 + 7 道主观题在线作答、标准 120 分钟，导航为模拟卷练习 + 主观题且在整卷内不出现知识点入口', () => {
+  it('学位英语只保留整卷限时模考：无模拟卷练习 / 独立主观题入口，旧路径重定向到 /mock，批改结果在限时模考页回显', () => {
     expect(englishHomeSource).toContain('非官方真题');
-    expect(englishHomeSource).toContain('50 道客观题');
-    expect(englishHomeSource).toContain('7 道主观题');
+    expect(englishHomeSource).toContain('道客观题');
+    expect(englishHomeSource).toContain('道主观题');
     expect(englishHomeSource).toContain('Part IV 汉译英');
-    expect(paperPracticeSource).toContain('选完立即看解析，答错自动进错题本');
-    expect(paperPracticeSource).toContain('主观题（60 分）在线作答，提交后由 AI 老师批改');
-    expect(subjectivePageSource).toContain('提交给 AI 老师批改');
-    expect(subjectivePageSource).toContain('给分点与参考');
-    expect(subjectivePageSource).toContain('非官方真题');
+    expect(englishHomeSource).toContain('整卷限时模考');
+    expect(englishHomeSource).not.toContain('/practice');
+    expect(englishHomeSource).not.toContain('/subjective');
+    expect(englishHomeSource).not.toContain('按部分练习');
+    expect(englishHomeSource).not.toContain('只练主观题');
     expect(mockPageSource).toContain('标准 {ENGLISH_FULL_MINUTES} 分钟');
+    expect(mockPageSource).toContain('开始模考');
     expect(mockPageSource).toContain("submitEnglishAnswers({");
-    expect(appSource).toContain("isPaper ? [] : [{ to: '/learn'");
-    expect(appSource).toContain("isPaper ? '模拟卷练习' : '专项练习'");
-    expect(appSource).toContain('<Route path="/subjective" element={<SubjectivePage />} />');
+    expect(mockPageSource).toContain('latestEnglishSubmission(');
+    expect(mockPageSource).toContain('<GradingPanel submission={submission} />');
+    expect(mockPageSource).not.toContain('按部分先练');
+    expect(mockPageSource).not.toContain('只练主观题');
+    expect(mockPageSource).not.toContain('to="/subjective"');
+    expect(mockPageSource).not.toContain('模拟卷练习');
+    expect(appSource).toContain('isPaper ? [] : [');
+    expect(appSource).toContain('<Route path="/subjective" element={<Navigate to={isPaper ? \'/mock\' : \'/\'} replace />} />');
+    expect(appSource).toContain("element={isPaper ? <Navigate to=\"/mock\" replace /> : <LearnPage key={subjectId} />}");
+    expect(appSource).toContain("element={isPaper ? <Navigate to=\"/mock\" replace /> : <PracticePage />}");
   });
 
   it('切换当前科目时留在当前页面，不强制跳回首页', () => {

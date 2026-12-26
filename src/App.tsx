@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { HashRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Layout } from '@shared/core/components/Layout';
 import { ToastContainer } from '@shared/core/components/Toast';
 import { useToast } from '@shared/core/hooks/useToast';
-import { BarChart3, BookOpen, FileText, GraduationCap, Home, ListChecks, LogIn, RotateCcw, Timer } from 'lucide-react';
+import { BarChart3, BookOpen, GraduationCap, Home, ListChecks, LogIn, RotateCcw, Timer } from 'lucide-react';
 import { useStudy } from './state/StudyContext';
 import { SUBJECT_ORDER, SUBJECTS, type SubjectId } from './data/subjects';
 import { HomePage } from './pages/HomePage';
@@ -13,7 +13,6 @@ import { WrongPage } from './pages/WrongPage';
 import { MockPage } from './pages/MockPage';
 import { ReportPage } from './pages/ReportPage';
 import { LoginPage } from './pages/LoginPage';
-import { SubjectivePage } from './pages/SubjectivePage';
 
 function SubjectBar() {
   const { subjectId, setSubjectId } = useStudy();
@@ -23,10 +22,18 @@ function SubjectBar() {
 
   const switchTo = (id: SubjectId) => {
     if (id === subjectId) return;
+    const nextIsPaper = SUBJECTS[id].kind === 'paper';
     setSubjectId(id);
-    // 保留当前页面：练习详情页可换成该科练习列表，其余页面原地刷新为所选科目
+    // 保留当前页面；但学位英语只开放整卷限时模考，切到英语时把练习/知识点等路径落到 /mock
+    if (nextIsPaper && (location.pathname.startsWith('/practice') || location.pathname === '/learn' || location.pathname === '/subjective')) {
+      navigate('/mock', { replace: true });
+      return;
+    }
+    if (!nextIsPaper && location.pathname === '/subjective') {
+      navigate('/', { replace: true });
+      return;
+    }
     if (location.pathname.startsWith('/practice/')) navigate('/practice', { replace: true });
-    if (location.pathname === '/subjective' && id !== 'english') navigate('/', { replace: true });
   };
 
   return (
@@ -67,11 +74,13 @@ function Shell() {
   }, [syncStatus, showToast]);
 
   const isPaper = SUBJECTS[subjectId].kind === 'paper';
+  // 学位英语只保留整卷限时模考入口（不提供按部分练习与独立主观题页，等后续安排）
   const navItems = [
     { to: '/', icon: Home, label: '首页', end: true },
-    ...(isPaper ? [] : [{ to: '/learn', icon: BookOpen, label: '知识点' }]),
-    { to: '/practice', icon: ListChecks, label: isPaper ? '模拟卷练习' : '专项练习' },
-    ...(isPaper ? [{ to: '/subjective', icon: FileText, label: '主观题' }] : []),
+    ...(isPaper ? [] : [
+      { to: '/learn', icon: BookOpen, label: '知识点' },
+      { to: '/practice', icon: ListChecks, label: '专项练习' },
+    ]),
     { to: '/wrong', icon: RotateCcw, label: '错题本' },
     { to: '/mock', icon: Timer, label: '限时模考' },
     { to: '/report', icon: BarChart3, label: '学习报告' },
@@ -93,12 +102,12 @@ function Shell() {
           <SubjectBar />
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/learn" element={<LearnPage key={subjectId} />} />
-            <Route path="/practice" element={<PracticePage />} />
-            <Route path="/practice/wrong" element={<PracticePage />} />
-            <Route path="/practice/:moduleId/:level" element={<PracticePage />} />
-            <Route path="/practice/:legacy" element={<PracticePage />} />
-            <Route path="/subjective" element={<SubjectivePage />} />
+            <Route path="/learn" element={isPaper ? <Navigate to="/mock" replace /> : <LearnPage key={subjectId} />} />
+            <Route path="/practice" element={isPaper ? <Navigate to="/mock" replace /> : <PracticePage />} />
+            <Route path="/practice/wrong" element={isPaper ? <Navigate to="/wrong" replace /> : <PracticePage />} />
+            <Route path="/practice/:moduleId/:level" element={isPaper ? <Navigate to="/mock" replace /> : <PracticePage />} />
+            <Route path="/practice/:legacy" element={isPaper ? <Navigate to="/mock" replace /> : <PracticePage />} />
+            <Route path="/subjective" element={<Navigate to={isPaper ? '/mock' : '/'} replace />} />
             <Route path="/wrong" element={<WrongPage />} />
             <Route path="/mock" element={<MockPage />} />
             <Route path="/report" element={<ReportPage />} />

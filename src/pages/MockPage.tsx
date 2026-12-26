@@ -3,9 +3,9 @@ import { Link } from 'react-router-dom';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, formatSeconds, percent, recordTopic, type Attempt, type MockLast } from '../state/study';
 import { TagChips } from '../components/TagChips';
-import { PassageBlock } from './PaperPracticePage';
+import { PassageBlock } from '../components/PassageBlock';
 import { GradingPanel } from '../components/GradingPanel';
-import { submitEnglishAnswers } from '../api/english';
+import { latestEnglishSubmission, submitEnglishAnswers } from '../api/english';
 import {
   ENGLISH_FULL_MINUTES,
   ENGLISH_FULL_SCORE,
@@ -41,6 +41,19 @@ export function MockPage() {
   const submitGuard = useRef(false);
 
   const totalItems = MOCK.questions.length + subjItems.length;
+
+  // 学位英语只保留限时模考：进入页面时读取最近一次模考提交，用于回显待批改 / 已批改结果
+  useEffect(() => {
+    if (!isPaper || !user) {
+      if (!user) setSubmission(null);
+      return;
+    }
+    let cancelled = false;
+    latestEnglishSubmission('mock')
+      .then((sub) => { if (!cancelled) setSubmission(sub); })
+      .catch(() => { /* 未拉到记录不影响开始模考 */ });
+    return () => { cancelled = true; };
+  }, [isPaper, user]);
 
   useEffect(() => {
     if (mode !== 'running') return undefined;
@@ -157,7 +170,7 @@ export function MockPage() {
               <h2>{subject.name} · {subject.paper!.title}</h2>
               <p>
                 {subject.paper!.subtitle}。整卷按正式考试结构：Part I 词汇与语法 20 题、Part II 阅读理解 20 题、Part III 完形填空 10 题（共 50 道客观题，{ENGLISH_OBJECTIVE_SCORE} 分，建议 70 分钟）；Part IV 汉译英 4 题、Part V 英译汉 2 题、Part VI 短文写作 1 篇（共 7 道主观题，{ENGLISH_SUBJECTIVE_MAX} 分，建议 50 分钟）。
-                限时 {MOCK.minutes} 分钟（与标准考试时间一致）；交卷后客观题立即出分并显示逐题解析，答错进入错题本；主观题提交后由 AI 老师批改，得分与点评在「主观题」页回显。
+                限时 {MOCK.minutes} 分钟（与标准考试时间一致）；交卷后客观题立即出分并显示逐题解析，答错进入错题本；主观题提交后由 AI 老师批改，得分与点评在本页回显（批改后刷新本页查看）。
               </p>
             </>
           ) : (
@@ -175,14 +188,18 @@ export function MockPage() {
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="btn primary" onClick={start}>开始模考</button>
-            <Link className="btn ghost" to="/practice">{isPaper ? '按部分先练' : '先去练专项'}</Link>
-            {isPaper && <Link className="btn ghost" to="/subjective">只练主观题</Link>}
+            {!isPaper && <Link className="btn ghost" to="/practice">先去练专项</Link>}
           </div>
           <div className="source-note" style={{ marginTop: 16 }}>
             {isPaper
               ? `题目为固定题库：自编模拟卷（二），非官方真题。整卷参考目标 ${ENGLISH_PASS_SCORE}/${ENGLISH_FULL_SCORE}（合格线以正式通知为准）；客观题答题后统一显示解析，主观题交卷后由 AI 老师批改。`
               : '题目为固定题库，来源同三档练习；这里不再标出处，答题后统一显示解析。'}
           </div>
+          {isPaper && submission && (
+            <div style={{ marginTop: 16 }}>
+              <GradingPanel submission={submission} />
+            </div>
+          )}
         </div>
       </div>
     );
@@ -302,7 +319,7 @@ export function MockPage() {
               <h2>客观题得分（答对 {correct} / {MOCK.questions.length} 题）</h2>
               <p>
                 整卷满分 {ENGLISH_FULL_SCORE} 分，参考目标 {ENGLISH_PASS_SCORE} 分（合格线以正式通知为准）；客观题参考线 {MOCK.pass}/{MOCK.questions.length} 题。
-                {pass ? ' 客观题达到参考线。' : ' 客观题还没到参考线，先看错题回看。'} 主观题 {ENGLISH_SUBJECTIVE_MAX} 分{user ? '已提交 AI 老师批改，结果见下方 / 「主观题」页。' : '未提交，登录后可在「主观题」页重新作答并提交。'}
+                {pass ? ' 客观题达到参考线。' : ' 客观题还没到参考线，先看错题回看。'} 主观题 {ENGLISH_SUBJECTIVE_MAX} 分{user ? '已提交 AI 老师批改，结果见下方（批改后刷新「限时模考」页查看）。' : '未提交，登录后重新开始模考即可提交给 AI 老师批改。'}
               </p>
             </div>
             <div className="result-stats">
@@ -334,12 +351,15 @@ export function MockPage() {
             {!submitting && submission && <GradingPanel submission={submission} />}
             {!submitting && !submission && submitError === 'LOGIN_REQUIRED' && (
               <div className="note-box">
-                <b>主观题未提交：</b>当前未登录，答案只保存在本次页面中。登录后到「主观题」页重新作答，即可提交给 AI 老师批改。
+                <b>主观题未提交：</b>当前未登录，答案只保存在本次页面中。登录后重新开始模考，即可提交给 AI 老师批改。
                 <Link className="btn ghost small" to="/login" style={{ marginLeft: 8 }}>去登录</Link>
               </div>
             )}
             {!submitting && !submission && submitError && submitError !== 'LOGIN_REQUIRED' && (
-              <div className="note-box"><b>主观题提交失败：</b>{submitError}。可以到「主观题」页重新提交。</div>
+              <div className="note-box"><b>主观题提交失败：</b>{submitError}。可刷新「限时模考」页或重新模考后再提交。</div>
+            )}
+            {!submitting && submission?.status === 'pending' && (
+              <div className="note-box">主观题已提交，等待 AI 老师批改；批改完成后刷新「限时模考」页，可在页面顶部看到逐题得分与点评。</div>
             )}
             {(textsHaveContent || submission) && (
               <details className="subjective-answers">
@@ -354,9 +374,7 @@ export function MockPage() {
                 </div>
               </details>
             )}
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
-              <Link className="btn ghost small" to="/subjective">去主观题页查看批改结果 / 重做</Link>
-            </div>
+
           </div>
         )}
 

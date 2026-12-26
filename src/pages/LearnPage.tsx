@@ -19,8 +19,11 @@ function TierLearnPage() {
   const ans = state.mini[q.id];
   const done = state.learned.includes(mod.id);
   const last = idx === modules.length - 1;
-  const points = subject.kind === 'tiers' ? moduleSyllabus(subject.id as 'network' | 'ds' | 'db', mod.id) : [];
-  const w2Kps = points.length === 0 ? (W2_COVERAGE[String(mod.id)]?.kps ?? []) : [];
+  // W1 计算机网络已按首讲 5 张知识卡重配：不再挂载后续课次的 25 个官方考纲点，
+  // 只展示本模块知识卡，避免把数据链路层/网络层等后续章节内容混进首课预习。
+  const showSyllabus = subject.kind === 'tiers' && !(subject.id === 'network' && mod.id <= 5);
+  const points = showSyllabus ? moduleSyllabus(subject.id as 'network' | 'ds' | 'db', mod.id) : [];
+  const w2Kps = showSyllabus && points.length === 0 ? (W2_COVERAGE[String(mod.id)]?.kps ?? []) : [];
 
   const answerMini = (option: number) => {
     if (ans) return;
@@ -165,28 +168,7 @@ function TierLearnPage() {
   );
 }
 
-/** 整卷型科目（学位英语）没有知识点卡片，引导到模拟卷练习 */
+/** 知识点学习仅供三科专业课使用；学位英语只保留整卷限时模考（/learn 在整卷型科目下重定向到 /mock） */
 export function LearnPage() {
-  const { subject } = useStudy();
-  if (subject.kind !== 'paper') return <TierLearnPage />;
-  return (
-    <div className="page">
-      <div className="topline">
-        <div>
-          <h2>学位英语 · 暂无知识卡</h2>
-          <p>学位英语目前为模拟卷（二）客观题练习，不设知识点卡片，直接做卷即可。</p>
-        </div>
-      </div>
-      <div className="preview-summary card">
-        <div>
-          <b>去练模拟卷客观题</b>
-          <span>Part I 词汇与语法、Part II 阅读理解、Part III 完形填空共 50 题；可以按部分练习，也可以整卷限时模考。主观题（翻译、写作）使用纸质 PDF 线下完成。</span>
-        </div>
-      </div>
-      <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
-        <Link className="btn primary" to="/practice">模拟卷练习</Link>
-        <Link className="btn ghost" to="/mock">限时模考</Link>
-      </div>
-    </div>
-  );
+  return <TierLearnPage />;
 }

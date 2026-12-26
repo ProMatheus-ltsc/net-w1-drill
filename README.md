@@ -58,16 +58,17 @@ npx wrangler pages secret put RESEND_API_KEY --project-name cs-degree-drill
 npx wrangler pages secret put MAIL_FROM --project-name cs-degree-drill
 ```
 
-## 学位英语模拟卷（二）与主观题在线批改
+## 学位英语模拟卷（二）整卷限时模考与主观题在线批改
 
-- 第四科目 `english`（整卷型 `kind: 'paper'`）：《学位英语全真模拟卷（二）》自编模拟卷（非官方真题），整卷 **100 分 / 标准考试时间 120 分钟**——Part I—III 共 50 道客观题（40 分，建议 70 分钟）+ Part IV 汉译英 4 题、Part V 英译汉 2 题、Part VI 短文写作 1 篇共 7 道主观题（60 分，建议 50 分钟）。首页四张科目卡，英语导航为：首页 / 模拟卷练习 / 主观题 / 错题本 / 限时模考 / 学习报告。
-- 客观题：`src/data/english.ts`（id `en2-01`—`en2-50`，答案 key 与 PDF 答案速查一致）；按部分练习、错题本、学习报告与原三科一致。
-- 主观题：`src/data/english-subjective.ts`（id `en2-51`—`en2-57`，含题目、给分点、参考译文/框架）；`/subjective` 页在线作答（草稿存本机），登录后「提交给 AI 老师批改」调用 `POST /api/english/submissions`，写入 D1 表 `english_submissions`（迁移 `migrations/0003_english_submissions.sql`）。整卷限时模考交卷时也会把 7 道主观题作答与客观题得分一并提交（`source: 'mock'`）。
-- 批改回写（由助手/AI 老师完成，批改后网站刷新即可看到逐题得分、点评与整卷总分）：
+- 第四科目 `english`（整卷型 `kind: 'paper'`）：《学位英语全真模拟卷（二）》自编模拟卷（非官方真题），整卷 **100 分 / 标准考试时间 120 分钟**——Part I—III 共 50 道客观题（40 分，建议 70 分钟）+ Part IV 汉译英 4 题、Part V 英译汉 2 题、Part VI 短文写作 1 篇共 7 道主观题（60 分，建议 50 分钟）。
+- **当前只开放整卷限时模考一套卷**：英语左侧导航只有 首页 / 错题本 / 限时模考 / 学习报告；首页与限时模考页只提供「开始模考」整卷入口（57 题一次完成，120 分钟倒计时），不提供按部分先练、模拟卷练习页或独立主观题页（等后续安排再扩卷）。旧路径 `/practice*`、`/learn` 在英语科目下重定向到 `/mock`，`/subjective` 重定向到 `/mock`。
+- 客观题：`src/data/english.ts`（id `en2-01`—`en2-50`，答案 key 与 PDF 答案速查一致）；错题本与学习报告保留，统计来源为整卷模考。
+- 主观题：`src/data/english-subjective.ts`（id `en2-51`—`en2-57`，含题目、给分点、参考译文/框架）；整卷限时模考中在线作答（草稿存本机），交卷时把 7 道主观题作答与客观题得分一并提交 `POST /api/english/submissions`（`source: 'mock'`），写入 D1 表 `english_submissions`（迁移 `migrations/0003_english_submissions.sql`）。未登录时只出客观分，主观题不提交。
+- 批改回写（由助手/AI 老师完成）：`scripts/english-grading.mjs pending / show / grade` 读取线上 D1 待批改队列并回写 `grading_json`；批改完成后，学生刷新「限时模考」页即可看到最近一次提交的待批改 / 已批改状态、逐题得分点评与整卷总分（客观 + 主观 / 100），由 `GradingPanel` 渲染。
   ```bash
   node scripts/english-grading.mjs pending            # 列出待批改提交（线上 D1，加 --local 查本地）
   node scripts/english-grading.mjs show <submissionId>
   node scripts/english-grading.mjs grade <submissionId> grading.json
   ```
-  `grading.json` 需给 7 题打分（0—满分）并写点评，`total` 必须等于各题之和、`max` 为 60；脚本校验后回写 `grading_json` 并把状态置为 `graded`。学生端 `/subjective` 页与模考结果页读取该结果展示「整卷总分 = 客观 + 主观 / 100」。
-- 测试：`npx vitest run`（7 个文件 36 项）覆盖 `english-subjective.test.ts`（7 题、60 分、120 分钟口径与折算分）、`english.test.ts`、`ui.test.ts`（导航含主观题入口、非官方声明）。
+  `grading.json` 需给 7 题打分（0—满分）并写点评，`total` 必须等于各题之和、`max` 为 60；脚本校验后回写 `grading_json` 并把状态置为 `graded`。
+- 测试：`npx vitest run`（7 个文件 36 项）覆盖 `english-subjective.test.ts`（7 题、60 分、120 分钟口径与折算分）、`english.test.ts`、`ui.test.ts`（英语导航仅整卷模考 4 项、无按部分先练 / 独立主观题入口、旧路径重定向到 `/mock`、非官方声明）。

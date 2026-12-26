@@ -10,7 +10,7 @@ export function SubjectGrid() {
       <div className="section-head compact">
         <div>
           <h2>学位考试科目</h2>
-          <p>三科专业课各配知识点与三档题库，学位英语为模拟卷（二）客观题练习 + 主观题在线作答与 AI 批改；账号共用，切换科目不影响彼此进度。</p>
+          <p>三科专业课各配知识点与三档题库，学位英语为模拟卷（二）整卷限时模考（含主观题在线作答与 AI 批改）；账号共用，切换科目不影响彼此进度。</p>
         </div>
       </div>
       <div className="subject-grid">
@@ -37,8 +37,8 @@ export function SubjectGrid() {
               <div className="subject-card-foot">
                 {isPaper ? (
                   <>
-                    <span>客观题 {s.mock.questions.length} 道 + 主观题 7 道</span>
-                    <span>模考最佳 {st.mockBest}/{s.mock.questions.length}</span>
+                    <span>整卷 100 分 · 120 分钟</span>
+                    <span>模考最佳（客观）{st.mockBest}/{s.mock.questions.length}</span>
                   </>
                 ) : (
                   <>
