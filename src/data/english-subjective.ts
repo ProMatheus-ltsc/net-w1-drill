@@ -192,6 +192,8 @@ export type EnglishSubmission = {
   source: SubmissionSource;
   answers: Record<string, string>;
   objective: MockObjectiveResult | null;
+  /** 整卷模考 50 道客观题的逐题作答（题号 -> 所选选项下标，未作答为 null）；旧提交无此字段为 null */
+  objectiveAnswers?: Record<string, number | null> | null;
   status: 'pending' | 'graded';
   grading: SubjectiveGrading | null;
   submittedAt: string;

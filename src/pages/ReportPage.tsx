@@ -1,7 +1,12 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LEVELS } from '../data/subjects';
 import { useStudy } from '../state/StudyContext';
 import { formatSeconds, percent } from '../state/study';
+import '../styles-english-history.css';
+import { formatDateTime } from '../components/GradingPanel';
+import { listEnglishSubmissions } from '../api/english';
+import { ENGLISH_OBJECTIVE_SCORE, ENGLISH_SUBJECTIVE_MAX, type EnglishSubmission } from '../data/english-subjective';
 import { last7, learnedCount, nextAdvice, nextTask, passedCount, totalTiers, weakTopics, wrongCount } from '../state/selectors';
 
 function TierReportPage() {
@@ -119,18 +124,26 @@ function TierReportPage() {
 
 /** 整卷型科目（学位英语）报告：按题型统计客观题正确率；主观题由 AI 老师批改、结果在限时模考页回显 */
 function PaperReport() {
-  const { state, subject } = useStudy();
+  const { state, subject, user } = useStudy();
   const MOCK = subject.mock;
-  const paper = subject.paper!;
   const topics = weakTopics(state);
   const weak = topics.filter((t) => t.total >= 2 && t.acc < 0.8);
   const week = last7(state);
   const maxWeek = Math.max(1, ...week.map((d) => d.count));
-  const attempts = state.attempts.slice(0, 8);
   const answered = topics.reduce((n, t) => n + t.total, 0);
   const correct = topics.reduce((n, t) => n + t.correct, 0);
   const hasData = answered > 0 || state.attempts.length > 0;
-  const partName = (partId?: string) => paper.parts.find((pp) => pp.id === partId)?.name ?? '限时模考';
+  const [records, setRecords] = useState<EnglishSubmission[]>([]);
+
+  // 历次模考记录：来自线上账号的提交（整卷总分、客观/主观分、用时、交卷时间）
+  useEffect(() => {
+    if (!user) { setRecords([]); return undefined; }
+    let cancelled = false;
+    listEnglishSubmissions('mock')
+      .then((list) => { if (!cancelled) setRecords(list); })
+      .catch(() => { /* 未登录或网络失败时不展示 */ });
+    return () => { cancelled = true; };
+  }, [user]);
 
   return (
     <div className="page">
@@ -205,20 +218,37 @@ function PaperReport() {
           </div>
 
           <div className="report-card card">
-            <h3>最近 8 次练习记录</h3>
-            {attempts.length === 0 ? (
-              <p className="muted" style={{ fontSize: 12.5, margin: 0 }}>暂无练习记录。</p>
+            <h3>历次模考记录</h3>
+            {!user ? (
+              <p className="muted" style={{ fontSize: 12.5, margin: 0 }}>登录后可查看历次模考记录（整卷总分、客观/主观分、用时、交卷时间，以及每次的学生作答与逐题回顾）。</p>
+            ) : records.length === 0 ? (
+              <p className="muted" style={{ fontSize: 12.5, margin: 0 }}>还没有整卷模考记录。完成一次整卷限时模考后，这里会列出每次的整卷总分、客观/主观分、用时和交卷时间。</p>
             ) : (
-              attempts.map((a) => (
-                <div className="attempt-row" key={`${a.at}-${a.type}-${a.tier ?? ''}`}>
-                  <span className="an">
-                    {a.type === 'mock' ? '限时模考' : a.type === 'paper' ? `模拟卷·${partName(a.part)}` : '错题重练'}
-                    {' · '}{new Date(a.at).toLocaleDateString('zh-CN', { month: 'numeric', day: 'numeric' })}
-                    {' · '}{formatSeconds(a.seconds)}
-                  </span>
-                  <span className="asc">{a.score}/{a.total}（{Math.round((a.score / a.total) * 100)}%）</span>
+              <>
+                <div className="mh-table">
+                  <div className="mh-row head">
+                    <span>交卷时间</span><span>用时</span><span>客观</span><span>主观</span><span>整卷总分</span>
+                  </div>
+                  {records.map((r) => {
+                    const obj = r.objective;
+                    const g = r.grading;
+                    const graded = r.status === 'graded' && g != null;
+                    const fullTotal = graded && obj ? Math.round((obj.score + g.total) * 10) / 10 : null;
+                    return (
+                      <div className="mh-row" key={r.id}>
+                        <span>{formatDateTime(r.submittedAt)}</span>
+                        <span>{obj ? formatSeconds(obj.seconds) : '—'}</span>
+                        <span>{obj ? `${obj.score}/${obj.maxScore ?? ENGLISH_OBJECTIVE_SCORE}（${obj.correct}/${obj.total} 对）` : '—'}</span>
+                        <span>{graded ? `${g.total}/${g.max ?? ENGLISH_SUBJECTIVE_MAX}` : '待批改'}</span>
+                        <b className="total">{graded && fullTotal != null ? `${fullTotal} / 100` : '待批改'}</b>
+                      </div>
+                    );
+                  })}
                 </div>
-              ))
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+                  <Link className="btn ghost small" to="/mock">去「限时模考」页看学生作答与逐题回顾</Link>
+                </div>
+              </>
             )}
           </div>
         </>

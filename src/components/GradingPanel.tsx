@@ -1,3 +1,4 @@
+import '../styles-english-history.css';
 import type { EnglishSubmission } from '../data/english-subjective';
 import {
   ENGLISH_FULL_SCORE,
@@ -61,16 +62,36 @@ export function GradingPanel({ submission }: { submission: EnglishSubmission }) 
                     <b>{item.no} · {part.no} {part.name}（满分 {item.maxScore} 分）</b>
                     <span>{g.score} / {item.maxScore} 分</span>
                   </div>
-                  <p>{g.comment}</p>
+                  <div className="gi-prompt"><span>题目</span><p>{item.prompt}</p></div>
+                  <div className="student-answer"><span>学生作答</span><p>{(submission.answers[item.id] ?? '').trim() || '未作答'}</p></div>
+                  <p className="gi-comment"><b>点评：</b>{g.comment}</p>
                 </div>
               );
             })}
           </div>
         </>
       ) : (
-        <p className="muted">
-          作答已保存到你的账号。AI 老师批改后，逐题得分与点评会显示在这里（刷新本页即可看到）。
-        </p>
+        <>
+          <p className="muted">
+            作答已保存到你的账号。AI 老师批改后，逐题得分与点评会显示在这里（刷新本页即可看到）。
+          </p>
+          <div className="grading-items">
+            {ENGLISH_SUBJECTIVE.map((item) => {
+              const part = SUBJECTIVE_PART_MAP[item.partId];
+              const answer = (submission.answers[item.id] ?? '').trim();
+              return (
+                <div key={item.id} className="grading-item">
+                  <div className="gi-head">
+                    <b>{item.no} · {part.no} {part.name}（满分 {item.maxScore} 分）</b>
+                    <span>待批改</span>
+                  </div>
+                  <div className="gi-prompt"><span>题目</span><p>{item.prompt}</p></div>
+                  <div className="student-answer"><span>学生作答</span><p>{answer || '未作答'}</p></div>
+                </div>
+              );
+            })}
+          </div>
+        </>
       )}
     </section>
   );

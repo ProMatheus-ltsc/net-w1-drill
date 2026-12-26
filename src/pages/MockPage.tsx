@@ -5,7 +5,8 @@ import { addWrong, bumpDaily, formatSeconds, percent, recordTopic, type Attempt,
 import { TagChips } from '../components/TagChips';
 import { PassageBlock } from '../components/PassageBlock';
 import { GradingPanel } from '../components/GradingPanel';
-import { latestEnglishSubmission, submitEnglishAnswers } from '../api/english';
+import { EnglishMockHistory } from '../components/EnglishMockHistory';
+import { listEnglishSubmissions, submitEnglishAnswers } from '../api/english';
 import {
   ENGLISH_FULL_MINUTES,
   ENGLISH_FULL_SCORE,
@@ -36,21 +37,26 @@ export function MockPage() {
   const [secondsLeft, setSecondsLeft] = useState(MOCK.minutes * 60);
   const [usedSeconds, setUsedSeconds] = useState(0);
   const [submission, setSubmission] = useState<EnglishSubmission | null>(null);
+  const [history, setHistory] = useState<EnglishSubmission[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const submitGuard = useRef(false);
 
   const totalItems = MOCK.questions.length + subjItems.length;
 
-  // 学位英语只保留限时模考：进入页面时读取最近一次模考提交，用于回显待批改 / 已批改结果
+  // 学位英语只保留限时模考：进入页面时读取历次模考提交（最新在前），用于回显历次成绩、学生作答与批改结果
   useEffect(() => {
     if (!isPaper || !user) {
-      if (!user) setSubmission(null);
+      if (!user) { setSubmission(null); setHistory([]); }
       return;
     }
     let cancelled = false;
-    latestEnglishSubmission('mock')
-      .then((sub) => { if (!cancelled) setSubmission(sub); })
+    listEnglishSubmissions('mock')
+      .then((list) => {
+        if (cancelled) return;
+        setHistory(list);
+        setSubmission(list[0] ?? null);
+      })
       .catch(() => { /* 未拉到记录不影响开始模考 */ });
     return () => { cancelled = true; };
   }, [isPaper, user]);
@@ -89,13 +95,15 @@ export function MockPage() {
       return next;
     });
 
-    // 整卷型科目：交卷后把 7 道主观题作答提交给 AI 老师批改（需登录）
+    // 整卷型科目：交卷后把 7 道主观题作答 + 50 道客观题逐题选择一起提交（需登录），供 AI 批改与历次模考回顾
     if (isPaper && !submitGuard.current) {
       submitGuard.current = true;
       if (!user) {
         setSubmitError('LOGIN_REQUIRED');
         return;
       }
+      const objectiveAnswers: Record<string, number | null> = {};
+      MOCK.questions.forEach((q, i) => { objectiveAnswers[q.id] = answers[i] ?? null; });
       setSubmitting(true);
       setSubmitError('');
       submitEnglishAnswers({
@@ -109,8 +117,12 @@ export function MockPage() {
           seconds: Math.max(1, used),
           auto,
         },
+        objectiveAnswers,
       })
-        .then((sub) => setSubmission(sub))
+        .then((sub) => {
+          setSubmission(sub);
+          setHistory((prev) => [sub, ...prev.filter((x) => x.id !== sub.id)]);
+        })
         .catch((e) => setSubmitError(e instanceof Error ? e.message : '提交失败，请稍后再试'))
         .finally(() => setSubmitting(false));
     }
@@ -195,11 +207,7 @@ export function MockPage() {
               ? `题目为固定题库：自编模拟卷（二），非官方真题。整卷参考目标 ${ENGLISH_PASS_SCORE}/${ENGLISH_FULL_SCORE}（合格线以正式通知为准）；客观题答题后统一显示解析，主观题交卷后由 AI 老师批改。`
               : '题目为固定题库，来源同三档练习；这里不再标出处，答题后统一显示解析。'}
           </div>
-          {isPaper && submission && (
-            <div style={{ marginTop: 16 }}>
-              <GradingPanel submission={submission} />
-            </div>
-          )}
+          {isPaper && history.length > 0 && <EnglishMockHistory submissions={history} />}
         </div>
       </div>
     );

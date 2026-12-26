@@ -64,6 +64,7 @@ npx wrangler pages secret put MAIL_FROM --project-name cs-degree-drill
 - **当前只开放整卷限时模考一套卷**：英语左侧导航只有 首页 / 错题本 / 限时模考 / 学习报告；首页与限时模考页只提供「开始模考」整卷入口（57 题一次完成，120 分钟倒计时），不提供按部分先练、模拟卷练习页或独立主观题页（等后续安排再扩卷）。旧路径 `/practice*`、`/learn` 在英语科目下重定向到 `/mock`，`/subjective` 重定向到 `/mock`。
 - 客观题：`src/data/english.ts`（id `en2-01`—`en2-50`，答案 key 与 PDF 答案速查一致）；错题本与学习报告保留，统计来源为整卷模考。
 - 主观题：`src/data/english-subjective.ts`（id `en2-51`—`en2-57`，含题目、给分点、参考译文/框架）；整卷限时模考中在线作答（草稿存本机），交卷时把 7 道主观题作答与客观题得分一并提交 `POST /api/english/submissions`（`source: 'mock'`），写入 D1 表 `english_submissions`（迁移 `migrations/0003_english_submissions.sql`）。未登录时只出客观分，主观题不提交。
+- 历次模考记录：`GET /api/english/submissions?source=mock` 返回当前账号最近 20 次整卷模考的整卷总分、客观/主观分、用时、交卷时间，以及每次的 7 道主观题作答原文（`answers_json`）与 50 道客观题逐题选择（`objective_answers_json`，迁移 `migrations/0004_english_objective_answers.sql`；该迁移前提交的旧记录只有客观分，没有逐题选项）。「限时模考」页展示历次模考记录并可展开每题回顾（题干、你的选项、正确答案、解析）和带「题目 + 学生作答 + 点评」的批改面板；「学习报告」页汇总历次模考表格。
 - 批改回写（由助手/AI 老师完成）：`scripts/english-grading.mjs pending / show / grade` 读取线上 D1 待批改队列并回写 `grading_json`；批改完成后，学生刷新「限时模考」页即可看到最近一次提交的待批改 / 已批改状态、逐题得分点评与整卷总分（客观 + 主观 / 100），由 `GradingPanel` 渲染。
   ```bash
   node scripts/english-grading.mjs pending            # 列出待批改提交（线上 D1，加 --local 查本地）

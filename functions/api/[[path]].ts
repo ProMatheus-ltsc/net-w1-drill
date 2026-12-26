@@ -389,6 +389,11 @@ const englishSubmissionSchema = z.object({
     seconds: z.number().int().min(0).max(86400),
     auto: z.boolean().optional(),
   }).optional(),
+  /** 整卷模考 50 道客观题的逐题作答：题号 -> 所选选项下标（0—3），未作答为 null */
+  objectiveAnswers: z.record(
+    z.string().regex(/^en2-(0[1-9]|[1-4][0-9]|50)$/, "客观题编号不正确"),
+    z.number().int().min(0).max(3).nullable(),
+  ).optional(),
 });
 
 type SubmissionRow = {
@@ -396,6 +401,7 @@ type SubmissionRow = {
   source: string;
   answersJson: string;
   objectiveJson: string | null;
+  objectiveAnswersJson: string | null;
   status: string;
   gradingJson: string | null;
   submittedAt: string;
@@ -417,6 +423,7 @@ function serializeSubmission(row: SubmissionRow) {
     source: row.source,
     answers: parseJsonSafe<Record<string, string>>(row.answersJson, {}),
     objective: parseJsonSafe<Record<string, unknown> | null>(row.objectiveJson, null),
+    objectiveAnswers: parseJsonSafe<Record<string, number | null> | null>(row.objectiveAnswersJson, null),
     status: row.status,
     grading: parseJsonSafe<Record<string, unknown> | null>(row.gradingJson, null),
     submittedAt: row.submittedAt,
@@ -424,7 +431,7 @@ function serializeSubmission(row: SubmissionRow) {
   };
 }
 
-const SUBMISSION_COLUMNS = "id,source,answers_json AS answersJson,objective_json AS objectiveJson,status,grading_json AS gradingJson,submitted_at AS submittedAt,graded_at AS gradedAt";
+const SUBMISSION_COLUMNS = "id,source,answers_json AS answersJson,objective_json AS objectiveJson,objective_answers_json AS objectiveAnswersJson,status,grading_json AS gradingJson,submitted_at AS submittedAt,graded_at AS gradedAt";
 
 // 学位英语主观题作答提交：只保存学生答案与（模考）客观题得分，等 AI 老师批改后把 grading_json 回写。
 app.post("/english/submissions", async (c) => {
@@ -441,21 +448,34 @@ app.post("/english/submissions", async (c) => {
   const id = uuid("sub");
   const now = iso();
   const objective = body.objective ? { ...body.objective, auto: Boolean(body.objective.auto) } : null;
+  const objectiveAnswers = body.objectiveAnswers && Object.keys(body.objectiveAnswers).length > 0 ? body.objectiveAnswers : null;
   await c.env.DB.prepare(
-    "INSERT INTO english_submissions(id,user_id,paper_id,source,answers_json,objective_json,status,submitted_at) VALUES(?,?,?,?,?,?,?,?)",
-  ).bind(id, c.get("userId"), "english-mock-2", source, JSON.stringify(answers), objective ? JSON.stringify(objective) : null, "pending", now).run();
+    "INSERT INTO english_submissions(id,user_id,paper_id,source,answers_json,objective_json,objective_answers_json,status,submitted_at) VALUES(?,?,?,?,?,?,?,?,?)",
+  ).bind(id, c.get("userId"), "english-mock-2", source, JSON.stringify(answers), objective ? JSON.stringify(objective) : null, objectiveAnswers ? JSON.stringify(objectiveAnswers) : null, "pending", now).run();
   return c.json(ok({
     submission: {
       id,
       source,
       answers,
       objective,
+      objectiveAnswers,
       status: "pending",
       grading: null,
       submittedAt: now,
       gradedAt: null,
     },
   }), 201);
+});
+
+// 历次整卷模考记录（含主观题作答、批改结果与逐题客观作答），最新在前，最多 20 次
+app.get("/english/submissions", async (c) => {
+  const source = c.req.query("source");
+  const rows = source === "subjective" || source === "mock"
+    ? await c.env.DB.prepare(`SELECT ${SUBMISSION_COLUMNS} FROM english_submissions WHERE user_id=? AND source=? ORDER BY submitted_at DESC, rowid DESC LIMIT 20`)
+      .bind(c.get("userId"), source).all<SubmissionRow>()
+    : await c.env.DB.prepare(`SELECT ${SUBMISSION_COLUMNS} FROM english_submissions WHERE user_id=? ORDER BY submitted_at DESC, rowid DESC LIMIT 20`)
+      .bind(c.get("userId")).all<SubmissionRow>();
+  return c.json(ok({ submissions: (rows.results ?? []).map(serializeSubmission) }));
 });
 
 app.get("/english/submissions/latest", async (c) => {

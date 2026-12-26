@@ -6,6 +6,9 @@ import practiceSource from './pages/PracticePage.tsx?raw';
 import subjectGridSource from './components/SubjectGrid.tsx?raw';
 import englishHomeSource from './pages/EnglishHome.tsx?raw';
 import mockPageSource from './pages/MockPage.tsx?raw';
+import reportPageSource from './pages/ReportPage.tsx?raw';
+import gradingPanelSource from './components/GradingPanel.tsx?raw';
+import englishHistorySource from './components/EnglishMockHistory.tsx?raw';
 import { SUBJECT_ORDER, TIER_SUBJECTS } from './data/subjects';
 
 describe('导航与首页：三科专业课 + 学位英语整卷，无「计网W2」独立入口，无「考纲覆盖」页', () => {
@@ -63,8 +66,10 @@ describe('导航与首页：三科专业课 + 学位英语整卷，无「计网W
     expect(mockPageSource).toContain('标准 {ENGLISH_FULL_MINUTES} 分钟');
     expect(mockPageSource).toContain('开始模考');
     expect(mockPageSource).toContain("submitEnglishAnswers({");
-    expect(mockPageSource).toContain('latestEnglishSubmission(');
     expect(mockPageSource).toContain('<GradingPanel submission={submission} />');
+    expect(mockPageSource).toContain('objectiveAnswers');
+    expect(mockPageSource).toContain('listEnglishSubmissions(');
+    expect(mockPageSource).toContain('<EnglishMockHistory submissions={history} />');
     expect(mockPageSource).not.toContain('按部分先练');
     expect(mockPageSource).not.toContain('只练主观题');
     expect(mockPageSource).not.toContain('to="/subjective"');
@@ -73,6 +78,24 @@ describe('导航与首页：三科专业课 + 学位英语整卷，无「计网W
     expect(appSource).toContain('<Route path="/subjective" element={<Navigate to={isPaper ? \'/mock\' : \'/\'} replace />} />');
     expect(appSource).toContain("element={isPaper ? <Navigate to=\"/mock\" replace /> : <LearnPage key={subjectId} />}");
     expect(appSource).toContain("element={isPaper ? <Navigate to=\"/mock\" replace /> : <PracticePage />}");
+  });
+
+  it('学位英语：历次模考记录汇总整卷总分/客观/主观/用时/交卷时间，展开可看题目、学生作答与客观题逐题回顾', () => {
+    expect(englishHistorySource).toContain('历次模考记录');
+    expect(englishHistorySource).toContain('整卷');
+    expect(englishHistorySource).toContain('/ 100');
+    expect(englishHistorySource).toContain('用时');
+    expect(englishHistorySource).toContain('交卷');
+    expect(englishHistorySource).toContain('客观题逐题作答回顾');
+    expect(englishHistorySource).toContain('正确答案');
+    expect(englishHistorySource).toContain('q.explain');
+    expect(englishHistorySource).toContain('GradingPanel');
+    expect(gradingPanelSource).toContain('学生作答');
+    expect(gradingPanelSource).toContain('题目');
+    expect(gradingPanelSource).toContain('submission.answers[item.id]');
+    expect(reportPageSource).toContain('历次模考记录');
+    expect(reportPageSource).toContain('listEnglishSubmissions(');
+    expect(reportPageSource).toContain('交卷时间');
   });
 
   it('切换当前科目时留在当前页面，不强制跳回首页', () => {
