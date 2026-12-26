@@ -64,10 +64,11 @@ function Shell() {
     if (syncStatus === 'error') showToast('云端同步失败，学习记录仍保存在本机', 'warning', 2600);
   }, [syncStatus, showToast]);
 
+  const isPaper = SUBJECTS[subjectId].kind === 'paper';
   const navItems = [
     { to: '/', icon: Home, label: '首页', end: true },
-    { to: '/learn', icon: BookOpen, label: '知识点' },
-    { to: '/practice', icon: ListChecks, label: '专项练习' },
+    ...(isPaper ? [] : [{ to: '/learn', icon: BookOpen, label: '知识点' }]),
+    { to: '/practice', icon: ListChecks, label: isPaper ? '模拟卷练习' : '专项练习' },
     { to: '/wrong', icon: RotateCcw, label: '错题本' },
     { to: '/mock', icon: Timer, label: '限时模考' },
     { to: '/report', icon: BarChart3, label: '学习报告' },

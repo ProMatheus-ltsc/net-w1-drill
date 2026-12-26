@@ -53,7 +53,7 @@ export function passLine(total: number): number {
 
 export const MODULES: Module[] = [
   {
-    id: 1, no: '01', title: 'W1 · 网络基础与物理层', preview: 'full', sub: '定义、组成、协议与物理层传输介质', minutes: '5 分钟', source: '教材第1章1.2、1.3节；第2章2.1、2.2节',
+    id: 1, no: '01', title: 'W1 · 网络基础与物理层', preview: 'basic', sub: '定义、组成、协议与物理层传输介质', minutes: '5 分钟', source: '教材第1章1.2、1.3节；第2章2.1、2.2节',
     content: `
       <h3>先抓住三个关键词</h3>
       <p>计算机网络：多台具有独立功能的计算机，通过通信设备和线路连接，在协议控制下实现资源共享和信息传递。</p>
@@ -76,7 +76,7 @@ export const MODULES: Module[] = [
     levels: MODULE_QUESTIONS[1],
   },
   {
-    id: 2, no: '02', title: 'W1 · 网络分类、拓扑与数据链路层', preview: 'full', sub: 'LAN/MAN/WAN、拓扑、成帧、以太网、VLAN 与无线局域网', minutes: '8 分钟', source: '教材第1章1.2.2.1节、1.4节；第3章；第8章',
+    id: 2, no: '02', title: 'W1 · 网络分类、拓扑与数据链路层', preview: 'basic', sub: 'LAN/MAN/WAN、拓扑、成帧、以太网、VLAN 与无线局域网', minutes: '8 分钟', source: '教材第1章1.2.2.1节、1.4节；第3章；第8章',
     content: `
       <h3>按覆盖范围分类</h3>
       <table><thead><tr><th>类型</th><th>覆盖范围</th><th>典型场景</th></tr></thead><tbody>
@@ -117,7 +117,7 @@ export const MODULES: Module[] = [
     levels: MODULE_QUESTIONS[3],
   },
   {
-    id: 4, no: '04', title: 'W1 · OSI/TCP-IP 与传输层', preview: 'full', sub: 'OSI/TCP-IP、端口复用、TCP 三次握手/四次挥手/拥塞控制与 UDP', minutes: '10 分钟', source: '教材第3章3.1、3.3、3.4节；第5章',
+    id: 4, no: '04', title: 'W1 · OSI/TCP-IP 与传输层', preview: 'basic', sub: 'OSI/TCP-IP、端口复用、TCP 三次握手/四次挥手/拥塞控制与 UDP', minutes: '10 分钟', source: '教材第3章3.1、3.3、3.4节；第5章',
     content: `
       <h3>OSI 七层（从下到上）</h3>
       <div class="osi">

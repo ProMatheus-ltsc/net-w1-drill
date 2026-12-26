@@ -3,12 +3,15 @@ import appSource from './App.tsx?raw';
 import homeSource from './pages/HomePage.tsx?raw';
 import learnSource from './pages/LearnPage.tsx?raw';
 import practiceSource from './pages/PracticePage.tsx?raw';
-import { SUBJECT_ORDER } from './data/subjects';
+import subjectGridSource from './components/SubjectGrid.tsx?raw';
+import englishHomeSource from './pages/EnglishHome.tsx?raw';
+import paperPracticeSource from './pages/PaperPracticePage.tsx?raw';
+import { SUBJECT_ORDER, TIER_SUBJECTS } from './data/subjects';
 
-describe('导航与首页：只有三科板块，无「计网W2」独立入口，无「考纲覆盖」页', () => {
-  it('SUBJECT_ORDER 恰好 3 个科目', () => {
-    expect(SUBJECT_ORDER).toEqual(['network', 'ds', 'db']);
-    expect(SUBJECT_ORDER).toHaveLength(3);
+describe('导航与首页：三科专业课 + 学位英语整卷，无「计网W2」独立入口，无「考纲覆盖」页', () => {
+  it('SUBJECT_ORDER 为三科专业课 + 学位英语；TIER_SUBJECTS 保持三科', () => {
+    expect(SUBJECT_ORDER).toEqual(['network', 'ds', 'db', 'english']);
+    expect(TIER_SUBJECTS).toEqual(['network', 'ds', 'db']);
   });
 
   it('左侧导航只保留 首页 / 知识点 / 专项练习 / 错题本 / 限时模考 / 学习报告（+ 未登录时的登录入口），无「考纲覆盖」', () => {
@@ -16,23 +19,41 @@ describe('导航与首页：只有三科板块，无「计网W2」独立入口�
     expect(appSource).not.toContain('/syllabus');
     expect(appSource).not.toContain('SyllabusPage');
     expect(appSource).not.toContain('BookMarked');
-    for (const label of ['首页', '知识点', '专项练习', '错题本', '限时模考', '学习报告']) {
+    for (const label of ['首页', '知识点', '错题本', '限时模考', '学习报告']) {
       expect(appSource, `nav missing ${label}`).toContain(`label: '${label}'`);
     }
+    // 专项练习在整卷型科目下改名为「模拟卷练习」
+    expect(appSource).toContain("'模拟卷练习' : '专项练习'");
     const navBlock = appSource.slice(appSource.indexOf('const navItems = ['), appSource.indexOf('...(user ? [] :'));
-    expect(navBlock.match(/label: '/g)?.length).toBe(6);
+    expect(navBlock.match(/label: '/g)?.length).toBe(5);
+    expect(navBlock).toContain("label: isPaper ? '模拟卷练习' : '专项练习'");
+    expect(navBlock).toContain("isPaper ? [] : [{ to: '/learn'");
     expect(navBlock.match(/to: '\/[a-z]*'/g)).toEqual(["to: '/'", "to: '/learn'", "to: '/practice'", "to: '/wrong'", "to: '/mock'", "to: '/report'"]);
   });
 
-  it('首页文案为三科口径，且不出现独立「计网W2」/「W2 专项」/ 考纲入口', () => {
-    expect(homeSource).toContain('三科各自独立的知识点、三档题库、错题本与模考；账号共用，切换科目不影响彼此进度。');
-    expect(homeSource).not.toContain('计网W2');
-    expect(homeSource).not.toContain('计网 W2');
-    expect(homeSource).not.toContain('W2 专项');
-    expect(homeSource).not.toContain('考纲覆盖');
-    expect(homeSource).not.toContain('/syllabus');
-    // 首页科目卡片由 SUBJECT_ORDER 渲染（3 张卡），没有硬编码的第四个科目
-    expect(homeSource).toContain('SUBJECT_ORDER.map');
+  it('首页科目卡片由 SUBJECT_ORDER 渲染四张卡，三科专业课 + 学位英语，且不出现独立「计网W2」/「W2 专项」/ 考纲入口', () => {
+    expect(subjectGridSource).toContain('三科专业课各配知识点与三档题库，学位英语为模拟卷（二）客观题练习；账号共用，切换科目不影响彼此进度。');
+    expect(subjectGridSource).toContain('SUBJECT_ORDER.map');
+    expect(subjectGridSource).not.toContain('计网W2');
+    expect(subjectGridSource).not.toContain('W2 专项');
+    for (const src of [homeSource, subjectGridSource]) {
+      expect(src).not.toContain('计网W2');
+      expect(src).not.toContain('计网 W2');
+      expect(src).not.toContain('W2 专项');
+      expect(src).not.toContain('考纲覆盖');
+      expect(src).not.toContain('/syllabus');
+    }
+  });
+
+  it('学位英语：非官方真题声明、50 道客观题、主观题线下完成，导航为模拟卷练习且在整卷内不出现知识点入口', () => {
+    expect(englishHomeSource).toContain('非官方真题');
+    expect(englishHomeSource).toContain('50 道客观题');
+    expect(englishHomeSource).toContain('主观题');
+    expect(englishHomeSource).toContain('Part IV 汉译英');
+    expect(paperPracticeSource).toContain('选完立即看解析，答错自动进错题本');
+    expect(paperPracticeSource).toContain('主观题（60 分）在线下完成');
+    expect(appSource).toContain("isPaper ? [] : [{ to: '/learn'");
+    expect(appSource).toContain("isPaper ? '模拟卷练习' : '专项练习'");
   });
 
   it('切换当前科目时留在当前页面，不强制跳回首页', () => {

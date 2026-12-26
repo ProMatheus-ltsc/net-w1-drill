@@ -2,12 +2,14 @@ import { ALL_QUESTIONS as NET_ALL_QUESTIONS, MOCK as NET_MOCK, MODULES as NET_MO
 import { DS_ALL_QUESTIONS, DS_MOCK, DS_MODULES } from './ds-course';
 import { DB_ALL_QUESTIONS, DB_MOCK, DB_MODULES } from './db-course';
 import { W2_ALL_QUESTIONS, W2_MODULES } from './network-w2';
+import { ENGLISH_ALL_QUESTIONS, ENGLISH_PAPER, ENGLISH_QUESTIONS, type EnglishPaper } from './english';
 import type { Question, TierId } from './types';
 
 export { LEVELS, TIER_ORDER, passLine };
 export type { Module, PreviewMode, Question, TierId };
 
-export type SubjectId = 'network' | 'ds' | 'db';
+export type SubjectId = 'network' | 'ds' | 'db' | 'english';
+export type SubjectKind = 'tiers' | 'paper';
 
 export type SubjectMock = {
   id: string;
@@ -19,6 +21,8 @@ export type SubjectMock = {
 
 export type Subject = {
   id: SubjectId;
+  /** tiers：知识点模块 + 三档练习；paper：整卷客观题（如学位英语模拟卷） */
+  kind: SubjectKind;
   short: string;
   name: string;
   english: string;
@@ -28,13 +32,19 @@ export type Subject = {
   allQuestions: Record<string, Question>;
   mock: SubjectMock;
   sourceNote: string;
+  /** 整卷型科目（学位英语）的试卷结构与线下主观题说明 */
+  paper?: EnglishPaper;
 };
 
-export const SUBJECT_ORDER: SubjectId[] = ['network', 'ds', 'db'];
+/** 三科专业课（知识点 + 三档练习）；学位英语为整卷客观题练习 */
+export type TierSubjectId = 'network' | 'ds' | 'db';
+export const TIER_SUBJECTS: TierSubjectId[] = ['network', 'ds', 'db'];
+export const SUBJECT_ORDER: SubjectId[] = ['network', 'ds', 'db', 'english'];
 
 export const SUBJECTS: Record<SubjectId, Subject> = {
   network: {
     id: 'network',
+    kind: 'tiers',
     short: '计网',
     name: '计算机网络技术',
     english: 'Computer Networks',
@@ -44,10 +54,11 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     allQuestions: { ...NET_ALL_QUESTIONS, ...W2_ALL_QUESTIONS },
     mock: NET_MOCK,
     sourceNote:
-      '知识卡依据《计算机网络技术》（刘五苟，东北师范大学出版社）第 1—9 章及 25 个考纲考点整理；模块 01—05 均含三档练习，核心题库 150 题 + 23 个原缺口考点补齐题 69 题；挑战关以近十年 408 真题为主（含少量 2009—2016 早年真题），模块 1 因卡内 408 真题不足，保留 8 道牛客网真题·难题；模块 06—10 为 W2 课前讲义五张知识卡（数据通信与性能指标、传输介质与复用、数据交换、网络互联设备与层次、以太网/CSMA/CD/VLAN），每模块 3 档 × 10 题 = 150 题（基础 50 题为知识卡教材同步补写；提升 50 题为知识卡过渡题与牛客网专项练习题；挑战 50 题为 408 真题 28 道 + 知识卡综合应用题自编 22 道）；每题标明出处，自编综合应用题已如实标注，不是程序随机生成，也不冒充官方真题。',
+      '知识卡依据《计算机网络技术》（刘五苟，东北师范大学出版社）第 1—9 章及 25 个考纲考点整理；模块 01—05 均含三档练习，核心题库 150 题 + 23 个原缺口考点补齐题 69 题；挑战关以近十年 408 真题为主（含少量 2009—2016 早年真题），模块 1 因卡内 408 真题不足，保留 8 道牛客网真题·难题；模块 06—10 为 W2 课前讲义五张知识卡（数据通信与性能指标、传输介质与复用、数据交换、网络互联设备与层次、以太网/CSMA/CD/VLAN），每模块 3 档 × 10 题 = 150 题（基础 50 题为知识卡教材同步补写；提升 50 题为知识卡过渡题与牛客网专项练习题；挑战 50 题为教材范围内 408 真题 12 道（教材未涉及的 408 题已剔除）+ 知识卡综合应用题自编 38 道）；每题标明出处，自编综合应用题已如实标注，不是程序随机生成，也不冒充官方真题。',
   },
   ds: {
     id: 'ds',
+    kind: 'tiers',
     short: '数据结构',
     name: '数据结构',
     english: 'Data Structures',
@@ -61,6 +72,7 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
   },
   db: {
     id: 'db',
+    kind: 'tiers',
     short: '数据库',
     name: '数据库原理',
     english: 'Database Systems',
@@ -71,6 +83,27 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     mock: DB_MOCK,
     sourceNote:
       '知识卡依据《数据库原理（第四版）》第 1—9 章整理；25 个考纲考点已全部并入 5 个知识点模块，核心题库 150 题 + 原缺口考点补齐题 3 题；挑战关选自自考 04735 真题，模块 2 因卡内真题不足，保留 1 道早年真题与 3 道牛客网真题·难题；每题标明出处，不是程序随机生成，也不冒充官方真题。',
+  },
+  english: {
+    id: 'english',
+    kind: 'paper',
+    short: '学位英语',
+    name: '学位英语',
+    english: 'Degree English',
+    desc: '模拟卷（二）客观题：Part I 词汇与语法 20 题、Part II 阅读理解 4 篇 20 题、Part III 完形填空 10 题；翻译与写作为线下主观题',
+    textbook: '《成人高等教育本科生学士学位英语水平考试大纲（非英语专业）第二版》',
+    modules: [],
+    allQuestions: ENGLISH_ALL_QUESTIONS,
+    mock: {
+      id: 'mock',
+      name: '模拟卷（二）客观题限时模考',
+      pass: ENGLISH_PAPER.pass,
+      minutes: ENGLISH_PAPER.minutes,
+      questions: ENGLISH_QUESTIONS,
+    },
+    paper: ENGLISH_PAPER,
+    sourceNote:
+      '《学位英语全真模拟卷（二）》为自编模拟卷（非西北大学官方真题），题型按学位办确认结构（2026-11-08 用户提供）整理，难度参考 CET-4；网站收录 50 道客观题（满分 40 分），每题附解析并如实标注来源；Part IV 汉译英、Part V 英译汉、Part VI 短文写作（60 分）为主观题，不收录在网站，使用纸质 PDF 线下完成并对照《答案与解析》自评。',
   },
 };
 

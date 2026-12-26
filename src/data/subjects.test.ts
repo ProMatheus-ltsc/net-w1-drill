@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SUBJECT_ORDER, SUBJECTS, TIER_ORDER } from './subjects';
+import { SUBJECT_ORDER, SUBJECTS, TIER_ORDER, TIER_SUBJECTS } from './subjects';
 import { REBUILT_COVERAGE, type RebuiltModuleCoverage } from './coverage';
 import { SYLLABUS } from './syllabus';
 import { W2_COVERAGE } from './network-w2';
@@ -7,16 +7,17 @@ import { emptyModuleProgress, emptyRoot, emptyState, normalizeRoot } from '../st
 import { modulePreviewDone, previewDoneCount } from '../state/selectors';
 
 describe('multi-subject fixed question bank', () => {
-  it('has exactly 3 subjects: network with 10 modules (W1 01—05 + W2 06—10), ds/db with 5 modules, three tiers and 20-question mock', () => {
-    expect(SUBJECT_ORDER).toEqual(['network', 'ds', 'db']);
-    expect(SUBJECT_ORDER).toHaveLength(3);
+  it('has 3 tier subjects (network 10 modules W1+W2, ds/db 5 modules, three tiers, 20-question mock) plus English paper subject', () => {
+    expect(SUBJECT_ORDER).toEqual(['network', 'ds', 'db', 'english']);
+    expect(TIER_SUBJECTS).toEqual(['network', 'ds', 'db']);
     // 「计网 W2」不再是独立科目/独立卡片
     expect((SUBJECTS as Record<string, unknown>).networkW2).toBeUndefined();
     expect(SUBJECTS.network.modules.map((m) => m.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     expect(SUBJECTS.network.modules.slice(0, 5).every((m) => m.title.startsWith('W1 · '))).toBe(true);
     expect(SUBJECTS.network.modules.slice(5).every((m) => m.title.startsWith('W2 · '))).toBe(true);
-    for (const id of SUBJECT_ORDER) {
+    for (const id of TIER_SUBJECTS) {
       const s = SUBJECTS[id];
+      expect(s.kind).toBe('tiers');
       expect(s.modules).toHaveLength(id === 'network' ? 10 : 5);
       for (const mod of s.modules) {
         for (const tier of TIER_ORDER) {
@@ -38,6 +39,21 @@ describe('multi-subject fixed question bank', () => {
         expect(q.source.length).toBeGreaterThan(0);
         expect(q.explain.length).toBeGreaterThan(0);
       }
+    }
+    // 学位英语：整卷型科目，无知识点模块，网站收录模拟卷（二）50 道客观题
+    const en = SUBJECTS.english;
+    expect(en.kind).toBe('paper');
+    expect(en.modules).toHaveLength(0);
+    expect(en.mock.questions).toHaveLength(50);
+    expect(Object.values(en.allQuestions)).toHaveLength(50);
+    expect(en.paper!.questionIds).toHaveLength(50);
+    expect(en.paper!.parts.map((p) => p.questionIds.length)).toEqual([20, 20, 10]);
+    for (const q of Object.values(en.allQuestions)) {
+      expect(q.options).toHaveLength(4);
+      expect(q.answer).toBeGreaterThanOrEqual(0);
+      expect(q.answer).toBeLessThan(4);
+      expect(q.source).toContain('非官方真题');
+      expect(q.explain.length).toBeGreaterThan(0);
     }
   });
 
@@ -65,33 +81,36 @@ describe('multi-subject fixed question bank', () => {
     expect(root.subjects.network.progress['1'].basic.passed).toBe(true);
     expect(root.subjects.ds.learned).toEqual([]);
     expect(root.subjects.db.learned).toEqual([]);
-    expect(Object.keys(root.subjects).sort()).toEqual(['db', 'ds', 'network']);
+    expect(Object.keys(root.subjects).sort()).toEqual(['db', 'ds', 'english', 'network']);
     expect(normalizeRoot(emptyRoot())).toEqual(emptyRoot());
   });
 
   it('requires all tiers for simple modules and basic only for complex modules as preview', () => {
     const net = SUBJECTS.network;
-    expect(net.modules.map((m) => m.preview)).toEqual(['full', 'full', 'basic', 'full', 'basic', 'full', 'basic', 'basic', 'full', 'full']);
+    // W1 模块 01—05：提升/挑战关为后续课次内容，课前统一只要求基础关；
+    // W2 模块 06—10：02/03 三档全过，01/04/05 挑战关含 408 计算/图题，课前只要求基础关
+    expect(net.modules.map((m) => m.preview)).toEqual(['basic', 'basic', 'basic', 'basic', 'basic', 'basic', 'full', 'full', 'basic', 'basic']);
     expect(SUBJECTS.ds.modules.map((m) => m.preview)).toEqual(['full', 'basic', 'basic', 'basic', 'basic']);
     expect(SUBJECTS.db.modules.map((m) => m.preview)).toEqual(['full', 'basic', 'full', 'basic', 'basic']);
 
     const passedAllButChallenge = { ...emptyModuleProgress(), basic: { best: 9, passed: true, attempts: 1 }, improve: { best: 9, passed: true, attempts: 1 } };
     const basicOnly = { ...emptyModuleProgress(), basic: { best: 9, passed: true, attempts: 1 } };
-    let state = { ...emptyState(), progress: { '1': passedAllButChallenge, '3': basicOnly } };
+    let state = { ...emptyState(), progress: { '7': passedAllButChallenge, '3': basicOnly } };
     expect(modulePreviewDone(state, net.modules[0])).toBe(false);
+    expect(modulePreviewDone(state, net.modules[6])).toBe(false);
     expect(modulePreviewDone(state, net.modules[2])).toBe(true);
     expect(previewDoneCount(state, net.modules)).toBe(1);
 
     state = {
       ...state,
-      progress: { ...state.progress, '1': { ...passedAllButChallenge, challenge: { best: 8, passed: true, attempts: 1 } } },
+      progress: { ...state.progress, '7': { ...passedAllButChallenge, challenge: { best: 8, passed: true, attempts: 1 } } },
     };
-    expect(modulePreviewDone(state, net.modules[0])).toBe(true);
+    expect(modulePreviewDone(state, net.modules[6])).toBe(true);
     expect(previewDoneCount(state, net.modules)).toBe(2);
   });
 
   it('uses Nowcoder transitional questions or declared card transitions for improve tiers', () => {
-    for (const id of SUBJECT_ORDER) {
+    for (const id of TIER_SUBJECTS) {
       const modules = SUBJECTS[id].modules;
       const improve = modules.flatMap((m) => m.levels.improve);
       const challenge = modules.flatMap((m) => m.levels.challenge);
@@ -110,7 +129,7 @@ describe('multi-subject fixed question bank', () => {
   it('challenge tiers use real exam questions, declared Nowcoder hard questions, or declared authored syllabus applications', () => {
     const nowcoderNodes = new Set(['network-01', 'db-02']);
     let nowcoderCount = 0;
-    for (const id of SUBJECT_ORDER) {
+    for (const id of TIER_SUBJECTS) {
       const modules = SUBJECTS[id].modules;
       expect(modules.flatMap((m) => m.levels.challenge).length).toBeGreaterThanOrEqual(50);
       for (const mod of modules) {
@@ -207,7 +226,7 @@ describe('multi-subject fixed question bank', () => {
   });
 
   it('integrates all 25 syllabus points into the 5 knowledge modules and gives every new point three-tier questions', () => {
-    for (const id of SUBJECT_ORDER) {
+    for (const id of TIER_SUBJECTS) {
       const points = SYLLABUS[id];
       const modules = SUBJECTS[id].modules;
       expect(points).toHaveLength(25);
@@ -231,6 +250,6 @@ describe('multi-subject fixed question bank', () => {
         }
       }
     }
-    expect(SUBJECT_ORDER.reduce((n, id) => n + SYLLABUS[id].filter((p) => p.status === 'missing').length, 0)).toBe(28);
+    expect(TIER_SUBJECTS.reduce((n, id) => n + SYLLABUS[id].filter((p) => p.status === 'missing').length, 0)).toBe(28);
   });
 });

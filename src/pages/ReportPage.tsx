@@ -4,7 +4,7 @@ import { useStudy } from '../state/StudyContext';
 import { formatSeconds, percent } from '../state/study';
 import { last7, learnedCount, nextAdvice, nextTask, passedCount, totalTiers, weakTopics, wrongCount } from '../state/selectors';
 
-export function ReportPage() {
+function TierReportPage() {
   const { state, subject } = useStudy();
   const modules = subject.modules;
   const MOCK = subject.mock;
@@ -115,4 +115,126 @@ export function ReportPage() {
       </div>
     </div>
   );
+}
+
+/** 整卷型科目（学位英语）报告：按题型统计客观题正确率，主观题不判分 */
+function PaperReport() {
+  const { state, subject } = useStudy();
+  const MOCK = subject.mock;
+  const paper = subject.paper!;
+  const topics = weakTopics(state);
+  const weak = topics.filter((t) => t.total >= 2 && t.acc < 0.8);
+  const week = last7(state);
+  const maxWeek = Math.max(1, ...week.map((d) => d.count));
+  const attempts = state.attempts.slice(0, 8);
+  const answered = topics.reduce((n, t) => n + t.total, 0);
+  const correct = topics.reduce((n, t) => n + t.correct, 0);
+  const hasData = answered > 0 || state.attempts.length > 0;
+  const partName = (partId?: string) => paper.parts.find((pp) => pp.id === partId)?.name ?? '模拟卷练习';
+
+  return (
+    <div className="page">
+      <div className="topline">
+        <div>
+          <h2>{subject.name} · 学习报告 · 弱项诊断</h2>
+          <p>只统计你已经做过的客观题；数据来自按部分练习、错题重练与限时模考（主观题不判分）。</p>
+        </div>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <Link className="btn ghost small" to="/practice">去练习</Link>
+          <Link className="btn primary small" to="/mock">去模考</Link>
+        </div>
+      </div>
+
+      {!hasData ? (
+        <div className="empty card">
+          <h3>还没有学习记录</h3>
+          <p>按部分练一轮模拟卷，或做一次整卷限时模考，这里就会生成分题型正确率和下一步建议。</p>
+          <Link className="btn primary" to="/practice">去模拟卷练习</Link>
+        </div>
+      ) : (
+        <>
+          <div className="report-grid">
+            <div className="stat"><span>已答客观题</span><strong>{answered}<small>题次</small></strong></div>
+            <div className="stat"><span>综合正确率</span><strong>{answered ? percent(correct / Math.max(1, answered), 1) : 0}<small>%</small></strong></div>
+            <div className="stat"><span>待复习错题</span><strong>{wrongCount(state)}<small>道</small></strong></div>
+            <div className="stat"><span>模考最佳</span><strong>{state.mockBest}<small>/ {MOCK.questions.length}</small></strong></div>
+          </div>
+
+          <div className="report-card card">
+            <h3>分题型正确率</h3>
+            {topics.length === 0 ? (
+              <p className="muted" style={{ fontSize: 12.5, margin: 0 }}>还没有按题型统计的作答；先做一轮练习。</p>
+            ) : (
+              topics.map((t) => (
+                <div className="topic-row" key={t.name}>
+                  <span className="tname" title={t.name}>{t.name}</span>
+                  <div className="topic-bar"><i className={t.acc < 0.8 ? 'low' : ''} style={{ width: `${Math.round(t.acc * 100)}%` }} /></div>
+                  <b>{t.correct}/{t.total} · {Math.round(t.acc * 100)}%</b>
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="report-card card">
+            <h3>近 7 天练习量</h3>
+            <div className="heatmap">
+              {week.map((d) => (
+                <div className="heat-col" key={d.key}>
+                  <div className="heat-bar" style={{ height: `${Math.max(4, Math.round((d.count / maxWeek) * 62))}px` }} />
+                  <small>{d.label}</small>
+                  <small style={{ color: 'var(--navy)', fontWeight: 700 }}>{d.count} 题</small>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="report-card card">
+            <h3>下一步怎么练</h3>
+            <div className="advice">
+              <b>{weak.length ? `优先补：${weak[0].name}` : state.mockBest < MOCK.pass ? '先去整卷限时模考' : '客观题已达目标线'}</b><br />
+              {weak.length
+                ? `先回「模拟卷练习」做对应部分，把错题重练到连续答对 2 次；再整卷限时模考检验。主观题用纸质 PDF 完成，对照《答案与解析》自评。`
+                : state.mockBest < MOCK.pass
+                  ? `按部分练习后，用 ${MOCK.minutes} 分钟做一次整卷限时模考，目标 ${MOCK.pass}/${MOCK.questions.length}（及格参考）；错题进错题本后及时清掉。`
+                  : `继续用错题复习保持手感；主观题（汉译英、英译汉、短文写作）用纸质 PDF 限时完成并对照答案自评。`}
+              {weak.length > 1 && <><br />其他正确率偏低：{weak.slice(1).map((t) => t.name).join('、')}。</>}
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+              <Link className="btn ghost small" to="/practice">按部分练习</Link>
+              <Link className="btn ghost small" to="/wrong">清错题</Link>
+              <Link className="btn ghost small" to="/mock">整卷限时模考</Link>
+            </div>
+          </div>
+
+          <div className="report-card card">
+            <h3>最近 8 次练习记录</h3>
+            {attempts.length === 0 ? (
+              <p className="muted" style={{ fontSize: 12.5, margin: 0 }}>暂无练习记录。</p>
+            ) : (
+              attempts.map((a) => (
+                <div className="attempt-row" key={`${a.at}-${a.type}-${a.tier ?? ''}`}>
+                  <span className="an">
+                    {a.type === 'mock' ? '限时模考' : a.type === 'paper' ? `模拟卷·${partName(a.part)}` : '错题重练'}
+                    {' · '}{new Date(a.at).toLocaleDateString('zh-CN', { month: 'numeric', day: 'numeric' })}
+                    {' · '}{formatSeconds(a.seconds)}
+                  </span>
+                  <span className="asc">{a.score}/{a.total}（{Math.round((a.score / a.total) * 100)}%）</span>
+                </div>
+              ))
+            )}
+          </div>
+        </>
+      )}
+
+      <div className="source-note">
+        <b>计分说明：</b>本卷为自编模拟卷（二），非官方真题；网站只统计 {MOCK.questions.length} 道客观题，正确率、错题与模考成绩均按正确题数计（不折算卷面分），主观题 60 分不判分。报告仅反映本站已完成练习，不代表正式考试成绩。
+      </div>
+    </div>
+  );
+}
+
+export function ReportPage() {
+  const { subject } = useStudy();
+  if (subject.kind === 'paper') return <PaperReport />;
+  return <TierReportPage />;
 }

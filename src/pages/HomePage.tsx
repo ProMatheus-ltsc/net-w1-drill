@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 import { BookOpen, ListChecks, RotateCcw, Timer, BarChart3 } from 'lucide-react';
 import { useStudy } from '../state/StudyContext';
-import { LEVELS, SUBJECT_ORDER, SUBJECTS, TIER_ORDER, passLine } from '../data/subjects';
+import { LEVELS, TIER_ORDER, passLine } from '../data/subjects';
+import { SubjectGrid } from '../components/SubjectGrid';
+import { EnglishHome } from './EnglishHome';
 import {
   last7,
   learnedCount,
@@ -14,7 +16,8 @@ import {
 } from '../state/selectors';
 
 export function HomePage() {
-  const { state, user, subject, subjectId, subjectStates, setSubjectId } = useStudy();
+  const { state, user, subject } = useStudy();
+  if (subject.kind === 'paper') return <EnglishHome />;
   const modules = subject.modules;
   const lc = learnedCount(state);
   const pc = passedCount(state, modules);
@@ -79,42 +82,7 @@ export function HomePage() {
         </div>
       )}
 
-      <section className="subject-home">
-        <div className="section-head compact">
-          <div>
-            <h2>学位考试专业课</h2>
-            <p>三科各自独立的知识点、三档题库、错题本与模考；账号共用，切换科目不影响彼此进度。</p>
-          </div>
-        </div>
-        <div className="subject-grid">
-          {SUBJECT_ORDER.map((id) => {
-            const s = SUBJECTS[id];
-            const st = subjectStates[id];
-            const passed = passedCount(st, s.modules);
-            const pre = previewDoneCount(st, s.modules);
-            const active = id === subjectId;
-            return (
-              <button
-                key={id}
-                type="button"
-                className={`subject-card card ${active ? 'active' : ''}`}
-                onClick={() => setSubjectId(id)}
-              >
-                <div className="subject-card-top">
-                  <span className="subject-tag">{s.short}</span>
-                  {active && <span className="subject-now">当前学习</span>}
-                </div>
-                <h3>{s.name}</h3>
-                <p>{s.desc}</p>
-                <div className="subject-card-foot">
-                  <span>预习 {pre}/{s.modules.length}</span>
-                  <span>关卡 {passed}/{totalTiers(s.modules)}</span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+      <SubjectGrid />
 
       <section className="hero">
         <div className="hero-copy">

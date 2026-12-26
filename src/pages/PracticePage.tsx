@@ -5,6 +5,7 @@ import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, emptyModuleProgress, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
 import { getModuleProgress, isPreviewTier, modulePassedCount, previewDoneCount, tierUnlocked } from '../state/selectors';
 import { TagChips } from '../components/TagChips';
+import { PaperPracticePage } from './PaperPracticePage';
 
 type Round = {
   moduleId: number | null;
@@ -27,7 +28,7 @@ function wrongQuestionList(state: StudyState, allQuestions: Record<string, Quest
     .slice(0, 10);
 }
 
-export function PracticePage() {
+function TierPracticePage() {
   const { moduleId: moduleParam, level } = useParams<{ moduleId?: string; level?: string }>();
   const navigate = useNavigate();
   const { state, commit, subject } = useStudy();
@@ -406,4 +407,11 @@ function ResultView({ round, onRetry, onNext, nextTier }: {
       </div>
     </div>
   );
+}
+
+/** 三科专业课走知识点模块三档练习；整卷型科目（学位英语）走模拟卷按部分练习 */
+export function PracticePage() {
+  const { subject } = useStudy();
+  if (subject.kind === 'paper') return <PaperPracticePage />;
+  return <TierPracticePage />;
 }

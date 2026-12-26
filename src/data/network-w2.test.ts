@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SUBJECT_ORDER, SUBJECTS } from './subjects';
+import { SUBJECT_ORDER, SUBJECTS, TIER_SUBJECTS } from './subjects';
 import { W2_ALL_QUESTIONS, W2_COVERAGE, W2_MODULES } from './network-w2';
 
 const CARD_TITLES = ['数据通信与性能指标', '传输介质与复用', '数据交换：电路、报文、分组', '网络互联设备与层次', '以太网、CSMA/CD 与 VLAN'];
@@ -10,8 +10,9 @@ const norm = (s: string) => s.replace(/\s+/g, '');
 const w2Modules = SUBJECTS.network.modules.filter((m) => m.id >= 6);
 
 describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 2027-01-02 课前讲义 5 张知识卡）', () => {
-  it('W2 不是独立科目：网站只有三科，W2 作为计网模块 06—10 存在，W1 模块 01—05 原样保留', () => {
-    expect(SUBJECT_ORDER).toEqual(['network', 'ds', 'db']);
+  it('W2 不是独立科目：三科专业课不变，W2 作为计网模块 06—10 存在，W1 模块 01—05 原样保留', () => {
+    expect(TIER_SUBJECTS).toEqual(['network', 'ds', 'db']);
+    expect(SUBJECT_ORDER).toEqual(['network', 'ds', 'db', 'english']);
     expect((SUBJECTS as Record<string, unknown>).networkW2).toBeUndefined();
     const net = SUBJECTS.network;
     expect(net.modules).toHaveLength(10);
@@ -26,8 +27,8 @@ describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 202
     expect(w2Modules).toHaveLength(5);
     expect(w2Modules.map((m) => m.title)).toEqual(CARD_TITLES.map((t) => `W2 · ${t}`));
     expect(w2Modules.map((m) => m.no)).toEqual(['06', '07', '08', '09', '10']);
-    // 与 W1 同口径：01/04/05 简单节点三档全过，02/03 复杂节点课前只要求基础关
-    expect(w2Modules.map((m) => m.preview)).toEqual(['full', 'basic', 'basic', 'full', 'full']);
+    // 三档全过按知识点难度定：02/03 挑战关为卡内自编概念题→三档全过；01/04/05 含 408 计算/图题→课前只要求基础关
+    expect(w2Modules.map((m) => m.preview)).toEqual(['basic', 'full', 'full', 'basic', 'basic']);
     for (const mod of w2Modules) {
       for (const tier of TIERS) {
         expect(mod.levels[tier], `${mod.no}/${tier}`).toHaveLength(10);
@@ -50,7 +51,7 @@ describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 202
     }
   });
 
-  it('题源如实标注：基础=知识卡教材同步；提升=知识卡过渡题/牛客专项练习；挑战=408 真题 28 道 + 自编综合应用题 22 道', () => {
+  it('题源如实标注：基础=知识卡教材同步；提升=知识卡过渡题/牛客专项练习；挑战=教材范围内 408 真题 12 道 + 自编综合应用题 38 道', () => {
     let exam408 = 0;
     let authoredChallenge = 0;
     let authoredBasic = 0;
@@ -77,8 +78,8 @@ describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 202
         }
       }
     }
-    expect(exam408).toBe(28);
-    expect(authoredChallenge).toBe(22);
+    expect(exam408).toBe(12);
+    expect(authoredChallenge).toBe(38);
     expect(authoredBasic).toBe(50);
     expect(authoredImprove).toBe(46);
     expect(nowcoder).toBe(4);
@@ -90,12 +91,13 @@ describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 202
 
   it('挑战关 408 真题出处不可与题库池矛盾，含原卷题图的题已如实标注', () => {
     const exams = w2Modules.flatMap((m) => m.levels.challenge.filter((q) => q.source.includes('408真题')));
-    // 2017—2026 年 15 道 + 2014—2016 年备用年份 13 道；每题年份题号唯一
+    // 仅保留教材涉及的 408 真题 12 道（2017—2026 年 6 道 + 2013—2016 年 6 道）；每题年份题号唯一
+    expect(exams.length).toBe(12);
     expect(new Set(exams.map((q) => q.source)).size).toBe(exams.length);
     const recent = exams.filter((q) => /^(2017|2018|2019|2020|2021|2022|2023|2024|2025|2026)年/.test(q.source));
-    expect(recent.length).toBe(15);
+    expect(recent.length).toBe(6);
     const figs = w2Modules.flatMap((m) => TIERS.flatMap((t) => m.levels[t].filter((q) => q.figure)));
-    expect(figs.length).toBe(9);
+    expect(figs.length).toBe(6);
     for (const q of figs) expect(q.source).toMatch(/^\d{4}年408真题第\d+题$/);
   });
 

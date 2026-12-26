@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, formatSeconds, percent, recordTopic, type Attempt, type MockLast } from '../state/study';
 import { TagChips } from '../components/TagChips';
+import { PassageBlock } from './PaperPracticePage';
 
 type Mode = 'idle' | 'running' | 'result';
 
 export function MockPage() {
   const { state, commit, subject } = useStudy();
   const MOCK = subject.mock;
+  const isPaper = subject.kind === 'paper' && Boolean(subject.paper);
   const [mode, setMode] = useState<Mode>('idle');
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Array<number | null>>(new Array(MOCK.questions.length).fill(null));
@@ -81,9 +83,19 @@ export function MockPage() {
     return (
       <div className="page">
         <div className="mock-intro card" style={{ maxWidth: 820, margin: '0 auto' }}>
-          <p className="eyebrow">限时模考 · {MOCK.questions.length} 题</p>
-          <h2>{subject.name} · 综合模考</h2>
-          <p>覆盖 {subject.modules.length} 个知识点模块；限时 {MOCK.minutes} 分钟，交卷后显示分数、正确率、用时与错题解析。答错会进入错题本，建议先完成三档练习再模考。</p>
+          {isPaper ? (
+            <>
+              <p className="eyebrow">限时模考 · {MOCK.questions.length} 题客观题</p>
+              <h2>{subject.name} · {subject.paper!.title}</h2>
+              <p>{subject.paper!.subtitle}。收录 Part I 词汇与语法 20 题、Part II 阅读理解 20 题、Part III 完形填空 10 题（卷面 40 分）；限时 {MOCK.minutes} 分钟，交卷后显示正确题数、正确率、用时与逐题解析。答错会进入错题本；Part IV—VI 翻译与写作为线下主观题，用纸质 PDF 完成并自评。</p>
+            </>
+          ) : (
+            <>
+              <p className="eyebrow">限时模考 · {MOCK.questions.length} 题</p>
+              <h2>{subject.name} · 综合模考</h2>
+              <p>覆盖 {subject.modules.length} 个知识点模块；限时 {MOCK.minutes} 分钟，交卷后显示分数、正确率、用时与错题解析。答错会进入错题本，建议先完成三档练习再模考。</p>
+            </>
+          )}
           <div className="mock-facts">
             <div className="mock-fact"><span>题量</span><b>{MOCK.questions.length} 题</b></div>
             <div className="mock-fact"><span>时限</span><b>{MOCK.minutes} 分钟</b></div>
@@ -92,9 +104,9 @@ export function MockPage() {
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="btn primary" onClick={start}>开始模考</button>
-            <Link className="btn ghost" to="/practice">先去练专项</Link>
+            <Link className="btn ghost" to="/practice">{isPaper ? '按部分先练' : '先去练专项'}</Link>
           </div>
-          <div className="source-note" style={{ marginTop: 16 }}>题目为固定题库，来源同三档练习；这里不再标出处，答题后统一显示解析。</div>
+          <div className="source-note" style={{ marginTop: 16 }}>{isPaper ? '题目为固定题库：自编模拟卷（二）客观题，非官方真题；主观题见纸质 PDF。答题后统一显示解析。' : '题目为固定题库，来源同三档练习；这里不再标出处，答题后统一显示解析。'}</div>
         </div>
       </div>
     );
@@ -116,6 +128,7 @@ export function MockPage() {
             </div>
           </div>
           <div className="progress quiz-progress"><i style={{ width: `${percent(answeredCount, MOCK.questions.length)}%` }} /></div>
+          {q.passage && <PassageBlock label={q.passageLabel} text={q.passage} />}
           <span className="q-topic">{q.topic}</span>
           <h2 className="q-title">{q.q}</h2>
           {q.figure && <div className="q-figure-note">原题含图：请对照 408 原卷题图作答（本站未附原图）</div>}
@@ -159,7 +172,13 @@ export function MockPage() {
         <div className="result-head">
           <div className="result-score">{correct}<small> / {MOCK.questions.length}</small></div>
           <h2>{pass ? '模考达标' : '还没到目标线'}</h2>
-          <p>{pass ? `达到 ${MOCK.pass}/${MOCK.questions.length} 目标线；继续看错题解析，把薄弱点补上。` : `目标是 ${MOCK.pass}/${MOCK.questions.length}；先看错题回看，再回对应知识点复习后重考。`}</p>
+          <p>{isPaper
+            ? pass
+              ? `达到客观题目标线 ${MOCK.pass}/${MOCK.questions.length}；继续看错题解析，主观题请用纸质 PDF 完成并自评。`
+              : `客观题目标是 ${MOCK.pass}/${MOCK.questions.length}；先看错题回看，再按部分回练后重考。`
+            : pass
+              ? `达到 ${MOCK.pass}/${MOCK.questions.length} 目标线；继续看错题解析，把薄弱点补上。`
+              : `目标是 ${MOCK.pass}/${MOCK.questions.length}；先看错题回看，再回对应知识点复习后重考。`}</p>
         </div>
         <div className="result-stats">
           <div className="result-stat"><span>正确率</span><b>{percent(correct, MOCK.questions.length)}%</b></div>
@@ -175,6 +194,12 @@ export function MockPage() {
                 <div className="ri-q">{q.q}</div>
                 <div className="ri-a">正确答案：{q.options[q.answer]}</div>
                 <div className="ri-exp">{q.explain}</div>
+                {q.passage && (
+                  <details className="ri-passage-wrap">
+                    <summary>查看材料</summary>
+                    <div className="ri-passage">{q.passage}</div>
+                  </details>
+                )}
                 <TagChips qid={q.id} />
               </div>
             ))}

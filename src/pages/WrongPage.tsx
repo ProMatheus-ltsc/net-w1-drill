@@ -25,8 +25,8 @@ export function WrongPage() {
       {items.length === 0 ? (
         <div className="empty card">
           <h3>错题本目前是空的</h3>
-          <p>在知识点小练或专项练习里答错的题，会自动进入这里。</p>
-          <Link className="btn ghost" to="/practice">去专项练习</Link>
+          <p>{subject.kind === 'paper' ? '在模拟卷按部分练习或限时模考里答错的题，会自动进入这里。' : '在知识点小练或专项练习里答错的题，会自动进入这里。'}</p>
+          <Link className="btn ghost" to="/practice">{subject.kind === 'paper' ? '去模拟卷练习' : '去专项练习'}</Link>
         </div>
       ) : (
         <div className="wrong-list">
@@ -37,6 +37,12 @@ export function WrongPage() {
                 <span className="wc-count">错 {w.count} 次 · 连续答对 {w.streak ?? 0}/2</span>
               </div>
               <h3>{q.q}</h3>
+              {q.passage && (
+                <details className="ri-passage-wrap">
+                  <summary>查看材料（{q.passageLabel ?? '阅读材料'}）</summary>
+                  <div className="ri-passage">{q.passage}</div>
+                </details>
+              )}
               <p>正确答案：<b>{q.options[q.answer]}</b></p>
               <p>{q.explain}</p>
               <div className="wc-status">{(w.streak ?? 0) >= 1 ? '还差 1 次连续答对即可移出' : '重练并答对后，连续答对次数 +1'}</div>

@@ -6,7 +6,7 @@ import { TagChips } from '../components/TagChips';
 import { moduleSyllabus } from '../data/syllabus';
 import { W2_COVERAGE } from '../data/network-w2';
 
-export function LearnPage() {
+function TierLearnPage() {
   const { state, commit, subject } = useStudy();
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -19,7 +19,7 @@ export function LearnPage() {
   const ans = state.mini[q.id];
   const done = state.learned.includes(mod.id);
   const last = idx === modules.length - 1;
-  const points = moduleSyllabus(subject.id, mod.id);
+  const points = subject.kind === 'tiers' ? moduleSyllabus(subject.id as 'network' | 'ds' | 'db', mod.id) : [];
   const w2Kps = points.length === 0 ? (W2_COVERAGE[String(mod.id)]?.kps ?? []) : [];
 
   const answerMini = (option: number) => {
@@ -160,6 +160,32 @@ export function LearnPage() {
             </div>
           </div>
         </article>
+      </div>
+    </div>
+  );
+}
+
+/** 整卷型科目（学位英语）没有知识点卡片，引导到模拟卷练习 */
+export function LearnPage() {
+  const { subject } = useStudy();
+  if (subject.kind !== 'paper') return <TierLearnPage />;
+  return (
+    <div className="page">
+      <div className="topline">
+        <div>
+          <h2>学位英语 · 暂无知识卡</h2>
+          <p>学位英语目前为模拟卷（二）客观题练习，不设知识点卡片，直接做卷即可。</p>
+        </div>
+      </div>
+      <div className="preview-summary card">
+        <div>
+          <b>去练模拟卷客观题</b>
+          <span>Part I 词汇与语法、Part II 阅读理解、Part III 完形填空共 50 题；可以按部分练习，也可以整卷限时模考。主观题（翻译、写作）使用纸质 PDF 线下完成。</span>
+        </div>
+      </div>
+      <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
+        <Link className="btn primary" to="/practice">模拟卷练习</Link>
+        <Link className="btn ghost" to="/mock">限时模考</Link>
       </div>
     </div>
   );

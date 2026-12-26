@@ -5,9 +5,11 @@ export type { TierId } from '../data/types';
 export type WrongItem = { count: number; streak: number; due: number; last: number; tag: string };
 export type TopicStat = { correct: number; total: number };
 export type Attempt = {
-  type: 'tier' | 'wrong' | 'mock';
+  type: 'tier' | 'wrong' | 'mock' | 'paper';
   moduleId?: number;
   tier?: TierId | 'wrong';
+  /** 整卷型科目（学位英语）按部分练习时的部分 id，如 part1 / part2 / part3 */
+  part?: string;
   score: number;
   total: number;
   seconds: number;
@@ -30,7 +32,7 @@ export type StudyState = {
   mockLast: MockLast | null;
 };
 
-export type SubjectId = 'network' | 'ds' | 'db';
+export type SubjectId = 'network' | 'ds' | 'db' | 'english';
 export type RootState = {
   version: 4;
   activeSubject: SubjectId;
@@ -63,7 +65,7 @@ export function emptyRoot(): RootState {
   return {
     version: 4,
     activeSubject: 'network',
-    subjects: { network: emptyState(), ds: emptyState(), db: emptyState() },
+    subjects: { network: emptyState(), ds: emptyState(), db: emptyState(), english: emptyState() },
   };
 }
 
@@ -194,7 +196,8 @@ export function normalizeRoot(value: unknown): RootState {
     const w2Raw = subjects.networkW2;
     const network = w2Raw !== undefined && w2Raw !== null ? mergeW2IntoNetwork(networkBase, normalizeState(w2Raw)) : networkBase;
     // 旧 activeSubject === 'networkW2' 的会话切回计网（W2 现为计网模块 06—10）
-    const active: SubjectId = d.activeSubject === 'ds' || d.activeSubject === 'db' ? d.activeSubject : 'network';
+    const active: SubjectId =
+      d.activeSubject === 'ds' || d.activeSubject === 'db' || d.activeSubject === 'english' ? d.activeSubject : 'network';
     return {
       version: 4,
       activeSubject: active,
@@ -202,6 +205,7 @@ export function normalizeRoot(value: unknown): RootState {
         network,
         ds: normalizeState(subjects.ds ?? emptyState()),
         db: normalizeState(subjects.db ?? emptyState()),
+        english: normalizeState(subjects.english ?? emptyState()),
       },
     };
   }

@@ -10,6 +10,10 @@ export type Question = {
   syllabusId?: string;
   /** 原题依赖原卷题图（本站未附原图，仅 408 真题等） */
   figure?: boolean;
+  /** 长材料（阅读理解文章 / 完形填空全文），显示在题干上方 */
+  passage?: string;
+  /** 材料标签，如 Passage 1 / 完形填空 */
+  passageLabel?: string;
 };
 
 export type TierId = 'basic' | 'improve' | 'challenge';

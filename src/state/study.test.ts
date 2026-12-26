@@ -41,7 +41,7 @@ describe('旧版独立「计网W2」状态一次性迁移到 network 模块 06�
     const root = normalizeRoot({ version: 4, activeSubject: 'networkW2', subjects: { network, networkW2: w2, ds: emptyState(), db: emptyState() } });
 
     expect(root.activeSubject).toBe('network');
-    expect(Object.keys(root.subjects).sort()).toEqual(['db', 'ds', 'network']);
+    expect(Object.keys(root.subjects).sort()).toEqual(['db', 'ds', 'english', 'network']);
     expect((root.subjects as Record<string, unknown>).networkW2).toBeUndefined();
 
     const n = root.subjects.network;
@@ -100,7 +100,7 @@ describe('旧版独立「计网W2」状态一次性迁移到 network 模块 06�
   it('没有旧 networkW2 时保持三科结构不变（不进迁移分支也会被规范化）', () => {
     const root = normalizeRoot({ version: 4, activeSubject: 'db', subjects: { network: emptyState(), ds: emptyState(), db: emptyState() } });
     expect(root.activeSubject).toBe('db');
-    expect(Object.keys(root.subjects).sort()).toEqual(['db', 'ds', 'network']);
+    expect(Object.keys(root.subjects).sort()).toEqual(['db', 'ds', 'english', 'network']);
     // 旧 activeSubject 值无效（如历史遗留）时回落到计网
     expect(normalizeRoot({ version: 4, activeSubject: 'unknown', subjects: {} }).activeSubject).toBe('network');
   });
