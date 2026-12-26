@@ -164,6 +164,11 @@ export function SubjectivePage() {
       ) : submission ? (
         <>
           <GradingPanel submission={submission} />
+          {submission.status === 'pending' && (
+            <div className="source-note" style={{ marginBottom: 14 }}>
+              批改前可以先展开下面每题底部的「给分点与参考」自查；批改完成后刷新本页即可看到逐题得分与点评。
+            </div>
+          )}
           {submission.status === 'graded' && submission.objective && (
             <div className="source-note" style={{ marginBottom: 14 }}>
               整卷参考目标 {ENGLISH_PASS_SCORE} / 100（合格线以正式通知为准）；本次为「{submission.source === 'mock' ? '整卷限时模考' : '主观题单独作答'}」，客观题与主观题得分均为模拟参考，不替代正式考试结果。

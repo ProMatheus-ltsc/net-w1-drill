@@ -69,7 +69,7 @@ export function GradingPanel({ submission }: { submission: EnglishSubmission }) 
         </>
       ) : (
         <p className="muted">
-          作答已保存到你的账号。AI 老师批改后，逐题得分与点评会显示在这里（刷新本页即可看到）；批改前可以先展开每题下方的「给分点与参考」自查。
+          作答已保存到你的账号。AI 老师批改后，逐题得分与点评会显示在这里（刷新本页即可看到）。
         </p>
       )}
     </section>
