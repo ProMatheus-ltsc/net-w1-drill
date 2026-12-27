@@ -98,28 +98,26 @@ function TierLearnPage() {
       <div className="learn-layout">
         <aside className="module-nav card">
           {isEnglish ? (() => {
-            const renderNavBtn = (m: (typeof modules)[number], extraTag?: string, isMastered = false) => {
-              const u = isMastered || nodeUnlocked(state, modules, m.id);
-              const um = unmetPrereqs(state, modules, m);
+            const renderNavBtn = (m: (typeof modules)[number], extraTag: string, ordinal: number) => {
+              const u = nodeUnlocked(state, modules, m.id);
               const mp = getModuleProgress(state, m.id);
               const passedN = modulePassedCount(state, m.id);
+              const isDone = state.learned.includes(m.id) || passedN === 3;
+              const dotText = !u ? '🔒' : isDone ? '✓' : String(ordinal);
               return (
                 <button
                   key={m.id}
                   type="button"
-                  className={`module-btn ${modules.findIndex((x) => x.id === m.id) === idx ? 'active' : ''} ${state.learned.includes(m.id) || passedN === 3 ? 'done' : ''} ${u ? '' : 'locked'}`}
+                  className={`module-btn ${modules.findIndex((x) => x.id === m.id) === idx ? 'active' : ''} ${isDone ? 'done' : ''} ${u ? '' : 'locked'}`}
                   onClick={() => { setActive(modules.findIndex((x) => x.id === m.id)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 >
-                  <span className="dot">{!u ? '🔒' : passedN === 3 || state.learned.includes(m.id) ? '✓' : m.no}</span>
+                  <span className="dot">{dotText}</span>
                   <span>
                     <span className="m-title">{m.title}</span>
                     <span className="m-sub">
-                      {extraTag && <b className="tag-chip">{extraTag} · </b>}
-                      {'提分专题 · 每档 4 题（答对 3 题过关）'}
-                      ` · 档 ${mp.basic.passed ? '✓' : '·'}/${mp.improve.passed ? '✓' : '·'}/${mp.challenge.passed ? '✓' : '·'}`
+                      <b className="tag-chip">{ordinal}号 · {extraTag}</b> · 每档 4 题（答对 3 题过关）
                     </span>
-                    {isMastered && <span className="m-sub" style={{ color: 'var(--teal, #0f766e)' }}>已掌握 · 免重复</span>}
-                    {!u && <span className="m-sub m-prereq-sub">需先过：{um.map((x) => shortTitle(x.title)).join('、')}</span>}
+                    <span className="m-sub">{`档 ${mp.basic.passed ? '✓' : '·'} / ${mp.improve.passed ? '✓' : '·'} / ${mp.challenge.passed ? '✓' : '·'}（基础/提升/挑战）`}</span>
                   </span>
                 </button>
               );
@@ -134,17 +132,17 @@ function TierLearnPage() {
                 <div className="module-group-head queue-group-head">
                   ① 当前提分专题队列（按最近模拟优先级排序，共 {queueMods.length} 个 · 已过 {queuePassed} 个）
                 </div>
-                {queueMods.map(({ item, mod }, i) => renderNavBtn(mod!, `${i + 1}号·${QUEUE_ORIGIN_LABEL[item.origin]}`))}
+                {queueMods.map(({ item, mod }, i) => renderNavBtn(mod!, QUEUE_ORIGIN_LABEL[item.origin], i + 1))}
                 {historyBoost.length > 0 && (
                   <>
                     <div className="module-group-head">已过关 / 历史提分专题</div>
-                    {historyBoost.map((m) => renderNavBtn(m, '历史已过关'))}
+                    {historyBoost.map((m, i) => renderNavBtn(m, '历史已过关', i + 1))}
                   </>
                 )}
                 {extraBoost.length > 0 && (
                   <>
                     <div className="module-group-head">考后新提分专题（71—150 预留）</div>
-                    {extraBoost.map((m) => renderNavBtn(m, '考后定制'))}
+                    {extraBoost.map((m, i) => renderNavBtn(m, '考后定制', i + 1))}
                   </>
                 )}
 
@@ -175,7 +173,7 @@ function TierLearnPage() {
 
         <article className="lesson card" id="lesson-top">
           <div className="lesson-meta">
-            <span className="pill">知识点 {mod.no} / {String(modules.length).padStart(2, '0')}</span>
+            <span className="pill">{isEnglish ? `提分专题 ${idx + 1} / ${modules.length}` : `知识点 ${mod.no} / ${String(modules.length).padStart(2, '0')}`}</span>
             <span className="pill">{mod.preview === 'full' ? '重点 · 三档全通关' : '基础 · 基础关必过'}</span>
             <span className="pill orange">{mod.minutes}</span>
             <span className="pill gray">来源：{mod.source}</span>

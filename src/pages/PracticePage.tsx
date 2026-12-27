@@ -295,7 +295,7 @@ function PracticeOverview() {
     return (
       <article key={mod.id} id={`kp-card-${mod.id}`} className={`kp-card card ${!unlocked ? 'locked' : ''} ${focusMod?.id === mod.id ? 'focused-card' : ''}`}>
         <div className="kp-head">
-          <div className="module-icon">{mod.no}</div>
+          <div className="module-icon">{isEnglish ? (modules.findIndex((x) => x.id === mod.id) + 1 || mod.no) : mod.no}</div>
           <div className="kp-title">
             <h3>{mod.title}</h3>
             <p>{mod.sub}</p>

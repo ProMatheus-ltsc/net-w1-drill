@@ -325,7 +325,9 @@ describe('第二阶段：滚动队列每日英语任务解析与快照固化', (
     const rEmpty = resolveEnglishTasksForDate(d, { today: d, progress: {}, snapshot: {} });
     expect(rEmpty.tasks[0].kind).toBe('mockReview');
     expect(rEmpty.tasks[0].nonBlocking).toBe(true);
-    expect(isEnglishTaskMet(rEmpty.tasks[0], {}, undefined)).toBe(true);
+    expect(isEnglishTaskMet(rEmpty.tasks[0], {}, undefined)).toBe(false); // 未确认不能自动算已达标
+    const confirmKey = rEmpty.tasks[0].key;
+    expect(isEnglishTaskMet(rEmpty.tasks[0], {}, { at: 1, nodes: [], englishDone: [confirmKey] })).toBe(true);
 
     // 模拟教师确认后更新队列：WEEKLY_TOPIC_QUEUES 或 CURRENT_TOPIC_QUEUE 变更后，未来普通日立即切到新队列（过去快照不变）
     const snapBefore = { '2027-01-03': rEmpty.code! };

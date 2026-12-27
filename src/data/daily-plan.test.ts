@@ -264,3 +264,13 @@ describe('英语 60 单点节点每日任务 + 分组/全日打卡 + 两组缺�
     expect(st.makeupFrom).toBe('2027-01-02');
   });
 });
+
+describe('回归：非强制任务不虚增英语已完成数', () => {
+  it('第 1 天未做任何英语任务时，已完成=0、已达标任务不提前算、落后/同步不出现超前几十项', () => {
+    const prog = planProgress('2026-12-27', {}, {} as never);
+    expect(prog.completedEnglish).toBe(0);
+    expect(prog.plannedEnglish).toBe(1);
+    expect(prog.englishDelta).toBeLessThanOrEqual(0);
+    expect(prog.englishDelta).toBeGreaterThanOrEqual(-1);
+  });
+});

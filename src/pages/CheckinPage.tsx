@@ -202,7 +202,7 @@ export function CheckinPage() {
           <div className="ck-node-tags">
             <span className="ck-sub ck-sub-english">学位英语</span>
             <span className="ck-mini-status info">{badgeText}</span>
-            <span className={`ck-mini-status ${met ? 'ok' : 'warn'}`}>{met ? (task.nonBlocking ? '自动达标 · 不卡人' : '已完成/达标') : task.mode === 'manual' ? '待我确认' : '未达标'}</span>
+            <span className={`ck-mini-status ${met || task.nonBlocking ? 'ok' : 'warn'}`}>{met ? (task.nonBlocking ? '已完成 · 不卡人' : '已完成/达标') : task.nonBlocking ? '选做回炉 · 不计缺卡' : task.mode === 'manual' ? '待我确认' : '未达标'}</span>
           </div>
           <b>{task.no} · {task.title}</b>
           <small>{task.source} · 预计 {task.minutes} 分钟 · 判定：{tierLabel}</small>
@@ -411,13 +411,13 @@ export function CheckinPage() {
         <div className="ck-progress-top">
           <div>
             <span className="ck-kicker">第 {progress.dayNumber > 0 && progress.dayNumber <= PLAN_TOTAL_DAYS ? progress.dayNumber : (progress.dayNumber === 0 ? 0 : PLAN_TOTAL_DAYS)} / {PLAN_TOTAL_DAYS} 天</span>
-            <h3>专业课 60 节点：已完成 {progress.completedNodes}/60 · 英语任务：已达标 {progress.completedEnglish}/{progress.totalEnglishPlanned} 项</h3>
+            <h3>专业课 60 节点：已完成 {progress.completedNodes}/60 · 英语任务：已完成 {progress.completedEnglish}/{progress.totalEnglishPlanned} 项</h3>
             <p className="ck-muted">
               专业课计划进度：应完成 {progress.plannedNodes} 个 · 实际完成 {progress.completedNodes} 个 ·{' '}
               {progress.delta > 0 ? <b className="ck-ahead">超前 {progress.delta} 个</b> : progress.delta < 0 ? <b className="ck-behind">落后 {Math.abs(progress.delta)} 个</b> : <b>与计划同步</b>}
             </p>
             <p className="ck-muted">
-              英语计划进度（截至今天）：应完成 {progress.plannedEnglish} 项 · 已达标 {progress.completedEnglish} 项 ·{' '}
+              英语计划进度（截至今天）：应完成 {progress.plannedEnglish} 项 · 实际完成 {progress.completedEnglish} 项 ·{' '}
               {progress.englishDelta > 0 ? <b className="ck-ahead">超前 {progress.englishDelta} 项</b> : progress.englishDelta < 0 ? <b className="ck-behind">落后 {Math.abs(progress.englishDelta)} 项</b> : <b>与计划同步</b>}
             </p>
             <p className="ck-muted">

@@ -307,7 +307,7 @@ function buildTaskFromCode(date: string, code: string, queue: QueueTopicRef[], i
     subject: 'english',
     kind: 'boostTopic',
     moduleId,
-    no: mod?.no ?? String(moduleId),
+    no: String(Math.max(1, queue.findIndex((q) => q.moduleId === moduleId) + 1)).padStart(2, '0'),
     title: `${titlePrefix}：${mod?.title ?? `专题 ${moduleId}`}`,
     source: mod?.source ?? '失分提分技巧专题（非官方真题）',
     minutes: 25,
@@ -488,7 +488,10 @@ export function isNodeRequirementMet(node: PlanNode, progress: ProgressLookup): 
 
 /** 英语任务是否达标：站内任务看对应模块档位通过；纸面/口练任务看 englishDone 手动确认（或已随英语分组打卡确认） */
 export function isEnglishTaskMet(task: PlanEnglishTask, progress: ProgressLookup, entry?: CheckinEntry): boolean {
-  if (task.nonBlocking) return true;
+  if (task.nonBlocking) {
+    if (task.kind === 'queueComplete') return true;
+    return Boolean(entry?.englishDone?.includes(task.key));
+  }
   if (entry?.englishDone?.includes(task.key)) return true;
   if (task.kind === 'weeklyMock') {
     // 周模拟完成只认对应 paperId 的交卷记录，卷二提交绝不让卷三误判完成
@@ -562,7 +565,7 @@ export function dayStateFor(date: string, today: string, checkins: CheckinMap, p
   const allMet = nodeCount === 0 ? true : metCount === nodeCount;
   const englishMetCount = day.englishTasks.filter((t) => isEnglishTaskMet(t, progress, rec)).length;
   const englishCount = day.englishTasks.length;
-  const englishAllMet = englishMetCount === englishCount;
+  const englishAllMet = englishCount === 0 || day.englishTasks.every((t) => t.nonBlocking || isEnglishTaskMet(t, progress, rec));
   const groups = groupFlagsFor(day, rec);
   const checked = groups.cs && groups.english;
   let status: DayStatus;
@@ -701,8 +704,8 @@ export function missedItems(today: string, checkins: CheckinMap, progress: Progr
     const csBad = day.nodes.filter((n) => !isNodeRequirementMet(n, progress));
     const unmetNodes = !csGroupOk ? unionNodes(day.nodes, csBad) : csBad;
     const csUnconfirmedOnly = csBad.length === 0 && !csGroupOk;
-    const enBad = day.englishTasks.filter((t) => !isEnglishTaskMet(t, progress, rec));
-    const pendingEnglish = !enGroupOk ? unionEnglish(day.englishTasks, enBad) : enBad;
+    const enBad = day.englishTasks.filter((t) => !t.nonBlocking && !isEnglishTaskMet(t, progress, rec));
+    const pendingEnglish = (!enGroupOk ? unionEnglish(day.englishTasks, enBad) : enBad).filter((t) => !t.nonBlocking);
     const englishUnconfirmedOnly = enBad.length === 0 && !enGroupOk && day.englishTasks.length > 0;
     const nodeMinutes = unmetNodes.reduce((s, n) => s + n.minutes, 0);
     const enMinutes = pendingEnglish.reduce((s, t) => s + t.minutes, 0);
@@ -824,8 +827,10 @@ export function planProgress(today: string, checkins: CheckinMap, progress: Prog
   const plannedNodes = days.filter((d) => d.date <= today).reduce((s, d) => s + d.nodes.length, 0);
   const completedNodes = PLAN_NODES.filter((n) => isNodeRequirementMet(n, progress)).length;
   const allEnglish = days.flatMap((d) => d.englishTasks);
-  const plannedEnglish = days.filter((d) => d.date <= today).reduce((s, d) => s + d.englishTasks.length, 0);
-  const completedEnglish = allEnglish.filter((t) => {
+  const dueDays = days.filter((d) => d.date <= today);
+  const plannedEnglish = dueDays.reduce((s, d) => s + d.englishTasks.filter((t) => !t.nonBlocking).length, 0);
+  const completedEnglish = dueDays.flatMap((d) => d.englishTasks).filter((t) => {
+    if (t.nonBlocking) return false;
     const rec = checkins[t.key.slice('english:'.length)];
     return isEnglishTaskMet(t, progress, rec);
   }).length;
