@@ -4,9 +4,9 @@ import { SUBJECTS } from './subjects';
 type Counts = { exam: number; ncHard: number; authored: number; ncImprove: number; improveAuthored: number };
 
 const EXPECTED: Record<'network' | 'ds' | 'db', Counts> = {
-  network: { exam: 77, ncHard: 6, authored: 97, ncImprove: 15, improveAuthored: 165 },
-  ds: { exam: 142, ncHard: 0, authored: 78, ncImprove: 30, improveAuthored: 190 },
-  db: { exam: 89, ncHard: 3, authored: 108, ncImprove: 25, improveAuthored: 175 },
+  network: { exam: 77, ncHard: 12, authored: 91, ncImprove: 116, improveAuthored: 64 },
+  ds: { exam: 142, ncHard: 0, authored: 78, ncImprove: 171, improveAuthored: 49 },
+  db: { exam: 89, ncHard: 3, authored: 108, ncImprove: 160, improveAuthored: 40 },
 };
 
 const EXAM_RE = /^\d{4}年(\d{1,2}月)?(408|04735)真题第\d+题$/;
@@ -53,6 +53,6 @@ describe('三科挑战/提升关真题装配', () => {
         }
       }
     }
-    expect(total).toBe(600);
+    expect(total).toBe(632);
   });
 });

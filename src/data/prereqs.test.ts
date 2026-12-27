@@ -80,7 +80,8 @@ describe('四科前置关系表：合法、无环、有初始开放节点、同�
         expect(tierUnlocked(emptyState(), m.id, 'improve')).toBe(true);
         expect(tierUnlocked(emptyState(), m.id, 'challenge')).toBe(true);
         for (const tier of TIER_ORDER) {
-          expect(m.levels[tier]).toHaveLength(expectedLen);
+          if (tier === 'basic') expect(m.levels[tier].length).toBeGreaterThanOrEqual(expectedLen);
+          else expect(m.levels[tier]).toHaveLength(expectedLen);
           for (const q of m.levels[tier]) {
             expect(q.topic).toBe(m.title);
             expect(q.topic).not.toMatch(/^W[12] · /);

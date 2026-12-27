@@ -83,8 +83,8 @@ describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 202
     expect(exam408).toBe(23);
     expect(authoredChallenge).toBe(27);
     expect(authoredBasic).toBe(50);
-    expect(authoredImprove).toBe(46);
-    expect(nowcoder).toBe(4);
+    expect(authoredImprove).toBe(21);
+    expect(nowcoder).toBe(29);
     expect(exam408 + authoredChallenge).toBe(50);
     // 每节点挑战关 10 题不重复；W2 全部 150 题题干不重复
     const stems = w2Modules.flatMap((m) => TIERS.flatMap((t) => m.levels[t].map((q) => norm(q.q))));

@@ -2555,16 +2555,16 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
     "w2n2b10"
    ],
    "improve": [
+    "nq-network-66495",
+    "nq-network-98480",
+    "nq-network-94989",
+    "nq-network-110303",
+    "nq-network-109518",
+    "nq-network-94783",
+    "nq-network-98117",
+    "nq-network-108829",
     "w2n2i01",
-    "w2n2i02",
-    "w2n2i03",
-    "w2n2i04",
-    "w2n2i05",
-    "w2n2i06",
-    "w2n2i07",
-    "w2n2i08",
-    "w2n2i09",
-    "w2n2i10"
+    "w2n2i02"
    ],
    "challenge": [
     "w2n2c01",
@@ -2610,36 +2610,6 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
    "w2n2b10": [
     "K5"
    ],
-   "w2n2i01": [
-    "K1"
-   ],
-   "w2n2i02": [
-    "K1"
-   ],
-   "w2n2i03": [
-    "K2"
-   ],
-   "w2n2i04": [
-    "K3"
-   ],
-   "w2n2i05": [
-    "K3"
-   ],
-   "w2n2i06": [
-    "K4"
-   ],
-   "w2n2i07": [
-    "K4"
-   ],
-   "w2n2i08": [
-    "K5"
-   ],
-   "w2n2i09": [
-    "K5"
-   ],
-   "w2n2i10": [
-    "K5"
-   ],
    "w2n2c01": [
     "K1"
    ],
@@ -2668,6 +2638,36 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
     "K5"
    ],
    "w2n2c10": [
+    "K5"
+   ],
+   "nq-network-66495": [
+    "K1"
+   ],
+   "nq-network-98480": [
+    "K1"
+   ],
+   "nq-network-94989": [
+    "K2"
+   ],
+   "nq-network-110303": [
+    "K3"
+   ],
+   "nq-network-109518": [
+    "K3"
+   ],
+   "nq-network-94783": [
+    "K4"
+   ],
+   "nq-network-98117": [
+    "K4"
+   ],
+   "nq-network-108829": [
+    "K5"
+   ],
+   "w2n2i01": [
+    "K5"
+   ],
+   "w2n2i02": [
     "K5"
    ]
   },
@@ -2757,16 +2757,16 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
     "w2n3b10"
    ],
    "improve": [
+    "nq-network-109491",
+    "nq-network-94571",
+    "nq-network-94541",
+    "nq-network-96581",
     "w2n3i01",
     "w2n3i02",
     "w2n3i03",
     "w2n3i04",
     "w2n3i05",
-    "w2n3i06",
-    "w2n3i07",
-    "w2n3i08",
-    "w2n3i09",
-    "w2n3i10"
+    "w2n3i06"
    ],
    "challenge": [
     "w2n3c01",
@@ -2812,36 +2812,6 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
    "w2n3b10": [
     "K5"
    ],
-   "w2n3i01": [
-    "K1"
-   ],
-   "w2n3i02": [
-    "K1"
-   ],
-   "w2n3i03": [
-    "K2"
-   ],
-   "w2n3i04": [
-    "K2"
-   ],
-   "w2n3i05": [
-    "K3"
-   ],
-   "w2n3i06": [
-    "K3"
-   ],
-   "w2n3i07": [
-    "K4"
-   ],
-   "w2n3i08": [
-    "K4"
-   ],
-   "w2n3i09": [
-    "K5"
-   ],
-   "w2n3i10": [
-    "K5"
-   ],
    "w2n3c01": [
     "K1"
    ],
@@ -2874,6 +2844,36 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
    "w2n3c10": [
     "K1",
     "K3"
+   ],
+   "nq-network-109491": [
+    "K1"
+   ],
+   "nq-network-94571": [
+    "K1"
+   ],
+   "nq-network-94541": [
+    "K2"
+   ],
+   "nq-network-96581": [
+    "K2"
+   ],
+   "w2n3i01": [
+    "K3"
+   ],
+   "w2n3i02": [
+    "K3"
+   ],
+   "w2n3i03": [
+    "K4"
+   ],
+   "w2n3i04": [
+    "K4"
+   ],
+   "w2n3i05": [
+    "K5"
+   ],
+   "w2n3i06": [
+    "K5"
    ]
   },
   "authored": {
@@ -2962,16 +2962,16 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
     "w2n4b10"
    ],
    "improve": [
-    "w2n4i01",
-    "w2n4i02",
-    "w2n4i03",
-    "w2n4i04",
-    "w2n4i05",
-    "w2n4i06",
-    "w2n4i07",
-    "w2n4i08",
-    "w2n4i09",
-    "w2n4i10"
+    "nq-network-87837",
+    "nq-network-96754",
+    "nq-network-66604",
+    "nq-network-2386014",
+    "nq-network-56752",
+    "nq-network-94152",
+    "nq-network-96519",
+    "nq-network-109552",
+    "nq-network-10824796",
+    "nq-network-109396"
    ],
    "challenge": [
     "w2n4c01",
@@ -3017,37 +3017,6 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
    "w2n4b10": [
     "K5"
    ],
-   "w2n4i01": [
-    "K1"
-   ],
-   "w2n4i02": [
-    "K1"
-   ],
-   "w2n4i03": [
-    "K2"
-   ],
-   "w2n4i04": [
-    "K3"
-   ],
-   "w2n4i05": [
-    "K4"
-   ],
-   "w2n4i06": [
-    "K5"
-   ],
-   "w2n4i07": [
-    "K4",
-    "K5"
-   ],
-   "w2n4i08": [
-    "K1"
-   ],
-   "w2n4i09": [
-    "K3"
-   ],
-   "w2n4i10": [
-    "K4"
-   ],
    "w2n4c01": [
     "K3",
     "K5"
@@ -3086,6 +3055,37 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
    ],
    "w2n4c10": [
     "K3"
+   ],
+   "nq-network-87837": [
+    "K1"
+   ],
+   "nq-network-96754": [
+    "K1"
+   ],
+   "nq-network-66604": [
+    "K2"
+   ],
+   "nq-network-2386014": [
+    "K3"
+   ],
+   "nq-network-56752": [
+    "K4"
+   ],
+   "nq-network-94152": [
+    "K5"
+   ],
+   "nq-network-96519": [
+    "K4",
+    "K5"
+   ],
+   "nq-network-109552": [
+    "K1"
+   ],
+   "nq-network-10824796": [
+    "K3"
+   ],
+   "nq-network-109396": [
+    "K4"
    ]
   },
   "authored": {
@@ -3186,16 +3186,16 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
     "w2n5b10"
    ],
    "improve": [
+    "nq-network-69140",
+    "nq-network-6042",
+    "nq-network-94167",
+    "nq-network-165102",
+    "nq-network-93940",
+    "nq-network-88329",
     "w2n5i01",
     "w2n5i02",
     "w2n5i03",
-    "w2n5i04",
-    "w2n5i05",
-    "w2n5i06",
-    "w2n5i07",
-    "w2n5i08",
-    "w2n5i09",
-    "w2n5i10"
+    "w2n5i04"
    ],
    "challenge": [
     "w2n5c01",
@@ -3241,36 +3241,6 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
    "w2n5b10": [
     "K5"
    ],
-   "w2n5i01": [
-    "K1"
-   ],
-   "w2n5i02": [
-    "K2"
-   ],
-   "w2n5i03": [
-    "K2"
-   ],
-   "w2n5i04": [
-    "K3"
-   ],
-   "w2n5i05": [
-    "K3"
-   ],
-   "w2n5i06": [
-    "K4"
-   ],
-   "w2n5i07": [
-    "K4"
-   ],
-   "w2n5i08": [
-    "K5"
-   ],
-   "w2n5i09": [
-    "K5"
-   ],
-   "w2n5i10": [
-    "K2"
-   ],
    "w2n5c01": [
     "K4"
    ],
@@ -3300,6 +3270,36 @@ export const W2_COVERAGE: Record<string, W2ModuleCoverage> = {
     "K5"
    ],
    "w2n5c10": [
+    "K2"
+   ],
+   "nq-network-69140": [
+    "K1"
+   ],
+   "nq-network-6042": [
+    "K2"
+   ],
+   "nq-network-94167": [
+    "K2"
+   ],
+   "nq-network-165102": [
+    "K3"
+   ],
+   "nq-network-93940": [
+    "K3"
+   ],
+   "nq-network-88329": [
+    "K4"
+   ],
+   "w2n5i01": [
+    "K4"
+   ],
+   "w2n5i02": [
+    "K5"
+   ],
+   "w2n5i03": [
+    "K5"
+   ],
+   "w2n5i04": [
     "K2"
    ]
   },

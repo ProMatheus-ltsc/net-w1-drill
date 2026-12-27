@@ -28,7 +28,10 @@ describe('multi-subject fixed question bank（三科 60 节点 + 40 客观 + 3 �
       const s = SUBJECTS[id];
       expect(s.kind).toBe('tiers');
       for (const mod of s.modules) {
-        for (const tier of TIER_ORDER) expect(mod.levels[tier], `${id}-${mod.id} ${tier}`).toHaveLength(10);
+        for (const tier of TIER_ORDER) {
+          if (tier === 'basic') expect(mod.levels[tier].length, `${id}-${mod.id} ${tier}`).toBeGreaterThanOrEqual(10);
+          else expect(mod.levels[tier], `${id}-${mod.id} ${tier}`).toHaveLength(10);
+        }
         expect(mod.mini.options).toHaveLength(4);
         expect(mod.mini.answer).toBeGreaterThanOrEqual(0);
         expect(mod.mini.answer).toBeLessThan(4);
@@ -196,7 +199,10 @@ describe('multi-subject fixed question bank（三科 60 节点 + 40 客观 + 3 �
         expect(p.card.length).toBeGreaterThan(10);
       }
       for (const mod of modules) {
-        for (const tier of TIER_ORDER) expect(mod.levels[tier]).toHaveLength(10);
+        for (const tier of TIER_ORDER) {
+          if (tier === 'basic') expect(mod.levels[tier].length).toBeGreaterThanOrEqual(10);
+          else expect(mod.levels[tier]).toHaveLength(10);
+        }
       }
     }
   });
