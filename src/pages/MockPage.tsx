@@ -279,13 +279,13 @@ export function MockPage() {
             <WeeklyMockReminderBar />
             <p>
               所有模拟卷统一按学位办确认题型结构：Part I 词汇语法（10 分）、Part II 阅读（20 分）、Part III 完形（10 分）、Part IV 汉译英（20 分）、Part V 英译汉（20 分）、Part VI 写作（20 分，120 词左右）。
-              限时 {activeMinutes} 分钟；每周六 14:00（北京时间）定时解锁一套新平行模拟卷，均为平行难度自编模拟卷（非官方真题）。未解锁试卷不会显示题干或文章。
+              限时 {activeMinutes} 分钟；已配置的周模拟卷在对应周六 14:00（北京时间）定时解锁，暂未预置新卷的周六按最新模考结果定制中（期间不记缺卡）。均为平行难度自编模拟卷（非官方真题）。未解锁试卷不会显示题干或文章。
             </p>
             <div className="mock-facts">
-              <div className="mock-fact"><span>每套题量</span><b>57 题（客观 50 + 主观 7）</b></div>
+              <div className="mock-fact"><span>每套题量</span><b>{activeQuestions.length + subjItems.length} 题（客观 {activeQuestions.length} + 主观 {subjItems.length}）</b></div>
               <div className="mock-fact"><span>时限</span><b>120 分钟（标准）</b></div>
               <div className="mock-fact"><span>满分</span><b>{ENGLISH_FULL_SCORE} 分</b></div>
-              <div className="mock-fact"><span>周卷开启</span><b>每周六 14:00</b></div>
+              <div className="mock-fact"><span>周卷开启</span><b>已配置卷周六 14:00</b></div>
             </div>
             {submitError && <div className="note-box" style={{ marginBottom: 12 }}>{submitError}</div>}
             {!thisSatPaper && (

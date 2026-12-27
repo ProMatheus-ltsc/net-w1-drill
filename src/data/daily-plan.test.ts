@@ -141,13 +141,14 @@ describe('缺卡判定 / 周末补卡 / 进度对比', () => {
     expect(p0.dayNumber).toBe(4);
     expect(p0.plannedNodes).toBe(PLAN_DAYS.slice(0, 4).reduce((n, d) => n + d.nodes.length, 0));
     expect(p0.completedNodes).toBe(0);
-    expect(p0.delta).toBe(-p0.plannedNodes);
+    expect(p0.overdueNodes).toBe(PLAN_DAYS.slice(0, 3).reduce((n, d) => n + d.nodes.length, 0));
+    expect(p0.delta).toBe(-p0.overdueNodes);
     expect(p0.missedDays).toBe(3);
     expect(p0.pendingMakeupNodes).toBe(PLAN_DAYS.slice(0, 3).reduce((n, d) => n + d.nodes.length, 0));
 
     const p1 = planProgress(today, {}, allPass);
     expect(p1.completedNodes).toBe(60);
-    expect(p1.delta).toBe(60 - p0.plannedNodes);
+    expect(p1.delta).toBe(60 - p0.overdueNodes);
     expect(planProgress('2027-02-24', {}, allPass).plannedNodes).toBe(60);
     expect(planProgress('2027-03-01', {}, allPass).dayNumber).toBe(61);
   });
@@ -331,7 +332,7 @@ describe('回归：非强制任务不虚增英语已完成数', () => {
     const prog = planProgress('2026-12-27', {}, {} as never);
     expect(prog.completedEnglish).toBe(0);
     expect(prog.plannedEnglish).toBe(1);
-    expect(prog.englishDelta).toBeLessThanOrEqual(0);
-    expect(prog.englishDelta).toBeGreaterThanOrEqual(-1);
+    expect(prog.overdueEnglish).toBe(0);
+    expect(prog.englishDelta).toBe(0);
   });
 });

@@ -14,12 +14,14 @@ function TierReportPage() {
   const { state, subject } = useStudy();
   const modules = subject.modules;
   const MOCK = subject.mock;
-  const topics = weakTopics(state);
+  const topics = weakTopics(state, modules);
   const weak = topics.filter((t) => t.total >= 2 && t.acc < 0.8);
   const week = last7(state);
   const maxWeek = Math.max(1, ...week.map((d) => d.count));
   const attempts = state.attempts.slice(0, 8);
-  const hasData = topics.length > 0 || state.attempts.length > 0 || learnedCount(state) > 0;
+  const learnedNow = learnedCount(state, modules);
+  const wrongNow = wrongCount(state, subject.allQuestions);
+  const hasData = topics.length > 0 || state.attempts.length > 0 || learnedNow > 0;
   const avgAcc = topics.length ? topics.reduce((n, t) => n + t.correct, 0) / Math.max(1, topics.reduce((n, t) => n + t.total, 0)) : 0;
 
   return (
@@ -44,10 +46,10 @@ function TierReportPage() {
       ) : (
         <>
           <div className="report-grid">
-            <div className="stat"><span>知识卡</span><strong>{learnedCount(state)}<small>/ {modules.length}</small></strong></div>
+            <div className="stat"><span>知识卡</span><strong>{learnedNow}<small>/ {modules.length}</small></strong></div>
             <div className="stat"><span>关卡通过</span><strong>{passedCount(state, modules)}<small>/ {totalTiers(modules)} 档</small></strong></div>
             <div className="stat"><span>综合正确率</span><strong>{percent(avgAcc, 1)}<small>%</small></strong></div>
-            <div className="stat"><span>待复习错题</span><strong>{wrongCount(state)}<small>道</small></strong></div>
+            <div className="stat"><span>待复习错题</span><strong>{wrongNow}<small>道</small></strong></div>
           </div>
 
           <div className="report-card card">
@@ -82,7 +84,7 @@ function TierReportPage() {
             <h3>下一步怎么练</h3>
             <div className="advice">
               <b>{weak.length ? `优先补：${weak[0].name}` : '当前没有明显薄弱点'}</b><br />
-              {nextAdvice(state, modules, MOCK)}
+              {nextAdvice(state, modules, MOCK, subject.allQuestions)}
               {weak.length > 1 && <><br />其他正确率偏低：{weak.slice(1).map((t) => t.name).join('、')}。</>}
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
@@ -120,9 +122,9 @@ function TierReportPage() {
 
       <div className="source-note">
         {subject.id === 'english' ? (
-          <><b>计分说明：</b>{modules.length} 个模块各含基础、提升、挑战三档，提分专题（id 61—70 及后续 71+）每档 10 题、答对 8 题过关，按失分定制的提分专题（三档全过算专题通关）；整卷限时模考包含卷二（随时可考、可重做，{MOCK.minutes} 分钟不变）与周模拟卷（三/四/五…，每周六 14:00 定时解锁、各 120 分钟、平行难度自编模拟卷非官方真题）：每套 {MOCK.questions.length} 道客观题（{ENGLISH_OBJECTIVE_SCORE} 分）+ 7 道主观题（{ENGLISH_SUBJECTIVE_MAX} 分），满分 {ENGLISH_FULL_SCORE} 分，主观题交卷后由 AI 老师批改；不同试卷成绩按 paperId 分开统计。报告仅反映本站已完成练习，不代表正式考试成绩。</>
+          <><b>计分说明：</b>{modules.length} 个模块各含基础、提升、挑战三档，提分专题（id 61—70 及后续 71+）每档 10 题、答对 8 题过关，按失分定制的提分专题（三档全过算专题通关）；整卷限时模考包含卷二（随时可考、可重做，{MOCK.minutes} 分钟不变）与已配置的周模拟卷（三/四/五…，对应周六 14:00 定时解锁、各 120 分钟、平行难度自编模拟卷非官方真题；未预置新卷的周六按定制中安排、不记缺卡）：每套 {MOCK.questions.length} 道客观题（{ENGLISH_OBJECTIVE_SCORE} 分）+ {ENGLISH_SUBJECTIVE.length} 道主观题（{ENGLISH_SUBJECTIVE_MAX} 分），满分 {ENGLISH_FULL_SCORE} 分，主观题交卷后由 AI 老师批改；不同试卷成绩按 paperId 分开统计。报告仅反映本站已完成练习，不代表正式考试成绩。</>
         ) : (
-          <><b>通过线说明：</b>{modules.length} 个模块各含基础关、提升关、挑战关，每档按题量 80% 过关（如 10 题需答对 8 题），三档无前置解锁限制、建议先练基础关；限时模考 {MOCK.questions.length} 道客观题（每题 1 分）+ {MOCK.essays?.length ?? 0} 道综合应用题（每题 20 分），满分 {MOCK.fullScore ?? 100} 分、{MOCK.minutes} 分钟、目标 {MOCK.pass} 分（客观题参考线 {MOCK.objectivePass ?? 32}/{MOCK.questions.length}）。报告仅反映本科目已完成练习，不代表正式考试成绩。</>
+          <><b>通过线说明：</b>{modules.length} 个模块各含基础关、提升关、挑战关，每档按题量 80% 过关（如 10 题需答对 8 题），同一知识点内三档均可直接练习（无强制顺序，建议先练基础关），知识点之间按前置关系解锁；限时模考 {MOCK.questions.length} 道客观题（每题 1 分）+ {MOCK.essays?.length ?? 0} 道综合应用题（每题 20 分），满分 {MOCK.fullScore ?? 100} 分、{MOCK.minutes} 分钟、目标 {MOCK.pass} 分（客观题参考线 {MOCK.objectivePass ?? 32}/{MOCK.questions.length}）。报告仅反映本科目已完成练习，不代表正式考试成绩。</>
         )}
       </div>
     </div>

@@ -792,11 +792,15 @@ export function weekendMakeupList(today: string, checkins: CheckinMap, progress:
 export type PlanProgress = {
   dayNumber: number;
   plannedNodes: number;
+  /** 截至昨天（已结束日期）应完成的节点数；今天进行中，不计入落后 */
+  overdueNodes: number;
   completedNodes: number;
-  /** 实际完成 − 计划应完成（正数超前、负数落后） */
+  /** 实际完成 − 截至昨天应完成（正数超前、负数落后；今天进行中的任务不算落后） */
   delta: number;
   /** 英语必做任务计划数（截至今天）与完成数 */
   plannedEnglish: number;
+  /** 截至昨天（已结束日期）应完成的英语必做任务数 */
+  overdueEnglish: number;
   completedEnglish: number;
   /** 全周期英语必做任务总数（不含 nonBlocking 过渡/已达标任务，保证与完成数同口径） */
   totalEnglishPlanned: number;
@@ -812,11 +816,14 @@ export type PlanProgress = {
 export function planProgress(today: string, checkins: CheckinMap, progress: ProgressLookup, ctx?: EnglishTaskContext): PlanProgress {
   const dayNumber = planDayNumber(today);
   const days = PLAN_DAYS.map((d) => dayWithEnglishContext(d, ctx ? { ...ctx, today } : undefined));
-  const plannedNodes = days.filter((d) => d.date <= today).reduce((s, d) => s + d.nodes.length, 0);
+  const dueDays = days.filter((d) => d.date <= today);
+  const overdueDays = days.filter((d) => d.date < today);
+  const plannedNodes = dueDays.reduce((s, d) => s + d.nodes.length, 0);
+  const overdueNodes = overdueDays.reduce((s, d) => s + d.nodes.length, 0);
   const completedNodes = PLAN_NODES.filter((n) => isNodeRequirementMet(n, progress)).length;
   const allEnglish = days.flatMap((d) => d.englishTasks);
-  const dueDays = days.filter((d) => d.date <= today);
   const plannedEnglish = dueDays.reduce((s, d) => s + d.englishTasks.filter((t) => !t.nonBlocking).length, 0);
+  const overdueEnglish = overdueDays.reduce((s, d) => s + d.englishTasks.filter((t) => !t.nonBlocking).length, 0);
   const completedEnglish = dueDays.flatMap((d) => d.englishTasks).filter((t) => {
     if (t.nonBlocking) return false;
     const rec = checkins[t.key.slice('english:'.length)];
@@ -828,12 +835,14 @@ export function planProgress(today: string, checkins: CheckinMap, progress: Prog
   return {
     dayNumber,
     plannedNodes,
+    overdueNodes,
     completedNodes,
-    delta: completedNodes - plannedNodes,
+    delta: completedNodes - overdueNodes,
     plannedEnglish,
+    overdueEnglish,
     completedEnglish,
     totalEnglishPlanned: allEnglish.filter((t) => !t.nonBlocking).length,
-    englishDelta: completedEnglish - plannedEnglish,
+    englishDelta: completedEnglish - overdueEnglish,
     missedDays: missed.length,
     pendingMakeupNodes,
     pendingMakeupEnglish,

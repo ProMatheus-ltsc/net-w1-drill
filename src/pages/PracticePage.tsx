@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { LEVELS, SUBJECT_ORDER, TIER_ORDER, passLine, type Module, type Question, type SubjectId, type TierId } from '../data/subjects';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, emptyModuleProgress, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
-import { getModuleProgress, modulePassedCount, nextTierForModule, nodeUnlocked, unmetPrereqs } from '../state/selectors';
+import { getModuleProgress, modulePassedCount, nextTierForModule, nodeUnlocked, unmetPrereqs, wrongCount } from '../state/selectors';
 import { TagChips } from '../components/TagChips';
 import { PassageBlock } from '../components/PassageBlock';
 import { CheckinReminderBar } from '../components/CheckinReminderBar';
@@ -269,7 +269,7 @@ function PracticeOverview() {
   const { state, subject } = useStudy();
   const [searchParams] = useSearchParams();
   const modules = subject.modules;
-  const wc = Object.keys(state.wrong).length;
+  const wc = wrongCount(state, subject.allQuestions);
   const totalQuestions = modules.reduce((n, m) => n + TIER_ORDER.reduce((s, t) => s + m.levels[t].length, 0), 0);
   const isEnglish = subject.id === 'english';
   const focusParam = Number(searchParams.get('module') || '');
@@ -395,7 +395,7 @@ function PracticeOverview() {
         </div>
       )}
       <div className="source-note">
-        <b>固定题库：</b>{modules.length} 个{isEnglish ? '提分专题模块' : '知识点模块'} × 3 档，共 {totalQuestions} 道{isEnglish ? `（另加 ${modules.length} 道 mini 小练，合计 ${totalQuestions + modules.length} 题），另设 ${subject.mock.questions.length} 道客观题整卷限时模考（含主观题）` : `；另设 ${subject.mock.questions.length} 题限时模考`}。{subject.sourceNote}
+        <b>固定题库：</b>{modules.length} 个{isEnglish ? '提分专题模块' : '知识点模块'} × 3 档，共 {totalQuestions} 道{isEnglish ? `（另加 ${modules.length} 道 mini 小练，合计 ${totalQuestions + modules.length} 题），另设 ${subject.mock.questions.length} 道客观题整卷限时模考（含主观题）` : `；另设 ${subject.mock.questions.length} 道客观题 + ${subject.mock.essays?.length ?? 0} 道综合应用题限时模考`}。{subject.sourceNote}
       </div>
     </div>
   );
@@ -422,7 +422,7 @@ function ResultView({ round, onRetry, onNext }: {
   const nextMissing = pass && nextMissingIndex(remainingTiers);
   const wrongQs = round.questions.filter((q, i) => round.answers[i] && !round.answers[i]?.correct);
   const topics = [...new Set(wrongQs.map((q) => q.topic))];
-  const wc = Object.keys(state.wrong).length;
+  const wc = wrongCount(state, subject.allQuestions);
   return (
     <div className="result card">
       <div className="result-head">

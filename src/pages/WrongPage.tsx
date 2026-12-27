@@ -19,7 +19,11 @@ export function WrongPage() {
           <h2>{subject.name} · 错题本 · 间隔复习</h2>
           <p>记录错因标签和复习状态；连续答对 2 次才移出，答错会把连续次数清零。</p>
         </div>
-        {items.length > 0 && <Link className="btn primary" to="/practice/wrong">开始重练 {items.length} 道</Link>}
+        {items.length > 0 && (
+          <Link className="btn primary" to="/practice/wrong">
+            开始重练 {Math.min(items.length, 10)} 道{items.length > 10 ? `（共 ${items.length} 道，每轮最多 10 道）` : ''}
+          </Link>
+        )}
       </div>
 
       {items.length === 0 ? (

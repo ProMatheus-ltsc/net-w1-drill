@@ -10,6 +10,7 @@ import { WEEKLY_MOCK_PAPERS } from '../data/english-weekly-mocks';
 import {
   ENGLISH_FULL_SCORE,
   ENGLISH_OBJECTIVE_SCORE,
+  ENGLISH_PASS_SCORE,
   ENGLISH_SUBJECTIVE,
   ENGLISH_SUBJECTIVE_MAX,
 } from '../data/english-subjective';
@@ -29,7 +30,6 @@ import {
   moduleDoneCount,
   nextTask,
   passedCount,
-  previewDoneCount,
   totalTiers,
   wrongCount,
 } from '../state/selectors';
@@ -40,14 +40,13 @@ export function HomePage() {
   // 四科统一走同一套首页布局，不再为学位英语单独返回整页
   const isEnglish = subject.id === 'english';
   const modules = subject.modules;
-  const lc = learnedCount(state);
+  const lc = learnedCount(state, modules);
   const pc = passedCount(state, modules);
-  const wc = wrongCount(state);
+  const wc = wrongCount(state, subject.allQuestions);
   const task = nextTask(state, modules) ?? { moduleId: modules[0].id, moduleTitle: modules[0].title, tier: 'basic' as const, to: `/practice/${modules[0].id}/basic` };
   const week = last7(state);
   const total = totalTiers(modules);
   const questionCount = modules.reduce((n, m) => n + TIER_ORDER.reduce((s, t) => s + m.levels[t].length, 0), 0);
-  const preDone = previewDoneCount(state, modules);
   const topicDone = moduleDoneCount(state, modules);
   const ringPct = modules.length ? Math.min(100, Math.round((topicDone / modules.length) * 100)) : 0;
   const taskTotal = modules.find((m) => m.id === task.moduleId)?.levels[task.tier].length ?? 0;
@@ -153,7 +152,7 @@ export function HomePage() {
           <div className="plan-head">
             <div>
               <div className="kicker">今日计划</div>
-              <h2>{subject.short} · 15 分钟</h2>
+              <h2>{subject.short} · {todayPlan ? `约 ${todayPlan.day.totalMinutes} 分钟` : '按计划推进'}</h2>
               <small>按模块推荐今天的任务</small>
             </div>
             <div className="ring" style={{ background: `conic-gradient(#72b9ae ${ringPct * 3.6}deg,#33566e 0)` }}>
@@ -196,7 +195,7 @@ export function HomePage() {
           return !(mp?.basic.passed && mp?.improve.passed && mp?.challenge.passed);
         });
         const nowMs = Date.now();
-        const latestWeekly = [...WEEKLY_MOCK_PAPERS].reverse().find((w) => Date.parse(w.unlockAt) <= nowMs) ?? WEEKLY_MOCK_PAPERS[0];
+        const latestUnlockedWeekly = [...WEEKLY_MOCK_PAPERS].reverse().find((w) => Date.parse(w.unlockAt) <= nowMs);
         return (
           <section className="card en-boost-card" style={{ padding: 18, margin: '18px 0' }}>
             <h3 style={{ margin: '0 0 6px' }}>王依然专属英语提分路线 · 58 → 70 → 85 分</h3>
@@ -226,7 +225,7 @@ export function HomePage() {
             </p>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
               {nextBoost && <Link className="btn primary small" to={`/practice/${nextBoost.moduleId}/basic?subject=english`}>直达当前优先专题：{modules.find((m) => m.id === nextBoost.moduleId)?.title ?? nextBoost.moduleId} →</Link>}
-              <Link className="btn ghost small" to={`/mock?paper=${latestWeekly.paperId}`}>最新周测 / 周模拟列表 →</Link>
+              <Link className="btn ghost small" to={latestUnlockedWeekly ? `/mock?paper=${latestUnlockedWeekly.paperId}` : '/mock'}>{latestUnlockedWeekly ? '最新周测 / 周模拟列表 →' : '周模拟卷列表（周六 14:00 解锁）→'}</Link>
               <Link className="btn ghost small" to="/practice?subject=english">查看当前提分专题队列</Link>
             </div>
           </section>
@@ -234,7 +233,7 @@ export function HomePage() {
       })()}
 
       <div className="stat-row">
-        <div className="stat"><span>{isEnglish ? '专题通关' : '预习要求达标'}</span><strong>{isEnglish ? topicDone : preDone}<small>/ {modules.length} 个</small></strong></div>
+        <div className="stat"><span>{isEnglish ? '专题通关' : '节点完成'}</span><strong>{topicDone}<small>/ {modules.length} 个</small></strong></div>
         <div className="stat"><span>专项关卡</span><strong>{pc}<small>/ {total} 档</small></strong></div>
         <div className="stat"><span>待复习错题</span><strong>{wc}<small>道</small></strong></div>
         <div className="stat"><span>{isEnglish ? '模考最佳（客观题正确数）' : '模考最佳（客观）'}</span><strong>{state.mockBest}<small>/ {subject.mock.questions.length}</small></strong></div>
@@ -274,14 +273,14 @@ export function HomePage() {
         <Link className="module-card card" to="/checkin">
           <div className="module-icon"><CalendarCheck size={17} /></div>
           <h3>每日打卡 · 60 天计划</h3>
-          <p>{PLAN_START}—{PLAN_END} 共 60 天：计网 18 + 数据结构 22 + 数据库 20 个节点，每天固定 1 个（周日同样排新节点，不单独留复盘日）；学位英语由滚动提分专题队列驱动（普通日队列首个未通关专题，周六 14:00 定时模考，春节豁免与过渡回炉不计缺卡），缺卡自动进周末补卡清单，在周六日补齐。</p>
+          <p>{PLAN_START}—{PLAN_END} 共 60 天：计网 18 + 数据结构 22 + 数据库 20 个节点，每天固定 1 个（周日同样排新节点，不单独留复盘日）；学位英语由滚动提分专题队列驱动（普通日队列首个未通关专题，已配置周卷的周六 14:00 定时模考，春节豁免与过渡回炉不计缺卡），缺卡自动进周末补卡清单，在周六日补齐。</p>
           <div className="mc-link">已完成 {planStat.completedNodes}/60 节点 · 英语 {planStat.completedEnglish}/{planStat.plannedEnglish} 项{missedSummary.totalItems ? ` · 缺卡待补 ${missedSummary.totalItems} 项` : ''} →</div>
         </Link>
         <Link className="module-card card" to="/practice">
           <div className="module-icon"><ListChecks size={17} /></div>
           <h3>每模块三档练习</h3>
           <p>每个模块都包含基础关、提升关、挑战关，按题量 80%（8/10）过关；同一模块内三档均可直接练习，模块之间按前置关系解锁，三档全过才算该节点/专题完成。</p>
-          <div className="mc-link">{isEnglish ? `专题通关 ${topicDone}` : `预习要求达标 ${preDone}`}/{modules.length} 个 · 已过关 {pc}/{total} 档 →</div>
+          <div className="mc-link">{isEnglish ? `专题通关 ${topicDone}` : `节点完成 ${topicDone}`}/{modules.length} 个 · 已过关 {pc}/{total} 档 →</div>
         </Link>
         <Link className="module-card card" to="/wrong">
           <div className="module-icon"><RotateCcw size={17} /></div>
@@ -293,7 +292,7 @@ export function HomePage() {
           <div className="module-icon"><Timer size={17} /></div>
           <h3>限时模考</h3>
           {isEnglish ? (
-            <p>{subject.mock.questions.length} 道客观题（{ENGLISH_OBJECTIVE_SCORE} 分）+ {ENGLISH_SUBJECTIVE.length} 道主观题（{ENGLISH_SUBJECTIVE_MAX} 分，含汉译英、英译汉、短文写作），满分 {ENGLISH_FULL_SCORE} 分、标准 {subject.mock.minutes} 分钟、目标 {subject.mock.pass} 分；交卷出客观分与解析，主观题由 AI 老师批改并回显得分点评。</p>
+            <p>{subject.mock.questions.length} 道客观题（{ENGLISH_OBJECTIVE_SCORE} 分）+ {ENGLISH_SUBJECTIVE.length} 道主观题（{ENGLISH_SUBJECTIVE_MAX} 分，含汉译英、英译汉、短文写作），满分 {ENGLISH_FULL_SCORE} 分、标准 {subject.mock.minutes} 分钟、整卷参考目标 {ENGLISH_PASS_SCORE} 分（客观题参考线 {subject.mock.pass}/{subject.mock.questions.length} 题）；交卷出客观分与解析，主观题由 AI 老师批改并回显得分点评。</p>
           ) : (
             <p>{subject.mock.questions.length} 道客观题（每题 1 分，共 40 分）+ {subject.mock.essays?.length ?? 0} 道综合应用题（每题 20 分，共 60 分），满分 {subject.mock.fullScore ?? 100} 分、标准 {subject.mock.minutes} 分钟、目标 {subject.mock.pass} 分；交卷即出客观分、错题回看与综合题参考答案、评分点。</p>
           )}

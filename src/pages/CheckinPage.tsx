@@ -303,7 +303,7 @@ export function CheckinPage() {
           </div>
           {st.day.englishTasks.length > 0 ? (
             <>
-              <p className="ck-muted">今日英语任务 {st.englishMetCount}/{st.englishCount} 已达标/确认，预计 {st.day.englishMinutes} 分钟（由当前提分专题队列驱动：普通日 0—1 个专题，周六有配置时排 14:00 模考；春节豁免与过渡回炉不计缺卡）。</p>
+              <p className="ck-muted">今日英语任务 {st.englishMetCount}/{st.englishCount} 已达标/确认，预计 {st.day.englishMinutes} 分钟（由当前提分专题队列驱动：普通日排 1 个提分专题；周六有配置卷时改排 14:00 模考，未配置时按普通日排专题；春节 2027-02-06 豁免与过渡回炉不计缺卡）。</p>
               <div className="ck-nodes">{st.day.englishTasks.map((t) => renderEnglishRow(t, date, `${date}-${t.key}`))}</div>
             </>
           ) : (
@@ -413,12 +413,14 @@ export function CheckinPage() {
             <span className="ck-kicker">第 {progress.dayNumber > 0 && progress.dayNumber <= PLAN_TOTAL_DAYS ? progress.dayNumber : (progress.dayNumber === 0 ? 0 : PLAN_TOTAL_DAYS)} / {PLAN_TOTAL_DAYS} 天</span>
             <h3>专业课 60 节点：已完成 {progress.completedNodes}/60 · 英语任务：已完成 {progress.completedEnglish}/{progress.plannedEnglish} 项（截至今天）</h3>
             <p className="ck-muted">
-              专业课计划进度：应完成 {progress.plannedNodes} 个 · 实际完成 {progress.completedNodes} 个 ·{' '}
+              专业课计划进度（截至昨天）：应完成 {progress.overdueNodes} 个 · 实际完成 {progress.completedNodes} 个 ·{' '}
               {progress.delta > 0 ? <b className="ck-ahead">超前 {progress.delta} 个</b> : progress.delta < 0 ? <b className="ck-behind">落后 {Math.abs(progress.delta)} 个</b> : <b>与计划同步</b>}
+              <span>（截至今天安排 {progress.plannedNodes} 个，今日进行中不计落后）</span>
             </p>
             <p className="ck-muted">
-              英语计划进度（截至今天）：应完成 {progress.plannedEnglish} 项 · 实际完成 {progress.completedEnglish} 项 ·{' '}
+              英语计划进度（截至昨天）：应完成 {progress.overdueEnglish} 项 · 实际完成 {progress.completedEnglish} 项 ·{' '}
               {progress.englishDelta > 0 ? <b className="ck-ahead">超前 {progress.englishDelta} 项</b> : progress.englishDelta < 0 ? <b className="ck-behind">落后 {Math.abs(progress.englishDelta)} 项</b> : <b>与计划同步</b>}
+              <span>（截至今天安排 {progress.plannedEnglish} 项，今日进行中不计落后）</span>
             </p>
             <p className="ck-muted">
               已按时打卡 {doneDays} 天 · 已补卡 {makeupStates.length} 天（{PLAN_DAYS.length - missedStates.length - doneDays - makeupStates.length} 天未计） · 当前待补缺卡 <b className="ck-behind">{missedStates.length}</b> 天（待补 {makeup.totalItems} 项，约 {makeup.totalMinutes} 分钟）

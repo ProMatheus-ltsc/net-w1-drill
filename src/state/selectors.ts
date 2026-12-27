@@ -4,11 +4,14 @@ import { emptyModuleProgress, todayKey, type ModuleProgress, type StudyState } f
 export function getModuleProgress(state: StudyState, moduleId: number): ModuleProgress {
   return state.progress[String(moduleId)] ?? emptyModuleProgress();
 }
-export function learnedCount(state: StudyState) {
-  return state.learned.length;
+export function learnedCount(state: StudyState, modules?: Module[]) {
+  if (!modules) return state.learned.length;
+  const ids = new Set(modules.map((m) => m.id));
+  return state.learned.filter((id) => ids.has(id)).length;
 }
-export function wrongCount(state: StudyState) {
-  return Object.keys(state.wrong).length;
+export function wrongCount(state: StudyState, allQuestions?: Record<string, unknown>) {
+  const keys = Object.keys(state.wrong);
+  return allQuestions ? keys.filter((id) => Boolean(allQuestions[id])).length : keys.length;
 }
 /**
  * 同一知识点内部的三档不锁定：只要知识点已解锁（或从节点内进入），三档均可直接练习。
@@ -102,8 +105,10 @@ export function last7(state: StudyState) {
   }
   return rows;
 }
-export function weakTopics(state: StudyState) {
+export function weakTopics(state: StudyState, modules?: Module[]) {
+  const allowed = modules ? new Set(modules.map((m) => m.title)) : null;
   return Object.entries(state.topicStats)
+    .filter(([name]) => !allowed || allowed.has(name))
     .map(([name, stat]) => ({
       name,
       ...stat,
@@ -111,9 +116,11 @@ export function weakTopics(state: StudyState) {
     }))
     .sort((a, b) => a.acc - b.acc);
 }
-export function nextAdvice(state: StudyState, modules: Module[], mock: { pass: number; questions: unknown[]; objectivePass?: number }) {
-  if (learnedCount(state) < modules.length) return `先把剩下的 ${modules.length - learnedCount(state)} 张知识卡看完，并完成每张卡的小练。`;
-  if (wrongCount(state) > 0) return `错题本还有 ${wrongCount(state)} 道待复习；先把它们连续答对 2 次移出，再开新关卡。`;
+export function nextAdvice(state: StudyState, modules: Module[], mock: { pass: number; questions: unknown[]; objectivePass?: number }, allQuestions?: Record<string, unknown>) {
+  const learnedNow = learnedCount(state, modules);
+  if (learnedNow < modules.length) return `先把剩下的 ${modules.length - learnedNow} 张知识卡看完，并完成每张卡的小练。`;
+  const wrongNow = wrongCount(state, allQuestions);
+  if (wrongNow > 0) return `错题本还有 ${wrongNow} 道待复习；先把它们连续答对 2 次移出，再开新关卡。`;
   const task = nextTask(state, modules);
   if (task) {
     return `下一个推荐任务：「${task.moduleTitle}」的${LEVELS[task.tier].name}（已解锁，可直接进入；建议先练基础关）；建议把同一知识点的基础、提升、挑战三档都过关。`;

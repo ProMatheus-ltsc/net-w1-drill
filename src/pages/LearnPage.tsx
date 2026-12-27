@@ -10,13 +10,14 @@ import { SelfStudyPanel } from '../components/SelfStudyPanel';
 import { CheckinReminderBar } from '../components/CheckinReminderBar';
 import { WeeklyMockReminderBar } from '../components/WeeklyMockReminderBar';
 import { CURRENT_TOPIC_QUEUE, QUEUE_ORIGIN_LABEL } from '../data/english-boost';
-import { getModuleProgress, modulePassedCount } from '../state/selectors';
+import { getModuleProgress, learnedCount, modulePassedCount } from '../state/selectors';
 
 function TierLearnPage() {
   const { state, commit, subject } = useStudy();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const modules = subject.modules;
+  const learnedNow = learnedCount(state, modules);
   const moduleParam = params.get('module');
   const initialIdx = (() => {
     const n = Number(moduleParam || 1);
@@ -89,8 +90,8 @@ function TierLearnPage() {
             : `共 ${modules.length} 张知识卡；知识点之间按前置关系解锁，同一知识点内部三档均可直接练习。`}</p>
         </div>
         <div className="learn-progress">
-          <small><span>学习进度</span><span>{state.learned.length} / {modules.length}</span></small>
-          <div className="progress"><i style={{ width: `${percent(state.learned.length, modules.length)}%` }} /></div>
+          <small><span>学习进度</span><span>{learnedNow} / {modules.length}</span></small>
+          <div className="progress"><i style={{ width: `${percent(learnedNow, modules.length)}%` }} /></div>
           {isEnglish && <Link className="btn ghost small" to="/method">7 大方法总览</Link>}
         </div>
       </div>

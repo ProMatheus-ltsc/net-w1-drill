@@ -21,10 +21,10 @@ export function EnglishHome() {
   const { state, user, subject } = useStudy();
   const paper = subject.paper!;
   const modules = subject.modules;
-  const lc = learnedCount(state);
+  const lc = learnedCount(state, modules);
   const pc = passedCount(state, modules);
   const topicDone = moduleDoneCount(state, modules);
-  const wc = wrongCount(state);
+  const wc = wrongCount(state, subject.allQuestions);
   const task = nextTask(state, modules);
   const total = totalTiers(modules);
   const questionCount = modules.reduce((n, m) => n + TIER_ORDER.reduce((s, t) => s + m.levels[t].length, 0), 0);
@@ -114,7 +114,7 @@ export function EnglishHome() {
           <div className="plan-head">
             <div>
               <div className="kicker">今日计划</div>
-              <h2>{subject.short} · 15 分钟</h2>
+              <h2>{subject.short} · 今日任务</h2>
               <small>按知识点推荐今天的任务</small>
             </div>
             <div className="ring" style={{ background: `conic-gradient(#72b9ae ${ringPct * 3.6}deg,#33566e 0)` }}>
@@ -147,7 +147,7 @@ export function EnglishHome() {
       </div>
 
       <div className="section-head">
-        <div><h2>按最近发展区，从词汇到整卷</h2><p>先学知识卡再做小练，然后按基础关 → 提升关 → 挑战关逐档过关；三档全过专题通关 {topicDone} / {modules.length} 个知识点。</p></div>
+        <div><h2>按最近发展区，从词汇到整卷</h2><p>先学知识卡再做小练，同一专题内基础关、提升关、挑战关三档均可直接练习；三档全过才算专题通关 {topicDone} / {modules.length} 个专题。</p></div>
       </div>
       <div className="module-grid">
         <Link className="module-card card" to="/learn">
@@ -200,7 +200,7 @@ export function EnglishHome() {
       <div className="section-head"><div><h2>怎么用这个站</h2><p>日常按三档补基础，周末用整卷限时模考检验；两条线都指向同一套考纲考点。</p></div></div>
       <div className="steps">
         <div className="step"><span className="sn">01</span><div><b>看知识卡 + 小练</b><span>先到「知识点」按 01→{String(modules.length).padStart(2, '0')} 顺序看知识卡，每张卡做 1 道读后小练；答错自动进错题本。</span></div></div>
-        <div className="step"><span className="sn">02</span><div><b>三档专项逐档过关</b><span>到「专项练习」按基础关 → 提升关 → 挑战关逐档做，每档 10 题答对 8 题过关；挑战关用小语篇和长句综合检验。</span></div></div>
+        <div className="step"><span className="sn">02</span><div><b>三档专项全过通关</b><span>到「专项练习」直接练基础关、提升关、挑战关任意档，每档 10 题答对 8 题过关；三档全过才算专题通关。</span></div></div>
         <div className="step"><span className="sn">03</span><div><b>整卷限时模考</b><span>用 {paper.minutes} 分钟一次完成 {totalMock} 道客观题 + {ENGLISH_SUBJECTIVE.length} 道主观题，客观题立即出分（参考目标 {ENGLISH_PASS_SCORE}/{ENGLISH_FULL_SCORE}，合格线以正式通知为准），主观题交卷后由 AI 老师批改并在「限时模考」页回显。</span></div></div>
       </div>
 

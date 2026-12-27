@@ -38,7 +38,7 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
   });
 
   it('首页科目卡片由 SUBJECT_ORDER 渲染四张卡，三科专业课 + 学位英语，且不出现独立「计网W2」/「W2 专项」/ 考纲入口', () => {
-    expect(subjectGridSource).toContain('三科专业课各配知识点与三档题库；学位英语按模考失分配滚动提分专题与三档小练（每档 10 题、答对 8 题过关），每周六 14:00 开启平行周模拟并保留模拟卷（二）整卷限时模考（含主观题在线作答与 AI 批改）；账号共用，切换科目不影响彼此进度。');
+    expect(subjectGridSource).toContain('三科专业课各配知识点与三档题库；学位英语按模考失分配滚动提分专题与三档小练（每档 10 题、答对 8 题过关），已配置周模拟卷每周六 14:00 定时开启，并保留模拟卷（二）整卷限时模考（含主观题在线作答与 AI 批改）；账号共用，切换科目不影响彼此进度。');
     expect(subjectGridSource).toContain('SUBJECT_ORDER.map');
     expect(subjectGridSource).not.toContain('计网W2');
     expect(subjectGridSource).not.toContain('W2 专项');
@@ -135,7 +135,9 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     // 英语科目卡片/首页不再把 previewDoneCount 标成“知识卡”
     expect(subjectGridSource).not.toContain('知识卡 {pre}');
     expect(subjectGridSource).toContain('专题通关');
-    expect(homeSource).toContain("isEnglish ? '专题通关' : '预习要求达标'");
+    expect(homeSource).toContain("isEnglish ? '专题通关' : '节点完成'");
+    expect(homeSource).not.toContain('预习要求达标');
+    expect(subjectGridSource).toContain('节点完成');
     // 练习卡片高亮“下一档待过关”，不再按 preview 只高亮基础关
     expect(practiceSource).not.toContain('isPreviewTier');
     expect(practiceSource).toContain('tier === nextTier');
