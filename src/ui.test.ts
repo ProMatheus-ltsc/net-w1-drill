@@ -121,6 +121,7 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     expect(checkinPageSource).not.toContain('基础关未通过 8/10（未达标）');
     expect(checkinPageSource).toContain('三档全过才算节点完成');
     expect(checkinPageSource).toContain('英语必做任务：已完成');
+    expect(checkinPageSource).toContain("task.kind === 'weeklyMock') return '该周模拟卷尚未交卷");
     expect(checkinPageSource).not.toContain('英语任务完成</span>');
     // 预习要求只用于前置解锁，不能与节点完成混为一谈
     expect(practiceSource).toContain('仅用于解锁后续节点，不代表前置节点完成');
@@ -132,9 +133,15 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     // 练习卡片高亮“下一档待过关”，不再按 preview 只高亮基础关
     expect(practiceSource).not.toContain('isPreviewTier');
     expect(practiceSource).toContain('tier === nextTier');
+    // 结算页三档通关必须核对三档真实通过状态，乱序直接过挑战关不能冒充三档全过
+    expect(practiceSource).toContain('allThreePassed');
+    expect(practiceSource).toContain('remainingTiers.map');
+    expect(practiceSource).not.toContain("nextTier ? '本档过关' : '本知识点三档已通关'");
     // 首页完成环只按三档全过的节点/专题计算，不再混合知识卡已学与档位通过数
     expect(homeSource).not.toContain('planUnits');
     expect(homeSource).toContain("isEnglish ? '专题通关' : '节点完成'");
+    expect(practiceSource).not.toContain('相邻知识点均无前置锁定');
+    expect(practiceSource).toContain('相邻知识点按前置关系解锁');
     // 英语知识卡导航的 ✓ 只在专题三档全过后出现，已读卡不冒充通关
     expect(learnSource).not.toContain('state.learned.includes(m.id) || passedN === 3');
   });

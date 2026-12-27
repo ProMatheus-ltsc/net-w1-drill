@@ -280,7 +280,7 @@ export function HomePage() {
         <Link className="module-card card" to="/practice">
           <div className="module-icon"><ListChecks size={17} /></div>
           <h3>每模块三档练习</h3>
-          <p>每个模块都包含基础关、提升关、挑战关，按题量 80%（8/10）过关；三档无前置解锁限制，建议先练基础关但可直接练任意档。</p>
+          <p>每个模块都包含基础关、提升关、挑战关，按题量 80%（8/10）过关；同一模块内三档均可直接练习，模块之间按前置关系解锁，三档全过才算该节点/专题完成。</p>
           <div className="mc-link">{isEnglish ? `专题通关 ${topicDone}` : `预习要求达标 ${preDone}`}/{modules.length} 个 · 已过关 {pc}/{total} 档 →</div>
         </Link>
         <Link className="module-card card" to="/wrong">

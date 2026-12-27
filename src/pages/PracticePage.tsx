@@ -197,9 +197,6 @@ function TierPracticePage() {
   if (!round) return <div className="page"><div className="empty card">正在准备题目…</div></div>;
 
   if (round.done) {
-    const nextTier = round.levelId !== 'wrong' && round.moduleId != null
-      ? TIER_ORDER[TIER_ORDER.indexOf(round.levelId) + 1] ?? null
-      : null;
     return (
       <div className="practice-shell">
         <ResultView
@@ -211,7 +208,6 @@ function TierPracticePage() {
           onNext={(next) => {
             if (mod) navigate(`/practice/${mod.id}/${next}`);
           }}
-          nextTier={nextTier}
         />
       </div>
     );
@@ -405,11 +401,10 @@ function PracticeOverview() {
   );
 }
 
-function ResultView({ round, onRetry, onNext, nextTier }: {
+function ResultView({ round, onRetry, onNext }: {
   round: Round;
   onRetry: () => void;
   onNext: (next: TierId) => void;
-  nextTier: TierId | null;
 }) {
   const { state, subject } = useStudy();
   const isEnglish = subject.id === 'english';
@@ -419,6 +414,12 @@ function ResultView({ round, onRetry, onNext, nextTier }: {
   const isWrongRound = tierId === null;
   const level = tierId ? LEVELS[tierId] : null;
   const pass = isWrongRound ? true : Boolean(level && score >= passLine(total));
+  // 三档通关必须核对基础/提升/挑战三档真实通过情况：直接跳过顺序练挑战关并过关，不能显示“三档已通关”
+  const mp = round.moduleId != null ? getModuleProgress(state, round.moduleId) : null;
+  const effectivePassed = (tier: TierId) => Boolean(mp?.[tier].passed || (tier === tierId && pass));
+  const remainingTiers = isWrongRound ? [] : TIER_ORDER.filter((tier) => !effectivePassed(tier));
+  const allThreePassed = !isWrongRound && remainingTiers.length === 0;
+  const nextMissing = pass && nextMissingIndex(remainingTiers);
   const wrongQs = round.questions.filter((q, i) => round.answers[i] && !round.answers[i]?.correct);
   const topics = [...new Set(wrongQs.map((q) => q.topic))];
   const wc = Object.keys(state.wrong).length;
@@ -426,14 +427,14 @@ function ResultView({ round, onRetry, onNext, nextTier }: {
     <div className="result card">
       <div className="result-head">
         <div className="result-score">{score}<small> / {total}</small></div>
-        <h2>{isWrongRound ? '错题重练完成' : pass ? (nextTier ? '本档过关' : '本知识点三档已通关') : '再练一次就稳了'}</h2>
+        <h2>{isWrongRound ? '错题重练完成' : pass ? (allThreePassed ? '本知识点三档已通关' : '本档过关') : '再练一次就稳了'}</h2>
         <p>
           {isWrongRound
             ? wc ? `还剩 ${wc} 道错题待复习；连续答对 2 次才会移出。` : '错题本已清空，保持这个状态。'
             : pass
-              ? nextTier
-                ? `达到 ${passLine(total)}/${total} 过关线，可以继续本知识点的${LEVELS[nextTier].name}。`
-                : `「${round.moduleTitle}」的基础、提升、挑战三档已全部通关，可以换下一个知识点。`
+              ? allThreePassed
+                ? `「${round.moduleTitle}」的基础、提升、挑战三档已全部通关，可以换下一个知识点。`
+                : `达到 ${passLine(total)}/${total} 过关线。还差：${remainingTiers.map((t) => LEVELS[t].name).join('、')}；三档全部过关后才算本知识点完成。`
               : `先看下面错题解析；回到本知识点对应知识卡复习后，再重练一次。`}
         </p>
       </div>
@@ -442,7 +443,7 @@ function ResultView({ round, onRetry, onNext, nextTier }: {
         <div className="result-stat"><span>用时</span><b>{formatSeconds(round.seconds || 1)}</b></div>
         <div className="result-stat"><span>错题</span><b>{wrongQs.length} 道</b></div>
       </div>
-      {!isWrongRound && <div className="note-box"><b>当前知识点：</b>{round.moduleTitle} · {level?.name}。三档与相邻知识点均无前置锁定，可按顺序逐个击破。</div>}
+      {!isWrongRound && <div className="note-box"><b>当前知识点：</b>{round.moduleTitle} · {level?.name}。同一知识点内三档不锁定，可直接练任意档；相邻知识点按前置关系解锁，前置达标后自动开放。</div>}
       {topics.length > 0 && <div className="note-box"><b>需要回看的知识点：</b>{topics.join('、')}。可以回到“知识点”对应卡片，把判据再看一遍。</div>}
       <h3 style={{ fontSize: 14, color: 'var(--navy)', margin: '0 0 7px' }}>错题回看</h3>
       {wrongQs.length > 0 ? (
@@ -467,9 +468,9 @@ function ResultView({ round, onRetry, onNext, nextTier }: {
       <div className="result-actions">
         {isWrongRound ? (
           wc > 0 ? <button type="button" className="btn primary" onClick={onRetry}>再练一轮错题</button> : <Link className="btn primary" to="/practice">去专项练习</Link>
-        ) : pass && nextTier ? (
-          <button type="button" className="btn primary" onClick={() => onNext(nextTier)}>进入本知识点{LEVELS[nextTier].name}</button>
-        ) : pass ? (
+        ) : pass && nextMissing ? (
+          <button type="button" className="btn primary" onClick={() => onNext(nextMissing)}>进入本知识点{LEVELS[nextMissing].name}</button>
+        ) : pass && allThreePassed ? (
           isEnglish
             ? <Link className="btn primary" to="/checkin">去今日打卡</Link>
             : <Link className="btn primary" to="/practice">看下一个知识点</Link>
@@ -482,6 +483,12 @@ function ResultView({ round, onRetry, onNext, nextTier }: {
       </div>
     </div>
   );
+}
+
+
+/** 从剩余未过档位中按基础→提升→挑战顺序选下一档 */
+function nextMissingIndex(remaining: TierId[]): TierId | null {
+  return TIER_ORDER.find((tier) => remaining.includes(tier)) ?? null;
 }
 
 /** 专项练习：四科通用（三档固定题库）；学位英语整卷模考保留在 /mock */

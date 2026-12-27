@@ -565,8 +565,9 @@ function nodeGapReason(node: PlanNode, lookup: ProgressLookup): string {
 
 function englishGapReason(task: PlanEnglishTask, lookup: ProgressLookup, entry?: CheckinMap[string]): string {
   if (isEnglishTaskMet(task, lookup, entry)) return '已达标/已确认但英语组尚未打卡';
+  if (task.kind === 'weeklyMock') return '该周模拟卷尚未交卷（交卷后按对应试卷自动判完成）';
   if (task.mode === 'manual') return '纸面任务未点「我已完成」确认';
-  if (task.tier === 'all') return '三档未全部过关（每档需答对 8/10）';
+  if (task.kind === 'boostTopic' || task.tier === 'all') return '提分专题基础、提升、挑战三档未全部过关（每档需答对 8/10）';
   return `${task.tier === 'improve' ? '提升关' : '基础关'}尚未达到 8/10 过关`;
 }
 

@@ -61,7 +61,7 @@ export function EnglishHome() {
           key: `task-${task.moduleId}-${task.tier}`,
           icon: '练',
           title: `${task.moduleTitle} · ${LEVELS[task.tier].name}`,
-          sub: `${taskTotal} 题 · 答对 ${passLine(taskTotal)}/${taskTotal} 过关 · 同模块逐档解锁`,
+          sub: `${taskTotal} 题 · 答对 ${passLine(taskTotal)}/${taskTotal} 过关 · 三档可直接练习`,
           cta: '去练习',
           to: task.to,
           done: false,
@@ -95,7 +95,7 @@ export function EnglishHome() {
           <p className="eyebrow">{subject.name} · {modules.length} 个知识点 · 三档专项 + 整卷模考</p>
           <h1>先补词汇与句式，<br /><em>再练篇章与整卷</em></h1>
           <p className="lede">
-            当前科目：<b>{subject.name}</b>。知识点按最近发展区编排为 {modules.length} 个模块：词汇辨析与词组搭配 → 语法基石 → 从句与句式 → 完形 → 阅读 → 翻译 → 写作与策略；每个模块配 1 张知识卡、1 道读后小练与基础 / 提升 / 挑战三档固定题库（每档 10 题，答对 8 题过关，逐档解锁），网站练习全部为四选一客观题。
+            当前科目：<b>{subject.name}</b>。知识点按最近发展区编排为 {modules.length} 个模块：词汇辨析与词组搭配 → 语法基石 → 从句与句式 → 完形 → 阅读 → 翻译 → 写作与策略；每个模块配 1 张知识卡、1 道读后小练与基础 / 提升 / 挑战三档固定题库（每档 10 题，答对 8 题过关，三档均可直接练习），网站练习全部为四选一客观题。
             另保留《学位英语全真模拟卷（二）》整卷限时模考（自编模拟卷，非官方真题，{ENGLISH_FULL_MINUTES} 分钟 / {ENGLISH_FULL_SCORE} 分）：Part I—III 共 {totalMock} 道客观题（{ENGLISH_OBJECTIVE_SCORE} 分）+ Part IV 汉译英、Part V 英译汉、Part VI 短文写作共 {ENGLISH_SUBJECTIVE.length} 道主观题（{ENGLISH_SUBJECTIVE_MAX} 分）只在整卷模考中在线作答，交卷后由 AI 老师批改。
           </p>
           <div className="hero-actions">
@@ -159,7 +159,7 @@ export function EnglishHome() {
         <Link className="module-card card" to="/practice">
           <div className="module-icon"><ListChecks size={17} /></div>
           <h3>三档专项练习</h3>
-          <p>每个知识点含基础关、提升关、挑战关各 10 道四选一题，按题量 80% 过关（10 题需答对 8 题），过关后解锁同知识点下一档。</p>
+          <p>每个知识点含基础关、提升关、挑战关各 10 道四选一题，按题量 80% 过关（10 题需答对 8 题），三档均可直接练习，三档全过才算该知识点通关。</p>
           <div className="mc-link">已过关 {pc}/{total} 档 →</div>
         </Link>
         <Link className="module-card card" to="/mock">
