@@ -1,10 +1,10 @@
-// 英语失分提分专题 61—65：依据王依然 2026-12-26 学位英语模考错题定制，题目均为自编（非官方真题）。
+// 英语失分提分专题 61—65：依据 2026-12-26 模考失分诊断定制，题目均为自编（非官方真题）。
 // 本文件为提分卡片与三档练习数据，结构对齐 course.ts 的 Module / types.ts 的 Question。
 import type { Module } from './course';
 import type { Question } from './types';
 
 const Q_SOURCE = '提分技巧自编（非官方真题，据2026-12-26模考失分点设计）';
-const CARD_SOURCE = '提分技巧自编（非官方真题，据王依然2026-12-26学位英语模考错题定制）';
+const CARD_SOURCE = '提分技巧自编（非官方真题，据 2026-12-26 模考失分诊断定制）';
 
 function q(
   id: string,
@@ -68,7 +68,7 @@ export const BOOST_61_65: Module[] = [
       '<p><b>第二步：套固定句型。</b>“据说、据报道”用 It is said that / It is reported that；“因为……”用 Because of 加名词短语，或用 Because 引导从句。注意：because 和 so 不能在同一句里连用，although 和 but 也不能连用。</p>' +
       '<p><b>第三步：定时态语态、补搭配。</b>过去发生的事用过去时；被动用 be 加过去分词，be 的形式由时间词决定；动词和介词、宾语按成套词块补全，别凭中式语感自己凑伙伴词。</p>' +
       '<p><b>第四步：兜底成句，通读一遍。</b>遇到生词就换成自己会的简单词，先写出主谓宾完整的短句；通读一遍，检查连词有没有重复、主谓单复数是否一致、介词和宾语齐不齐。</p>' +
-      '<h3>③ 王依然真实错例改对（12-26 模考）与全新示范</h3>' +
+      '<h3>③ 12-26 基线模考典型错例改对与全新示范</h3>' +
       '<ul>' +
       '<li><b>原题 en2-51（得 2/5）</b>：原句 <code>It\'s says the company will be open the part company in Shanghai next year.</code> → 改对后 <code>It is said that the company will open a new branch in Shanghai next year.</code> → 一句话为什么：句型混写，要拆成 It is said that 固定句型加 will open 主动；branch 是分公司，part company 是错误搭配。</li>' +
       '<li><b>原题 en2-53（得 2/5）</b>：原句 <code>Because the weather is bad, so the flight is delay two hours.</code> → 改对后 <code>Because of the bad weather, the flight was delayed for two hours.</code> → 一句话为什么：because 与 so 不连用；过去事件用过去时；航班被延误用 was delayed；持续多久要补 for。</li>' +
@@ -301,7 +301,7 @@ export const BOOST_61_65: Module[] = [
       '<p><b>第二步：按后缀快速分组。</b>-tion、-ment、-ness 是名词后缀；-ful、-less、-ive 是形容词后缀；-ly 多为副词；-ize、-ify 多为动词后缀。先把选项按词性分组，剔掉词性不符的。</p>' +
       '<p><b>第三步：核对搭配，再辨近义。</b>动词和介词、宾语对象逐一比对；近义词看搭配对象是人还是物、看褒贬和程度。比如 effective 看结果有没有效果，efficient 看过程效率高不高，两者不能互换。</p>' +
       '<p><b>第四步：高频词代入复读。</b>先核对高频复用词和本句搭配成不成立；选定后把整句代回复读一遍，搭配、词性、句意都通顺再落笔。</p>' +
-      '<h3>③ 王依然真实错例改对（12-26 模考）与全新示范</h3>' +
+      '<h3>③ 12-26 基线模考典型错例改对与全新示范</h3>' +
       '<ul>' +
       '<li><b>原题 en2-02（词汇题）</b>：<code>The new medicine has proved ______ in treating the disease.</code> 正确项 effective（有效果）。易混干扰 efficient（效率高）。→ 一句话为什么：medicine 看治疗结果是否有效，用 effective；efficient 描述流程省时、效率高，搭配对象不同。</li>' +
       '<li><b>原题 en2-03（词汇题）</b>：<code>Everyone should ______ the traffic rules when crossing the road.</code> 正确项 observe（遵守规则）。→ 一句话为什么：observe the rules 是固定搭配，notice 是注意到、watch 是观看、look 需加 at，都不与 rules 搭配。</li>' +
@@ -496,7 +496,7 @@ export const BOOST_61_65: Module[] = [
       '<p><b>第三步：从句守陈述语序。</b>宾语从句单独抄出来，疑问词后接主语、再接动词，不把助动词或 be 提到主语前；主句是过去时，从句相应倒退时态。</p>' +
       '<p><b>第四步：wish 看相反时间套形式。</b>wish 后和现在事实相反：be 动词用 were，实义动词用过去式；如果愿望针对过去，再按过去虚拟形式处理。</p>' +
       '<p><b>三步对照自查：</b>被动题先问主语受不受事，再数 be 和过去分词齐不齐；从句题把引导词遮住，看主语位置是不是在前；wish 题先确认愿望针对现在还是过去，再选形式。三处考点常混搭在同一道综合题里，先定位考点再分别套规则，不混着选。</p>' +
-      '<h3>③ 王依然真实错例改对（12-26 模考）与全新示范</h3>' +
+      '<h3>③ 12-26 基线模考典型错例改对与全新示范</h3>' +
       '<ul>' +
       '<li><b>原题 en2-12</b>：<code>A new library ______ near our school at the moment.</code> 正确项 <code>is being built</code>。→ 一句话为什么：at the moment 是现在进行，library 是被建，所以 be 变形 is 加 being 加 built。</li>' +
       '<li><b>原题 en2-15</b>：<code>Could you tell me ______?</code> 正确项 <code>where he lives</code>。→ 一句话为什么：宾语从句用陈述语序，疑问词后主语 he 在前、lives 在后，不倒装。</li>' +
@@ -675,7 +675,7 @@ export const BOOST_61_65: Module[] = [
       '<p><b>第二步：只推一步得结论。</b>把证据句用自己的话概括，结合常识只跨一步，推出最直接、最可能成立的结论；还要再补一个假设才成立的选项，推得太远，排除。</p>' +
       '<p><b>第三步：排掉原句直抄和绝对词。</b>选项措辞和原文一模一样、只是把明写句子搬过来的，不是推断；含 all、never、must、the only、always 等绝对词，或把关联说成必然因果的，先排除。</p>' +
       '<p><b>第四步：代回原文验证倾向。</b>把候选结论代回段落，检查方向和证据一致、褒贬不相反、没有窗口外新增信息，再落笔。</p>' +
-      '<h3>③ 王依然真实错例改对（12-26 模考）与全新示范</h3>' +
+      '<h3>③ 12-26 基线模考典型错例改对与全新示范</h3>' +
       '<ul>' +
       '<li><b>原题 en2-24（推断题）</b>：问李先生的话说明了什么。错因方法：把对话里的原句直接当答案，没有推到“项目给他目标感和快乐”这一层。→ 正确方向：由“以前孤单、现在期待周六、孩子让我保持年轻”推出志愿者从中获得价值感。</li>' +
       '<li><b>原题 en2-25（推断题）</b>：问末段可推出什么。错因方法：推了两步过远，或把局部细节当成结论。→ 正确方向：由“计划在其他社区推广、学校愿意纳入课后活动”推出项目被认可并可能推广，不推成“将取代书本课程”。</li>' +
@@ -934,7 +934,7 @@ export const BOOST_61_65: Module[] = [
       '<p><b>第三步：按五线索推出词义。</b>①对比反义：but/unlike/not…instead 前后意思相反；②因果解释：because/so that/冒号给出原因或结果；③同位定义：括号、破折号、that is 直接解释；④并列平行：and/or 连接同褒贬、同词性；⑤褒贬色彩一致：整段评价方向决定目标词正负。</p>' +
       '<p><b>第四步：代回原文验证。</b>把候选词义替换进原句，读一遍：句意通顺、逻辑一致、褒贬相同才成立；读不通或方向相反，回线索再推。</p>' +
       '<p><b>线索优先级：</b>先看对比反义和同位定义，方向最直接；再看因果与并列结构；褒贬色彩作为最后校验。同一段里可能出现两条线索互相印证，两条指向一致时词义最稳。</p>' +
-      '<h3>③ 王依然真实错例改对（12-26 模考）与全新示范</h3>' +
+      '<h3>③ 12-26 基线模考典型错例改对与全新示范</h3>' +
       '<ul>' +
       '<li><b>原题 en2-29</b>：<code>It works best when it becomes a regular habit, not an exceptional activity.</code> 目标词 exceptional，正确项 unusual（不寻常的）。→ 一句话为什么：与 regular（常规的）反义对比，not 提示方向相反，推出“例外的、不寻常的”。</li>' +
       '<li><b>原题 en2-39</b>：<code>This does not mean that computers should be banned from classrooms.</code> 目标词 banned，正确项 forbidden（被禁止的）。→ 一句话为什么：禁令语境下 be banned 与 be forbidden 同义，按上下文禁止含义对应。</li>' +

@@ -1,4 +1,6 @@
 import type { TierId } from '../data/types';
+import type { LocalMockRecord, MockAnswersMap, MockWrongMap } from '../data/mock-types';
+import { normalizeMockPaperSnapshot, normalizeMockWrongMap } from '../data/mock-engine';
 
 export type { TierId } from '../data/types';
 
@@ -36,6 +38,14 @@ export type StudyState = {
   weeklyMockSubmittedAt?: Record<string, string>;
   /** 每日英语任务快照：YYYY-MM-DD → 编码（如 b:61 / m:english-mock-3 / r:english-mock-3 / c:done），仅固化今天及过去日期 */
   dailyTaskSnapshot?: Record<string, string>;
+  /** 新版随机模考：本学科本地快照与作答记录（最多 10 条），与专项三档进度隔离 */
+  mockHistory?: LocalMockRecord[];
+  /** 模考自动题错题本（独立于 state.wrong，多选/填空 pool id 不进专项错题） */
+  mockWrong?: MockWrongMap;
+  /** 新版自动判分部分最高得分（满分 50） */
+  mockAutoBest?: number;
+  /** 新版经 AI 批改确认的整卷最高总分（满分 100） */
+  mockFullBest?: number;
 };
 
 export type SubjectId = 'network' | 'ds' | 'db' | 'english';
@@ -82,6 +92,8 @@ export function emptyState(): StudyState {
     daily: {},
     mockBest: 0,
     mockLast: null,
+    mockHistory: [],
+    mockWrong: {},
   };
 }
 
@@ -113,6 +125,52 @@ export function normalizeCheckins(value: unknown): CheckinMap {
       ...(typeof r.englishChecked === 'boolean' ? { englishChecked: r.englishChecked } : {}),
       ...(r.englishDone !== undefined ? { englishDone: [...new Set(englishDone)] } : {}),
     };
+  }
+  return out;
+}
+
+function finiteNonNeg(v: unknown): v is number {
+  return typeof v === 'number' && Number.isFinite(v) && v >= 0;
+}
+
+/** 规范化新版随机模考本地历史：逐条校验快照/作答/数值字段，按 id 去重，最多保留 10 条；非法记录丢弃。 */
+function normalizeMockHistory(raw: unknown): LocalMockRecord[] {
+  if (!Array.isArray(raw)) return [];
+  const out: LocalMockRecord[] = [];
+  const seen = new Set<string>();
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const r = item as Partial<LocalMockRecord>;
+    if (typeof r.id !== 'string' || !r.id) continue;
+    const snapshot = normalizeMockPaperSnapshot(r.snapshot);
+    if (!snapshot) continue;
+    const answers = r.answers && typeof r.answers === 'object' && !Array.isArray(r.answers)
+      ? (r.answers as MockAnswersMap)
+      : {};
+    const num = (v: unknown, fallback: number) => (finiteNonNeg(v) ? v : fallback);
+    const record: LocalMockRecord = {
+      id: r.id,
+      paperId: snapshot.paperId,
+      snapshot,
+      answers,
+      autoScore: num(r.autoScore, 0),
+      autoMax: num(r.autoMax, snapshot.autoMax),
+      autoCorrect: num(r.autoCorrect, 0),
+      autoTotal: num(r.autoTotal, snapshot.items.length),
+      wrongIds: Array.isArray(r.wrongIds) ? r.wrongIds.filter((x): x is string => typeof x === 'string') : [],
+      seconds: num(r.seconds, 0),
+      startedAt: num(r.startedAt, 0),
+      submittedAt: num(r.submittedAt, 0),
+    };
+    if (typeof r.submissionId === 'string' && r.submissionId) record.submissionId = r.submissionId;
+    if (r.conceptSelfScores && typeof r.conceptSelfScores === 'object') {
+      record.conceptSelfScores = { ...r.conceptSelfScores };
+    }
+    if (r.grading && typeof r.grading === 'object') record.grading = r.grading;
+    if (seen.has(record.id)) continue;
+    seen.add(record.id);
+    out.push(record);
+    if (out.length >= 10) break;
   }
   return out;
 }
@@ -187,6 +245,10 @@ export function normalizeState(value: unknown): StudyState {
     daily,
     mockBest: Number(d.mockBest) || 0,
     mockLast: d.mockLast ?? null,
+    mockHistory: normalizeMockHistory(d.mockHistory),
+    mockWrong: normalizeMockWrongMap(d.mockWrong),
+    ...(finiteNonNeg(d.mockAutoBest) ? { mockAutoBest: d.mockAutoBest } : {}),
+    ...(finiteNonNeg(d.mockFullBest) ? { mockFullBest: d.mockFullBest } : {}),
   };
 }
 

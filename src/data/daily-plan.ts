@@ -31,9 +31,9 @@ export type PlanNode = {
   title: string;
   /** 对应教材小节 */
   source: string;
-  /** 前置解锁的预习要求：full=三档全过，basic=基础关；只决定后续节点是否解锁，不代表本节点完成 */
+  /** 前置解锁要求：full=三档全过，basic=基础关；只决定后续节点是否解锁，不代表本节点完成 */
   preview: 'full' | 'basic';
-  /** 预计学习分钟数（沿用原预习排期估算：8 或 12 分钟） */
+  /** 预计学习分钟数（按自学排期估算：8 或 12 分钟） */
   minutes: number;
 };
 
@@ -467,7 +467,7 @@ export function lookupFromStudyStates(states: Record<string, { progress?: Record
   return out;
 }
 
-/** 专业节点完成/打卡达标统一口径：基础、提升、挑战三档全部过关（与 preview 预习解锁要求无关） */
+/** 专业节点完成/打卡达标统一口径：基础、提升、挑战三档全部过关（与 preview 前置解锁要求无关） */
 export function isNodeRequirementMet(node: PlanNode, progress: ProgressLookup): boolean {
   const flags = progress[node.subject]?.[node.moduleId];
   return Boolean(flags?.basic && flags?.improve && flags?.challenge);
@@ -794,14 +794,29 @@ export type PlanProgress = {
   plannedNodes: number;
   /** 截至昨天（已结束日期）应完成的节点数；今天进行中，不计入落后 */
   overdueNodes: number;
+  /**
+   * 全计划范围三档全过节点数（含未来计划日期被提前完成的节点）。
+   * 注意：该口径把未来提前完成也算进「已完成」，与 `overdueNodes` 相减会部分掩盖昨日欠账；
+   * 精确昨日欠账请用 `completedOverdueNodes` / `overdueDelta`。
+   */
   completedNodes: number;
-  /** 实际完成 − 截至昨天应完成（正数超前、负数落后；今天进行中的任务不算落后） */
+  /** 实际完成（全计划范围）− 截至昨天应完成（正数超前、负数落后；保留兼容旧页面与旧测试的粗口径） */
   delta: number;
+  /** 截至今天计划日（含今天）节点中三档全过的数量 */
+  completedDueNodes: number;
+  /** 截至昨天计划日节点中三档全过的数量（精确昨日欠账口径，不含未来计划日提前完成） */
+  completedOverdueNodes: number;
+  /** 昨日欠账差：completedOverdueNodes − overdueNodes（负数=仍欠账，0/正数=昨日计划已还完或超前） */
+  overdueDelta: number;
   /** 英语必做任务计划数（截至今天）与完成数 */
   plannedEnglish: number;
   /** 截至昨天（已结束日期）应完成的英语必做任务数 */
   overdueEnglish: number;
   completedEnglish: number;
+  /** 截至昨天计划日英语必做任务中已达标/确认的数量（不含 nonBlocking，不含未来计划日） */
+  completedOverdueEnglish: number;
+  /** 英语昨日欠账差：completedOverdueEnglish − overdueEnglish */
+  overdueEnglishDelta: number;
   /** 全周期英语必做任务总数（不含 nonBlocking 过渡/已达标任务，保证与完成数同口径） */
   totalEnglishPlanned: number;
   englishDelta: number;
@@ -812,6 +827,13 @@ export type PlanProgress = {
   pendingMakeupMinutes: number;
 };
 
+/** 英语必做任务是否达标：nonBlocking 一律不计入；其余按站内档位 / 手动确认 / 交卷记录判定（与 dayStateFor 同口径） */
+function englishTaskMetInPlan(task: PlanEnglishTask, progress: ProgressLookup, checkins: CheckinMap): boolean {
+  if (task.nonBlocking) return false;
+  const rec = checkins[task.key.slice('english:'.length)];
+  return isEnglishTaskMet(task, progress, rec);
+}
+
 /** 第 X/60 天：专业课节点与英语任务分别统计计划完成与实际完成 */
 export function planProgress(today: string, checkins: CheckinMap, progress: ProgressLookup, ctx?: EnglishTaskContext): PlanProgress {
   const dayNumber = planDayNumber(today);
@@ -821,14 +843,15 @@ export function planProgress(today: string, checkins: CheckinMap, progress: Prog
   const plannedNodes = dueDays.reduce((s, d) => s + d.nodes.length, 0);
   const overdueNodes = overdueDays.reduce((s, d) => s + d.nodes.length, 0);
   const completedNodes = PLAN_NODES.filter((n) => isNodeRequirementMet(n, progress)).length;
+  const dueNodeList = dueDays.flatMap((d) => d.nodes);
+  const overdueNodeList = overdueDays.flatMap((d) => d.nodes);
+  const completedDueNodes = dueNodeList.filter((n) => isNodeRequirementMet(n, progress)).length;
+  const completedOverdueNodes = overdueNodeList.filter((n) => isNodeRequirementMet(n, progress)).length;
   const allEnglish = days.flatMap((d) => d.englishTasks);
   const plannedEnglish = dueDays.reduce((s, d) => s + d.englishTasks.filter((t) => !t.nonBlocking).length, 0);
   const overdueEnglish = overdueDays.reduce((s, d) => s + d.englishTasks.filter((t) => !t.nonBlocking).length, 0);
-  const completedEnglish = dueDays.flatMap((d) => d.englishTasks).filter((t) => {
-    if (t.nonBlocking) return false;
-    const rec = checkins[t.key.slice('english:'.length)];
-    return isEnglishTaskMet(t, progress, rec);
-  }).length;
+  const completedEnglish = dueDays.flatMap((d) => d.englishTasks).filter((t) => englishTaskMetInPlan(t, progress, checkins)).length;
+  const completedOverdueEnglish = overdueDays.flatMap((d) => d.englishTasks).filter((t) => englishTaskMetInPlan(t, progress, checkins)).length;
   const missed = missedItems(today, checkins, progress, ctx);
   const pendingMakeupNodes = missed.reduce((s, it) => s + it.unmetNodes.length, 0);
   const pendingMakeupEnglish = missed.reduce((s, it) => s + it.pendingEnglish.length, 0);
@@ -838,9 +861,14 @@ export function planProgress(today: string, checkins: CheckinMap, progress: Prog
     overdueNodes,
     completedNodes,
     delta: completedNodes - overdueNodes,
+    completedDueNodes,
+    completedOverdueNodes,
+    overdueDelta: completedOverdueNodes - overdueNodes,
     plannedEnglish,
     overdueEnglish,
     completedEnglish,
+    completedOverdueEnglish,
+    overdueEnglishDelta: completedOverdueEnglish - overdueEnglish,
     totalEnglishPlanned: allEnglish.filter((t) => !t.nonBlocking).length,
     englishDelta: completedEnglish - overdueEnglish,
     missedDays: missed.length,

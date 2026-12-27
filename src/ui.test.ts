@@ -7,12 +7,16 @@ import practiceSource from './pages/PracticePage.tsx?raw';
 import subjectGridSource from './components/SubjectGrid.tsx?raw';
 import englishHomeSource from './pages/EnglishHome.tsx?raw';
 import mockPageSource from './pages/MockPage.tsx?raw';
+import csMockExamSource from './components/CsMockExam.tsx?raw';
+import { MOCK_BLUEPRINT } from './data/mock-types';
+import mockEngineSource from './data/mock-engine.ts?raw';
 import reportPageSource from './pages/ReportPage.tsx?raw';
+import methodPageSource from './pages/MethodPage.tsx?raw';
 import checkinPageSource from './pages/CheckinPage.tsx?raw';
 import stylesSource from './styles.css?raw';
 import gradingPanelSource from './components/GradingPanel.tsx?raw';
 import englishHistorySource from './components/EnglishMockHistory.tsx?raw';
-import { SUBJECT_ORDER, TIER_SUBJECTS } from './data/subjects';
+import { SUBJECTS, SUBJECT_ORDER, TIER_SUBJECTS } from './data/subjects';
 
 describe('导航与首页：四科均为知识点 + 三档练习（学位英语另含整卷限时模考），无「计网W2」独立入口，无「考纲覆盖」页', () => {
   it('SUBJECT_ORDER 为三科专业课 + 学位英语；TIER_SUBJECTS 保持三科', () => {
@@ -240,5 +244,62 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     expect(appSource).not.toContain('计网W2');
     expect(appSource).not.toContain('networkW2');
     expect(homeSource).not.toContain('networkW2');
+  });
+
+  it('学生自学定位：核心页面与方法指南按自学完整闭环组织，旧课前预习话术退出用户界面', () => {
+    for (const src of [homeSource, learnSource, practiceSource, checkinPageSource, reportPageSource, methodPageSource]) {
+      expect(src).not.toContain('课前预习');
+      expect(src).not.toContain('预习达标');
+      expect(src).not.toContain('每一次预习');
+    }
+    expect(homeSource).toContain('自学');
+    expect(reportPageSource).toContain('自学');
+    expect(methodPageSource).toContain('看讲解');
+    expect(methodPageSource).toContain('三档全过');
+    expect(methodPageSource).toContain('模考检验');
+    expect(appSource).toContain('to="/method"');
+    expect(appSource).toContain('自学指南');
+  });
+  it('去个人姓名化与一对一课表语境：模块标题、来源和核心页面不含王依然或一对一课表引导', () => {
+    for (const id of SUBJECT_ORDER) {
+      for (const m of SUBJECTS[id].modules) {
+        expect(m.title).not.toContain('王依然');
+        expect(m.sub).not.toContain('王依然');
+        expect(m.source).not.toContain('王依然');
+        expect(m.content).not.toContain('王依然');
+      }
+      expect(SUBJECTS[id].desc).not.toContain('王依然');
+      expect(SUBJECTS[id].sourceNote).not.toContain('王依然');
+    }
+    for (const src of [homeSource, learnSource, practiceSource, checkinPageSource, reportPageSource, methodPageSource]) {
+      expect(src).not.toContain('王依然专属');
+      expect(src).not.toContain('一对一课表');
+      expect(src).not.toContain('一对一课程');
+    }
+  });
+  it('限时模考独立题库池与快照：多题型蓝图齐全，专项三档不引用模考池', () => {
+    expect(mockPageSource).toContain('<CsMockExam />');
+    expect(MOCK_BLUEPRINT.sections.map((x) => x.kind)).toEqual(['single', 'multi', 'judge', 'fill', 'concept', 'essay']);
+    expect(MOCK_BLUEPRINT.sections.reduce((s, x) => s + x.count, 0)).toBe(44);
+    expect(MOCK_BLUEPRINT.sections.reduce((s, x) => s + x.count * x.points, 0)).toBe(100);
+    expect(MOCK_BLUEPRINT.sections.find((x) => x.kind === 'multi')?.rule).toContain('漏选、错选或未选均不得分');
+    expect(MOCK_BLUEPRINT.fullScore).toBe(100);
+    expect(MOCK_BLUEPRINT.minutes).toBe(60);
+    expect(MOCK_BLUEPRINT.passScore).toBe(80);
+    // 专项练习页与三档题库不使用限时模考题池
+    expect(practiceSource).not.toContain('MOCK_POOLS');
+    expect(practiceSource).not.toContain('mock-engine');
+    expect(practiceSource).not.toContain('mock-pool-');
+    // 快照随记录持久化，结果页基于快照 scoreMockPaper 而非重新抽题
+    expect(csMockExamSource).toContain('snapshot:');
+    expect(csMockExamSource).toContain('scoreMockPaper(snapshot, answers)');
+    expect(csMockExamSource).toContain('mockWrong');
+  });
+  it('综合应用题与概念题参考内容富文本渲染，不裸露 HTML 标签，也不用 pre 包裹参考答案', () => {
+    expect(csMockExamSource).toContain('item.referenceAnswer}');
+    expect(csMockExamSource).toContain('className="essay-stem"');
+    expect(csMockExamSource).toContain('essay-answer-rich');
+    expect(csMockExamSource).not.toContain('<pre className="essay-answer">');
+    expect(mockEngineSource).not.toContain('from \'./study\'');
   });
 });

@@ -1,4 +1,4 @@
-// 计网 W3 课前预习知识卡与三档练习（王依然 2027-01-09 课次）：节点 11—14
+// 计网模块 11—14 自学知识卡与三档练习
 // 11 IPv4 地址与分类（net-08）、12 子网掩码与子网划分（net-09）、13 ARP 与 ICMP（net-10）、14 路由转发与静态路由（net-11）。
 // 每节点三档各 10 题：基础=知识卡教材同步补写，提升=知识卡过渡题（自编），挑战=知识卡综合应用题（自编，带 syllabusId）。
 import { buildModule, type SimpleModuleInput } from './module-builder';

@@ -1,0 +1,183 @@
+/* 学习路径四页（知识点 / 专项练习 / 错题本 / 限时模考）增强样式，前缀 st- */
+
+/* —— 通用工具条：筛选 chips + 搜索 + 下拉 —— */
+.st-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0 4px;
+}
+.st-toolbar-side { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.st-chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.st-chip {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.st-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.st-chip:hover:not(.active) { border-color: var(--teal-light); }
+.st-search {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 13px;
+  min-width: 180px;
+  background: #fff;
+  color: var(--navy);
+}
+.st-search:focus { outline: none; border-color: var(--teal); }
+.st-select {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  background: #fff;
+  color: var(--navy);
+}
+
+/* —— 顶部统计摘要条 —— */
+.st-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin: 14px 0 4px;
+}
+.st-stat {
+  background: var(--paper, #fff);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.st-stat span { font-size: 11.5px; color: var(--muted); }
+.st-stat b { font-size: 18px; color: var(--navy); }
+
+/* —— LearnPage：双进度行 —— */
+.st-progress-row { margin-bottom: 8px; }
+.st-progress-row small {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11.5px;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+/* —— LearnPage：左侧目录工具条 —— */
+.st-nav-tools { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.st-nav-tools .st-search { min-width: 0; }
+.st-nav-empty { padding: 12px 10px; color: var(--muted); font-size: 12.5px; }
+
+/* 目录条目角标 */
+.st-read-badge,
+.st-done-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.st-read-badge { background: var(--orange-soft); color: var(--orange); }
+.st-done-badge { background: var(--green-soft); color: var(--green); }
+.st-tier-dots { color: var(--muted); }
+
+/* —— LearnPage：本模块三档进度条 —— */
+.st-tier-strip { margin: 14px 0; padding: 14px 16px; }
+.st-tier-strip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.st-tier-strip-head b { color: var(--navy); font-size: 14.5px; }
+.st-tier-count { font-size: 12.5px; font-weight: 700; color: var(--teal); }
+.st-tier-rows { display: flex; flex-direction: column; gap: 9px; }
+.st-tier-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fff;
+}
+.st-tier-row.passed { border-color: #cfe7da; background: var(--green-soft); }
+.st-tier-row.locked { opacity: .6; }
+.st-tier-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.st-tier-name { display: flex; align-items: center; gap: 8px; }
+.st-tier-name b { font-size: 13.5px; color: var(--navy); }
+.st-tier-main small { font-size: 11.5px; color: var(--muted); }
+.st-tier-status { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; }
+.st-tier-status.pass { background: var(--green-soft); color: var(--green); }
+.st-tier-status.now { background: var(--orange-soft); color: var(--orange); }
+
+/* —— PracticePage：三档进度格 —— */
+.st-seg { display: flex; gap: 6px; margin: 4px 0 10px; }
+.st-seg-cell {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: #e7edec;
+}
+.st-seg-cell.on { background: var(--teal); }
+
+/* —— WrongPage：到期角标 / 折叠答案 —— */
+.st-due-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--orange-soft);
+  color: var(--orange);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.st-answer-toggle {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 8px 0;
+  background: #fbfefe;
+}
+.st-answer-toggle summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal);
+}
+.st-answer-body { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #bfe2e5; }
+.st-answer-body p { font-size: 12.5px; color: #4f606c; margin: 0 0 4px; }
+.st-answer-body .src { font-size: 11px; color: var(--muted); }
+.wc-links { display: flex; gap: 14px; margin-top: 8px; }
+.wc-links a { font-size: 12px; color: var(--teal); text-decoration: none; }
+.wc-links a:hover { text-decoration: underline; }
+
+/* —— MockPage：试卷卡本人成绩行 —— */
+.st-paper-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 6px 0;
+  font-size: 12px;
+  color: var(--navy);
+}
+.st-paper-stats span { color: #4f606c; }
+.st-paper-stats b { color: var(--navy); }
+
+@media (max-width: 720px) {
+  .st-toolbar { flex-direction: column; align-items: stretch; }
+  .st-toolbar-side { justify-content: flex-start; }
+  .st-search { min-width: 0; width: 100%; }
+  .st-tier-row { flex-direction: column; align-items: stretch; }
+}

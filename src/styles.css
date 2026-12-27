@@ -408,7 +408,7 @@ h1,h2,h3,h4,p { margin-top: 0; }
   .subject-card p { min-height: 0; }
 }
 
-/* 课前预习与课后巩固分层 */
+/* 自学讲解与分层练习 */
 .kp-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: 0 0 auto; }
 .kp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .kp-req { font-size: 11px; color: var(--muted); font-weight: 700; }
@@ -584,7 +584,16 @@ h1,h2,h3,h4,p { margin-top: 0; }
 .ck-cell.sel { outline: 2px solid #0f6f78; outline-offset: 1px; }
 
 /* ============ 专业课模考综合应用题 ============ */
-.essay-stem { font-size: 14px; line-height: 1.8; color: #1f2937; background: #f8fafc; border: 1px solid #e2e8ea; border-radius: 10px; padding: 10px 12px; margin: 8px 0; white-space: pre-wrap; }
+.essay-stem { font-size: 14px; line-height: 1.8; color: #1f2937; background: #f8fafc; border: 1px solid #e2e8ea; border-radius: 10px; padding: 12px 14px; margin: 8px 0; }
+.essay-stem p, .essay-answer-rich p { margin: 0 0 10px; }
+.essay-stem p:last-child, .essay-answer-rich p:last-child { margin-bottom: 0; }
+.essay-stem ul, .essay-stem ol, .essay-answer-rich ul, .essay-answer-rich ol { margin: 6px 0 12px 22px; padding: 0; }
+.essay-stem li, .essay-answer-rich li { margin-bottom: 5px; }
+.essay-stem table, .essay-answer-rich table { display: block; max-width: 100%; overflow-x: auto; width: 100%; border-collapse: collapse; margin: 10px 0 12px; font-size: 13px; line-height: 1.6; background: #fff; }
+.essay-stem th, .essay-stem td, .essay-answer-rich th, .essay-answer-rich td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.essay-stem th, .essay-answer-rich th { background: #eaf2f8; color: #16324a; font-weight: 700; }
+.essay-answer-rich { padding: 10px 12px; background: #fff; border: 1px solid #e2e8ea; border-radius: 8px; font-size: 13.5px; line-height: 1.75; color: #1f2937; }
+.essay-table-scroll { overflow-x: auto; max-width: 100%; }
 .essay-subqs { margin: 6px 0 10px 20px; padding: 0; font-size: 13px; line-height: 1.8; color: #334155; }
 .essay-subqs li { margin-bottom: 4px; }
 .mock-essay-result { margin: 12px 0; display: flex; flex-direction: column; gap: 10px; }

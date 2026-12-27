@@ -116,6 +116,9 @@ export function CheckinPage() {
   const csPct = Math.min(100, Math.round((progress.completedNodes / PLAN_NODES_TOTAL) * 100));
   const enPct = Math.min(100, Math.round((progress.plannedEnglish ? progress.completedEnglish / progress.plannedEnglish : 0) * 100));
   const planPct = Math.min(100, Math.round((progress.plannedNodes / PLAN_NODES_TOTAL) * 100));
+  // 精确昨日欠账：截至昨天应学 X · 其中已全过 Y（含今天补做）· 仍欠 Z
+  const csStillDue = Math.max(0, progress.overdueNodes - progress.completedOverdueNodes);
+  const enStillDue = Math.max(0, progress.overdueEnglish - progress.completedOverdueEnglish);
 
   const doFullCheckin = (date: string) => {
     if (!canCheckin(date, today, checkins, lookup, enCtx)) {
@@ -358,7 +361,15 @@ export function CheckinPage() {
       <div className="topline">
         <div>
           <h2>每日打卡 · 专业课与学位英语</h2>
-          <p>独立跨科目总览页（不按科目过滤、不受顶部科目切换影响）。计划周期 {PLAN_START} 至 {PLAN_END}（共 60 天）：专业课 60 个节点每天固定 1 个（周日同样排新节点，不单独留复盘缓冲日），均须基础、提升、挑战三档全部过关才算节点完成（preview 预习要求仅用于前置解锁）；缺卡统一进周末补卡清单，在周六日补做；学位英语改为滚动提分专题队列驱动——普通日取当前队列第一个未三档全过专题并当日固化快照，周六有配置卷时排 14:00 定时模拟（未交卷可补考但按对应 paperId 判完成，卷二交卷不等于周卷完成），未配置新卷的周六自动降级普通日，2027-02-06 春节豁免不计缺卡。昨天及更早两组未打卡完成即算缺卡；{SPRINT_START} 至 {SPRINT_END} 为考前冲刺期。</p>
+          <p className="ck2-summary">
+            独立跨科目总览页（不按科目过滤、不受顶部科目切换影响）。计划周期 {PLAN_START} 至 {PLAN_END}（共 60 天）：专业课每天固定 1 个节点（周日同样排新节点，不单独留复盘缓冲日），学位英语每天 1 项任务；基础、提升、挑战三档全部过关才算节点完成；昨天及更早两组未打卡完成即算缺卡，统一进入周末补卡清单。
+          </p>
+          <details className="ck2-details">
+            <summary>查看完整规则</summary>
+            <p className="ck-muted">
+              专业课 60 个节点每天固定 1 个（周日同样排新节点，不单独留复盘缓冲日），均须基础、提升、挑战三档全部过关（每档答对 8/10）才算节点完成；前置解锁条件仅用于解锁后续节点，不代表节点完成。学位英语由滚动提分专题队列驱动：普通日取当前队列第一个未三档全过专题并当日固化快照，周六有配置卷时排 14:00 定时模拟（未交卷可补考但按对应 paperId 判完成，卷二交卷不等于周卷完成），未配置新卷的周六自动降级普通日，2027-02-06 春节豁免不计缺卡。昨天及更早两组未打卡完成即算缺卡；{SPRINT_START} 至 {SPRINT_END} 为考前冲刺期。
+            </p>
+          </details>
         </div>
       </div>
 
@@ -406,39 +417,45 @@ export function CheckinPage() {
         </section>
       )}
 
-      {/* 总进度 */}
+      {/* 总进度：累计完成 / 截至今天安排 / 截至昨天到期与差额 / 待补卡 分块展示 */}
       <section className="card ck-progress">
         <div className="ck-progress-top">
           <div>
             <span className="ck-kicker">第 {progress.dayNumber > 0 && progress.dayNumber <= PLAN_TOTAL_DAYS ? progress.dayNumber : (progress.dayNumber === 0 ? 0 : PLAN_TOTAL_DAYS)} / {PLAN_TOTAL_DAYS} 天</span>
             <h3>专业课 60 节点：已完成 {progress.completedNodes}/60 · 英语任务：已完成 {progress.completedEnglish}/{progress.plannedEnglish} 项（截至今天）</h3>
-            <p className="ck-muted">
-              专业课计划进度（截至昨天）：应完成 {progress.overdueNodes} 个 · 实际完成 {progress.completedNodes} 个 ·{' '}
-              {progress.delta > 0 ? <b className="ck-ahead">超前 {progress.delta} 个</b> : progress.delta < 0 ? <b className="ck-behind">落后 {Math.abs(progress.delta)} 个</b> : <b>与计划同步</b>}
-              <span>（截至今天安排 {progress.plannedNodes} 个，今日进行中不计落后）</span>
-            </p>
-            <p className="ck-muted">
-              英语计划进度（截至昨天）：应完成 {progress.overdueEnglish} 项 · 实际完成 {progress.completedEnglish} 项 ·{' '}
-              {progress.englishDelta > 0 ? <b className="ck-ahead">超前 {progress.englishDelta} 项</b> : progress.englishDelta < 0 ? <b className="ck-behind">落后 {Math.abs(progress.englishDelta)} 项</b> : <b>与计划同步</b>}
-              <span>（截至今天安排 {progress.plannedEnglish} 项，今日进行中不计落后）</span>
-            </p>
-            <p className="ck-muted">
-              已按时打卡 {doneDays} 天 · 已补卡 {makeupStates.length} 天（{PLAN_DAYS.length - missedStates.length - doneDays - makeupStates.length} 天未计） · 当前待补缺卡 <b className="ck-behind">{missedStates.length}</b> 天（待补 {makeup.totalItems} 项，约 {makeup.totalMinutes} 分钟）
-            </p>
+            <div className="ck2-stats">
+              <div className="ck2-block">
+                <h4>专业课节点（全周期）</h4>
+                <p>全周期累计完成 <span className="ck2-num">{progress.completedNodes}/60</span> 个（含未来计划日提前完成）</p>
+                <p>截至今天安排 <span className="ck2-num">{progress.plannedNodes}</span> 个 · 截至今天已全过 <span className="ck2-num">{progress.completedDueNodes}</span> 个</p>
+                <p>截至昨天应学 <span className="ck2-num">{progress.overdueNodes}</span> 个 · 其中已三档全过 <span className="ck2-num">{progress.completedOverdueNodes}</span> 个 · {csStillDue > 0 ? <b className="ck-behind">仍欠 {csStillDue} 个</b> : <b className="ck-ahead">昨日计划已还完</b>}</p>
+                <p className="ck-muted">今日进行中不计落后，今日新完成也抵扣缺口；系统按当前通过状态统计，未存节点通关时间戳。</p>
+              </div>
+              <div className="ck2-block">
+                <h4>学位英语任务（截至今天）</h4>
+                <p>累计完成 <span className="ck2-num">{progress.completedEnglish}/{progress.plannedEnglish}</span> 项</p>
+                <p>截至昨天应学 <span className="ck2-num">{progress.overdueEnglish}</span> 项 · 其中已达标/确认 <span className="ck2-num">{progress.completedOverdueEnglish}</span> 项 · {enStillDue > 0 ? <b className="ck-behind">仍欠 {enStillDue} 项</b> : <b className="ck-ahead">昨日计划已还完</b>}</p>
+              </div>
+              <div className="ck2-block">
+                <h4>打卡与待补</h4>
+                <p>已按时打卡 <span className="ck2-num">{doneDays}</span> 天 · 已补卡 <span className="ck2-num">{makeupStates.length}</span> 天</p>
+                <p>当前待补缺卡 <b className="ck-behind">{missedStates.length}</b> 天 · 待补 <span className="ck2-num">{makeup.totalItems}</span> 项 · 约 <span className="ck2-num">{makeup.totalMinutes}</span> 分钟</p>
+              </div>
+            </div>
           </div>
           <div className="ck-rings">
             <div className="ck-ring" style={{ background: `conic-gradient(#14919b ${csPct * 3.6}deg, #e2eef0 0)` }}>
-              <div className="ck-ring-inner"><b>{csPct}%</b><small>专业课节点</small></div>
+              <div className="ck-ring-inner"><b>{csPct}%</b><small>全周期节点完成</small></div>
             </div>
             <div className="ck-ring" style={{ background: `conic-gradient(#7c5cbf ${enPct * 3.6}deg, #eee9f8 0)` }}>
-              <div className="ck-ring-inner"><b>{enPct}%</b><small>英语任务</small></div>
+              <div className="ck-ring-inner"><b>{enPct}%</b><small>英语任务（截至今天）</small></div>
             </div>
           </div>
         </div>
         <div className="ck-progress-bars">
-          <div className="ck-bar-row"><span>专业课节点完成</span><div className="ck-bar"><i style={{ width: `${csPct}%` }} /></div><b>{progress.completedNodes}/60</b></div>
+          <div className="ck-bar-row"><span>专业课节点完成（全周期）</span><div className="ck-bar"><i style={{ width: `${csPct}%` }} /></div><b>{progress.completedNodes}/60</b></div>
           <div className="ck-bar-row"><span>英语任务完成（截至今天）</span><div className="ck-bar en"><i style={{ width: `${enPct}%` }} /></div><b>{progress.completedEnglish}/{progress.plannedEnglish}</b></div>
-          <div className="ck-bar-row"><span>专业课计划应完成</span><div className="ck-bar plan"><i style={{ width: `${planPct}%` }} /></div><b>{progress.plannedNodes}/60</b></div>
+          <div className="ck-bar-row"><span>专业课计划应完成（截至今天）</span><div className="ck-bar plan"><i style={{ width: `${planPct}%` }} /></div><b>{progress.plannedNodes}/60</b></div>
         </div>
       </section>
 
@@ -510,6 +527,7 @@ export function CheckinPage() {
               <span><i className="ck-dot today" />进行中</span>
               <span><i className="ck-dot upcoming" />未来</span>
             </div>
+            <p className="ck-muted" style={{ margin: '0 0 8px' }}>格内「专 x/y」为专业课节点达标 x/y，「英 x/y」为英语任务达标 x/y。</p>
             <div className="ck-cal">
               <div className="ck-cal-head">
                 {['一', '二', '三', '四', '五', '六', '日'].map((w) => <span key={w}>周{w}</span>)}
@@ -525,7 +543,8 @@ export function CheckinPage() {
                       onClick={() => setSelected(cell.date)}
                     >
                       <span className="ck-cell-date">{Number(cell.date.slice(5, 7))}/{Number(cell.date.slice(8))}</span>
-                      <span className="ck-cell-meta">{`${cell.metCount}/${cell.nodeCount}·英${cell.englishMetCount}`}</span>
+                      <span className="ck-cell-meta">专 {cell.metCount}/{cell.nodeCount}</span>
+                      <span className="ck-cell-meta">英 {cell.englishMetCount}/{cell.englishCount}</span>
                     </button>
                   ) : <span key={`empty-${wi}-${ci}`} className="ck-cell ck-cell-empty" />)}
                 </div>

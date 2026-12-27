@@ -127,7 +127,7 @@ export function LoginPage() {
         <form className="auth-form" onSubmit={submit}>
           {mode === 'register' && (
             <label>昵称（可选）
-              <input value={nickname} onChange={(e) => setNickname(e.target.value)} placeholder="例如：王依然" maxLength={20} autoComplete="nickname" />
+              <input value={nickname} onChange={(e) => setNickname(e.target.value)} placeholder="例如：张同学" maxLength={20} autoComplete="nickname" />
             </label>
           )}
           <label>邮箱

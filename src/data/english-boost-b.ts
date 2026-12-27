@@ -1,9 +1,9 @@
-// 学位英语提分专题 B（模块 id 66—70）：王依然 2026-12-26 学位英语模考失分点定制
+// 学位英语提分专题 B（模块 id 66—70）：依据 2026-12-26 模考失分诊断定制
 // 题目均为自编模拟题（非官方真题），source 已如实标注；本文件只含 5 个 Module 与 13 题/模块。
 import type { Module } from './course';
 import type { Question } from './types';
 
-const SOURCE_MODULE = '提分技巧自编（非官方真题，据王依然2026-12-26学位英语模考错题定制）';
+const SOURCE_MODULE = '提分技巧自编（非官方真题，据 2026-12-26 模考失分诊断定制）';
 const SOURCE_QUESTION = '提分技巧自编（非官方真题，据2026-12-26模考失分点设计）';
 
 const q66 = (
@@ -143,7 +143,7 @@ export const BOOST_66_70: Module[] = [
 </table>
 <p><b>词库速记：</b>正面 Positive / Supportive / Sympathetic / Favorable；负面 Critical / Opposed / Doubtful / Skeptical / Cautious；中立 Objective / Neutral。<code>indifferent</code>、<code>ambiguous</code> 慎选：议论文作者有明确立场时，漠然与含糊一般不是答案。</p>
 <p><b>排除顺序：</b>先按基调方向剔除相反项，再核对转折后立场；剩下两项接近时，回到末段呼吁句找最直接的依据，不选需要自己补充背景知识才能成立的一项。态度题的答案一定能在评价句、转折句或呼吁句里找到对应词，不靠通读印象定案。</p>
-<h3>③ 王依然真实错例改对（12-26 模考）与全新示范</h3>
+<h3>③ 12-26 基线模考典型错例改对与全新示范</h3>
 <p><b>原题 en2-35：</b>文章讲 repair cafés（维修咖啡馆），题干问作者对维修咖啡馆的态度，末句为 <code>before you throw it away, give it one more chance.</code> → <b>改对后：</b>选 <code>Positive.</code> → <b>一句话为什么：</b>末句呼吁"再给它一次机会"，加上 Still 之后"运动仍在继续壮大"，是明确的正面支持信号；不把文中志愿者 Maria 的转述当成作者本人评价。</p>
 <p><b>全新示范：</b>一篇介绍城市骑行道的短文，前文承认骑行道在维护上还有小问题，<b>but</b> 之后作者写道 cities should encourage more people to ride, and these lanes are a worthwhile investment；末段建议把骑行道网络继续延伸。→ <b>判断：</b>转折后肯定其价值、末段呼吁继续投入，作者立场为正面支持（Supportive / Positive）。</p>
 <p><b>再看一类易混项：</b>短文只客观介绍某措施的成本与收益，通篇未出现作者评价词和呼吁句，选项里的 Objective 指客观陈述；若通篇有明确鼓励或批评，就不能再选 Neutral 或 Indifferent。判断时把选项立场词与原文倾向词逐个配对，配不上的项先排除。</p>
@@ -328,7 +328,7 @@ export const BOOST_66_70: Module[] = [
 </tbody>
 </table>
 <p><b>两个高频专项：</b><code>while</code> 连接两个平行对照分句时，常译"而 / 然而"，前后语义对比要译出来；生词不认识时，根据上下文和搭配推大意，译成通顺中文，不按字面硬拼。本次模考你已译对 <code>fair to everyone</code>（对人人公平）、<code>whether…or…</code>（无论……还是……）、<code>not…but…</code>（不是……而是……）、<code>make better use of</code>（更好利用），这些搭配不再重讲。</p>
-<h3>③ 王依然真实错例改对（12-26 模考）与全新示范</h3>
+<h3>③ 12-26 基线模考典型错例改对与全新示范</h3>
 <p><b>原题 55 题短语一：</b><code>give back to society</code> → <b>改对后：</b>译"回馈社会" → <b>一句话为什么：</b><code>give back</code> 在此语境指把所得回报给社会，不是"返回"，按短语整体意译，不能逐字拆成"社会关系返回"。练习时每句先口头说出一遍中文主干再落笔写修饰，能明显减少漏译后置定语和被动结构的情况，平时训练按每段八分钟限时完成。</p>
 <p><b>原题 55 题短语二：</b><code>make a difference</code> → <b>改对后：</b>译"带来改变 / 产生影响" → <b>一句话为什么：</b><code>difference</code> 在此是"影响、不同之处"，不是"差异"，短语整体意为带来改变；"消除差异"是把 difference 按字面误译。</p>
 <p><b>原题 56 题：</b><code>while</code> 对比句（前句讲一部分人，后句讲另一部分人）→ <b>改对后：</b><code>while</code> 译"而 / 然而"，前后对照关系译出来 → <b>一句话为什么：</b>对照分句之间是平行比较，不能把 while 译成时间连词"当……时"而丢掉对比。</p>
@@ -488,7 +488,7 @@ export const BOOST_66_70: Module[] = [
 </tbody>
 </table>
 <p><b>三步扩句法模板：</b>观点（We should do sports.）＋ 原因（because exercise keeps us strong.）＋ 例子细节（For example, we can take a walk after lunch every day or play ball games twice a week.）。一句短句即可自然扩成两到三句。扩写时先写观点句，确认它本身主谓完整、搭配正确；再补一句原因，最后补一个例子或细节；如果一句扩完词数仍不够，就换下一个要点重复同样三步，而不是在同一句上反复堆形容词。</p>
-<h3>③ 王依然真实错例改对（12-26 模考）与全新示范</h3>
+<h3>③ 12-26 基线模考典型错例改对与全新示范</h3>
 <p><b>原稿病句一：</b><code>We should sport</code> → <b>改对后：</b><code>We should do sports</code>（或 take exercise）→ <b>一句话为什么：</b>sport 作名词，"做运动"要说 do sports / take exercise，不能直接把 sport 当动词。</p>
 <p><b>原稿病句二：</b><code>keep enough sleep</code> → <b>改对后：</b><code>get enough sleep</code> → <b>一句话为什么：</b>sleep 是不可数名词，搭配用 get enough sleep，不用 keep。</p>
 <p><b>原稿病句三：</b><code>drink too soda</code> → <b>改对后：</b><code>drink too much soda</code> → <b>一句话为什么：</b>much 修饰不可数名词 soda，不能省略。</p>
@@ -668,7 +668,7 @@ export const BOOST_66_70: Module[] = [
 </tbody>
 </table>
 <p><b>检查顺序原则：</b>清单逐项勾时，先抓主干再看修饰：每句先圈真主语和谓语，确认主谓一致后再核对搭配、单复数和冠词；最后统一过拼写、标点和大小写，避免来回翻找遗漏。拿不准的句子先标记，统一回看时再决定替换成哪一个稳妥词块。</p>
-<h3>③ 王依然真实错例改对（12-26 模考）与全新示范</h3>
+<h3>③ 12-26 基线模考典型错例改对与全新示范</h3>
 <p><b>错例一：</b><code>We should sport</code> → <b>改对后：</b><code>We should do sports</code> → <b>一句话为什么：</b>动词搭配错误，换成 do sports 这个稳妥词块。建议把每次自查发现的错误按六查类别记成小清单，下一篇动笔前先扫一眼清单，同类低级错误重复出现的次数会明显下降。</p>
 <p><b>错例二：</b><code>drink too soda</code> → <b>改对后：</b><code>drink too much soda</code> → <b>一句话为什么：</b>不可数名词前用 too much，不能漏修饰词。</p>
 <p><b>错例三：</b><code>Only we keep healthy, We can…</code> → <b>改对后：</b><code>If we keep healthy, we can live better.</code> → <b>一句话为什么：</b>普通 If 从句句法最稳，倒装结构没把握就不写；句中 We 改小写。</p>
@@ -828,7 +828,7 @@ export const BOOST_66_70: Module[] = [
 </tbody>
 </table>
 <p><b>做题纪律：</b>第一感觉有上下文依据时不轻易改；一题 1 分钟仍无头绪，先凭第一感觉选并做标记，跳过到最后回看；不空着，也不在单题上拖垮整卷节奏。通读时首句和段尾句先读，中间空格先跳过；每空先预测词性和大意，再对照选项，不看选项先猜一遍可以减少被干扰项带偏。</p>
-<h3>③ 王依然真实错例改对（12-26 模考）与全新示范</h3>
+<h3>③ 12-26 基线模考典型错例改对与全新示范</h3>
 <p><b>错题 en2-43：</b>害羞、初次发言的场景，副词应填 <code>quietly</code>（小声地）→ <b>一句话为什么：</b>前后文"初次上台、说错几个词"的基调需要副词 quietly 修饰 speak，不是 loudly / proudly / quickly。</p>
 <p><b>错题 en2-46：</b>固定短语 <code>With the help of</code>（在……的帮助下）→ <b>一句话为什么：</b>后接 my new friends，介词伙伴词是 of，不能换成 Except for / In front of / Because of。</p>
 <p><b>错题 en2-47：</b>情感名词与隐喻 <code>enemy</code>（最大的敌人）→ <b>一句话为什么：</b>前文"恐惧"把障碍拟人化，gift / excuse / duty 与情感基调不符。</p>

@@ -5,6 +5,8 @@ import { addWrong, bumpDaily, formatSeconds, percent, recordTopic, type Attempt,
 import { TagChips } from '../components/TagChips';
 import { PassageBlock } from '../components/PassageBlock';
 import { GradingPanel } from '../components/GradingPanel';
+import { RichHtml } from '../components/RichHtml';
+import { CsMockExam } from '../components/CsMockExam';
 import { WeeklyMockReminderBar } from '../components/WeeklyMockReminderBar';
 import { useWeeklyMockSync } from '../state/useWeeklyMockSync';
 import { EnglishMockHistory } from '../components/EnglishMockHistory';
@@ -113,7 +115,7 @@ export function MockPage() {
     setUsedSeconds(used);
     setMode('result');
     commit((prev) => {
-      let next = { ...prev, mockBest: (!isPaper || activePaperId === 'english-mock-2') ? Math.max(prev.mockBest, correct) : prev.mockBest };
+      let next = { ...prev, mockBest: activePaperId === 'english-mock-2' ? Math.max(prev.mockBest, correct) : prev.mockBest };
       activeQuestions.forEach((q, i) => {
         const ok = answers[i] === q.answer;
         next = recordTopic(next, q.topic, ok);
@@ -265,6 +267,9 @@ export function MockPage() {
     [answers, activeQuestions],
   );
 
+  // 三科专业课新版随机限时模考走独立组件；学位英语周卷保持下方原有逻辑。
+  if (!isPaper) return <CsMockExam />;
+
   if (mode === 'idle') {
     if (isPaper) {
       const timedUnlocked = WEEKLY_MOCK_PAPERS.filter((w) => nowMs >= Date.parse(w.unlockAt));
@@ -297,7 +302,13 @@ export function MockPage() {
               {ALL_ENGLISH_MOCKS.map((cfg) => {
                 const unlocked = isPaperUnlocked(cfg.paperId, nowMs);
                 const paperDone = submittedPaperIds.includes(cfg.paperId);
-                const doneSub = history.filter((h) => (h.paperId || 'english-mock-2') === cfg.paperId)[0];
+                const recs = history.filter((h) => (h.paperId || 'english-mock-2') === cfg.paperId);
+                const latest = recs[0];
+                const objectiveTotal = latest?.objective?.total ?? cfg.questions.length;
+                // state.mockBest 仅对应卷二（english-mock-2）客观题最佳；周卷只认 history 按 paperId 的成绩，不冒充卷二最佳
+                const localBest = cfg.paperId === 'english-mock-2' ? state.mockBest : 0;
+                const bestCorrect = Math.max(localBest, recs.reduce((b, h) => Math.max(b, h.objective?.correct ?? 0), 0));
+                const bestScore = recs.reduce((b, h) => Math.max(b, h.objective?.score ?? 0), 0);
                 const isLatestUnlocked = cfg.paperId === latestUnlockedId;
                 const isPastDue = cfg.timed && unlocked && !isLatestUnlocked;
                 const unlockLabel = cfg.unlockAt ? `${cfg.unlockAt.slice(0, 10)} 14:00` : '';
@@ -305,6 +316,11 @@ export function MockPage() {
                 const daysLeft = Math.floor(msLeft / 86400000);
                 const hoursLeft = Math.floor((msLeft % 86400000) / 3600000);
                 const minsLeft = Math.floor((msLeft % 3600000) / 60000);
+                const latestLabel = !latest
+                  ? '尚未交卷'
+                  : latest.status === 'graded' && latest.grading && latest.objective
+                    ? `整卷 ${Math.round((latest.objective.score + latest.grading.total) * 10) / 10} / 100`
+                    : `客观 答对 ${latest.objective?.correct ?? 0}/${objectiveTotal} · 主观待 AI 批改`;
                 return (
                   <div key={cfg.paperId} className="mock-paper-card card" data-paper-id={cfg.paperId} style={{ padding: 14, border: isLatestUnlocked && unlocked && !paperDone ? '2px solid var(--teal, #0f766e)' : undefined }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
@@ -317,17 +333,15 @@ export function MockPage() {
                         {isPastDue && !paperDone && <span className="ck-mini-status warn">往期补做 / 往期卷 · 可考</span>}
                       </div>
                     </div>
-                    <p className="muted" style={{ margin: '6px 0' }}>{cfg.windowLabel} · 满分 100 分 / 120 分钟 · 平行难度自编模拟卷（非官方真题）</p>
+                    <p className="muted" style={{ margin: '6px 0' }}>{cfg.windowLabel} · 满分 {ENGLISH_FULL_SCORE} 分 · 标准 {ENGLISH_FULL_MINUTES} 分钟 · 客观 {cfg.questions.length} + 主观 {cfg.subjective.length} 题 · 平行难度自编模拟卷（非官方真题）</p>
                     {cfg.timed && !unlocked && (
                       <p className="muted" style={{ margin: '4px 0 8px' }}>🔒 周六 14:00 定时开启 · {unlockLabel}（倒计时约 {daysLeft} 天 {hoursLeft} 小时 {minsLeft} 分）</p>
                     )}
-                    {paperDone && doneSub && (
-                      <p className="muted" style={{ margin: '4px 0' }}>
-                        最近交卷：{doneSub.status === 'graded' && doneSub.grading && doneSub.objective
-                          ? `整卷 ${Math.round((doneSub.objective.score + doneSub.grading.total) * 10) / 10} / 100`
-                          : `客观 ${doneSub.objective?.score ?? 0}/40 · 主观待 AI 批改`}
-                      </p>
-                    )}
+                    <div className="st-paper-stats">
+                      <span>交卷 {recs.length} 次</span>
+                      <span>最佳客观：答对 {bestCorrect}/{objectiveTotal} · 折算 {bestScore}/{ENGLISH_OBJECTIVE_SCORE}</span>
+                      <span>最近一次：{latestLabel}</span>
+                    </div>
                     <div style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
                       <button type="button" className="btn primary small" disabled={!unlocked} onClick={() => start(cfg.paperId)}>
                         {unlocked ? (paperDone ? '再考一次' : '开始模考') : '定时解锁后开考'}
@@ -426,7 +440,7 @@ export function MockPage() {
             <>
               <span className="q-topic">第 {essay.no} 题 · 综合应用题 · {essay.points} 分</span>
               <h2 className="q-title">{essay.title}</h2>
-              <div className="essay-stem">{essay.stem}</div>
+              <RichHtml html={essay.stem} className="essay-stem" />
               <ol className="essay-subqs">
                 {essay.subQuestions.map((sq, i) => <li key={i}>{sq}</li>)}
               </ol>
@@ -627,12 +641,12 @@ export function MockPage() {
               <details key={e.id} className="essay-ref" open>
                 <summary>第 {e.no} 题 · {e.title}（{e.points} 分）</summary>
                 <div className="essay-ref-body">
-                  <div className="essay-stem">{e.stem}</div>
+                  <RichHtml html={e.stem} className="essay-stem" />
                   <ol className="essay-subqs">
                     {e.subQuestions.map((sq, i) => <li key={i}>{sq}</li>)}
                   </ol>
                   <div className="note-box"><b>我的作答：</b><pre>{((mockSub?.essays?.[e.id] ?? texts[e.id] ?? '') as string).trim() || '（未作答）'}</pre></div>
-                  <div className="essay-answer"><b>参考答案：</b><pre>{e.referenceAnswer}</pre></div>
+                  <div className="essay-answer"><b>参考答案：</b><RichHtml html={e.referenceAnswer} className="essay-answer-rich" /></div>
                   <div className="essay-points">
                     <b>评分点（共 {e.points} 分）：</b>
                     <ul>

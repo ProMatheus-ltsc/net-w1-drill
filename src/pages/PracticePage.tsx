@@ -3,11 +3,10 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { LEVELS, SUBJECT_ORDER, TIER_ORDER, passLine, type Module, type Question, type SubjectId, type TierId } from '../data/subjects';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, emptyModuleProgress, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
-import { getModuleProgress, modulePassedCount, nextTierForModule, nodeUnlocked, unmetPrereqs, wrongCount } from '../state/selectors';
+import { getModuleProgress, moduleDoneCount, modulePassedCount, nextTierForModule, nodeUnlocked, passedCount, unmetPrereqs, wrongCount } from '../state/selectors';
 import { TagChips } from '../components/TagChips';
 import { PassageBlock } from '../components/PassageBlock';
 import { CheckinReminderBar } from '../components/CheckinReminderBar';
-import { ENGLISH_SUBJECTIVE } from '../data/english-subjective';
 import { CURRENT_TOPIC_QUEUE } from '../data/english-boost';
 
 type Round = {
@@ -182,12 +181,12 @@ function TierPracticePage() {
         <div className="card lock-banner">
           <h3 style={{ marginTop: 0 }}>🔒 本知识点暂未解锁</h3>
           <p>《{mod.title}》需先过：{unmet.map((u) => `《${u.title}》`).join('、')}</p>
-          <small>前置解锁要求（预习达标，仅用于解锁后续节点，不代表前置节点完成）：{unmet.map((u) => `《${u.title}》${u.preview === 'full' ? '三档全通关' : '基础关必过'}`).join('；')}。知识点之间的前置未达标前锁定，同一知识点内部三档均可直接练习。</small>
+          <small>前置解锁条件（仅用于解锁后续节点，不代表前置节点完成）：{unmet.map((u) => `《${u.title}》${u.preview === 'full' ? '三档全通关' : '基础关必过'}`).join('；')}。知识点之间的前置未达标前锁定，同一知识点内部三档均可直接练习。</small>
           <div className="result-actions">
             {unmet.map((u) => (
               <Link key={u.id} className="btn ghost small" to={`/practice/${u.id}/basic?subject=${subject.id}`}>去练前置：{u.title}</Link>
             ))}
-            <Link className="btn primary small" to={`/learn?module=${mod.id}`}>阅读本知识卡预习</Link>
+            <Link className="btn primary small" to={`/learn?module=${mod.id}`}>阅读本知识卡讲解自学</Link>
             <Link className="btn ghost small" to={`/practice?subject=${subject.id}`}>返回专项练习</Link>
           </div>
         </div>
@@ -230,7 +229,7 @@ function TierPracticePage() {
         {q.passage && <PassageBlock label={q.passageLabel} text={q.passage} />}
         <span className="q-topic">{q.topic}</span>
         <h2 className="q-title">{q.q}</h2>
-        {q.figure && <div className="q-figure-note">原题含图：请对照 408 原卷题图作答（本站未附原图，可结合课堂讲义或问老师）</div>}
+        {q.figure && <div className="q-figure-note">原题含图：请对照 408 原卷题图作答（本站未附原图，可结合教材对应章节与解析理解）</div>}
         <div className="options">
           {q.options.map((opt, i) => {
             let cls = 'option';
@@ -265,6 +264,8 @@ function TierPracticePage() {
   );
 }
 
+type PracticeTab = 'all' | 'doing' | 'done' | 'locked';
+
 function PracticeOverview() {
   const { state, subject } = useStudy();
   const [searchParams] = useSearchParams();
@@ -274,6 +275,26 @@ function PracticeOverview() {
   const isEnglish = subject.id === 'english';
   const focusParam = Number(searchParams.get('module') || '');
   const focusMod = Number.isFinite(focusParam) && focusParam > 0 ? modules.find((m) => m.id === focusParam) ?? null : null;
+  const [tab, setTab] = useState<PracticeTab>('all');
+  const [query, setQuery] = useState('');
+
+  const passedModules = moduleDoneCount(state, modules);
+  const passedTiers = passedCount(state, modules);
+  const unlockedCount = modules.filter((m) => nodeUnlocked(state, modules, m.id)).length;
+
+  const matches = (m: Module) => {
+    const unlocked = nodeUnlocked(state, modules, m.id);
+    const done = modulePassedCount(state, m.id) === 3;
+    if (tab === 'doing' && done) return false;
+    if (tab === 'done' && !done) return false;
+    if (tab === 'locked' && unlocked) return false;
+    if (query.trim()) {
+      const qt = query.trim().toLowerCase();
+      if (!`${m.title} ${m.sub}`.toLowerCase().includes(qt)) return false;
+    }
+    return true;
+  };
+
   const queueIds = new Set(CURRENT_TOPIC_QUEUE.map((q) => q.moduleId));
   const queueMods = CURRENT_TOPIC_QUEUE.map((q) => modules.find((m) => m.id === q.moduleId)).filter((m): m is Module => Boolean(m));
   const queuePassedCount = queueMods.filter((m) => modulePassedCount(state, m.id) === 3).length;
@@ -281,7 +302,6 @@ function PracticeOverview() {
   const extraBoostMods = modules.filter((m) => m.id > 60 && !queueIds.has(m.id) && modulePassedCount(state, m.id) !== 3);
 
   const renderCard = (mod: Module) => {
-    const isBoost = isEnglish;
     const mp = getModuleProgress(state, mod.id);
     const done = modulePassedCount(state, mod.id);
     const nextTier = nextTierForModule(state, mod.id);
@@ -297,10 +317,15 @@ function PracticeOverview() {
             <p>{mod.sub}</p>
           </div>
           <div className="kp-badges">
-            {isBoost && <span className="pill boost-pill">提分</span>}
+            {isEnglish && <span className="pill boost-pill">提分</span>}
             {!unlocked && <span className="pill lock-badge">🔒 未解锁 · 需先过：{unmetShort}</span>}
             <span className={`pill ${done === 3 ? '' : 'gray'}`}>{done} / 3 档</span>
           </div>
+        </div>
+        <div className="st-seg" aria-label="三档进度">
+          {TIER_ORDER.map((tier) => (
+            <span key={tier} className={`st-seg-cell ${mp[tier].passed ? 'on' : ''}`} title={LEVELS[tier].name} />
+          ))}
         </div>
         <div className="kp-levels">
           {TIER_ORDER.map((tier) => {
@@ -330,12 +355,23 @@ function PracticeOverview() {
           })}
         </div>
         <div className="kp-foot">
-          <span className="kp-req">三档均可直接练习 · 不锁定档位</span>
+          <span className="kp-req">同一模块三档可直接练；三档全过才算通关</span>
           <Link to={`/learn?module=${mod.id}`}>回看本知识点知识卡 →</Link>
         </div>
       </article>
     );
   };
+
+  const tabBtn = (key: PracticeTab, label: string) => (
+    <button type="button" className={`st-chip ${tab === key ? 'active' : ''}`} onClick={() => setTab(key)}>
+      {label}
+    </button>
+  );
+
+  const visibleQueue = queueMods.filter(matches);
+  const visibleHistory = historyBoostMods.filter(matches);
+  const visibleExtra = extraBoostMods.filter(matches);
+  const visibleAll = modules.filter(matches);
 
   return (
     <div className="page">
@@ -343,7 +379,7 @@ function PracticeOverview() {
       <div className="topline">
         <div>
           <h2>{subject.name} · 专项练习 · 按知识点三档通关</h2>
-          <p>共 {modules.length} 个模块，每模块基础、提升、挑战三档练习；每档过关线按本档题量计算（每档 10 题需答对 8 题）。同一知识点内部三档均可直接练习；知识点之间按前置关系解锁：有前置且前置未达标的知识点锁定置灰并标明「需先过」哪些前置，无前置或前置已达标的知识点不置灰、可直接进入。</p>
+          <p>共 {modules.length} 个模块，每模块基础、提升、挑战三档练习；每档过关线按本档题量计算（每档 10 题需答对 8 题）。自学闭环：自测练习 → 错题归因 → 三档练透。同一知识点内部三档均可直接练习；知识点之间按前置关系解锁：有前置且前置未达标的知识点锁定置灰并标明「需先过」哪些前置，无前置或前置已达标的知识点不置灰、可直接进入。</p>
           <p className="muted">提升/挑战档可按需随时加练。{isEnglish
             ? `优先从上方「当前提分专题队列」按优先级练提分专题（每档 10 题 · 答对 8 题过关，三档全过为专题通关；考点重复的新错点会合并进原专题，不重复开新卡），全部专题不设前置锁定、可直接练习。整卷限时模考（含主观题在线作答与 AI 批改）在「限时模考」（卷二随时可考，周模拟每周六 14:00 定时解锁）。`
             : `三档共 ${totalQuestions} 题：基础关为教材同步练习，提升关为牛客网专项过渡题与知识卡补齐题，挑战关为 408、04735 历年真题与综合应用题，题源标注在每道题下方。`}</p>
@@ -351,6 +387,25 @@ function PracticeOverview() {
         </div>
         <Link className="btn ghost small" to="/wrong">错题本 {wc ? `(${wc})` : ''}</Link>
       </div>
+
+      <div className="st-summary">
+        <div className="st-stat"><span>三档全过</span><b>{passedModules} / {modules.length}</b></div>
+        <div className="st-stat"><span>已过关档位</span><b>{passedTiers} / {modules.length * 3}</b></div>
+        <div className="st-stat"><span>已解锁可练</span><b>{unlockedCount} / {modules.length}</b></div>
+        <div className="st-stat"><span>错题待复习</span><b>{wc}</b></div>
+      </div>
+
+      {!focusMod && (
+        <div className="st-toolbar">
+          <div className="st-chip-row">
+            {tabBtn('all', '全部')}
+            {tabBtn('doing', '进行中 / 未通关')}
+            {tabBtn('done', '三档已通关')}
+            {tabBtn('locked', '未解锁')}
+          </div>
+          <input className="st-search" type="search" placeholder="搜索知识点标题…" value={query} onChange={(e) => setQuery(e.target.value)} />
+        </div>
+      )}
 
       {focusMod && (
         <div className="card focus-banner">
@@ -369,23 +424,31 @@ function PracticeOverview() {
           <section className="method-group-block queue-section">
             <div className="module-group-head big">① 当前提分专题队列（按最近模拟优先级排序，共 {queueMods.length} 个 · 已过 {queuePassedCount} 个）</div>
             <p className="muted" style={{ margin: '6px 0 10px' }}>提分技巧专题优先，标签含首轮/延续/新增/合并来源；每档 10 题 · 答对 8 题过关。下一轮模拟考后：未过关专题延续保留，已过关出队，重复考点合并进原专题，新角度以 71+ 新 id 补入。</p>
-            <div className="kp-grid">{queueMods.map(renderCard)}</div>
+            <div className="kp-grid">{visibleQueue.map(renderCard)}</div>
           </section>
-          {extraBoostMods.length > 0 && (
+          {visibleExtra.length > 0 && (
             <section className="method-group-block">
               <div className="module-group-head big">考后新提分专题（id 71—150 预留，去重后尚未排入当前队列）</div>
-              <div className="kp-grid">{extraBoostMods.map(renderCard)}</div>
+              <div className="kp-grid">{visibleExtra.map(renderCard)}</div>
             </section>
           )}
-          {historyBoostMods.length > 0 && (
+          {visibleHistory.length > 0 && (
             <section className="method-group-block">
               <div className="module-group-head big">已过关 / 历史提分专题（已完成出队，可随时复习）</div>
-              <div className="kp-grid">{historyBoostMods.map(renderCard)}</div>
+              <div className="kp-grid">{visibleHistory.map(renderCard)}</div>
             </section>
+          )}
+          {visibleQueue.length + visibleExtra.length + visibleHistory.length === 0 && (
+            <div className="empty card">当前筛选条件下没有匹配的专题，换个条件或清除搜索试试。</div>
           )}
         </>
       ) : (
-        <div className="kp-grid">{modules.map(renderCard)}</div>
+        <>
+          <div className="kp-grid">{visibleAll.map(renderCard)}</div>
+          {visibleAll.length === 0 && (
+            <div className="empty card">当前筛选条件下没有匹配的知识点，换个条件或清除搜索试试。</div>
+          )}
+        </>
       )}
 
       {wc > 0 && (

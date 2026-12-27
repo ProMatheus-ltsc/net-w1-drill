@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { HashRouter, Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Layout } from '@shared/core/components/Layout';
 import { ToastContainer } from '@shared/core/components/Toast';
 import { useToast } from '@shared/core/hooks/useToast';
@@ -32,7 +32,7 @@ function SubjectBar() {
 
   return (
     <div className="subject-bar">
-      <div className="subject-bar-inner">
+      <div className="subject-bar-inner" style={{ flexWrap: 'wrap' }}>
         <span className="subject-bar-label">科目</span>
         <div className="subject-pills" role="tablist" aria-label="切换考试科目">
           {SUBJECT_ORDER.map((id) => {
@@ -53,6 +53,7 @@ function SubjectBar() {
             );
           })}
         </div>
+        <Link className="btn ghost small" to="/method" style={{ marginLeft: 'auto' }}>自学指南</Link>
       </div>
     </div>
   );

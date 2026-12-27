@@ -509,27 +509,99 @@ app.get("/english/submissions/latest", async (c) => {
   return c.json(ok({ submission: row ? serializeSubmission(row) : null }));
 });
 
-// ===== 三科专业课限时模考（40 客观题 40 分 + 3 综合应用题 60 分 = 100 分，60 分钟，目标 80 分） =====
+// ===== 三科专业课限时模考（随机抽题；自动题 50 分 + 人工题 50 分 = 100 分，60 分钟，目标 80 分） =====
+const mockKeyRegex = /^[A-Za-z0-9_-]{2,60}$/;
+
+const mockPaperItemSchema = z.object({
+  id: z.string().min(1).max(120),
+  moduleId: z.number().int().min(0),
+  topic: z.string(),
+  kind: z.enum(["single", "multi", "judge", "fill", "concept", "essay"]),
+  points: z.number().min(0),
+  stem: z.string().min(1).max(10000),
+  title: z.string().optional(),
+  options: z.array(z.string().max(2000)).max(12).optional(),
+  correctIndices: z.array(z.number().int().min(0)).optional(),
+  acceptedAnswers: z.array(z.string().max(2000)).optional(),
+  referencePoints: z.array(z.string().max(2000)).optional(),
+  referenceAnswer: z.string().max(20000).optional(),
+  subQuestions: z.array(z.string().max(2000)).optional(),
+  scoringPoints: z.array(z.object({ point: z.string().max(2000), score: z.number().min(0) })).optional(),
+  explain: z.string(),
+  source: z.string(),
+  note: z.string().optional(),
+}).superRefine((item, ctx) => {
+  if (item.correctIndices !== undefined) {
+    if (!item.options) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "correctIndices 缺少对应 options", path: ["correctIndices"] });
+      return;
+    }
+    for (const idx of item.correctIndices) {
+      if (idx < 0 || idx >= item.options.length) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: "correctIndices 超出选项范围", path: ["correctIndices"] });
+      }
+    }
+  }
+});
+
+const mockPaperSnapshotSchema = z.object({
+  schema: z.literal(1),
+  id: z.string().min(1).max(120),
+  paperId: z.enum(["network-mock", "ds-mock", "db-mock"]),
+  subjectId: z.enum(["network", "ds", "db"]),
+  createdAt: z.string(),
+  minutes: z.number().int().min(0),
+  fullScore: z.number(),
+  passScore: z.number(),
+  autoMax: z.number().min(0),
+  autoReferenceScore: z.number().min(0),
+  manualMax: z.number().min(0),
+  items: z.array(mockPaperItemSchema).min(1).max(80),
+});
+
 const mockSubmissionSchema = z.object({
   paperId: z.enum(["network-mock", "ds-mock", "db-mock"]),
   objective: z.object({
-    correct: z.number().int().min(0).max(50),
-    total: z.number().int().min(1).max(50),
+    correct: z.number().int().min(0).max(100),
+    total: z.number().int().min(1).max(100),
     score: z.number().min(0).max(100),
     maxScore: z.number().min(0).max(100),
     seconds: z.number().int().min(0).max(86400),
     auto: z.boolean().optional(),
   }),
-  /** 40 道客观题逐题作答：题号 -> 所选选项下标（0—3），未作答为 null */
+  /** 自动题逐题作答：题号 -> 选项下标 / 下标数组 / 文本，未作答为 null */
   objectiveAnswers: z.record(
-    z.string().regex(/^[A-Za-z0-9_-]{2,40}$/, "客观题编号不正确"),
-    z.number().int().min(0).max(3).nullable(),
+    z.string().regex(mockKeyRegex, "客观题编号不正确"),
+    z.union([
+      z.number().int().min(0).max(15),
+      z.array(z.number().int().min(0).max(15)).max(12),
+      z.string().max(2000),
+    ]).nullable(),
   ).optional(),
-  /** 3 道综合应用题作答：题号（net-essay-1…）-> 文本 */
+  /** 概念默写 + 综合应用题作答：题号 -> 文本 */
   essays: z.record(
-    z.string().regex(/^(net|ds|db)-essay-[1-3]$/, "综合题编号不正确"),
+    z.string().regex(mockKeyRegex, "人工题编号不正确"),
     z.string().max(8000, "单题作答过长"),
   ).default({}),
+  /** 本次抽题快照（可选；旧记录不携带） */
+  paperSnapshot: mockPaperSnapshotSchema.optional().nullable(),
+}).superRefine((body, ctx) => {
+  const { objective, paperSnapshot } = body;
+  if (objective.score > objective.maxScore) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: "客观得分不能超过客观满分", path: ["objective", "score"] });
+  }
+  if (paperSnapshot) {
+    if (paperSnapshot.paperId !== body.paperId) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "快照 paperId 与提交试卷不一致", path: ["paperSnapshot", "paperId"] });
+    }
+    const subjectByPaper: Record<string, string> = { "network-mock": "network", "ds-mock": "ds", "db-mock": "db" };
+    if (paperSnapshot.subjectId !== subjectByPaper[body.paperId]) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "快照 subjectId 与提交试卷不一致", path: ["paperSnapshot", "subjectId"] });
+    }
+    if (Math.abs(paperSnapshot.autoMax - objective.maxScore) > 1e-6) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "客观满分与快照 autoMax 不一致", path: ["objective", "maxScore"] });
+    }
+  }
 });
 
 type MockSubmissionRow = {
@@ -538,21 +610,23 @@ type MockSubmissionRow = {
   objectiveJson: string;
   objectiveAnswersJson: string | null;
   essayAnswersJson: string;
+  paperSnapshotJson: string | null;
   status: string;
   gradingJson: string | null;
   submittedAt: string;
   gradedAt: string | null;
 };
 
-const MOCK_COLUMNS = "id,paper_id AS paperId,objective_json AS objectiveJson,objective_answers_json AS objectiveAnswersJson,essay_answers_json AS essayAnswersJson,status,grading_json AS gradingJson,submitted_at AS submittedAt,graded_at AS gradedAt";
+const MOCK_COLUMNS = "id,paper_id AS paperId,objective_json AS objectiveJson,objective_answers_json AS objectiveAnswersJson,essay_answers_json AS essayAnswersJson,paper_snapshot_json AS paperSnapshotJson,status,grading_json AS gradingJson,submitted_at AS submittedAt,graded_at AS gradedAt";
 
 function serializeMockSubmission(row: MockSubmissionRow) {
   return {
     id: row.id,
     paperId: row.paperId,
     objective: parseJsonSafe<Record<string, unknown>>(row.objectiveJson, {}),
-    objectiveAnswers: parseJsonSafe<Record<string, number | null> | null>(row.objectiveAnswersJson, null),
+    objectiveAnswers: parseJsonSafe<Record<string, unknown | null> | null>(row.objectiveAnswersJson, null),
     essays: parseJsonSafe<Record<string, string>>(row.essayAnswersJson, {}),
+    paperSnapshot: parseJsonSafe<Record<string, unknown> | null>(row.paperSnapshotJson, null),
     status: row.status,
     grading: parseJsonSafe<Record<string, unknown> | null>(row.gradingJson, null),
     submittedAt: row.submittedAt,
@@ -568,15 +642,16 @@ app.post("/mock/submissions", async (c) => {
     if (trimmed) essays[key] = trimmed;
   }
   if (Object.keys(essays).length === 0) {
-    return c.json(fail("EMPTY_ANSWERS", "请先作答至少一道综合应用题"), 400);
+    return c.json(fail("EMPTY_ANSWERS", "请先作答至少一道概念默写或综合应用题"), 400);
   }
   const id = uuid("msub");
   const now = iso();
   const objective = { ...body.objective, auto: Boolean(body.objective.auto) };
   const objectiveAnswers = body.objectiveAnswers && Object.keys(body.objectiveAnswers).length > 0 ? body.objectiveAnswers : null;
+  const paperSnapshot = body.paperSnapshot ?? null;
   await c.env.DB.prepare(
-    "INSERT INTO mock_submissions(id,user_id,paper_id,objective_json,objective_answers_json,essay_answers_json,status,submitted_at) VALUES(?,?,?,?,?,?,?,?)",
-  ).bind(id, c.get("userId"), body.paperId, JSON.stringify(objective), objectiveAnswers ? JSON.stringify(objectiveAnswers) : null, JSON.stringify(essays), "pending", now).run();
+    "INSERT INTO mock_submissions(id,user_id,paper_id,objective_json,objective_answers_json,essay_answers_json,paper_snapshot_json,status,submitted_at) VALUES(?,?,?,?,?,?,?,?,?)",
+  ).bind(id, c.get("userId"), body.paperId, JSON.stringify(objective), objectiveAnswers ? JSON.stringify(objectiveAnswers) : null, JSON.stringify(essays), paperSnapshot ? JSON.stringify(paperSnapshot) : null, "pending", now).run();
   return c.json(ok({
     submission: {
       id,
@@ -584,6 +659,7 @@ app.post("/mock/submissions", async (c) => {
       objective,
       objectiveAnswers,
       essays,
+      paperSnapshot,
       status: "pending",
       grading: null,
       submittedAt: now,

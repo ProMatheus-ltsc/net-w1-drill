@@ -336,3 +336,66 @@ describe('回归：非强制任务不虚增英语已完成数', () => {
     expect(prog.englishDelta).toBe(0);
   });
 });
+
+describe('planProgress 昨日欠账精确口径：未来提前完成不掩盖昨日缺账', () => {
+  const today = '2026-12-30'; // 第 4 天；12-27—12-29 为已结束日期
+
+  it('空进度：兼容旧字段 delta 与精确字段 overdueDelta 同时成立', () => {
+    const p = planProgress(today, {}, {});
+    expect(p.overdueNodes).toBe(3);
+    expect(p.completedNodes).toBe(0);
+    expect(p.delta).toBe(-3);
+    expect(p.completedDueNodes).toBe(0);
+    expect(p.completedOverdueNodes).toBe(0);
+    expect(p.overdueDelta).toBe(-3);
+    expect(p.completedOverdueEnglish).toBe(0);
+    expect(p.overdueEnglishDelta).toBe(-p.overdueEnglish);
+  });
+
+  it('未来计划日节点提前三档全过，不会把昨天欠账抹成超前：粗 delta 偏宽，overdueDelta 精确', () => {
+    const prog: ProgressLookup = { network: {}, ds: {}, db: {}, english: {} };
+    const futureNode = PLAN_NODES[9]; // 第 10 天节点（今天之后）
+    prog[futureNode.subject]![futureNode.moduleId] = { basic: true, improve: true, challenge: true };
+    const p = planProgress(today, {}, prog);
+    expect(p.completedNodes).toBe(1);
+    // 旧粗口径：未来提前完成抵了一部分昨日欠账（保留兼容，避免掩盖旧页面行为）
+    expect(p.delta).toBe(1 - p.overdueNodes);
+    // 精确口径：昨日计划日节点一个都没还
+    expect(p.completedDueNodes).toBe(0);
+    expect(p.completedOverdueNodes).toBe(0);
+    expect(p.overdueDelta).toBe(0 - p.overdueNodes);
+  });
+
+  it('allPass：昨日计划节点已还完，overdueDelta 为 0', () => {
+    const p = planProgress(today, {}, allPass);
+    expect(p.completedOverdueNodes).toBe(p.overdueNodes);
+    expect(p.overdueDelta).toBe(0);
+    expect(p.completedDueNodes).toBe(p.plannedNodes);
+  });
+
+  it('nonBlocking 英语任务即使手动确认也不计入 completedEnglish / completedOverdueEnglish', () => {
+    const day = PLAN_DAYS.find((d) => d.date === '2027-01-03')!;
+    const t = day.englishTasks[0];
+    expect(t.nonBlocking).toBe(true);
+    const checkins = { '2027-01-03': { at: 1, nodes: [], englishDone: [t.key] } };
+    const p = planProgress('2027-01-05', checkins, {});
+    expect(p.completedEnglish).toBe(0);
+    expect(p.completedOverdueEnglish).toBe(0);
+  });
+
+  it('station 英语任务三档全过计入 completedEnglish；当天不计入 completedOverdueEnglish，次日起计入昨日欠账口径', () => {
+    const date = '2026-12-28';
+    const day = PLAN_DAYS.find((d) => d.date === date)!;
+    const t = day.englishTasks[0];
+    expect(t.kind).toBe('boostTopic');
+    const prog: ProgressLookup = { english: { [t.moduleId]: { basic: true, improve: true, challenge: true } } };
+    // 12-27 与 12-28 两个截止日均落在同一未过关专题上，该专题达标后两日任务都计入完成
+    const pToday = planProgress(date, {}, prog);
+    expect(pToday.completedEnglish).toBe(2);
+    // 12-27 已是截止日之前的日期，其达标任务计入昨日欠账口径；当天 12-28 任务不计 overdue
+    expect(pToday.completedOverdueEnglish).toBe(1);
+    const pNext = planProgress('2026-12-29', {}, prog);
+    expect(pNext.completedOverdueEnglish).toBe(2);
+    expect(pNext.overdueEnglishDelta).toBe(pNext.completedOverdueEnglish - pNext.overdueEnglish);
+  });
+});

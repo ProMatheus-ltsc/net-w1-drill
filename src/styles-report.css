@@ -1,0 +1,626 @@
+/* 学习报告 / 数据分析页样式。类名统一 rp- 前缀，避免污染全局。 */
+
+.rp-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rp-head h2 {
+  font-size: 24px;
+  margin: 0 0 4px;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+
+.rp-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.rp-head-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 四科概览切换 */
+.rp-subject-switch {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.rp-subj-card {
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.rp-subj-card:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(22, 50, 74, 0.08);
+}
+
+.rp-subj-card.active {
+  border-color: var(--navy);
+  background: linear-gradient(150deg, #f3f8f7, #fff);
+  box-shadow: 0 12px 28px rgba(22, 50, 74, 0.1);
+}
+
+.rp-subj-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.rp-subj-card.active .rp-subj-name::before {
+  content: "▸ ";
+  color: var(--orange);
+}
+
+.rp-subj-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rp-subj-metric {
+  font-size: 12px;
+  color: #43535e;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rp-subj-metric b {
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-subj-metric small {
+  color: var(--muted);
+}
+
+/* KPI 卡 */
+.rp-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.rp-kpi {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rp-kpi-label {
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.rp-kpi-value {
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--navy);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-kpi-value small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  margin-left: 3px;
+}
+
+.rp-kpi-note {
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* 区块卡片 */
+.rp-section {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+
+.rp-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.rp-section-head h3 {
+  font-size: 15px;
+  color: var(--navy);
+  margin: 0;
+}
+
+.rp-section-head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* 筛选 chips */
+.rp-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.rp-chip {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.rp-chip:hover {
+  border-color: var(--teal);
+}
+
+.rp-chip.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.rp-search {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  min-width: 130px;
+}
+
+.rp-search:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+
+/* 三档拆解 */
+.rp-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.rp-tier {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 14px;
+  background: #fcfdfc;
+}
+
+.rp-tier-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.rp-tier-row {
+  font-size: 11.5px;
+  color: #43535e;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.rp-tier-row b {
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 表格（横向滚动） */
+.rp-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.rp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  min-width: 560px;
+}
+
+.rp-table th {
+  text-align: left;
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.rp-table td {
+  padding: 9px 8px;
+  border-bottom: 1px solid #eef2f0;
+  vertical-align: middle;
+}
+
+.rp-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.rp-mod-title {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.rp-mod-sub {
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.rp-tier-cell {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-tier-cell .best {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.rp-tier-cell .passed {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.rp-tier-cell .pending {
+  color: var(--muted);
+}
+
+/* 徽标 */
+.rp-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.rp-badge.ok {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.rp-badge.warn {
+  background: var(--orange-soft);
+  color: #a55d2c;
+}
+
+.rp-badge.lock {
+  background: #f1f3f2;
+  color: #5c6b73;
+}
+
+.rp-badge.weak {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+/* 分知识点正确率行 */
+.rp-topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rp-topic-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) 1fr 84px;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.rp-topic-name {
+  color: #43535e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rp-topic-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: #edf1ef;
+  overflow: hidden;
+}
+
+.rp-topic-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--teal);
+}
+
+.rp-topic-bar i.low {
+  background: var(--orange);
+}
+
+.rp-topic-num {
+  text-align: right;
+  color: var(--navy);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-topic-num small {
+  color: var(--muted);
+}
+
+/* 趋势图 */
+.rp-trend-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.rp-trend-stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #43535e;
+}
+
+.rp-trend-stats b {
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-trend {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 100px;
+  padding: 6px 2px 0;
+}
+
+.rp-trend-col {
+  flex: 1;
+  min-width: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.rp-trend-bar {
+  width: 100%;
+  max-width: 26px;
+  border-radius: 6px 6px 2px 2px;
+  background: #b9d9d4;
+  min-height: 4px;
+}
+
+.rp-trend-count {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-trend-label {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* 建议与诊断 */
+.rp-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.rp-plan-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 15px;
+  background: #fcfdfc;
+}
+
+.rp-plan-card h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--navy);
+}
+
+.rp-plan-line {
+  font-size: 12px;
+  color: #43535e;
+  line-height: 1.6;
+}
+
+.rp-advice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rp-advice-item {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fff;
+}
+
+.rp-advice-item.weak {
+  border-left-color: var(--orange);
+}
+
+.rp-advice-item.mock {
+  border-left-color: var(--green);
+}
+
+.rp-advice-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.rp-advice-head b {
+  font-size: 13px;
+  color: var(--navy);
+}
+
+.rp-advice-reason {
+  font-size: 12px;
+  color: #43535e;
+  line-height: 1.6;
+}
+
+/* 练习记录 */
+.rp-attempts {
+  display: flex;
+  flex-direction: column;
+}
+
+.rp-attempt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.rp-attempt-row:last-child {
+  border-bottom: 0;
+}
+
+.rp-attempt-name {
+  color: #43535e;
+  min-width: 0;
+}
+
+.rp-attempt-meta {
+  color: var(--muted);
+  font-size: 10.5px;
+  margin-top: 2px;
+}
+
+.rp-attempt-score {
+  color: var(--teal);
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 小字说明 */
+.rp-note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.rp-note details summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.rp-empty {
+  padding: 30px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.rp-empty h3 {
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.rp-empty p {
+  font-size: 12.5px;
+  margin-bottom: 14px;
+}
+
+/* 响应式 */
+@media (max-width: 900px) {
+  .rp-subject-switch {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rp-tiers,
+  .rp-plan-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .rp-head h2 {
+    font-size: 20px;
+  }
+  .rp-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rp-topic-row {
+    grid-template-columns: minmax(96px, 130px) 1fr 72px;
+    gap: 8px;
+  }
+  .rp-section {
+    padding: 15px 14px;
+  }
+}

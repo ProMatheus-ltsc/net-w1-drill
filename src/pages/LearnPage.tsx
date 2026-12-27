@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, percent, recordTopic } from '../state/study';
@@ -6,11 +6,15 @@ import { TagChips } from '../components/TagChips';
 import { moduleSyllabus } from '../data/syllabus';
 import { W2_COVERAGE } from '../data/network-w2';
 import { nodeUnlocked, unmetPrereqs } from '../state/selectors';
+import { getModuleProgress, learnedCount, moduleDoneCount, modulePassedCount } from '../state/selectors';
+import { LEVELS, TIER_ORDER, passLine } from '../data/subjects';
 import { SelfStudyPanel } from '../components/SelfStudyPanel';
 import { CheckinReminderBar } from '../components/CheckinReminderBar';
 import { WeeklyMockReminderBar } from '../components/WeeklyMockReminderBar';
 import { CURRENT_TOPIC_QUEUE, QUEUE_ORIGIN_LABEL } from '../data/english-boost';
-import { getModuleProgress, learnedCount, modulePassedCount } from '../state/selectors';
+import '../styles-study.css';
+
+type NavFilter = 'all' | 'open' | 'locked';
 
 function TierLearnPage() {
   const { state, commit, subject } = useStudy();
@@ -18,6 +22,7 @@ function TierLearnPage() {
   const [params] = useSearchParams();
   const modules = subject.modules;
   const learnedNow = learnedCount(state, modules);
+  const passedNow = moduleDoneCount(state, modules);
   const moduleParam = params.get('module');
   const initialIdx = (() => {
     const n = Number(moduleParam || 1);
@@ -35,6 +40,8 @@ function TierLearnPage() {
     }
   }, [moduleParam, modules]);
   const [tab, setTab] = useState<'study' | 'brief'>('study');
+  const [navFilter, setNavFilter] = useState<NavFilter>('all');
+  const [navQuery, setNavQuery] = useState('');
   const idx = Math.min(active, modules.length - 1);
   const mod = modules[idx];
   const q = mod.mini;
@@ -42,7 +49,7 @@ function TierLearnPage() {
   const done = state.learned.includes(mod.id);
   const last = idx === modules.length - 1;
   // W1 计算机网络已按首讲 5 张知识卡重配：不再挂载后续课次的 25 个官方考纲点，
-  // 只展示本模块知识卡，避免把数据链路层/网络层等后续章节内容混进首课预习。
+  // 只展示本模块知识卡，避免把数据链路层/网络层等后续章节内容混进首讲卡片。
   const isEnglish = subject.id === 'english';
   const showSyllabus = !(subject.id === 'network' && mod.id <= 5);
   const points = !isEnglish && showSyllabus ? moduleSyllabus(subject.id, mod.id) : [];
@@ -50,6 +57,23 @@ function TierLearnPage() {
   const curUnmet = unmetPrereqs(state, modules, mod);
   const shortTitle = (t: string) => (t.length > 12 ? `${t.slice(0, 12)}…` : t);
   const w2Kps = !isEnglish && showSyllabus && points.length === 0 ? (W2_COVERAGE[String(mod.id)]?.kps ?? []) : [];
+
+  const curMp = getModuleProgress(state, mod.id);
+  const curPassedN = modulePassedCount(state, mod.id);
+
+  const matchesNav = (m: (typeof modules)[number]) => {
+    const unlocked = nodeUnlocked(state, modules, m.id);
+    const passedN = modulePassedCount(state, m.id);
+    if (navFilter === 'open' && passedN === 3) return false;
+    if (navFilter === 'locked' && unlocked) return false;
+    if (navQuery.trim()) {
+      const qt = navQuery.trim().toLowerCase();
+      if (!`${m.title} ${m.sub}`.toLowerCase().includes(qt)) return false;
+    }
+    return true;
+  };
+
+  const visibleModules = useMemo(() => modules.filter(matchesNav), [modules, navFilter, navQuery, state]);
 
   const answerMini = (option: number) => {
     if (ans) return;
@@ -78,6 +102,54 @@ function TierLearnPage() {
     else { setActive(idx + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   };
 
+  const renderNavBtn = (m: (typeof modules)[number], extraTag: string, ordinal: number) => {
+    const u = nodeUnlocked(state, modules, m.id);
+    const mp = getModuleProgress(state, m.id);
+    const passedN = modulePassedCount(state, m.id);
+    const read = state.learned.includes(m.id);
+    const isDone = passedN === 3;
+    const gi = modules.findIndex((x) => x.id === m.id);
+    const dotText = !u ? '🔒' : isDone ? '✓' : read ? '👁' : String(ordinal);
+    const tierDots = `${mp.basic.passed ? '✓' : '·'} / ${mp.improve.passed ? '✓' : '·'} / ${mp.challenge.passed ? '✓' : '·'}`;
+    return (
+      <button
+        key={m.id}
+        type="button"
+        className={`module-btn ${gi === idx ? 'active' : ''} ${isDone ? 'done' : ''} ${u ? '' : 'locked'} ${read && !isDone ? 'read' : ''}`}
+        onClick={() => { setActive(gi); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+      >
+        <span className="dot">{dotText}</span>
+        <span>
+          <span className="m-title">{m.title}</span>
+          <span className="m-sub">
+            {extraTag ? <b className="tag-chip">{ordinal}号 · {extraTag}</b> : m.sub}
+          </span>
+          <span className="m-sub">
+            <span className="st-tier-dots">档 {tierDots}（基础/提升/挑战）</span>
+            {read && !isDone && <span className="st-read-badge">已读</span>}
+            {isDone && <span className="st-done-badge">三档全过</span>}
+          </span>
+        </span>
+      </button>
+    );
+  };
+
+  const queueIds = new Set(CURRENT_TOPIC_QUEUE.map((qq) => qq.moduleId));
+  const queueMods = CURRENT_TOPIC_QUEUE.map((item) => ({ item, mod: modules.find((m) => m.id === item.moduleId) })).filter((x) => Boolean(x.mod));
+  const queuePassed = queueMods.filter((x) => modulePassedCount(state, x.mod!.id) === 3).length;
+  const historyBoost = modules.filter((m) => m.id > 60 && !queueIds.has(m.id) && modulePassedCount(state, m.id) === 3);
+  const extraBoost = modules.filter((m) => m.id > 60 && !queueIds.has(m.id) && modulePassedCount(state, m.id) !== 3);
+
+  const navFilterBtn = (key: NavFilter, label: string) => (
+    <button
+      type="button"
+      className={`st-chip ${navFilter === key ? 'active' : ''}`}
+      onClick={() => setNavFilter(key)}
+    >
+      {label}
+    </button>
+  );
+
   return (
     <div className="page">
       <CheckinReminderBar />
@@ -86,89 +158,96 @@ function TierLearnPage() {
         <div>
           <h2>{subject.name} · 知识点学习</h2>
           <p>{subject.textbook} · {isEnglish
-            ? `王依然专属提分路线：先按「当前提分专题队列」优先级学习提分专题（每档 10 题、答对 8 题过关，三档全过为该专题通关），考后按最新模拟成绩滚动更新专题。`
-            : `共 ${modules.length} 张知识卡；知识点之间按前置关系解锁，同一知识点内部三档均可直接练习。`}</p>
+            ? `基于模考失分诊断的提分路线：先看讲解，再按「当前提分专题队列」优先级学习提分专题（每档 10 题、答对 8 题过关，三档全过为该专题通关），考后按最新模拟成绩滚动更新专题。`
+            : `共 ${modules.length} 张知识卡：看讲解 → 学完就练自测 → 去三档巩固；知识点之间按前置关系解锁，同一知识点内部三档均可直接练习。`}</p>
         </div>
         <div className="learn-progress">
-          <small><span>学习进度</span><span>{learnedNow} / {modules.length}</span></small>
-          <div className="progress"><i style={{ width: `${percent(learnedNow, modules.length)}%` }} /></div>
+          <div className="st-progress-row">
+            <small><span>已读知识卡</span><span>{learnedNow} / {modules.length}</span></small>
+            <div className="progress"><i style={{ width: `${percent(learnedNow, modules.length)}%` }} /></div>
+          </div>
+          <div className="st-progress-row">
+            <small><span>三档全过</span><span>{passedNow} / {modules.length}</span></small>
+            <div className="progress"><i style={{ width: `${percent(passedNow, modules.length)}%` }} /></div>
+          </div>
           {isEnglish && <Link className="btn ghost small" to="/method">7 大方法总览</Link>}
         </div>
       </div>
 
       <div className="learn-layout">
         <aside className="module-nav card">
+          <div className="st-nav-tools">
+            <div className="st-chip-row">
+              {navFilterBtn('all', '全部')}
+              {navFilterBtn('open', '未通关')}
+              {navFilterBtn('locked', '未解锁')}
+            </div>
+            <input
+              className="st-search"
+              type="search"
+              placeholder="搜索标题…"
+              value={navQuery}
+              onChange={(e) => setNavQuery(e.target.value)}
+            />
+          </div>
           {isEnglish ? (() => {
-            const renderNavBtn = (m: (typeof modules)[number], extraTag: string, ordinal: number) => {
-              const u = nodeUnlocked(state, modules, m.id);
-              const mp = getModuleProgress(state, m.id);
-              const passedN = modulePassedCount(state, m.id);
-              const isDone = passedN === 3;
-              const dotText = !u ? '🔒' : isDone ? '✓' : String(ordinal);
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  className={`module-btn ${modules.findIndex((x) => x.id === m.id) === idx ? 'active' : ''} ${isDone ? 'done' : ''} ${u ? '' : 'locked'}`}
-                  onClick={() => { setActive(modules.findIndex((x) => x.id === m.id)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                >
-                  <span className="dot">{dotText}</span>
-                  <span>
-                    <span className="m-title">{m.title}</span>
-                    <span className="m-sub">
-                      <b className="tag-chip">{ordinal}号 · {extraTag}</b> · 每档 10 题（答对 8 题过关）
-                    </span>
-                    <span className="m-sub">{`档 ${mp.basic.passed ? '✓' : '·'} / ${mp.improve.passed ? '✓' : '·'} / ${mp.challenge.passed ? '✓' : '·'}（基础/提升/挑战）`}</span>
-                  </span>
-                </button>
-              );
-            };
-            const queueIds = new Set(CURRENT_TOPIC_QUEUE.map((q) => q.moduleId));
-            const queueMods = CURRENT_TOPIC_QUEUE.map((item) => ({ item, mod: modules.find((m) => m.id === item.moduleId) })).filter((x) => Boolean(x.mod));
-            const queuePassed = queueMods.filter((x) => modulePassedCount(state, x.mod!.id) === 3).length;
-            const historyBoost = modules.filter((m) => m.id > 60 && !queueIds.has(m.id) && modulePassedCount(state, m.id) === 3);
-            const extraBoost = modules.filter((m) => m.id > 60 && !queueIds.has(m.id) && modulePassedCount(state, m.id) !== 3);
+            const visibleQueue = queueMods.filter((x) => matchesNav(x.mod!));
+            const visibleHistory = historyBoost.filter(matchesNav);
+            const visibleExtra = extraBoost.filter(matchesNav);
             return (
               <>
-                <div className="module-group-head queue-group-head">
-                  ① 当前提分专题队列（按最近模拟优先级排序，共 {queueMods.length} 个 · 已过 {queuePassed} 个）
-                </div>
-                {queueMods.map(({ item, mod }, i) => renderNavBtn(mod!, QUEUE_ORIGIN_LABEL[item.origin], i + 1))}
-                {historyBoost.length > 0 && (
+                {visibleQueue.length > 0 && (
+                  <>
+                    <div className="module-group-head queue-group-head">
+                      ① 当前提分专题队列（按最近模拟优先级排序，共 {queueMods.length} 个 · 已过 {queuePassed} 个）
+                    </div>
+                    {visibleQueue.map(({ item, mod: m }, i) => renderNavBtn(m!, QUEUE_ORIGIN_LABEL[item.origin], i + 1))}
+                  </>
+                )}
+                {visibleHistory.length > 0 && (
                   <>
                     <div className="module-group-head">已过关 / 历史提分专题</div>
-                    {historyBoost.map((m, i) => renderNavBtn(m, '历史已过关', i + 1))}
+                    {visibleHistory.map((m, i) => renderNavBtn(m, '历史已过关', i + 1))}
                   </>
                 )}
-                {extraBoost.length > 0 && (
+                {visibleExtra.length > 0 && (
                   <>
                     <div className="module-group-head">考后新提分专题（71—150 预留）</div>
-                    {extraBoost.map((m, i) => renderNavBtn(m, '考后定制', i + 1))}
+                    {visibleExtra.map((m, i) => renderNavBtn(m, '考后定制', i + 1))}
                   </>
                 )}
-
+                {visibleModules.length === 0 && (
+                  <div className="st-nav-empty">当前筛选下没有知识点，换个条件试试。</div>
+                )}
               </>
             );
           })() : (
-            modules.map((m, i) => {
-              const u = nodeUnlocked(state, modules, m.id);
-              const um = unmetPrereqs(state, modules, m);
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  className={`module-btn ${i === idx ? 'active' : ''} ${state.learned.includes(m.id) ? 'done' : ''} ${u ? '' : 'locked'}`}
-                  onClick={() => { setActive(i); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                >
-                  <span className="dot">{!u ? '🔒' : state.learned.includes(m.id) ? '✓' : m.no}</span>
-                  <span>
-                    <span className="m-title">{m.title}</span>
-                    <span className="m-sub">{m.sub}</span>
-                    {!u && <span className="m-sub m-prereq-sub">需先过：{um.map((x) => shortTitle(x.title)).join('、')}</span>}
-                  </span>
-                </button>
-              );
-            })
+            <>
+              {visibleModules.map((m, i) => {
+                const u = nodeUnlocked(state, modules, m.id);
+                const um = unmetPrereqs(state, modules, m);
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    className={`module-btn ${modules.findIndex((x) => x.id === m.id) === idx ? 'active' : ''} ${modulePassedCount(state, m.id) === 3 ? 'done' : ''} ${u ? '' : 'locked'} ${state.learned.includes(m.id) && modulePassedCount(state, m.id) !== 3 ? 'read' : ''}`}
+                    onClick={() => { setActive(modules.findIndex((x) => x.id === m.id)); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  >
+                    <span className="dot">{!u ? '🔒' : modulePassedCount(state, m.id) === 3 ? '✓' : state.learned.includes(m.id) ? '👁' : m.no}</span>
+                    <span>
+                      <span className="m-title">{m.title}</span>
+                      <span className="m-sub">{m.sub}</span>
+                      {state.learned.includes(m.id) && modulePassedCount(state, m.id) !== 3 && <span className="st-read-badge">已读</span>}
+                      {modulePassedCount(state, m.id) === 3 && <span className="st-done-badge">三档全过</span>}
+                      {!u && <span className="m-sub m-prereq-sub">需先过：{um.map((x) => shortTitle(x.title)).join('、')}</span>}
+                    </span>
+                  </button>
+                );
+              })}
+              {visibleModules.length === 0 && (
+                <div className="st-nav-empty">当前筛选下没有知识点，换个条件试试。</div>
+              )}
+            </>
           )}
         </aside>
 
@@ -181,11 +260,45 @@ function TierLearnPage() {
           </div>
           <h2>{mod.title}</h2>
           <p className="sub">{mod.sub}</p>
+
+          <section className="st-tier-strip card">
+            <div className="st-tier-strip-head">
+              <b>本模块三档进度</b>
+              <span className="st-tier-count">{curPassedN}/3 档</span>
+            </div>
+            <div className="st-tier-rows">
+              {TIER_ORDER.map((tier) => {
+                const ts = curMp[tier];
+                const total = mod.levels[tier].length;
+                const line = passLine(total);
+                const status = ts.passed ? '已过关' : ts.attempts ? '进行中' : '未练';
+                return (
+                  <div key={tier} className={`st-tier-row ${ts.passed ? 'passed' : ''} ${curUnlocked ? '' : 'locked'}`}>
+                    <div className="st-tier-main">
+                      <div className="st-tier-name">
+                        <b>{LEVELS[tier].name}</b>
+                        <span className={`st-tier-status ${ts.passed ? 'pass' : 'now'}`}>{curUnlocked ? status : '未解锁'}</span>
+                      </div>
+                      <small>最佳 {ts.best}/{total} · 过关线 {line}/{total} · 已练 {ts.attempts} 次</small>
+                    </div>
+                    {curUnlocked ? (
+                      <Link className={`btn small ${ts.passed ? 'ghost' : 'accent'}`} to={`/practice/${mod.id}/${tier}?subject=${subject.id}`}>
+                        {ts.passed ? '再练' : ts.attempts ? '继续练习' : '开始练习'}
+                      </Link>
+                    ) : (
+                      <button type="button" className="btn ghost small" disabled>未解锁</button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
           {!curUnlocked && (
             <div className="lock-banner" role="status">
               <b>🔒 本知识点暂未解锁</b>
               <p>需先过：{curUnmet.map((u) => `《${u.title}》`).join('、')}</p>
-              <small>前置解锁要求（预习达标，仅用于解锁后续节点，不代表前置节点完成）：{curUnmet.map((u) => `《${u.title}》${u.preview === 'full' ? '三档全通关' : '基础关必过'}`).join('；')}。本知识卡可直接阅读预习；解锁后即可作答小练与三档练习。</small>
+              <small>前置解锁条件（仅用于解锁后续节点，不代表前置节点完成）：{curUnmet.map((u) => `《${u.title}》${u.preview === 'full' ? '三档全通关' : '基础关必过'}`).join('；')}。知识卡讲解可直接阅读自学；完成前置解锁条件后可作答小练与三档练习。</small>
               <div className="lock-banner-actions">
                 {curUnmet.map((u) => (
                   <span key={u.id} style={{ display: 'inline-flex', gap: 6, flexWrap: 'wrap' }}>
@@ -253,7 +366,7 @@ function TierLearnPage() {
           <div className="mini">
             <div className="mini-head">
               <b>学完就练</b>
-              <small>{curUnlocked ? '1 道小练 · 不计入闯关星级，但答错会自动进错题本' : '前置未达标暂未解锁小练 · 可先阅读上方知识卡预习'}</small>
+              <small>{curUnlocked ? '1 道小练 · 不计入闯关星级，但答错会自动进错题本' : '前置未达标暂未解锁小练 · 可先阅读上方知识卡讲解自学'}</small>
             </div>
             <p className="mini-q">{q.q}</p>
             <div className="mini-opts">
@@ -292,7 +405,7 @@ function TierLearnPage() {
                 <button type="button" className="btn primary small" disabled>本知识点暂未解锁</button>
               ) : (
                 <button type="button" className="btn primary small" onClick={markLearn}>
-                  {last ? '标记已学，去基础关' : (done ? '下一张 →' : '标记已学，下一张 →')}
+                  {last ? '标记已读，去基础关' : (done ? '下一张 →' : '标记已读，下一张 →')}
                 </button>
               )}
             </div>

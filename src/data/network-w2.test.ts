@@ -9,7 +9,7 @@ const norm = (s: string) => s.replace(/\s+/g, '');
 /** W2 五张知识卡已并入「计算机网络技术」，作为该科目模块 06—10（id 6—10，标题不含周次前缀）。 */
 const w2Modules = SUBJECTS.network.modules.filter((m) => m.id >= 6 && m.id <= 10);
 
-describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 2027-01-02 课前讲义 5 张知识卡）', () => {
+describe('计网 W2 模块 06—10（并入计算机网络技术，2027-01-02 知识卡 5 张）', () => {
   it('W2 不是独立科目：三科专业课不变，W2 作为计网模块 06—10 存在，W1 模块 01—05 原样保留', () => {
     expect(TIER_SUBJECTS).toEqual(['network', 'ds', 'db']);
     expect(SUBJECT_ORDER).toEqual(['network', 'ds', 'db', 'english']);
