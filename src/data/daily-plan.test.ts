@@ -61,19 +61,19 @@ describe('60 天每日计划数据', () => {
     expect([...assigned].sort()).toEqual([...keys].sort());
   });
 
-  it('每天专业课负荷平缓：每天最多 2 个专业节点，除首日外周日为专业课复盘缓冲日不排新专业节点', () => {
+  it('每天固定 1 个专业节点：周日同样排新节点，不把两天节点压到同一天，也不单独留复盘缓冲日', () => {
     for (const day of PLAN_DAYS) {
-      if (day.weekday === 0 && day.date !== PLAN_START) {
-        expect(day.kind).toBe('review');
-        expect(day.nodes).toHaveLength(0);
-      } else {
-        expect(day.kind).toBe('study');
-        expect(day.nodes.length).toBeGreaterThanOrEqual(1);
-        expect(day.nodes.length).toBeLessThanOrEqual(2);
-        expect(day.minutes).toBeGreaterThanOrEqual(8);
-        expect(day.minutes).toBeLessThanOrEqual(24);
-      }
+      expect(day.kind).toBe('study');
+      expect(day.nodes).toHaveLength(1);
+      expect(day.minutes).toBeGreaterThanOrEqual(8);
+      expect(day.minutes).toBeLessThanOrEqual(12);
     }
+    const sundays = PLAN_DAYS.filter((d) => d.weekday === 0);
+    expect(sundays.length).toBeGreaterThanOrEqual(9);
+    for (const sun of sundays) expect(sun.nodes).toHaveLength(1);
+    // 原先把两个节点压到同一天的 2026-12-30 和原本空档的周日 2027-01-03 都只排 1 个
+    expect(PLAN_DAYS.find((d) => d.date === '2026-12-30')!.nodes).toHaveLength(1);
+    expect(PLAN_DAYS.find((d) => d.date === '2027-01-03')!.nodes).toHaveLength(1);
   });
 });
 
@@ -260,7 +260,7 @@ describe('英语 60 单点节点每日任务 + 分组/全日打卡 + 两组缺�
     expect(missedItems('2026-12-30', checkins, fullPass).some((m) => m.date === date)).toBe(false);
   });
 
-  it('提分专题建议文案不替代三档达标；考后空档期周日过渡回炉任务 nonBlocking 不产生英语缺卡', () => {
+  it('提分专题建议文案不替代三档达标；考后空档期周日过渡回炉任务 nonBlocking 不产生英语缺卡，但专业课仍按每日 1 节点判定', () => {
     // 首考前普通日（2026-12-28）静态任务为提分专题：手动勾选 englishDone 也认已确认（旧兼容口径保留于 entry.englishDone）
     const d28 = '2026-12-28';
     const day = PLAN_DAYS.find((d) => d.date === d28)!;
@@ -277,8 +277,9 @@ describe('英语 60 单点节点每日任务 + 分组/全日打卡 + 两组缺�
     const ctx = { progress: {} as ProgressLookup, snapshot: dyn.snapshot, today: '2027-01-05' };
     const st = dayStateFor(sun, '2027-01-05', {}, {}, ctx)!;
     expect(st.englishAllMet).toBe(true);
-    expect(st.englishChecked).toBe(true); // nonBlocking 任务自动满足英语组，不卡人、不制造缺卡
-    expect(st.status).toBe('rest');
+    expect(st.englishChecked).toBe(true); // nonBlocking 任务自动满足英语组，不卡人、不制造英语缺卡
+    expect(st.allMet).toBe(false); // 周日不再无节点空档，专业课节点未达标仍判缺卡（可周末补做）
+    expect(st.status).toBe('missed');
   });
 
   it('英语节点任务未打卡进入缺卡与周末补卡清单（含真实节点标题），周末补完显示已补卡并保留 makeupFrom', () => {

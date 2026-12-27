@@ -47,7 +47,7 @@ const STATUS_LABEL: Record<DayStatus, string> = {
   missed: '缺卡',
   today: '进行中',
   upcoming: '未来',
-  rest: '复盘日',
+  rest: '休息日',
 };
 
 const WEEK_NAMES = ['日', '一', '二', '三', '四', '五', '六'];
@@ -259,7 +259,7 @@ export function CheckinPage() {
     const csCan = canGroupCheckin('cs', date, today, checkins, lookup, enCtx);
     const enCan = canGroupCheckin('english', date, today, checkins, lookup, enCtx);
     const fullCan = canCheckin(date, today, checkins, lookup, enCtx);
-    const showCsGroup = st.day.nodes.length > 0 || st.day.kind === 'review';
+    const showCsGroup = st.day.nodes.length > 0;
     return (
       <div className="ck-groups">
         {/* 第一组：专业课任务 */}
@@ -273,12 +273,12 @@ export function CheckinPage() {
                 <span className="ck-sub ck-sub-ds">数据结构</span>
                 <span className="ck-sub ck-sub-db">数据库原理</span>
               </div>
-              <span className={`ck-mini-status ${st.csChecked ? 'ok' : 'warn'}`}>{st.day.nodes.length === 0 ? '专业课复盘缓冲（无新节点）' : st.csChecked ? '专业课已打卡' : '专业课未打卡'}</span>
+              <span className={`ck-mini-status ${st.csChecked ? 'ok' : 'warn'}`}>{st.csChecked ? '专业课已打卡' : '专业课未打卡'}</span>
             </div>
             {st.day.nodes.length > 0 ? (
               <div className="ck-nodes">{st.day.nodes.map((n) => renderNodeRow(n, `${date}-${n.key}`, date))}</div>
             ) : (
-              <p className="ck-muted">周日为专业课复盘/补卡缓冲日：不排新专业课节点，可复习本周错题与薄弱点（下方英语组仍按每日 1 个单点节点排期）。</p>
+              <p className="ck-muted">本日无专业课新节点；前面如有缺卡，请到下方「周末补卡清单」在周六日补齐。</p>
             )}
             {date <= today && !st.csChecked && (
               <div className="ck-group-foot">
@@ -358,7 +358,7 @@ export function CheckinPage() {
       <div className="topline">
         <div>
           <h2>每日打卡 · 专业课与学位英语</h2>
-          <p>独立跨科目总览页（不按科目过滤、不受顶部科目切换影响）。计划周期 {PLAN_START} 至 {PLAN_END}（共 60 天）：专业课 60 节点（计网 18 + 数据结构 22 + 数据库 20）均须基础、提升、挑战三档全部过关才算节点完成（preview 预习要求仅用于前置解锁）；学位英语改为滚动提分专题队列驱动——普通日取当前队列第一个未三档全过专题并当日固化快照，周六有配置卷时排 14:00 定时模拟（未交卷可补考但按对应 paperId 判完成，卷二交卷不等于周卷完成），未配置新卷的周六自动降级普通日，2027-02-06 春节豁免不计缺卡。昨天及更早两组未打卡完成即算缺卡；{SPRINT_START} 至 {SPRINT_END} 为考前冲刺期。</p>
+          <p>独立跨科目总览页（不按科目过滤、不受顶部科目切换影响）。计划周期 {PLAN_START} 至 {PLAN_END}（共 60 天）：专业课 60 个节点每天固定 1 个（周日同样排新节点，不单独留复盘缓冲日），均须基础、提升、挑战三档全部过关才算节点完成（preview 预习要求仅用于前置解锁）；缺卡统一进周末补卡清单，在周六日补做；学位英语改为滚动提分专题队列驱动——普通日取当前队列第一个未三档全过专题并当日固化快照，周六有配置卷时排 14:00 定时模拟（未交卷可补考但按对应 paperId 判完成，卷二交卷不等于周卷完成），未配置新卷的周六自动降级普通日，2027-02-06 春节豁免不计缺卡。昨天及更早两组未打卡完成即算缺卡；{SPRINT_START} 至 {SPRINT_END} 为考前冲刺期。</p>
         </div>
       </div>
 
@@ -507,7 +507,6 @@ export function CheckinPage() {
               <span><i className="ck-dot missed" />缺卡</span>
               <span><i className="ck-dot today" />进行中</span>
               <span><i className="ck-dot upcoming" />未来</span>
-              <span><i className="ck-dot rest" />复盘日</span>
             </div>
             <div className="ck-cal">
               <div className="ck-cal-head">
@@ -524,7 +523,7 @@ export function CheckinPage() {
                       onClick={() => setSelected(cell.date)}
                     >
                       <span className="ck-cell-date">{Number(cell.date.slice(5, 7))}/{Number(cell.date.slice(8))}</span>
-                      <span className="ck-cell-meta">{cell.day.kind === 'review' ? '复盘' : `${cell.metCount}/${cell.nodeCount}·英${cell.englishMetCount}`}</span>
+                      <span className="ck-cell-meta">{`${cell.metCount}/${cell.nodeCount}·英${cell.englishMetCount}`}</span>
                     </button>
                   ) : <span key={`empty-${wi}-${ci}`} className="ck-cell ck-cell-empty" />)}
                 </div>

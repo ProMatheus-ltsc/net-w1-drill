@@ -122,6 +122,10 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     expect(checkinPageSource).toContain('三档全过才算节点完成');
     expect(checkinPageSource).toContain('英语任务：已完成 {progress.completedEnglish}/{progress.plannedEnglish} 项（截至今天）');
     expect(checkinPageSource).toContain('英语任务完成（截至今天）');
+    // 每天固定 1 个专业节点（含周日），不再保留无节点复盘缓冲日
+    expect(checkinPageSource).toContain('每天固定 1 个（周日同样排新节点，不单独留复盘缓冲日）');
+    expect(checkinPageSource).not.toContain('复盘缓冲日：不排新专业课节点');
+    expect(checkinPageSource).not.toContain("kind === 'review' ? '复盘'");
     expect(checkinPageSource).toContain("task.kind === 'weeklyMock') return '该周模拟卷尚未交卷");
     expect(checkinPageSource).not.toContain('totalEnglishPlanned');
     expect(homeSource).not.toContain('totalEnglishPlanned');

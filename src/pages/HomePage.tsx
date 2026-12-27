@@ -274,7 +274,7 @@ export function HomePage() {
         <Link className="module-card card" to="/checkin">
           <div className="module-icon"><CalendarCheck size={17} /></div>
           <h3>每日打卡 · 60 天计划</h3>
-          <p>{PLAN_START}—{PLAN_END} 共 60 天：计网 18 + 数据结构 22 + 数据库 20 个节点，学位英语由滚动提分专题队列驱动（普通日队列首个未通关专题，周六 14:00 定时模考，春节豁免与过渡回炉不计缺卡），缺卡自动进周末补卡清单。</p>
+          <p>{PLAN_START}—{PLAN_END} 共 60 天：计网 18 + 数据结构 22 + 数据库 20 个节点，每天固定 1 个（周日同样排新节点，不单独留复盘日）；学位英语由滚动提分专题队列驱动（普通日队列首个未通关专题，周六 14:00 定时模考，春节豁免与过渡回炉不计缺卡），缺卡自动进周末补卡清单，在周六日补齐。</p>
           <div className="mc-link">已完成 {planStat.completedNodes}/60 节点 · 英语 {planStat.completedEnglish}/{planStat.plannedEnglish} 项{missedSummary.totalItems ? ` · 缺卡待补 ${missedSummary.totalItems} 项` : ''} →</div>
         </Link>
         <Link className="module-card card" to="/practice">

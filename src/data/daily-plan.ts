@@ -1,7 +1,7 @@
 // 60 天每日计划（2026-12-27 周日 — 2027-02-24 周三，共 60 天）与打卡/缺卡/周末补卡纯函数
-// 60 个知识点节点（计网 18、数据结构 22、数据库 20）按「计网 → 数据结构 → 数据库」教材顺序均衡排入 60 天：
-// 每天 1—2 个节点（其中 8 天排 2 个，错开分布）；除开始当天（12-27）外的周日不排新节点，作为「周复盘 + 补卡缓冲日」。
-// 学位英语每日任务：按课表 extraSessions（E1—E7 hw）与 policy.homework 拆到每周 Mon—Sat 各 1 项（15—25 分钟），周日为英语复盘/补卡缓冲日不排新任务。
+// 60 个知识点节点（计网 18、数据结构 22、数据库 20）按「计网 → 数据结构 → 数据库」教材顺序排入 60 天：
+// 每天固定 1 个节点（周日同样排新节点），不单独留复盘/缓冲日；缺卡统一进入周末补卡清单，在周六日补做。
+// 学位英语每日任务：除春节豁免日外每天按滚动队列排 1 项（15—25 分钟），不再单独留空档日。
 import type { CheckinEntry, CheckinMap } from '../state/study';
 import {
   CURRENT_QUEUE_SOURCE_MOCK,
@@ -75,10 +75,10 @@ export type PlanDay = {
   /** 0 周日 … 6 周六 */
   weekday: number;
   isWeekend: boolean;
-  /** study：有节点目标；review：周日复盘/补卡缓冲日（无新节点） */
+  /** study：每天固定 1 个专业节点（周日同样排课）；review 为保留兼容值，当前计划不再生成无节点复盘日 */
   kind: 'study' | 'review';
   nodes: PlanNode[];
-  /** 当日英语任务（Mon—Sat 1 项，周日 0 项） */
+  /** 当日英语任务（除春节豁免日外每天 1 项） */
   englishTasks: PlanEnglishTask[];
   /** 专业课节点预计学习分钟数 */
   minutes: number;
@@ -191,31 +191,20 @@ function buildPlan(): PlanDay[] {
       index: i + 1,
       weekday,
       isWeekend: weekday === 0 || weekday === 6,
-      kind: weekday === 0 && date !== PLAN_START ? 'review' : 'study',
+      kind: 'study',
       nodes: [],
       englishTasks: [],
       minutes: 0,
       englishMinutes: 0,
       totalMinutes: 0,
-      note: weekday === 0 && date !== PLAN_START ? '周复盘 + 补卡缓冲日：回看本周错题与知识卡，把缺卡节点补上并打卡' : '',
+      note: '',
     });
   }
-  const studyIdx = days.filter((d) => d.kind === 'study').map((d) => d.index - 1);
-  const extra = new Set<number>();
-  const extras = PLAN_NODES.length - studyIdx.length; // 60 - 52 = 8 天排 2 个节点
-  for (let k = 0; k < extras; k += 1) {
-    const pos = Math.min(studyIdx.length - 1, Math.round(((k + 0.5) * studyIdx.length) / extras));
-    extra.add(studyIdx[pos]);
-  }
-  let cursor = 0;
-  for (let i = 0; i < days.length && cursor < PLAN_NODES.length; i += 1) {
+  // 60 天对应 60 个节点：每天固定 1 个（周日不空档），不再把两天节点压到同一天或单留复盘日
+  for (let i = 0; i < days.length && i < PLAN_NODES.length; i += 1) {
     const day = days[i];
-    if (day.kind !== 'study') continue;
-    const take = extra.has(i) ? 2 : 1;
-    day.nodes = PLAN_NODES.slice(cursor, cursor + take);
+    day.nodes = [PLAN_NODES[i]];
     day.minutes = day.nodes.reduce((sum, n) => sum + n.minutes, 0);
-    if (day.nodes.length > 1) day.note = '今日 2 个节点，可分上午/晚上两段完成';
-    cursor += take;
   }
   for (const day of days) {
     day.englishTasks = resolveEnglishTasksForDate(day.date, { today: day.date }).tasks;
