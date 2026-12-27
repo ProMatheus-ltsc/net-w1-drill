@@ -86,7 +86,7 @@ function TierLearnPage() {
           <h2>{subject.name} · 知识点学习</h2>
           <p>{subject.textbook} · {isEnglish
             ? `王依然专属提分路线：先按「当前提分专题队列」优先级学习提分专题（每档 4 题、答对 3 题过关，三档全过为该专题通关），考后按最新模拟成绩滚动更新专题。`
-            : `共 ${modules.length} 张知识卡：「重点 · 三档全通关」模块建议三档全部完成，「基础 · 基础关必过」模块基础关必过；知识点之间按前置关系解锁，同一知识点内部三档均可直接练习。`}</p>
+            : `共 ${modules.length} 张知识卡；知识点之间按前置关系解锁，同一知识点内部三档均可直接练习。`}</p>
         </div>
         <div className="learn-progress">
           <small><span>学习进度</span><span>{state.learned.length} / {modules.length}</span></small>
@@ -174,7 +174,6 @@ function TierLearnPage() {
         <article className="lesson card" id="lesson-top">
           <div className="lesson-meta">
             <span className="pill">{isEnglish ? `提分专题 ${idx + 1} / ${modules.length}` : `知识点 ${mod.no} / ${String(modules.length).padStart(2, '0')}`}</span>
-            <span className="pill">{mod.preview === 'full' ? '重点 · 三档全通关' : '基础 · 基础关必过'}</span>
             <span className="pill orange">{mod.minutes}</span>
             <span className="pill gray">来源：{mod.source}</span>
             {isEnglish && mod.id > 60 && <span className="pill">提分专题 · 每档 4 题 · 答对 3 题过关</span>}

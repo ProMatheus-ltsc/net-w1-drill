@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { LEVELS, SUBJECT_ORDER, TIER_ORDER, passLine, type Module, type Question, type SubjectId, type TierId } from '../data/subjects';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, emptyModuleProgress, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
-import { getModuleProgress, isPreviewTier, modulePassedCount, nodeUnlocked, previewDoneCount, unmetPrereqs } from '../state/selectors';
+import { getModuleProgress, isPreviewTier, modulePassedCount, nodeUnlocked, unmetPrereqs } from '../state/selectors';
 import { TagChips } from '../components/TagChips';
 import { PassageBlock } from '../components/PassageBlock';
 import { CheckinReminderBar } from '../components/CheckinReminderBar';
@@ -274,7 +274,6 @@ function PracticeOverview() {
   const [searchParams] = useSearchParams();
   const modules = subject.modules;
   const wc = Object.keys(state.wrong).length;
-  const preDone = previewDoneCount(state, modules);
   const totalQuestions = modules.reduce((n, m) => n + TIER_ORDER.reduce((s, t) => s + m.levels[t].length, 0), 0);
   const isEnglish = subject.id === 'english';
   const focusParam = Number(searchParams.get('module') || '');
@@ -303,9 +302,6 @@ function PracticeOverview() {
           <div className="kp-badges">
             {isBoost && <span className="pill boost-pill">提分</span>}
             {!unlocked && <span className="pill lock-badge">🔒 未解锁 · 需先过：{unmetShort}</span>}
-            <span className={`pill ${mod.preview === 'full' ? '' : 'gray'}`}>
-              {mod.preview === 'full' ? '重点 · 三档全通关' : '基础 · 基础关必过'}
-            </span>
             <span className={`pill ${done === 3 ? '' : 'gray'}`}>{done} / 3 档</span>
           </div>
         </div>
@@ -321,7 +317,6 @@ function PracticeOverview() {
                 <div className="kp-level-main">
                   <div className="kp-level-name">
                     <b>{level.name}</b>
-                    <span className={`preview-badge ${isPre ? 'on' : 'off'}`}>{isPre ? (mod.preview === 'full' ? '三档全通关' : '基础关必过') : '建议先练基础关'}</span>
                     <span className={`tier-status ${ts.passed ? 'pass' : 'now'}`}>{unlocked ? status : '未解锁'}</span>
                   </div>
                   <small>{unlocked ? `${level.subtitle} · 答对 ${line}/${mod.levels[tier].length} 过关` : '需先完成前置知识点'} · 最高 {ts.best}/{mod.levels[tier].length} · 已练 {ts.attempts} 次</small>
@@ -338,7 +333,7 @@ function PracticeOverview() {
           })}
         </div>
         <div className="kp-foot">
-          <span className="kp-req">建议顺序：{mod.preview === 'full' ? '三档全通关' : '基础关必过'} · 不锁定档位</span>
+          <span className="kp-req">三档均可直接练习 · 不锁定档位</span>
           <Link to={`/learn?module=${mod.id}`}>回看本知识点知识卡 →</Link>
         </div>
       </article>
@@ -352,7 +347,7 @@ function PracticeOverview() {
         <div>
           <h2>{subject.name} · 专项练习 · 按知识点三档通关</h2>
           <p>共 {modules.length} 个模块，每模块基础、提升、挑战三档练习；每档过关线按本档题量计算（10 题需答对 8 题，4 题小练需答对 3 题）。同一知识点内部三档均可直接练习；知识点之间按前置关系解锁：有前置且前置未达标的知识点锁定置灰并标明「需先过」哪些前置，无前置或前置已达标的知识点不置灰、可直接进入。</p>
-          <p className="muted">「重点 · 三档全通关」模块建议三档全部完成，「基础 · 基础关必过」模块基础关必过，提升/挑战档可按需随时加练。{isEnglish
+          <p className="muted">提升/挑战档可按需随时加练。{isEnglish
             ? `优先从上方「当前提分专题队列」按优先级练提分专题（每档 4 题 · 答对 3 题过关，三档全过为专题通关；考点重复的新错点会合并进原专题，不重复开新卡），全部专题不设前置锁定、可直接练习。整卷限时模考（含主观题在线作答与 AI 批改）在「限时模考」（卷二随时可考，周模拟每周六 14:00 定时解锁）。`
             : `三档共 ${totalQuestions} 题：基础关为教材同步练习，提升关为牛客网专项过渡题与知识卡补齐题，挑战关为 408、04735 历年真题与综合应用题，题源标注在每道题下方。`}</p>
           {isEnglish && <div style={{ marginTop: 8 }}><Link className="btn ghost small" to="/method">查看 7 大方法总览</Link></div>}
@@ -369,17 +364,6 @@ function PracticeOverview() {
           <Link className="btn ghost small" to={`/practice?subject=${subject.id}`}>返回全部 {modules.length} 个模块</Link>
         </div>
       )}
-
-      <div className="preview-summary card">
-        <div>
-          <b>预习达标 {preDone} / {modules.length} 个知识点</b>
-          <span>统一口径：「重点 · 三档全通关」需三档全过，「基础 · 基础关必过」过基础关即达标；达标情况只用于进度展示，不锁定任何档位。</span>
-        </div>
-        <div className="preview-legend">
-          <span className="preview-badge on">重点 · 三档全通关</span>
-          <span className="preview-badge off">基础 · 基础关必过</span>
-        </div>
-      </div>
 
       {focusMod ? (
         <div className="kp-grid">{renderCard(focusMod)}</div>

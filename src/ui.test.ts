@@ -88,11 +88,17 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     expect(learnSource).toContain('CURRENT_TOPIC_QUEUE'); // 英语只保留提分专题队列，60 基础单点已移除
     expect(practiceSource).toContain('nodeUnlocked');
     expect(learnSource).toContain('moduleSyllabus(subject.id, mod.id)');
-    expect(learnSource).toContain('mod.preview === \'full\' ? \'重点 · 三档全通关\' : \'基础 · 基础关必过\'');
     expect(practiceSource).toContain('按知识点三档通关');
     expect(practiceSource).toContain('<PassageBlock label={q.passageLabel} text={q.passage} />');
-    expect(practiceSource).toContain('重点 · 三档全通关');
-    expect(practiceSource).toContain('基础 · 基础关必过');
+    // 预习达标角标/徽标统一移除（解锁逻辑与 mod.preview 判定保留在 selectors / 前置锁定提示中）
+    for (const src of [learnSource, practiceSource, homeSource]) {
+      for (const stale of ['重点 · 三档全通关', '基础 · 基础关必过', 'preview-badge', 'preview-legend', 'preview-summary']) {
+        expect(src).not.toContain(stale);
+      }
+    }
+    expect(stylesSource).not.toContain('.preview-badge');
+    expect(stylesSource).not.toContain('.preview-legend');
+    expect(stylesSource).not.toContain('.preview-summary');
     // 统一后不再出现两套预习标签体系
     for (const src of [learnSource, practiceSource]) {
       for (const stale of ['起步必做', '进阶巩固', '起步模块：三档全部通关', '简单 · 三档全通关', '复杂 · 基础关']) {

@@ -134,7 +134,7 @@ export function HomePage() {
           <p className="eyebrow">{subject.name} · 每日练习 · 知识学习 · 错题复盘</p>
           <h1>把每一次预习，<br /><em>变成看得见的进步</em></h1>
           <p className="lede">
-            当前科目：<b>{subject.name}</b>。{modules.length} 张知识卡 + 每个模块独立的基础 / 提升 / 挑战三档练习 + 错题间隔复习 + 限时模考。统一口径：「重点 · 三档全通关」模块建议三档全部完成，「基础 · 基础关必过」模块基础关必过；有前置依赖的知识点需前置达标后解锁，无前置的知识点直接开放；同一知识点内部三档均可直接练习。
+            当前科目：<b>{subject.name}</b>。{modules.length} 张知识卡 + 每个模块独立的基础 / 提升 / 挑战三档练习 + 错题间隔复习 + 限时模考。有前置依赖的知识点需前置达标后解锁，无前置的知识点直接开放；同一知识点内部三档均可直接练习。
           </p>
           <div className="hero-actions">
             <Link className="btn primary" to="/learn">开始知识点学习</Link>
