@@ -6,6 +6,7 @@ import { W34_ALL_QUESTIONS, W34_MODULES } from './network-w34';
 import { buildMockQuestions } from './mock-build';
 import { attachPrereqs, CS_PREREQS, attachEnglishPrereqs } from './prereqs';
 import { applyCoveragePatches } from './coverage-patches';
+import { CS_TIER_OVERRIDES } from './cs-tier-overrides';
 import { MOCK_PAPER_SPECS, type MockEssayQuestion } from './mock-essay';
 import { ENGLISH_ALL_QUESTIONS, ENGLISH_PAPER, ENGLISH_QUESTIONS, type EnglishPaper } from './english';
 import { EN_METHOD_CARDS } from './english-modules';
@@ -62,9 +63,36 @@ export type TierSubjectId = 'network' | 'ds' | 'db';
 export const TIER_SUBJECTS: TierSubjectId[] = ['network', 'ds', 'db'];
 export const SUBJECT_ORDER: SubjectId[] = ['network', 'ds', 'db', 'english'];
 
-const NETWORK_MODULES = applyCoveragePatches('network', attachPrereqs([...NET_MODULES, ...W2_MODULES, ...W34_MODULES], CS_PREREQS.network));
-const DS_MODULES_P = applyCoveragePatches('ds', attachPrereqs(DS_MODULES, CS_PREREQS.ds));
-const DB_MODULES_P = applyCoveragePatches('db', attachPrereqs(DB_MODULES, CS_PREREQS.db));
+function applyTierOverrides(subject: TierSubjectId, modules: Module[]): Module[] {
+  const ov = CS_TIER_OVERRIDES[subject];
+  return modules.map((mod) => {
+    const o = ov[String(mod.id)];
+    if (!o) return mod;
+    return {
+      ...mod,
+      levels: {
+        ...mod.levels,
+        improve: o.improve.map((q) => ({ ...q, topic: mod.title })),
+        challenge: o.challenge.map((q) => ({ ...q, topic: mod.title })),
+      },
+    };
+  });
+}
+
+function collectQuestions(modules: Module[]): Record<string, Question> {
+  const map: Record<string, Question> = {};
+  for (const mod of modules) {
+    map[mod.mini.id] = mod.mini;
+    for (const tier of TIER_ORDER) {
+      for (const q of mod.levels[tier]) map[q.id] = q;
+    }
+  }
+  return map;
+}
+
+const NETWORK_MODULES = applyCoveragePatches('network', attachPrereqs(applyTierOverrides('network', [...NET_MODULES, ...W2_MODULES, ...W34_MODULES]), CS_PREREQS.network));
+const DS_MODULES_P = applyCoveragePatches('ds', attachPrereqs(applyTierOverrides('ds', DS_MODULES), CS_PREREQS.ds));
+const DB_MODULES_P = applyCoveragePatches('db', attachPrereqs(applyTierOverrides('db', DB_MODULES), CS_PREREQS.db));
 const EN_MODULES_P = attachEnglishPrereqs([...EN_BOOST_NEXT_MODULES, ...EN_BOOST_MODULES]);
 const boostQuestionMap: Record<string, Question> = {};
 for (const mod of [...EN_BOOST_NEXT_MODULES, ...EN_BOOST_MODULES]) {
@@ -87,16 +115,16 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     desc: '网络体系与物理层、数据链路层、网络层路由、传输层、应用层与安全排障；共 18 个知识点节点：01—05 网络概述与体系结构、06—10 数据通信与局域网、11—14 IPv4 地址/子网划分/ARP/ICMP/路由转发、15—18 传输层/应用层/网络安全与无线局域网',
     textbook: '《计算机网络技术》（刘五苟，东北师范大学出版社）',
     modules: NETWORK_MODULES,
-    allQuestions: { ...NET_ALL_QUESTIONS, ...W2_ALL_QUESTIONS, ...W34_ALL_QUESTIONS },
+    allQuestions: collectQuestions(NETWORK_MODULES),
     mock: {
       ...NET_MOCK,
       ...MOCK_PAPER_SPECS.network,
-      questions: buildMockQuestions([...NET_MODULES, ...W2_MODULES, ...W34_MODULES], MOCK_PAPER_SPECS.network.objectiveCount),
+      questions: buildMockQuestions(NETWORK_MODULES, MOCK_PAPER_SPECS.network.objectiveCount),
       essays: MOCK_PAPER_SPECS.network.essays,
       objectivePass: 32,
     },
     sourceNote:
-      '知识卡依据《计算机网络技术》（刘五苟，东北师范大学出版社）第 1—9 章及 25 个考纲考点整理；共 18 个知识点节点（模块 01—05 网络基础与体系结构、06—10 数据通信与局域网、11—14 网络层地址与路由、15—18 传输/应用层/安全与无线），每节点 3 档 × 10 题 = 540 题；每题标明出处，知识卡综合应用题（自编）如实标注，不是程序随机生成，也不冒充官方真题。限时模考按官方业务课笔试标准设计：40 道客观题（每题 1 分，共 40 分）+ 3 道综合应用题（每题 20 分，共 60 分）= 100 分，60 分钟，目标 80 分。',
+      '知识卡依据《计算机网络技术》（刘五苟，东北师范大学出版社）第 1—9 章及 25 个考纲考点整理；共 18 个知识点节点（模块 01—05 网络基础与体系结构、06—10 数据通信与局域网、11—14 网络层地址与路由、15—18 传输/应用层/安全与无线），每节点 3 档 × 10 题 = 540 题；基础关保持教材同步题，挑战关优先装配 408 历年选择题（教材/知识卡范围内），不足用牛客网真题难题、再不足用如实标注的知识卡综合应用题（自编）兜底，提升关优先牛客网专项练习真题、不足用如实标注的过渡题（自编）兜底；每题标明出处，不冒充官方真题。限时模考按官方业务课笔试标准设计：40 道客观题（每题 1 分，共 40 分）+ 3 道综合应用题（每题 20 分，共 60 分）= 100 分，60 分钟，目标 80 分。',
   },
   ds: {
     id: 'ds',
@@ -107,10 +135,10 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     desc: '共 22 个知识点节点（全部按课前预习设计）：复杂度、顺序表、单链表、循环/双向链表、栈与递归、队列、串与模式匹配、数组矩阵与广义表、树与二叉树基础、遍历与线索二叉树、树/森林与哈夫曼树、BST 与 AVL、B 树与 B+ 树、图的概念与存储、图遍历与连通性、最小生成树、最短路径、拓扑排序与关键路径、顺序/折半/分块查找、散列表、插入/交换/选择排序、归并/基数/外部排序',
     textbook: '《数据结构（C 语言版）》（严蔚敏、吴伟民，清华大学出版社）',
     modules: DS_MODULES_P,
-    allQuestions: DS_ALL_QUESTIONS,
-    mock: DS_MOCK,
+    allQuestions: collectQuestions(DS_MODULES_P),
+    mock: { ...DS_MOCK, questions: buildMockQuestions(DS_MODULES_P, MOCK_PAPER_SPECS.ds.objectiveCount) },
     sourceNote:
-      '知识卡依据《数据结构（C 语言版）》（严蔚敏、吴伟民）第 1—10 章整理；共 22 个知识点节点，每节点 3 档 × 10 题 = 660 题，另每节点 1 道知识卡小练；每题标明出处，挑战题含 408 真题与如实标注的知识卡综合应用题（自编）。限时模考：40 道客观题（每题 1 分，共 40 分）+ 3 道综合应用题（每题 20 分，共 60 分）= 100 分，60 分钟，目标 80 分。',
+      '知识卡依据《数据结构（C 语言版）》（严蔚敏、吴伟民）第 1—10 章整理；共 22 个知识点节点，每节点 3 档 × 10 题 = 660 题，另每节点 1 道知识卡小练；基础关保持教材同步题，挑战关优先装配 408 历年选择题（教材/知识卡范围内），不足用牛客网真题难题、再不足用如实标注的知识卡综合应用题（自编）兜底，提升关优先牛客网专项练习真题、不足用如实标注的过渡题（自编）兜底；每题标明出处，不冒充官方真题。限时模考：40 道客观题（每题 1 分，共 40 分）+ 3 道综合应用题（每题 20 分，共 60 分）= 100 分，60 分钟，目标 80 分。',
   },
   db: {
     id: 'db',
@@ -121,10 +149,10 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     desc: '共 20 个知识点节点（全部按课前预习设计）：数据库系统与数据管理、数据模型与三级模式、关系模型与完整性、关系代数、SQL 数据定义与约束、SQL 单表查询、SQL 分组/连接/子查询、SQL 更新与视图、完整性与触发器、函数依赖与候选键、范式与模式分解、E-R 模型、数据库设计与关系模式转换、索引与存储结构、查询优化、事务与 ACID、并发控制与封锁、死锁与可串行化调度、隔离级别与多粒度封锁、日志/备份与恢复',
     textbook: '《数据库原理（第三版）》（张红娟、傅婷婷，西安电子科技大学出版社）',
     modules: DB_MODULES_P,
-    allQuestions: DB_ALL_QUESTIONS,
-    mock: DB_MOCK,
+    allQuestions: collectQuestions(DB_MODULES_P),
+    mock: { ...DB_MOCK, questions: buildMockQuestions(DB_MODULES_P, MOCK_PAPER_SPECS.db.objectiveCount) },
     sourceNote:
-      '知识卡依据《数据库原理（第三版）》（张红娟、傅婷婷）第 1—9 章整理；共 20 个知识点节点，每节点 3 档 × 10 题 = 600 题，另每节点 1 道知识卡小练；每题标明出处，挑战题含自考 04735 真题与如实标注的知识卡综合应用题（自编）。限时模考：40 道客观题（每题 1 分，共 40 分）+ 3 道综合应用题（每题 20 分，共 60 分）= 100 分，60 分钟，目标 80 分。',
+      '知识卡依据《数据库原理（第三版）》（张红娟、傅婷婷）第 1—9 章整理；共 20 个知识点节点，每节点 3 档 × 10 题 = 600 题，另每节点 1 道知识卡小练；基础关保持教材同步题，挑战关优先装配自考 04735 历年真题（教材/知识卡范围内），不足用牛客网真题难题、再不足用如实标注的知识卡综合应用题（自编）兜底，提升关优先牛客网专项练习真题、不足用如实标注的过渡题（自编）兜底；每题标明出处，不冒充官方真题。限时模考：40 道客观题（每题 1 分，共 40 分）+ 3 道综合应用题（每题 20 分，共 60 分）= 100 分，60 分钟，目标 80 分。',
   },
   english: {
     id: 'english',

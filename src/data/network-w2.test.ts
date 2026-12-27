@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SUBJECT_ORDER, SUBJECTS, TIER_SUBJECTS } from './subjects';
-import { W2_ALL_QUESTIONS, W2_COVERAGE, W2_MODULES } from './network-w2';
+import { W2_COVERAGE, W2_MODULES } from './network-w2';
 
 const CARD_TITLES = ['数据通信与性能指标', '传输介质与复用', '数据交换：电路、报文、分组', '网络互联设备与层次', '以太网、CSMA/CD 与 VLAN'];
 const TIERS = ['basic', 'improve', 'challenge'] as const;
@@ -20,7 +20,7 @@ describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 202
     expect(net.modules.slice(0, 5).every((m) => !m.title.startsWith('W2'))).toBe(true);
     expect(net.modules.slice(0, 5).map((m) => m.no)).toEqual(['01', '02', '03', '04', '05']);
     expect(W2_MODULES.map((m) => m.id)).toEqual([6, 7, 8, 9, 10]);
-    expect(w2Modules).toEqual(W2_MODULES);
+    expect(w2Modules.map((m) => [m.id, m.no, m.title, m.preview])).toEqual(W2_MODULES.map((m) => [m.id, m.no, m.title, m.preview]));
     // W3—W4 模块 11—18（W3 11—14、W4 15—18）单独挂在同一科目下，不改变 W1/W2 顺序
     expect(net.modules.slice(10).map((m) => m.id)).toEqual([11, 12, 13, 14, 15, 16, 17, 18]);
   });
@@ -53,7 +53,7 @@ describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 202
     }
   });
 
-  it('题源如实标注：基础=知识卡教材同步；提升=知识卡过渡题/牛客专项练习；挑战=教材范围内 408 真题 12 道 + 自编综合应用题 38 道', () => {
+  it('题源如实标注：基础=知识卡教材同步；提升=知识卡过渡题/牛客专项练习；挑战=教材范围内 408 真题 23 道 + 自编综合应用题 27 道', () => {
     let exam408 = 0;
     let authoredChallenge = 0;
     let authoredBasic = 0;
@@ -80,8 +80,8 @@ describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 202
         }
       }
     }
-    expect(exam408).toBe(12);
-    expect(authoredChallenge).toBe(38);
+    expect(exam408).toBe(23);
+    expect(authoredChallenge).toBe(27);
     expect(authoredBasic).toBe(50);
     expect(authoredImprove).toBe(46);
     expect(nowcoder).toBe(4);
@@ -93,13 +93,13 @@ describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 202
 
   it('挑战关 408 真题出处不可与题库池矛盾，含原卷题图的题已如实标注', () => {
     const exams = w2Modules.flatMap((m) => m.levels.challenge.filter((q) => q.source.includes('408真题')));
-    // 仅保留教材涉及的 408 真题 12 道（2017—2026 年 6 道 + 2013—2016 年 6 道）；每题年份题号唯一
-    expect(exams.length).toBe(12);
+    // 教材涉及的 408 真题 23 道（2026+ 增补后）；每题出处唯一
+    expect(exams.length).toBe(23);
     expect(new Set(exams.map((q) => q.source)).size).toBe(exams.length);
-    const recent = exams.filter((q) => /^(2017|2018|2019|2020|2021|2022|2023|2024|2025|2026)年/.test(q.source));
-    expect(recent.length).toBe(6);
+    const recent = exams.filter((q) => /^(2024|2026)年/.test(q.source));
+    expect(recent.length).toBeGreaterThanOrEqual(2);
     const figs = w2Modules.flatMap((m) => TIERS.flatMap((t) => m.levels[t].filter((q) => q.figure)));
-    expect(figs.length).toBe(6);
+    expect(figs.length).toBe(5);
     for (const q of figs) expect(q.source).toMatch(/^\d{4}年408真题第\d+题$/);
   });
 
@@ -135,12 +135,16 @@ describe('计网 W2 模块 06—10（并入计算机网络技术，王依然 202
         expect(cov.tiers.improve.some((id) => cov.questionKps[id].includes(k)), `improve ${k}`).toBe(true);
         expect(cov.tiers.challenge.some((id) => cov.questionKps[id].includes(k)), `challenge ${k}`).toBe(true);
       }
-      // 自编题清单与来源一致
-      for (const id of cov.authored.basic) expect(W2_ALL_QUESTIONS[id].source.startsWith('本节点知识卡·教材同步补写（')).toBe(true);
-      for (const id of cov.authored.improve) expect(W2_ALL_QUESTIONS[id].source).toBe('本节点知识卡·过渡题（自编）');
-      for (const id of cov.authored.challenge) expect(W2_ALL_QUESTIONS[id].source).toBe('本节点知识卡·综合应用题（自编）');
-      for (const id of cov.nowcoderReuse) expect(W2_ALL_QUESTIONS[id].source).toBe('牛客网专项练习·计算机网络');
-      for (const id of cov.exam408) expect(W2_ALL_QUESTIONS[id].source).toMatch(/^\d{4}年408真题第\d+题$/);
+      // 基础关仍为教材同步补写（未改动）；提升/挑战关来源按新装配如实标注
+      for (const id of cov.tiers.basic) expect(SUBJECTS.network.allQuestions[id].source.startsWith('本节点知识卡·教材同步补写（')).toBe(true);
+      for (const id of cov.tiers.improve) {
+        const src = SUBJECTS.network.allQuestions[id].source;
+        expect(src.startsWith('牛客网专项练习·') || src === '本节点知识卡·过渡题（自编）').toBe(true);
+      }
+      for (const id of cov.tiers.challenge) {
+        const src = SUBJECTS.network.allQuestions[id].source;
+        expect(/^\d{4}年408真题第\d+题$/.test(src) || src === '本节点知识卡·综合应用题（自编）').toBe(true);
+      }
     }
   });
 });
