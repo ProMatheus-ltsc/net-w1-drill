@@ -31,8 +31,9 @@ export type PlanNode = {
   title: string;
   /** 对应教材小节 */
   source: string;
+  /** 前置解锁的预习要求：full=三档全过，basic=基础关；只决定后续节点是否解锁，不代表本节点完成 */
   preview: 'full' | 'basic';
-  /** 预计学习分钟数（基础关节点 8 分钟、三档全过节点 12 分钟） */
+  /** 预计学习分钟数（沿用原预习排期估算：8 或 12 分钟） */
   minutes: number;
 };
 
@@ -477,13 +478,10 @@ export function lookupFromStudyStates(states: Record<string, { progress?: Record
   return out;
 }
 
-/** 节点是否达到预习要求：preview==='full' 需三档全过；preview==='basic' 只需基础关通过 */
+/** 专业节点完成/打卡达标统一口径：基础、提升、挑战三档全部过关（与 preview 预习解锁要求无关） */
 export function isNodeRequirementMet(node: PlanNode, progress: ProgressLookup): boolean {
   const flags = progress[node.subject]?.[node.moduleId];
-  if (!flags) return false;
-  return node.preview === 'full'
-    ? Boolean(flags.basic && flags.improve && flags.challenge)
-    : Boolean(flags.basic);
+  return Boolean(flags?.basic && flags?.improve && flags?.challenge);
 }
 
 /** 英语任务是否达标：站内任务看对应模块档位通过；纸面/口练任务看 englishDone 手动确认（或已随英语分组打卡确认） */
@@ -808,9 +806,10 @@ export type PlanProgress = {
   completedNodes: number;
   /** 实际完成 − 计划应完成（正数超前、负数落后） */
   delta: number;
-  /** 英语任务计划数（截至今天）与完成数 */
+  /** 英语必做任务计划数（截至今天）与完成数 */
   plannedEnglish: number;
   completedEnglish: number;
+  /** 全周期英语必做任务总数（不含 nonBlocking 过渡/已达标任务，保证与完成数同口径） */
   totalEnglishPlanned: number;
   englishDelta: number;
   missedDays: number;
@@ -844,7 +843,7 @@ export function planProgress(today: string, checkins: CheckinMap, progress: Prog
     delta: completedNodes - plannedNodes,
     plannedEnglish,
     completedEnglish,
-    totalEnglishPlanned: allEnglish.length,
+    totalEnglishPlanned: allEnglish.filter((t) => !t.nonBlocking).length,
     englishDelta: completedEnglish - plannedEnglish,
     missedDays: missed.length,
     pendingMakeupNodes,

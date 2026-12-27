@@ -4,6 +4,7 @@ import type { Module } from './course';
  * 显式前置知识点表（本科目内 moduleId；无前置模块记为 []，在组装模块时挂载到 Module.prereq）。
  * 图必须无环、前置 id 全部属于本科目、有初始开放节点；同层/独立分支不强行串成死链。
  * 解锁判据：前置模块达到预习要求（modulePreviewDone：preview==='basic' 过基础关，preview==='full' 三档全过）。
+ * 注意：该要求只决定前置是否解锁后续节点，不代表前置节点已完成；节点完成/打卡达标统一要求三档全过。
  */
 export const CS_PREREQS: Record<'network' | 'ds' | 'db', Record<number, number[]>> = {
   network: {

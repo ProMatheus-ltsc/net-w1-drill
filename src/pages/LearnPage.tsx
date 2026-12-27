@@ -102,7 +102,7 @@ function TierLearnPage() {
               const u = nodeUnlocked(state, modules, m.id);
               const mp = getModuleProgress(state, m.id);
               const passedN = modulePassedCount(state, m.id);
-              const isDone = state.learned.includes(m.id) || passedN === 3;
+              const isDone = passedN === 3;
               const dotText = !u ? '🔒' : isDone ? '✓' : String(ordinal);
               return (
                 <button
@@ -184,7 +184,7 @@ function TierLearnPage() {
             <div className="lock-banner" role="status">
               <b>🔒 本知识点暂未解锁</b>
               <p>需先过：{curUnmet.map((u) => `《${u.title}》`).join('、')}</p>
-              <small>前置预习达标条件：{curUnmet.map((u) => `《${u.title}》${u.preview === 'full' ? '三档全通关' : '基础关必过'}`).join('；')}。本知识卡可直接阅读预习；解锁后即可作答小练与三档练习。</small>
+              <small>前置解锁要求（预习达标，仅用于解锁后续节点，不代表前置节点完成）：{curUnmet.map((u) => `《${u.title}》${u.preview === 'full' ? '三档全通关' : '基础关必过'}`).join('；')}。本知识卡可直接阅读预习；解锁后即可作答小练与三档练习。</small>
               <div className="lock-banner-actions">
                 {curUnmet.map((u) => (
                   <span key={u.id} style={{ display: 'inline-flex', gap: 6, flexWrap: 'wrap' }}>

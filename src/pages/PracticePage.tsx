@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { LEVELS, SUBJECT_ORDER, TIER_ORDER, passLine, type Module, type Question, type SubjectId, type TierId } from '../data/subjects';
 import { useStudy } from '../state/StudyContext';
 import { addWrong, bumpDaily, emptyModuleProgress, formatSeconds, percent, recordTopic, type StudyState } from '../state/study';
-import { getModuleProgress, isPreviewTier, modulePassedCount, nodeUnlocked, unmetPrereqs } from '../state/selectors';
+import { getModuleProgress, modulePassedCount, nextTierForModule, nodeUnlocked, unmetPrereqs } from '../state/selectors';
 import { TagChips } from '../components/TagChips';
 import { PassageBlock } from '../components/PassageBlock';
 import { CheckinReminderBar } from '../components/CheckinReminderBar';
@@ -182,7 +182,7 @@ function TierPracticePage() {
         <div className="card lock-banner">
           <h3 style={{ marginTop: 0 }}>🔒 本知识点暂未解锁</h3>
           <p>《{mod.title}》需先过：{unmet.map((u) => `《${u.title}》`).join('、')}</p>
-          <small>前置预习达标条件：{unmet.map((u) => `《${u.title}》${u.preview === 'full' ? '三档全通关' : '基础关必过'}`).join('；')}。知识点之间的前置未达标前锁定，同一知识点内部三档均可直接练习。</small>
+          <small>前置解锁要求（预习达标，仅用于解锁后续节点，不代表前置节点完成）：{unmet.map((u) => `《${u.title}》${u.preview === 'full' ? '三档全通关' : '基础关必过'}`).join('；')}。知识点之间的前置未达标前锁定，同一知识点内部三档均可直接练习。</small>
           <div className="result-actions">
             {unmet.map((u) => (
               <Link key={u.id} className="btn ghost small" to={`/practice/${u.id}/basic?subject=${subject.id}`}>去练前置：{u.title}</Link>
@@ -288,6 +288,7 @@ function PracticeOverview() {
     const isBoost = isEnglish;
     const mp = getModuleProgress(state, mod.id);
     const done = modulePassedCount(state, mod.id);
+    const nextTier = nextTierForModule(state, mod.id);
     const unlocked = nodeUnlocked(state, modules, mod.id);
     const unmet = unmetPrereqs(state, modules, mod);
     const unmetShort = unmet.slice(0, 2).map((u) => u.title).join('、') + (unmet.length > 2 ? ` 等${unmet.length}项` : '');
@@ -309,7 +310,7 @@ function PracticeOverview() {
           {TIER_ORDER.map((tier) => {
             const level = LEVELS[tier];
             const ts = mp[tier];
-            const isPre = isPreviewTier(mod, tier);
+            const isNext = tier === nextTier;
             const status = ts.passed ? '已过关' : ts.attempts ? '进行中' : '未练';
             const line = passLine(mod.levels[tier].length);
             return (
@@ -322,7 +323,7 @@ function PracticeOverview() {
                   <small>{unlocked ? `${level.subtitle} · 答对 ${line}/${mod.levels[tier].length} 过关` : '需先完成前置知识点'} · 最高 {ts.best}/{mod.levels[tier].length} · 已练 {ts.attempts} 次</small>
                 </div>
                 {unlocked ? (
-                  <Link className={`btn ${ts.passed ? 'ghost' : isPre ? 'accent' : 'ghost'} small`} to={`/practice/${mod.id}/${tier}?subject=${subject.id}`}>
+                  <Link className={`btn ${ts.passed ? 'ghost' : isNext ? 'accent' : 'ghost'} small`} to={`/practice/${mod.id}/${tier}?subject=${subject.id}`}>
                     {ts.passed ? '再练' : ts.attempts ? '继续练习' : '开始练习'}
                   </Link>
                 ) : (

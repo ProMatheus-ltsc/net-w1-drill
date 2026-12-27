@@ -26,9 +26,9 @@ import {
 import {
   last7,
   learnedCount,
+  moduleDoneCount,
   nextTask,
   passedCount,
-  planUnits,
   previewDoneCount,
   totalTiers,
   wrongCount,
@@ -43,12 +43,13 @@ export function HomePage() {
   const lc = learnedCount(state);
   const pc = passedCount(state, modules);
   const wc = wrongCount(state);
-  const units = planUnits(state, modules);
   const task = nextTask(state, modules) ?? { moduleId: modules[0].id, moduleTitle: modules[0].title, tier: 'basic' as const, to: `/practice/${modules[0].id}/basic` };
   const week = last7(state);
   const total = totalTiers(modules);
   const questionCount = modules.reduce((n, m) => n + TIER_ORDER.reduce((s, t) => s + m.levels[t].length, 0), 0);
   const preDone = previewDoneCount(state, modules);
+  const topicDone = moduleDoneCount(state, modules);
+  const ringPct = modules.length ? Math.min(100, Math.round((topicDone / modules.length) * 100)) : 0;
   const taskTotal = modules.find((m) => m.id === task.moduleId)?.levels[task.tier].length ?? 0;
   const todayKey = dateKeyOf(new Date());
   const baseLookup = lookupFromStudyStates(subjectStates);
@@ -69,7 +70,7 @@ export function HomePage() {
       title: '每日打卡 · 专业课 + 学位英语',
       sub: todayPlan
         ? `${todayKey.slice(5)} 第 ${todayPlan.day.index}/${PLAN_TOTAL_DAYS} 天 · 专业课达标 ${todayPlan.metCount}/${todayPlan.nodeCount} · 英语达标 ${todayPlan.englishMetCount}/${todayPlan.englishCount}${missedSummary.totalItems ? ` · 缺卡待补 ${missedSummary.totalItems} 项` : ''}`
-        : `${PLAN_START} 至 ${PLAN_END} · 已完成 ${planStat.completedNodes}/60 专业课节点 · 英语 ${planStat.completedEnglish}/${planStat.totalEnglishPlanned} 项`,
+        : `${PLAN_START} 至 ${PLAN_END} · 已完成 ${planStat.completedNodes}/60 专业课节点 · 英语必做 ${planStat.completedEnglish}/${planStat.totalEnglishPlanned} 项`,
       cta: todayPlan?.checked ? '看日历' : '去打卡',
       to: '/checkin',
       done: Boolean(todayPlan?.checked),
@@ -155,8 +156,8 @@ export function HomePage() {
               <h2>{subject.short} · 15 分钟</h2>
               <small>按模块推荐今天的任务</small>
             </div>
-            <div className="ring" style={{ background: `conic-gradient(#72b9ae ${units.pct * 3.6}deg,#33566e 0)` }}>
-              <div className="ring-inner"><b>{units.pct}%</b><small>完成</small></div>
+            <div className="ring" style={{ background: `conic-gradient(#72b9ae ${ringPct * 3.6}deg,#33566e 0)` }}>
+              <div className="ring-inner"><b>{ringPct}%</b><small>{isEnglish ? '专题通关' : '节点完成'}</small></div>
             </div>
           </div>
           <div className="plan-list">
@@ -233,7 +234,7 @@ export function HomePage() {
       })()}
 
       <div className="stat-row">
-        <div className="stat"><span>预习要求达标</span><strong>{preDone}<small>/ {modules.length} 个</small></strong></div>
+        <div className="stat"><span>{isEnglish ? '专题通关' : '预习要求达标'}</span><strong>{isEnglish ? topicDone : preDone}<small>/ {modules.length} 个</small></strong></div>
         <div className="stat"><span>专项关卡</span><strong>{pc}<small>/ {total} 档</small></strong></div>
         <div className="stat"><span>待复习错题</span><strong>{wc}<small>道</small></strong></div>
         <div className="stat"><span>{isEnglish ? '模考最佳（客观题正确数）' : '模考最佳（客观）'}</span><strong>{state.mockBest}<small>/ {subject.mock.questions.length}</small></strong></div>
@@ -245,7 +246,7 @@ export function HomePage() {
           <div>
             <h3 style={{ margin: '0 0 6px' }}>每日打卡概览 · 专业课 60 节点 + 学位英语任务</h3>
             <p className="muted" style={{ margin: 0, fontSize: 13 }}>
-              专业课完成 {planStat.completedNodes}/60（截至今天计划 {planStat.plannedNodes}） · 英语任务完成 {planStat.completedEnglish}/{planStat.totalEnglishPlanned} 项（截至今天计划 {planStat.plannedEnglish}）
+              专业课完成 {planStat.completedNodes}/60（截至今天计划 {planStat.plannedNodes}） · 英语必做任务完成 {planStat.completedEnglish}/{planStat.totalEnglishPlanned} 项（截至今天计划 {planStat.plannedEnglish}）
             </p>
             {missedSummary.totalItems > 0 ? (
               <p style={{ margin: '8px 0 0', color: '#b42318', fontSize: 13.5 }}>
@@ -280,7 +281,7 @@ export function HomePage() {
           <div className="module-icon"><ListChecks size={17} /></div>
           <h3>每模块三档练习</h3>
           <p>每个模块都包含基础关、提升关、挑战关，按题量 80%（8/10）过关；三档无前置解锁限制，建议先练基础关但可直接练任意档。</p>
-          <div className="mc-link">预习达标 {preDone}/{modules.length} 个 · 已过关 {pc}/{total} 档 →</div>
+          <div className="mc-link">{isEnglish ? `专题通关 ${topicDone}` : `预习要求达标 ${preDone}`}/{modules.length} 个 · 已过关 {pc}/{total} 档 →</div>
         </Link>
         <Link className="module-card card" to="/wrong">
           <div className="module-icon"><RotateCcw size={17} /></div>

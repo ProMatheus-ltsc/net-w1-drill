@@ -1,6 +1,6 @@
 import { useStudy } from '../state/StudyContext';
 import { SUBJECT_ORDER, SUBJECTS } from '../data/subjects';
-import { passedCount, previewDoneCount, totalTiers } from '../state/selectors';
+import { moduleDoneCount, passedCount, previewDoneCount, totalTiers } from '../state/selectors';
 
 /** 四科切换卡片：三科专业课显示预习/关卡；学位英语显示关卡与模考最佳（客观题） */
 export function SubjectGrid() {
@@ -19,6 +19,7 @@ export function SubjectGrid() {
           const st = subjectStates[id];
           const passed = passedCount(st, s.modules);
           const pre = previewDoneCount(st, s.modules);
+          const topicDone = moduleDoneCount(st, s.modules);
           const active = id === subjectId;
           const hasPaper = Boolean(s.paper);
           return (
@@ -37,12 +38,12 @@ export function SubjectGrid() {
               <div className="subject-card-foot">
                 {hasPaper ? (
                   <>
-                    <span>关卡 {passed}/{totalTiers(s.modules)} · 知识卡 {pre}/{s.modules.length}</span>
+                    <span>关卡 {passed}/{totalTiers(s.modules)} · 专题通关 {topicDone}/{s.modules.length}</span>
                     <span>模考最佳（客观）{st.mockBest}/{s.mock.questions.length}</span>
                   </>
                 ) : (
                   <>
-                    <span>预习 {pre}/{s.modules.length}</span>
+                    <span>预习要求达标 {pre}/{s.modules.length}</span>
                     <span>关卡 {passed}/{totalTiers(s.modules)}</span>
                   </>
                 )}

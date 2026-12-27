@@ -88,11 +88,6 @@ export function nextTask(state: StudyState, modules: Module[]): { moduleId: numb
   }
   return null;
 }
-export function planUnits(state: StudyState, modules: Module[]) {
-  const done = learnedCount(state) + passedCount(state, modules) + (state.mockBest > 0 ? 1 : 0);
-  const total = modules.length + totalTiers(modules) + 1;
-  return { done, total, pct: Math.min(100, Math.round((done / total) * 100)) };
-}
 export function last7(state: StudyState) {
   const rows = [];
   for (let i = 6; i >= 0; i -= 1) {

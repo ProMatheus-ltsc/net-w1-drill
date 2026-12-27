@@ -15,6 +15,7 @@ import {
   makeGroupCheckinEntry,
   canGroupCheckin,
   isEnglishTaskMet,
+  isNodeRequirementMet,
   missedKnowledgeSummary,
   withManualEnglishDone,
   missedItems,
@@ -152,6 +153,51 @@ describe('缺卡判定 / 周末补卡 / 进度对比', () => {
   });
 });
 
+describe('专业节点完成口径：基础关通过不等于节点完成', () => {
+  const basicOnlyNode = PLAN_NODES.find((n) => n.preview === 'basic')!;
+  const fullNode = PLAN_NODES.find((n) => n.preview === 'full')!;
+
+  it('preview=basic 节点仅过基础关不算达标，必须基础+提升+挑战三档全过', () => {
+    const basicOnly: ProgressLookup = { [basicOnlyNode.subject]: { [basicOnlyNode.moduleId]: { basic: true, improve: false, challenge: false } } };
+    expect(isNodeRequirementMet(basicOnlyNode, basicOnly)).toBe(false);
+    const twoTiers: ProgressLookup = { [basicOnlyNode.subject]: { [basicOnlyNode.moduleId]: { basic: true, improve: true, challenge: false } } };
+    expect(isNodeRequirementMet(basicOnlyNode, twoTiers)).toBe(false);
+    const allTiers: ProgressLookup = { [basicOnlyNode.subject]: { [basicOnlyNode.moduleId]: { basic: true, improve: true, challenge: true } } };
+    expect(isNodeRequirementMet(basicOnlyNode, allTiers)).toBe(true);
+  });
+
+  it('仅过基础关时 completedNodes 不计入、当天不允许打卡；三档全过才计入并可打卡', () => {
+    const day = PLAN_DAYS.find((d) => d.nodes.some((n) => n.preview === 'basic'))!;
+    const basicLookup: ProgressLookup = { network: {}, ds: {}, db: {}, english: {} };
+    for (const d of PLAN_DAYS) {
+      for (const n of d.nodes) {
+        basicLookup[n.subject]![n.moduleId] = { basic: true, improve: false, challenge: false };
+      }
+    }
+    expect(planProgress('2026-12-27', {}, basicLookup).completedNodes).toBe(0);
+    expect(canCheckin(day.date, day.date, {}, basicLookup)).toBe(false);
+    expect(canGroupCheckin('cs', day.date, day.date, {}, basicLookup)).toBe(false);
+
+    const fullLookup: ProgressLookup = { network: {}, ds: {}, db: {}, english: {} };
+    for (const d of PLAN_DAYS) {
+      for (const n of d.nodes) {
+        fullLookup[n.subject]![n.moduleId] = { basic: true, improve: true, challenge: true };
+      }
+    }
+    expect(planProgress('2026-12-27', {}, fullLookup).completedNodes).toBe(60);
+    expect(isNodeRequirementMet(fullNode, fullLookup)).toBe(true);
+    expect(canGroupCheckin('cs', day.date, day.date, {}, fullLookup)).toBe(true);
+  });
+
+  it('未达标缺卡原因明确列出缺少的档位，而不是只按 preview 判定', () => {
+    const day = '2026-12-28';
+    const list = missedItems('2026-12-30', {}, {});
+    const item = list.find((m) => m.date === day)!;
+    expect(item.unmetNodes.length).toBe(PLAN_DAYS.find((d) => d.date === day)!.nodes.length);
+    expect(item.unmetNodes.every((n) => isNodeRequirementMet(n, {}) === false)).toBe(true);
+  });
+});
+
 describe('英语 60 单点节点每日任务 + 分组/全日打卡 + 两组缺卡与补卡', () => {
   it('滚动队列模型静态排期：除春节豁免日外每天 0—1 个英语任务，已配置周六排对应周卷，任务带滚动 kind 编码', () => {
     const allEn = PLAN_DAYS.flatMap((d) => d.englishTasks);
@@ -262,6 +308,19 @@ describe('英语 60 单点节点每日任务 + 分组/全日打卡 + 两组缺�
     const st = dayStateFor(mon, '2027-01-02', ck, enProgress)!;
     expect(st.status).toBe('makeup');
     expect(st.makeupFrom).toBe('2027-01-02');
+  });
+});
+
+describe('口径一致：英语必做任务分母不纳入不计缺卡的过渡任务', () => {
+  it('全周期必做任务数 = 截至计划末日应完成数，且不会因 mockReview 等 nonBlocking 任务而无法达到 100%', () => {
+    const today = '2026-12-27';
+    const prog = planProgress(today, {}, {});
+    const expectedRequired = PLAN_DAYS.flatMap((d) => d.englishTasks).filter((t) => !t.nonBlocking).length;
+    expect(expectedRequired).toBe(9); // 6 个首轮提分专题 + 3 套周模拟（静态队列下其余为不计缺卡回炉/达标态）
+    expect(prog.totalEnglishPlanned).toBe(expectedRequired);
+    expect(prog.totalEnglishPlanned).toBeGreaterThanOrEqual(prog.plannedEnglish);
+    const end = planProgress(PLAN_END, {}, {});
+    expect(end.totalEnglishPlanned).toBe(end.plannedEnglish);
   });
 });
 

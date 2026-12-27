@@ -163,7 +163,7 @@ export function CheckinPage() {
             {isMakeup && met && <span className="ck-mini-status pending">待点打卡</span>}
           </div>
           <b>{node.no} · {node.title}</b>
-          <small>{node.source} · 预计 {node.minutes} 分钟 · 达标标准：{node.preview === 'full' ? '重点模块建议三档全部过关' : '基础关通过（8/10）'}</small>
+          <small>{node.source} · 预计 {node.minutes} 分钟 · 达标标准：基础、提升、挑战三档全部过关（每档答对 8/10）</small>
         </div>
         <div className="ck-node-acts">
           <button type="button" className="btn ghost small" onClick={() => gotoLearn(node.subject, node.moduleId)}>
@@ -358,7 +358,7 @@ export function CheckinPage() {
       <div className="topline">
         <div>
           <h2>每日打卡 · 专业课与学位英语</h2>
-          <p>独立跨科目总览页（不按科目过滤、不受顶部科目切换影响）。计划周期 {PLAN_START} 至 {PLAN_END}（共 60 天）：专业课 60 节点（计网 18 + 数据结构 22 + 数据库 20）；学位英语改为滚动提分专题队列驱动——普通日取当前队列第一个未三档全过专题并当日固化快照，周六有配置卷时排 14:00 定时模拟（未交卷可补考但按对应 paperId 判完成，卷二交卷不等于周卷完成），未配置新卷的周六自动降级普通日，2027-02-06 春节豁免不计缺卡。昨天及更早两组未打卡完成即算缺卡；{SPRINT_START} 至 {SPRINT_END} 为考前冲刺期。</p>
+          <p>独立跨科目总览页（不按科目过滤、不受顶部科目切换影响）。计划周期 {PLAN_START} 至 {PLAN_END}（共 60 天）：专业课 60 节点（计网 18 + 数据结构 22 + 数据库 20）均须基础、提升、挑战三档全部过关才算节点完成（preview 预习要求仅用于前置解锁）；学位英语改为滚动提分专题队列驱动——普通日取当前队列第一个未三档全过专题并当日固化快照，周六有配置卷时排 14:00 定时模拟（未交卷可补考但按对应 paperId 判完成，卷二交卷不等于周卷完成），未配置新卷的周六自动降级普通日，2027-02-06 春节豁免不计缺卡。昨天及更早两组未打卡完成即算缺卡；{SPRINT_START} 至 {SPRINT_END} 为考前冲刺期。</p>
         </div>
       </div>
 
@@ -411,7 +411,7 @@ export function CheckinPage() {
         <div className="ck-progress-top">
           <div>
             <span className="ck-kicker">第 {progress.dayNumber > 0 && progress.dayNumber <= PLAN_TOTAL_DAYS ? progress.dayNumber : (progress.dayNumber === 0 ? 0 : PLAN_TOTAL_DAYS)} / {PLAN_TOTAL_DAYS} 天</span>
-            <h3>专业课 60 节点：已完成 {progress.completedNodes}/60 · 英语任务：已完成 {progress.completedEnglish}/{progress.totalEnglishPlanned} 项</h3>
+            <h3>专业课 60 节点：已完成 {progress.completedNodes}/60 · 英语必做任务：已完成 {progress.completedEnglish}/{progress.totalEnglishPlanned} 项</h3>
             <p className="ck-muted">
               专业课计划进度：应完成 {progress.plannedNodes} 个 · 实际完成 {progress.completedNodes} 个 ·{' '}
               {progress.delta > 0 ? <b className="ck-ahead">超前 {progress.delta} 个</b> : progress.delta < 0 ? <b className="ck-behind">落后 {Math.abs(progress.delta)} 个</b> : <b>与计划同步</b>}
@@ -435,7 +435,7 @@ export function CheckinPage() {
         </div>
         <div className="ck-progress-bars">
           <div className="ck-bar-row"><span>专业课节点完成</span><div className="ck-bar"><i style={{ width: `${csPct}%` }} /></div><b>{progress.completedNodes}/60</b></div>
-          <div className="ck-bar-row"><span>英语任务完成</span><div className="ck-bar en"><i style={{ width: `${enPct}%` }} /></div><b>{progress.completedEnglish}/{progress.totalEnglishPlanned}</b></div>
+          <div className="ck-bar-row"><span>英语必做任务完成</span><div className="ck-bar en"><i style={{ width: `${enPct}%` }} /></div><b>{progress.completedEnglish}/{progress.totalEnglishPlanned}</b></div>
           <div className="ck-bar-row"><span>专业课计划应完成</span><div className="ck-bar plan"><i style={{ width: `${planPct}%` }} /></div><b>{progress.plannedNodes}/60</b></div>
         </div>
       </section>
@@ -554,7 +554,13 @@ export function CheckinPage() {
 const PLAN_NODES_TOTAL = 60;
 
 function nodeGapReason(node: PlanNode, lookup: ProgressLookup): string {
-  return node.preview === 'full' ? '三档未全部过关（未达标）' : '基础关未通过 8/10（未达标）';
+  const flags = lookup[node.subject]?.[node.moduleId];
+  const missing = [
+    flags?.basic ? null : '基础关',
+    flags?.improve ? null : '提升关',
+    flags?.challenge ? null : '挑战关',
+  ].filter(Boolean);
+  return `${missing.join('、')}未过关（每档需答对 8/10，三档全过才算节点完成）`;
 }
 
 function englishGapReason(task: PlanEnglishTask, lookup: ProgressLookup, entry?: CheckinMap[string]): string {

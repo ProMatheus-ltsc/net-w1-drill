@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { BarChart3, BookOpen, ListChecks, RotateCcw, Timer } from 'lucide-react';
 import { useStudy } from '../state/StudyContext';
 import { LEVELS, TIER_ORDER, passLine } from '../data/subjects';
-import { last7, learnedCount, nextTask, passedCount, previewDoneCount, totalTiers, wrongCount } from '../state/selectors';
+import { last7, learnedCount, moduleDoneCount, nextTask, passedCount, totalTiers, wrongCount } from '../state/selectors';
 import { SubjectGrid } from '../components/SubjectGrid';
 import {
   ENGLISH_FULL_MINUTES,
@@ -23,7 +23,7 @@ export function EnglishHome() {
   const modules = subject.modules;
   const lc = learnedCount(state);
   const pc = passedCount(state, modules);
-  const preDone = previewDoneCount(state, modules);
+  const topicDone = moduleDoneCount(state, modules);
   const wc = wrongCount(state);
   const task = nextTask(state, modules);
   const total = totalTiers(modules);
@@ -33,9 +33,7 @@ export function EnglishHome() {
   const mockDone = best > 0;
   const week = last7(state);
   const taskTotal = task ? (modules.find((m) => m.id === task.moduleId)?.levels[task.tier].length ?? 0) : 0;
-  const units = lc + pc + (mockDone ? 1 : 0);
-  const unitsTotal = modules.length + total + 1;
-  const ringPct = Math.min(100, Math.round((units / unitsTotal) * 100));
+  const ringPct = modules.length ? Math.min(100, Math.round((topicDone / modules.length) * 100)) : 0;
   const answeredTopics = Object.keys(state.topicStats).length;
 
   const mockItem = {
@@ -120,7 +118,7 @@ export function EnglishHome() {
               <small>按知识点推荐今天的任务</small>
             </div>
             <div className="ring" style={{ background: `conic-gradient(#72b9ae ${ringPct * 3.6}deg,#33566e 0)` }}>
-              <div className="ring-inner"><b>{ringPct}%</b><small>完成</small></div>
+              <div className="ring-inner"><b>{ringPct}%</b><small>专题通关</small></div>
             </div>
           </div>
           <div className="plan-list">
@@ -149,7 +147,7 @@ export function EnglishHome() {
       </div>
 
       <div className="section-head">
-        <div><h2>按最近发展区，从词汇到整卷</h2><p>先学知识卡再做小练，然后按基础关 → 提升关 → 挑战关逐档过关；阶段要求达标 {preDone} / {modules.length} 个知识点。</p></div>
+        <div><h2>按最近发展区，从词汇到整卷</h2><p>先学知识卡再做小练，然后按基础关 → 提升关 → 挑战关逐档过关；三档全过专题通关 {topicDone} / {modules.length} 个知识点。</p></div>
       </div>
       <div className="module-grid">
         <Link className="module-card card" to="/learn">
