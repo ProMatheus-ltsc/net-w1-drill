@@ -5,12 +5,11 @@ import { addWrong, bumpDaily, percent, recordTopic } from '../state/study';
 import { TagChips } from '../components/TagChips';
 import { moduleSyllabus } from '../data/syllabus';
 import { W2_COVERAGE } from '../data/network-w2';
-import { ENGLISH_SYLLABUS } from '../data/english-syllabus';
 import { nodeUnlocked, unmetPrereqs } from '../state/selectors';
 import { SelfStudyPanel } from '../components/SelfStudyPanel';
 import { CheckinReminderBar } from '../components/CheckinReminderBar';
 import { WeeklyMockReminderBar } from '../components/WeeklyMockReminderBar';
-import { CURRENT_TOPIC_QUEUE, EN_BASE_MASTERED_IDS, QUEUE_ORIGIN_LABEL } from '../data/english-boost';
+import { CURRENT_TOPIC_QUEUE, QUEUE_ORIGIN_LABEL } from '../data/english-boost';
 import { getModuleProgress, modulePassedCount } from '../state/selectors';
 
 function TierLearnPage() {
@@ -43,13 +42,10 @@ function TierLearnPage() {
   const last = idx === modules.length - 1;
   // W1 计算机网络已按首讲 5 张知识卡重配：不再挂载后续课次的 25 个官方考纲点，
   // 只展示本模块知识卡，避免把数据链路层/网络层等后续章节内容混进首课预习。
-  // 学位英语 60 个单点节点：每个节点归属唯一考纲点 syllabusId（en-02…en-29 全覆盖）
   const isEnglish = subject.id === 'english';
   const showSyllabus = !(subject.id === 'network' && mod.id <= 5);
-  const enMeta = isEnglish && mod.id <= 60 ? (mod as unknown as { moduleNo: string; moduleTitle: string; syllabusId: string; syllabusName: string }) : null;
   const points = !isEnglish && showSyllabus ? moduleSyllabus(subject.id, mod.id) : [];
-  const enKp = isEnglish && enMeta ? ENGLISH_SYLLABUS.find((p) => p.id === enMeta.syllabusId) ?? null : null;
-  const curUnlocked = isEnglish && EN_BASE_MASTERED_IDS.includes(mod.id) ? true : nodeUnlocked(state, modules, mod.id);
+  const curUnlocked = nodeUnlocked(state, modules, mod.id);
   const curUnmet = unmetPrereqs(state, modules, mod);
   const shortTitle = (t: string) => (t.length > 12 ? `${t.slice(0, 12)}…` : t);
   const w2Kps = !isEnglish && showSyllabus && points.length === 0 ? (W2_COVERAGE[String(mod.id)]?.kps ?? []) : [];
@@ -89,13 +85,13 @@ function TierLearnPage() {
         <div>
           <h2>{subject.name} · 知识点学习</h2>
           <p>{subject.textbook} · {isEnglish
-            ? `王依然专属提分路线：先按「当前提分专题队列」优先级学习提分专题（每档 4 题、答对 3 题过关，三档全过为该专题通关），已掌握单点免重复，其余 60 基础单点按需查漏。`
+            ? `王依然专属提分路线：先按「当前提分专题队列」优先级学习提分专题（每档 4 题、答对 3 题过关，三档全过为该专题通关），考后按最新模拟成绩滚动更新专题。`
             : `共 ${modules.length} 张知识卡：「重点 · 三档全通关」模块建议三档全部完成，「基础 · 基础关必过」模块基础关必过；知识点之间按前置关系解锁，同一知识点内部三档均可直接练习。`}</p>
         </div>
         <div className="learn-progress">
           <small><span>学习进度</span><span>{state.learned.length} / {modules.length}</span></small>
           <div className="progress"><i style={{ width: `${percent(state.learned.length, modules.length)}%` }} /></div>
-          {isEnglish && <Link className="btn ghost small" to={`/method?module=${enMeta?.moduleNo ?? ''}`}>7 大方法总览</Link>}
+          {isEnglish && <Link className="btn ghost small" to="/method">7 大方法总览</Link>}
         </div>
       </div>
 
@@ -119,8 +115,8 @@ function TierLearnPage() {
                     <span className="m-title">{m.title}</span>
                     <span className="m-sub">
                       {extraTag && <b className="tag-chip">{extraTag} · </b>}
-                      {m.id > 60 ? '提分专题 · 每档 4 题（答对 3 题过关）' : m.sub}
-                      {m.id > 60 && ` · 档 ${mp.basic.passed ? '✓' : '·'}/${mp.improve.passed ? '✓' : '·'}/${mp.challenge.passed ? '✓' : '·'}`}
+                      {'提分专题 · 每档 4 题（答对 3 题过关）'}
+                      ` · 档 ${mp.basic.passed ? '✓' : '·'}/${mp.improve.passed ? '✓' : '·'}/${mp.challenge.passed ? '✓' : '·'}`
                     </span>
                     {isMastered && <span className="m-sub" style={{ color: 'var(--teal, #0f766e)' }}>已掌握 · 免重复</span>}
                     {!u && <span className="m-sub m-prereq-sub">需先过：{um.map((x) => shortTitle(x.title)).join('、')}</span>}
@@ -133,7 +129,6 @@ function TierLearnPage() {
             const queuePassed = queueMods.filter((x) => modulePassedCount(state, x.mod!.id) === 3).length;
             const historyBoost = modules.filter((m) => m.id > 60 && !queueIds.has(m.id) && modulePassedCount(state, m.id) === 3);
             const extraBoost = modules.filter((m) => m.id > 60 && !queueIds.has(m.id) && modulePassedCount(state, m.id) !== 3);
-            const baseMods = modules.filter((m) => m.id <= 60);
             return (
               <>
                 <div className="module-group-head queue-group-head">
@@ -152,28 +147,7 @@ function TierLearnPage() {
                     {extraBoost.map((m) => renderNavBtn(m, '考后定制'))}
                   </>
                 )}
-                <details className="base-points-details">
-                  <summary className="module-group-head" style={{ cursor: 'pointer' }}>基础单点按需查漏（非本轮队列任务）· 60 个（4 个已掌握免重复）</summary>
-                  <div className="module-quick-groups">
-                    {Array.from(new Map(baseMods.map((m) => {
-                      const mm = m as unknown as { moduleNo: string; moduleTitle: string };
-                      return [mm.moduleNo, mm] as const;
-                    })).values()).map((g) => (
-                      <button
-                        key={g.moduleNo}
-                        type="button"
-                        className="btn ghost small"
-                        onClick={() => {
-                          const gi = modules.findIndex((m) => m.id <= 60 && (m as unknown as { moduleNo: string }).moduleNo === g.moduleNo);
-                          if (gi >= 0) { setActive(gi); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-                        }}
-                      >
-                        {g.moduleNo}
-                      </button>
-                    ))}
-                  </div>
-                  {baseMods.map((m) => renderNavBtn(m, undefined, EN_BASE_MASTERED_IDS.includes(m.id)))}
-                </details>
+
               </>
             );
           })() : (
@@ -205,9 +179,7 @@ function TierLearnPage() {
             <span className="pill">{mod.preview === 'full' ? '重点 · 三档全通关' : '基础 · 基础关必过'}</span>
             <span className="pill orange">{mod.minutes}</span>
             <span className="pill gray">来源：{mod.source}</span>
-            {enMeta && <span className="pill gray">方法模块 {enMeta.moduleNo} · {enMeta.moduleTitle}</span>}
             {isEnglish && mod.id > 60 && <span className="pill">提分专题 · 每档 4 题 · 答对 3 题过关</span>}
-            {isEnglish && EN_BASE_MASTERED_IDS.includes(mod.id) && <span className="pill">已掌握 · 免重复</span>}
           </div>
           <h2>{mod.title}</h2>
           <p className="sub">{mod.sub}</p>
@@ -248,18 +220,7 @@ function TierLearnPage() {
           </>
           )}
 
-          {enKp && (
-            <section className="lesson-syllabus">
-              <div className="ls-head">
-                <h3>本模块考纲知识点</h3>
-                <small>单点归属 {enKp.id} · 60 个单点覆盖全部 28 个考纲点</small>
-              </div>
-              <div className="lesson-point">
-                <h4>{enKp.name}<small>{enKp.id}</small></h4>
-                <div className="lesson-point-copy" dangerouslySetInnerHTML={{ __html: enKp.card }} />
-              </div>
-            </section>
-          )}
+
 
           {points.length > 0 && (
             <section className="lesson-syllabus">

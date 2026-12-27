@@ -8,13 +8,13 @@ import { attachPrereqs, CS_PREREQS, attachEnglishPrereqs } from './prereqs';
 import { applyCoveragePatches } from './coverage-patches';
 import { MOCK_PAPER_SPECS, type MockEssayQuestion } from './mock-essay';
 import { ENGLISH_ALL_QUESTIONS, ENGLISH_PAPER, ENGLISH_QUESTIONS, type EnglishPaper } from './english';
-import { EN_ALL_QUESTIONS, EN_METHOD_CARDS, EN_NODES } from './english-modules';
+import { EN_METHOD_CARDS } from './english-modules';
 import { EN_BOOST_MODULES } from './english-boost';
 import { EN_BOOST_NEXT_MODULES } from './english-boost-next';
 import { WEEKLY_MOCK_PAPERS } from './english-weekly-mocks';
 import type { Question, TierId } from './types';
 
-export { LEVELS, TIER_ORDER, passLine, EN_METHOD_CARDS, EN_NODES };
+export { LEVELS, TIER_ORDER, passLine, EN_METHOD_CARDS };
 export type { Module, PreviewMode, Question, TierId };
 
 export type SubjectId = 'network' | 'ds' | 'db' | 'english';
@@ -65,7 +65,7 @@ export const SUBJECT_ORDER: SubjectId[] = ['network', 'ds', 'db', 'english'];
 const NETWORK_MODULES = applyCoveragePatches('network', attachPrereqs([...NET_MODULES, ...W2_MODULES, ...W34_MODULES], CS_PREREQS.network));
 const DS_MODULES_P = applyCoveragePatches('ds', attachPrereqs(DS_MODULES, CS_PREREQS.ds));
 const DB_MODULES_P = applyCoveragePatches('db', attachPrereqs(DB_MODULES, CS_PREREQS.db));
-const EN_MODULES_P = attachEnglishPrereqs([...EN_BOOST_NEXT_MODULES, ...EN_BOOST_MODULES, ...EN_NODES]);
+const EN_MODULES_P = attachEnglishPrereqs([...EN_BOOST_NEXT_MODULES, ...EN_BOOST_MODULES]);
 const boostQuestionMap: Record<string, Question> = {};
 for (const mod of [...EN_BOOST_NEXT_MODULES, ...EN_BOOST_MODULES]) {
   for (const q of [mod.mini, ...mod.levels.basic, ...mod.levels.improve, ...mod.levels.challenge]) {
@@ -132,10 +132,10 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     short: '学位英语',
     name: '学位英语',
     english: 'Degree English',
-    desc: `12-26 模考 58 分失分诊断定制：${EN_BOOST_NEXT_MODULES.length ? '定制新专题 + ' : ''}${EN_BOOST_MODULES.length} 个提分技巧专题优先推进（每专题三档各 4 题、答对 3 题过关）+ 60 个方法单点（4 个已掌握标「免重复」，其余按非 mastered 前置链可选查漏）；每周六 14:00 定时开启平行周模拟卷（三/四/五…），并保留卷二随时重练`,
+    desc: `12-26 模考 58 分失分诊断定制：${EN_BOOST_NEXT_MODULES.length ? '定制新专题 + ' : ''}${EN_BOOST_MODULES.length} 个提分技巧专题滚动推进（每专题三档各 4 题、答对 3 题过关）；每周六 14:00 定时开启平行周模拟卷（三/四/五…），并保留卷二随时重练`,
     textbook: '《成人高等教育本科生学士学位英语水平考试大纲（非英语专业）第二版》',
     modules: EN_MODULES_P,
-    allQuestions: { ...EN_ALL_QUESTIONS, ...boostQuestionMap, ...ENGLISH_ALL_QUESTIONS, ...weeklyMockObjectiveMap },
+    allQuestions: { ...boostQuestionMap, ...ENGLISH_ALL_QUESTIONS, ...weeklyMockObjectiveMap },
     mock: {
       id: 'mock',
       name: '模拟卷（二）客观题限时模考',
@@ -145,7 +145,7 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     },
     paper: ENGLISH_PAPER,
     sourceNote:
-      '学位英语模拟卷（二）及周模拟卷（三/四/五…）均为按学位办确认题型结构（词汇语法 10 分、阅读 20 分、完形 10 分、汉译英 20 分、英译汉 20 分、写作 20 分）编写的平行难度自编模拟卷（非官方真题，难度参考 CET-4），满分 100 分、标准考试时间 120 分钟；Part IV—VI 共 7 道主观题在整卷限时模考中在线作答，交卷后由 AI 老师按给分点批改。提分技巧专题 61—70 与考后定制专题（id 71+，EN_BOOST_NEXT_MODULES）全部为新编客观题（非官方真题）；60 个基础单点按最近发展区顺序链排，其中 34/37/38/52 据 12-26 模考证据标「已掌握·免重复」，前置链跳过 mastered 节点，其余基础单点按需查漏。周模拟每周六 14:00（+08:00）定时解锁，重复考点用 mergeBoostTopics 合并进原专题、真正新角度以 71+ 新 id 入 EN_BOOST_NEXT_MODULES。',
+      '学位英语模拟卷（二）及周模拟卷（三/四/五…）均为按学位办确认题型结构（词汇语法 10 分、阅读 20 分、完形 10 分、汉译英 20 分、英译汉 20 分、写作 20 分）编写的平行难度自编模拟卷（非官方真题，难度参考 CET-4），满分 100 分、标准考试时间 120 分钟；Part IV—VI 共 7 道主观题在整卷限时模考中在线作答，交卷后由 AI 老师按给分点批改。提分技巧专题 61—70 与考后定制专题（id 71+，EN_BOOST_NEXT_MODULES）全部为新编客观题（非官方真题），均不设前置锁定；原 60 个基础单点已从学习、练习、打卡与进度统计中移除。周模拟每周六 14:00（+08:00）定时解锁，重复考点用 mergeBoostTopics 合并进原专题、真正新角度以 71+ 新 id 入 EN_BOOST_NEXT_MODULES。',
   },
 };
 

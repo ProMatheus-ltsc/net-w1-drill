@@ -52,11 +52,11 @@ describe('学位英语模拟卷（二）固定题库', () => {
     expect(new Set(reading.map((q) => q.topic)).size).toBeGreaterThanOrEqual(4);
   });
 
-  it('英语科目挂载：提分专题 + 60 个单点知识点节点（每档 4 题）+ 整卷模考；allQuestions 合并节点题、提分题与各套客观题', () => {
+  it('英语科目挂载：仅提分专题（每档 4 题，已去掉 60 基础单点）+ 整卷模考；allQuestions 合并提分题与各套客观题', () => {
     const en = SUBJECTS.english;
     expect(en.kind).toBe('tiers');
-    expect(en.modules).toHaveLength(60 + EN_BOOST_MODULES.length);
-    expect(en.modules.slice(EN_BOOST_MODULES.length)).toEqual(en.modules.filter((m) => m.id <= 60));
+    expect(en.modules).toHaveLength(EN_BOOST_MODULES.length);
+    expect(en.modules.every((m) => m.id > 60)).toBe(true);
     expect(en.mock.questions).toEqual(ENGLISH_QUESTIONS);
     expect(en.mock.minutes).toBe(120);
     expect(en.mock.pass).toBe(30);
@@ -74,7 +74,7 @@ describe('学位英语模拟卷（二）固定题库', () => {
     }
     expect(en.sourceNote).toContain('自编模拟卷');
     expect(en.sourceNote).toContain('主观题');
-    expect(en.sourceNote).toContain('最近发展区');
+    expect(en.sourceNote).toContain('提分技巧专题');
   });
 
   it('旧三科状态规范化时自动补齐空的 english 子状态，且保留已存的英语记录', () => {

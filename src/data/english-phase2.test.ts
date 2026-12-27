@@ -21,7 +21,6 @@ import {
   type QueueTopicRef,
 } from './english-boost';
 import { EN_BOOST_NEXT_MODULES, mergeBoostTopics } from './english-boost-next';
-import { EN_PREREQS } from './prereqs';
 import {
   ALL_ENGLISH_MOCKS,
   WEEKLY_MOCK_PAPERS,
@@ -97,8 +96,9 @@ describe('第二阶段：10 个提分专题 61—70 与 60 基础单点分类', 
       expect(m.content).toContain('<svg');
       expect(m.content).not.toContain('<a ');
     }
-    // 装配顺序：NEXT(0) → BOOST(61..70) → 60 基础单点(1..60)
-    expect(allMods).toHaveLength(EN_BOOST_NEXT_MODULES.length + 10 + 60);
+    // 装配顺序：NEXT(0) → BOOST(61..70)，不再含 60 基础单点
+    expect(allMods).toHaveLength(EN_BOOST_NEXT_MODULES.length + 10);
+    expect(allMods.every((m) => m.id > 60)).toBe(true);
     expect(allMods.slice(EN_BOOST_NEXT_MODULES.length, EN_BOOST_NEXT_MODULES.length + 10).map((m) => m.id)).toEqual([61, 62, 63, 64, 65, 66, 67, 68, 69, 70]);
     // allQuestions 包含全部模块题 + 卷二 50 + 周卷三/四/五 各 50
     expect(Object.keys(SUBJECTS.english.allQuestions)).toHaveLength(allMods.length * 13 + 50 + WEEKLY_MOCK_PAPERS.length * 50);
@@ -121,33 +121,15 @@ describe('第二阶段：10 个提分专题 61—70 与 60 基础单点分类', 
     expect(EN_BASE_CONSOLIDATE_IDS.some((x) => bSet.has(x))).toBe(false);
     expect([...mSet, ...cSet, ...bSet].sort((a, b) => a - b)).toEqual(Array.from({ length: 60 }, (_, i) => i + 1));
     for (const id of EN_BASE_MASTERED_IDS) {
-      expect(EN_PREREQS[id]).toEqual([]);
       expect(EN_BASE_CATEGORY[id]).toBe('mastered');
       expect(EN_BASE_MASTERED_EVIDENCE[id]).toBeTruthy();
     }
-    // 非 mastered 链跳过 34 / 37 / 38 / 52
-    expect(EN_PREREQS[35]).toEqual([33]); // 34 mastered 跳过
-    expect(EN_PREREQS[36]).toEqual([35]);
-    expect(EN_PREREQS[39]).toEqual([36]); // 37、38 mastered 跳过
-    expect(EN_PREREQS[53]).toEqual([51]); // 52 mastered 跳过
-    // 60 单点初始锁定 55 个；mastered 节点不置灰、过 33 直接解锁 35 无需先过 34
+    // 学生端英语模块只含无前置的提分专题，0 锁定
     const enMods = SUBJECTS.english.modules;
+    expect(enMods.every((m) => m.id > 60)).toBe(true);
     const st0 = emptyState();
     const lockedIds = enMods.filter((m) => !nodeUnlocked(st0, enMods, m.id)).map((m) => m.id);
-    expect(lockedIds).toHaveLength(55);
-    for (const id of EN_BASE_MASTERED_IDS) expect(nodeUnlocked(st0, enMods, id)).toBe(true);
-    const st33 = {
-      ...st0,
-      progress: {
-        '33': {
-          basic: { best: 4, passed: true, attempts: 1 },
-          improve: { best: 4, passed: true, attempts: 1 },
-          challenge: { best: 4, passed: true, attempts: 1 },
-        },
-      },
-    };
-    expect(nodeUnlocked(st33, enMods, 34)).toBe(true);
-    expect(nodeUnlocked(st33, enMods, 35)).toBe(true);
+    expect(lockedIds).toHaveLength(0);
   });
 });
 

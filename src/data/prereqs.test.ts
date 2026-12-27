@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CS_PREREQS, EN_PREREQS } from './prereqs';
+import { CS_PREREQS } from './prereqs';
 import { SUBJECTS, TIER_ORDER } from './subjects';
 import { emptyState } from '../state/study';
 import { nodeUnlocked, tierUnlocked } from '../state/selectors';
@@ -63,9 +63,7 @@ describe('四科前置关系表：合法、无环、有初始开放节点、同�
     expect(countLocked0('network')).toBe(16); // 18 个中 1、3 初始开放
     expect(countLocked0('ds')).toBe(21);
     expect(countLocked0('db')).toBe(19);
-    expect(countLocked0('english')).toBe(55); // 70 模块中 55 个非 mastered 后续节点锁定；10 提分 + 4 mastered + 节点1 初始开放
-    expect(EN_PREREQS[2]).toEqual([1]);
-    expect(EN_PREREQS[60]).toEqual([59]);
+    expect(countLocked0('english')).toBe(0); // 英语只保留无前置的提分专题，60 基础单点已移出
     // 前置指向同层多条分支，不全部串成一条链
     expect(CS_PREREQS.ds[13]).toEqual([12]);
     expect(CS_PREREQS.db[13]).toEqual([11, 12]);

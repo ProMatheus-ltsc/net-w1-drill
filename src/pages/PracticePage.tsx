@@ -8,7 +8,7 @@ import { TagChips } from '../components/TagChips';
 import { PassageBlock } from '../components/PassageBlock';
 import { CheckinReminderBar } from '../components/CheckinReminderBar';
 import { ENGLISH_SUBJECTIVE } from '../data/english-subjective';
-import { CURRENT_TOPIC_QUEUE, EN_BASE_MASTERED_IDS } from '../data/english-boost';
+import { CURRENT_TOPIC_QUEUE } from '../data/english-boost';
 
 type Round = {
   moduleId: number | null;
@@ -279,13 +279,6 @@ function PracticeOverview() {
   const isEnglish = subject.id === 'english';
   const focusParam = Number(searchParams.get('module') || '');
   const focusMod = Number.isFinite(focusParam) && focusParam > 0 ? modules.find((m) => m.id === focusParam) ?? null : null;
-  const baseModules = isEnglish ? modules.filter((m) => m.id <= 60) : modules;
-  const methodGroups = isEnglish
-    ? Array.from(new Map(baseModules.map((m) => {
-      const mm = m as unknown as { moduleNo: string; moduleTitle: string };
-      return [mm.moduleNo, mm.moduleTitle] as const;
-    })).entries())
-    : [];
   const queueIds = new Set(CURRENT_TOPIC_QUEUE.map((q) => q.moduleId));
   const queueMods = CURRENT_TOPIC_QUEUE.map((q) => modules.find((m) => m.id === q.moduleId)).filter((m): m is Module => Boolean(m));
   const queuePassedCount = queueMods.filter((m) => modulePassedCount(state, m.id) === 3).length;
@@ -293,12 +286,10 @@ function PracticeOverview() {
   const extraBoostMods = modules.filter((m) => m.id > 60 && !queueIds.has(m.id) && modulePassedCount(state, m.id) !== 3);
 
   const renderCard = (mod: Module) => {
-    const isMastered = isEnglish && EN_BASE_MASTERED_IDS.includes(mod.id);
-    const isBoost = isEnglish && mod.id > 60;
+    const isBoost = isEnglish;
     const mp = getModuleProgress(state, mod.id);
     const done = modulePassedCount(state, mod.id);
-    const mm = isEnglish && mod.id <= 60 ? (mod as unknown as { moduleNo: string; moduleTitle: string }) : null;
-    const unlocked = isMastered || nodeUnlocked(state, modules, mod.id);
+    const unlocked = nodeUnlocked(state, modules, mod.id);
     const unmet = unmetPrereqs(state, modules, mod);
     const unmetShort = unmet.slice(0, 2).map((u) => u.title).join('、') + (unmet.length > 2 ? ` 等${unmet.length}项` : '');
     return (
@@ -311,9 +302,7 @@ function PracticeOverview() {
           </div>
           <div className="kp-badges">
             {isBoost && <span className="pill boost-pill">提分</span>}
-            {isMastered && <span className="pill mastered-pill">已掌握 · 免重复</span>}
             {!unlocked && <span className="pill lock-badge">🔒 未解锁 · 需先过：{unmetShort}</span>}
-            {mm && <span className="pill gray">方法 {mm.moduleNo}</span>}
             <span className={`pill ${mod.preview === 'full' ? '' : 'gray'}`}>
               {mod.preview === 'full' ? '重点 · 三档全通关' : '基础 · 基础关必过'}
             </span>
@@ -364,7 +353,7 @@ function PracticeOverview() {
           <h2>{subject.name} · 专项练习 · 按知识点三档通关</h2>
           <p>共 {modules.length} 个模块，每模块基础、提升、挑战三档练习；每档过关线按本档题量计算（10 题需答对 8 题，4 题小练需答对 3 题）。同一知识点内部三档均可直接练习；知识点之间按前置关系解锁：有前置且前置未达标的知识点锁定置灰并标明「需先过」哪些前置，无前置或前置已达标的知识点不置灰、可直接进入。</p>
           <p className="muted">「重点 · 三档全通关」模块建议三档全部完成，「基础 · 基础关必过」模块基础关必过，提升/挑战档可按需随时加练。{isEnglish
-            ? `优先从上方「当前提分专题队列」按优先级练提分专题（每档 4 题 · 答对 3 题过关，三档全过为专题通关；考点重复的新错点会合并进原专题，不重复开新卡）。60 个基础单点按需查漏：34/37/38/52 据 12-26 模考证据标「已掌握 · 免重复」，前置链跳过已掌握单点，其余基础单点建议按非 mastered 顺序逐级解锁。整卷限时模考（含主观题在线作答与 AI 批改）在「限时模考」（卷二随时可考，周模拟每周六 14:00 定时解锁）。`
+            ? `优先从上方「当前提分专题队列」按优先级练提分专题（每档 4 题 · 答对 3 题过关，三档全过为专题通关；考点重复的新错点会合并进原专题，不重复开新卡），全部专题不设前置锁定、可直接练习。整卷限时模考（含主观题在线作答与 AI 批改）在「限时模考」（卷二随时可考，周模拟每周六 14:00 定时解锁）。`
             : `三档共 ${totalQuestions} 题：基础关为教材同步练习，提升关为牛客网专项过渡题与知识卡补齐题，挑战关为 408、04735 历年真题与综合应用题，题源标注在每道题下方。`}</p>
           {isEnglish && <div style={{ marginTop: 8 }}><Link className="btn ghost small" to="/method">查看 7 大方法总览</Link></div>}
         </div>
@@ -413,17 +402,6 @@ function PracticeOverview() {
               <div className="kp-grid">{historyBoostMods.map(renderCard)}</div>
             </section>
           )}
-          <details className="card base-points-fold" style={{ marginTop: 14, padding: '12px 14px' }}>
-            <summary style={{ cursor: 'pointer', fontWeight: 600 }}>基础单点按需查漏（非本轮队列任务）· 60 个（34/37/38/52 已掌握 · 免重复）</summary>
-            {methodGroups.map(([gNo, gTitle]) => (
-              <section key={gNo} className="method-group-block" style={{ marginTop: 10 }}>
-                <div className="module-group-head">方法模块 {gNo} · {gTitle}</div>
-                <div className="kp-grid">
-                  {baseModules.filter((m) => (m as unknown as { moduleNo: string }).moduleNo === gNo).map(renderCard)}
-                </div>
-              </section>
-            ))}
-          </details>
         </>
       ) : (
         <div className="kp-grid">{modules.map(renderCard)}</div>
@@ -436,7 +414,7 @@ function PracticeOverview() {
         </div>
       )}
       <div className="source-note">
-        <b>固定题库：</b>{modules.length} 个{isEnglish ? '单点知识点节点' : '知识点模块'} × 3 档，共 {totalQuestions} 道{isEnglish ? `（另加 ${modules.length} 道 mini 小练，合计 ${totalQuestions + modules.length} 题），另设 ${subject.mock.questions.length} 道客观题整卷限时模考（含主观题）` : `；另设 ${subject.mock.questions.length} 题限时模考`}。{subject.sourceNote}
+        <b>固定题库：</b>{modules.length} 个{isEnglish ? '提分专题模块' : '知识点模块'} × 3 档，共 {totalQuestions} 道{isEnglish ? `（另加 ${modules.length} 道 mini 小练，合计 ${totalQuestions + modules.length} 题），另设 ${subject.mock.questions.length} 道客观题整卷限时模考（含主观题）` : `；另设 ${subject.mock.questions.length} 题限时模考`}。{subject.sourceNote}
       </div>
     </div>
   );

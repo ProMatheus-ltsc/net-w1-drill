@@ -65,10 +65,11 @@ describe('multi-subject fixed question bank（三科 60 节点 + 40 客观 + 3 �
     }
     expect(MOCK_ESSAY_QUESTIONS).toHaveLength(9);
 
-    // 学位英语：60 个单点节点 × 3 档 × 4 题 + 每节点 1 道 mini = 780 题，另保留模拟卷（二）整卷限时模考 50 题
+    // 学位英语：提分专题（首轮 10 个）× 3 档 × 4 题 + 每专题 1 道 mini，另保留模拟卷（二）整卷限时模考 50 题与周模拟客观题
     const en = SUBJECTS.english;
     expect(en.kind).toBe('tiers');
-    expect(en.modules).toHaveLength(60 + WEEKLY_MOCK_PAPERS.length * 0 + 10);
+    expect(en.modules).toHaveLength(10);
+    expect(en.modules.every((m) => m.id > 60)).toBe(true);
     for (const mod of en.modules) {
       for (const tier of TIER_ORDER) expect(mod.levels[tier]).toHaveLength(4);
       expect(mod.mini.options).toHaveLength(4);
