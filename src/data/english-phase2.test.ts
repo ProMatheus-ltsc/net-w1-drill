@@ -52,7 +52,7 @@ const passProg = (ids: number[]) => {
 };
 
 describe('第二阶段：10 个提分专题 61—70 与 60 基础单点分类', () => {
-  it('61—70 标题逐字正确、每档 4 题 + mini 1 题、preview=full、prereq 为空且装配在 60 单点之前', () => {
+  it('61—70 标题逐字正确、每档扩充至 10 题 + mini 1 题、preview=full、prereq 为空且装配在 60 单点之前', () => {
     const expTitles = [
       '汉译英四步法与“绝不空题”保命术',
       '高频固定搭配词块与词性排除速选',
@@ -73,11 +73,12 @@ describe('第二阶段：10 个提分专题 61—70 与 60 基础单点分类', 
       expect(m.preview).toBe('full');
       expect(m.prereq ?? []).toEqual([]);
       expect(nodeUnlocked(base, allMods, m.id)).toBe(true);
-      expect(m.levels.basic).toHaveLength(4);
-      expect(m.levels.improve).toHaveLength(4);
-      expect(m.levels.challenge).toHaveLength(4);
+      expect(m.levels.basic).toHaveLength(10);
+      expect(m.levels.improve).toHaveLength(10);
+      expect(m.levels.challenge).toHaveLength(10);
       const qs = [m.mini, ...m.levels.basic, ...m.levels.improve, ...m.levels.challenge];
-      expect(new Set(qs.map((q) => q.id)).size).toBe(13);
+      expect(new Set(qs.map((q) => q.id)).size).toBe(31);
+      expect(new Set(qs.map((q) => q.q)).size).toBe(31);
       for (const q of qs) {
         expect(q.topic).toBe(m.title);
         expect(q.options).toHaveLength(4);
@@ -101,7 +102,7 @@ describe('第二阶段：10 个提分专题 61—70 与 60 基础单点分类', 
     expect(allMods.every((m) => m.id > 60)).toBe(true);
     expect(allMods.slice(EN_BOOST_NEXT_MODULES.length, EN_BOOST_NEXT_MODULES.length + 10).map((m) => m.id)).toEqual([61, 62, 63, 64, 65, 66, 67, 68, 69, 70]);
     // allQuestions 包含全部模块题 + 卷二 50 + 周卷三/四/五 各 50
-    expect(Object.keys(SUBJECTS.english.allQuestions)).toHaveLength(allMods.length * 13 + 50 + WEEKLY_MOCK_PAPERS.length * 50);
+    expect(Object.keys(SUBJECTS.english.allQuestions)).toHaveLength(allMods.reduce((sum, m) => sum + 1 + m.levels.basic.length + m.levels.improve.length + m.levels.challenge.length, 0) + 50 + WEEKLY_MOCK_PAPERS.length * 50);
     for (const w of WEEKLY_MOCK_PAPERS) {
       for (const q of w.questions) expect(SUBJECTS.english.allQuestions[q.id]).toBe(q);
     }
@@ -184,7 +185,7 @@ describe('第二阶段：滚动专题队列 buildTopicQueue 与 mergeBoostTopics
 
   const fakeMod = (id: number, title: string): Module => {
     const mkQ = (qid: string): Question => ({ id: qid, topic: title, q: `${title}专属题干${qid}`, options: ['A 项', 'B 项', 'C 项', 'D 项'], answer: 0, explain: '这是测试解析内容不少于二十个中文字符', source: '测试自编（非官方真题）' });
-    const tierQ = (p: string) => [1, 2, 3, 4].map((n) => mkQ(`${p}${n}`));
+    const tierQ = (p: string) => [1, 2, 3, 4].map((n) => mkQ(`${p}${n}`)); // fakeMod 仍用 4 题验证合并不强行凑数
     return {
       id, no: String(id), title, sub: '测试副标题', minutes: '30 分钟', source: '测试自编（非官方真题）',
       content: `<h3>口诀</h3><p>${title}原讲解</p>`, tip: '原提示', preview: 'full', prereq: [999],
@@ -193,7 +194,7 @@ describe('第二阶段：滚动专题队列 buildTopicQueue 与 mergeBoostTopics
     } as Module;
   };
 
-  it('mergeBoostTopics：合并保留原 id/no/title/prereq/preview 且每档恰 4 题 + 合并标记，新主题分配 ≥71 唯一 id 且全库题 id 不冲突', () => {
+  it('mergeBoostTopics：合并保留原 id/no/title/prereq/preview 且合并去重不丢题（上限10题） + 合并标记，新主题分配 ≥71 唯一 id 且全库题 id 不冲突', () => {
     const m1 = fakeMod(61, '专题A');
     const m2 = fakeMod(62, '专题B');
     const merged = mergeBoostTopics([m1, m2], [
@@ -209,9 +210,9 @@ describe('第二阶段：滚动专题队列 buildTopicQueue 与 mergeBoostTopics
     expect(a.prereq).toEqual([999]); // 前置不重置
     expect(a.preview).toBe('full');
     expect(a.content).toContain('已吸收 2027-01-02 周模拟同类错因更新');
-    expect(a.levels.basic).toHaveLength(4);
-    expect(a.levels.improve).toHaveLength(4);
-    expect(a.levels.challenge).toHaveLength(4);
+    expect(a.levels.basic).toHaveLength(8);
+    expect(a.levels.improve).toHaveLength(8);
+    expect(a.levels.challenge).toHaveLength(8);
     expect([a.mini, ...a.levels.basic, ...a.levels.improve, ...a.levels.challenge].every((q) => q.topic === '专题A')).toBe(true);
     expect(merged[2].title).toBe('全新角度C');
     expect(merged[2].prereq).toEqual([]);

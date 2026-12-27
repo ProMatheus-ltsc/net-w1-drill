@@ -189,7 +189,7 @@ export function CheckinPage() {
           : task.kind === 'queueComplete'
             ? '当前提分队列已全部过关（提前达标完成态，不卡人）'
             : task.tier === 'all'
-              ? '三档全部过关（每档 4 题，各答对 3/4）'
+              ? '三档全部过关（每档 10 题，各答对 8/10）'
               : task.tier === 'improve'
                 ? '提升关过关'
                 : task.tier === 'basic'
@@ -311,7 +311,7 @@ export function CheckinPage() {
           )}
           {date <= today && !st.englishChecked && (
             <div className="ck-group-foot">
-              {st.day.englishTasks.length > 0 && !st.englishAllMet && <small className="ck-muted">完成该英语任务（专题三档各答对 3/4 或对应试卷交卷）后即可打卡英语组。</small>}
+              {st.day.englishTasks.length > 0 && !st.englishAllMet && <small className="ck-muted">完成该英语任务（专题三档各答对 8/10 或对应试卷交卷）后即可打卡英语组。</small>}
               <button type="button" className="btn ghost small" disabled={!enCan} onClick={() => doGroupCheckin('english', date)}>
                 {date < today ? '英语补卡' : '英语打卡'}
               </button>
@@ -560,7 +560,7 @@ function nodeGapReason(node: PlanNode, lookup: ProgressLookup): string {
 function englishGapReason(task: PlanEnglishTask, lookup: ProgressLookup, entry?: CheckinMap[string]): string {
   if (isEnglishTaskMet(task, lookup, entry)) return '已达标/已确认但英语组尚未打卡';
   if (task.mode === 'manual') return '纸面任务未点「我已完成」确认';
-  if (task.tier === 'all') return '三档未全部过关（每档需答对 3/4）';
+  if (task.tier === 'all') return '三档未全部过关（每档需答对 8/10）';
   return `${task.tier === 'improve' ? '提升关' : '基础关'}尚未达到 8/10 过关`;
 }
 

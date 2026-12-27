@@ -80,7 +80,7 @@ export function MethodPage() {
           <section className="lesson-syllabus">
             <div className="ls-head">
               <h3>对应提分专题（共 {boostModules.length} 个）</h3>
-              <small>直接进对应专题练三档，每档 4 题 · 答对 3 题过关</small>
+              <small>直接进对应专题练三档，每档 10 题 · 答对 8 题过关</small>
             </div>
             <div className="method-node-list">
               {boostModules.map((m) => (

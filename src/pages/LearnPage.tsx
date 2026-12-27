@@ -85,7 +85,7 @@ function TierLearnPage() {
         <div>
           <h2>{subject.name} · 知识点学习</h2>
           <p>{subject.textbook} · {isEnglish
-            ? `王依然专属提分路线：先按「当前提分专题队列」优先级学习提分专题（每档 4 题、答对 3 题过关，三档全过为该专题通关），考后按最新模拟成绩滚动更新专题。`
+            ? `王依然专属提分路线：先按「当前提分专题队列」优先级学习提分专题（每档 10 题、答对 8 题过关，三档全过为该专题通关），考后按最新模拟成绩滚动更新专题。`
             : `共 ${modules.length} 张知识卡；知识点之间按前置关系解锁，同一知识点内部三档均可直接练习。`}</p>
         </div>
         <div className="learn-progress">
@@ -115,7 +115,7 @@ function TierLearnPage() {
                   <span>
                     <span className="m-title">{m.title}</span>
                     <span className="m-sub">
-                      <b className="tag-chip">{ordinal}号 · {extraTag}</b> · 每档 4 题（答对 3 题过关）
+                      <b className="tag-chip">{ordinal}号 · {extraTag}</b> · 每档 10 题（答对 8 题过关）
                     </span>
                     <span className="m-sub">{`档 ${mp.basic.passed ? '✓' : '·'} / ${mp.improve.passed ? '✓' : '·'} / ${mp.challenge.passed ? '✓' : '·'}（基础/提升/挑战）`}</span>
                   </span>
@@ -176,7 +176,7 @@ function TierLearnPage() {
             <span className="pill">{isEnglish ? `提分专题 ${idx + 1} / ${modules.length}` : `知识点 ${mod.no} / ${String(modules.length).padStart(2, '0')}`}</span>
             <span className="pill orange">{mod.minutes}</span>
             <span className="pill gray">来源：{mod.source}</span>
-            {isEnglish && mod.id > 60 && <span className="pill">提分专题 · 每档 4 题 · 答对 3 题过关</span>}
+            {isEnglish && mod.id > 60 && <span className="pill">提分专题 · 每档 10 题 · 答对 8 题过关</span>}
           </div>
           <h2>{mod.title}</h2>
           <p className="sub">{mod.sub}</p>

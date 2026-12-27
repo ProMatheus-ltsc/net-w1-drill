@@ -160,7 +160,7 @@ export const SUBJECTS: Record<SubjectId, Subject> = {
     short: '学位英语',
     name: '学位英语',
     english: 'Degree English',
-    desc: `12-26 模考 58 分失分诊断定制：${EN_BOOST_NEXT_MODULES.length ? '定制新专题 + ' : ''}${EN_BOOST_MODULES.length} 个提分技巧专题滚动推进（每专题三档各 4 题、答对 3 题过关）；每周六 14:00 定时开启平行周模拟卷（三/四/五…），并保留卷二随时重练`,
+    desc: `12-26 模考 58 分失分诊断定制：${EN_BOOST_NEXT_MODULES.length ? '定制新专题 + ' : ''}${EN_BOOST_MODULES.length} 个提分技巧专题滚动推进（每专题三档各 10 题、答对 8 题过关）；每周六 14:00 定时开启平行周模拟卷（三/四/五…），并保留卷二随时重练`,
     textbook: '《成人高等教育本科生学士学位英语水平考试大纲（非英语专业）第二版》',
     modules: EN_MODULES_P,
     allQuestions: { ...boostQuestionMap, ...ENGLISH_ALL_QUESTIONS, ...weeklyMockObjectiveMap },

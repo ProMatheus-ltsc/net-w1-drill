@@ -120,7 +120,7 @@ function TierReportPage() {
 
       <div className="source-note">
         {subject.id === 'english' ? (
-          <><b>计分说明：</b>{modules.length} 个模块各含基础、提升、挑战三档，提分专题（id 61—70 及后续 71+）每档 4 题、答对 3 题过关，按失分定制的提分专题（三档全过算专题通关）；整卷限时模考包含卷二（随时可考、可重做，{MOCK.minutes} 分钟不变）与周模拟卷（三/四/五…，每周六 14:00 定时解锁、各 120 分钟、平行难度自编模拟卷非官方真题）：每套 {MOCK.questions.length} 道客观题（{ENGLISH_OBJECTIVE_SCORE} 分）+ 7 道主观题（{ENGLISH_SUBJECTIVE_MAX} 分），满分 {ENGLISH_FULL_SCORE} 分，主观题交卷后由 AI 老师批改；不同试卷成绩按 paperId 分开统计。报告仅反映本站已完成练习，不代表正式考试成绩。</>
+          <><b>计分说明：</b>{modules.length} 个模块各含基础、提升、挑战三档，提分专题（id 61—70 及后续 71+）每档 10 题、答对 8 题过关，按失分定制的提分专题（三档全过算专题通关）；整卷限时模考包含卷二（随时可考、可重做，{MOCK.minutes} 分钟不变）与周模拟卷（三/四/五…，每周六 14:00 定时解锁、各 120 分钟、平行难度自编模拟卷非官方真题）：每套 {MOCK.questions.length} 道客观题（{ENGLISH_OBJECTIVE_SCORE} 分）+ 7 道主观题（{ENGLISH_SUBJECTIVE_MAX} 分），满分 {ENGLISH_FULL_SCORE} 分，主观题交卷后由 AI 老师批改；不同试卷成绩按 paperId 分开统计。报告仅反映本站已完成练习，不代表正式考试成绩。</>
         ) : (
           <><b>通过线说明：</b>{modules.length} 个模块各含基础关、提升关、挑战关，每档按题量 80% 过关（如 10 题需答对 8 题），三档无前置解锁限制、建议先练基础关；限时模考 {MOCK.questions.length} 道客观题（每题 1 分）+ {MOCK.essays?.length ?? 0} 道综合应用题（每题 20 分），满分 {MOCK.fullScore ?? 100} 分、{MOCK.minutes} 分钟、目标 {MOCK.pass} 分（客观题参考线 {MOCK.objectivePass ?? 32}/{MOCK.questions.length}）。报告仅反映本科目已完成练习，不代表正式考试成绩。</>
         )}

@@ -52,7 +52,7 @@ describe('学位英语模拟卷（二）固定题库', () => {
     expect(new Set(reading.map((q) => q.topic)).size).toBeGreaterThanOrEqual(4);
   });
 
-  it('英语科目挂载：仅提分专题（每档 4 题，已去掉 60 基础单点）+ 整卷模考；allQuestions 合并提分题与各套客观题', () => {
+  it('英语科目挂载：仅提分专题（每档扩充至 10 题，已去掉 60 基础单点）+ 整卷模考；allQuestions 合并提分题与各套客观题', () => {
     const en = SUBJECTS.english;
     expect(en.kind).toBe('tiers');
     expect(en.modules).toHaveLength(EN_BOOST_MODULES.length);
@@ -61,13 +61,13 @@ describe('学位英语模拟卷（二）固定题库', () => {
     expect(en.mock.minutes).toBe(120);
     expect(en.mock.pass).toBe(30);
     expect(en.paper?.questionIds).toEqual(ENGLISH_PAPER.questionIds);
-    expect(Object.keys(en.allQuestions)).toHaveLength(en.modules.length * 13 + 50 + WEEKLY_MOCK_PAPERS.length * 50);
+    expect(Object.keys(en.allQuestions)).toHaveLength(en.modules.reduce((sum, m) => sum + 1 + m.levels.basic.length + m.levels.improve.length + m.levels.challenge.length, 0) + 50 + WEEKLY_MOCK_PAPERS.length * 50);
     // 三档题库与整卷客观题不共用题号：整卷题目保持 en2-xx，三档为 en{两位节点}{档}{序号} 与 en{两位节点}m
     expect(ENGLISH_QUESTIONS.every((q) => /^en2-\d{2}$/.test(q.id))).toBe(true);
     for (const mod of en.modules) {
-      expect(mod.levels.basic).toHaveLength(4);
-      expect(mod.levels.improve).toHaveLength(4);
-      expect(mod.levels.challenge).toHaveLength(4);
+      expect(mod.levels.basic).toHaveLength(10);
+      expect(mod.levels.improve).toHaveLength(10);
+      expect(mod.levels.challenge).toHaveLength(10);
       for (const tier of ['basic', 'improve', 'challenge'] as const) {
         expect(mod.levels[tier].every((q) => !q.id.startsWith('en2-') && en.allQuestions[q.id]?.id === q.id)).toBe(true);
       }

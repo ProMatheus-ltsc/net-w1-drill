@@ -346,9 +346,9 @@ function PracticeOverview() {
       <div className="topline">
         <div>
           <h2>{subject.name} · 专项练习 · 按知识点三档通关</h2>
-          <p>共 {modules.length} 个模块，每模块基础、提升、挑战三档练习；每档过关线按本档题量计算（10 题需答对 8 题，4 题小练需答对 3 题）。同一知识点内部三档均可直接练习；知识点之间按前置关系解锁：有前置且前置未达标的知识点锁定置灰并标明「需先过」哪些前置，无前置或前置已达标的知识点不置灰、可直接进入。</p>
+          <p>共 {modules.length} 个模块，每模块基础、提升、挑战三档练习；每档过关线按本档题量计算（每档 10 题需答对 8 题）。同一知识点内部三档均可直接练习；知识点之间按前置关系解锁：有前置且前置未达标的知识点锁定置灰并标明「需先过」哪些前置，无前置或前置已达标的知识点不置灰、可直接进入。</p>
           <p className="muted">提升/挑战档可按需随时加练。{isEnglish
-            ? `优先从上方「当前提分专题队列」按优先级练提分专题（每档 4 题 · 答对 3 题过关，三档全过为专题通关；考点重复的新错点会合并进原专题，不重复开新卡），全部专题不设前置锁定、可直接练习。整卷限时模考（含主观题在线作答与 AI 批改）在「限时模考」（卷二随时可考，周模拟每周六 14:00 定时解锁）。`
+            ? `优先从上方「当前提分专题队列」按优先级练提分专题（每档 10 题 · 答对 8 题过关，三档全过为专题通关；考点重复的新错点会合并进原专题，不重复开新卡），全部专题不设前置锁定、可直接练习。整卷限时模考（含主观题在线作答与 AI 批改）在「限时模考」（卷二随时可考，周模拟每周六 14:00 定时解锁）。`
             : `三档共 ${totalQuestions} 题：基础关为教材同步练习，提升关为牛客网专项过渡题与知识卡补齐题，挑战关为 408、04735 历年真题与综合应用题，题源标注在每道题下方。`}</p>
           {isEnglish && <div style={{ marginTop: 8 }}><Link className="btn ghost small" to="/method">查看 7 大方法总览</Link></div>}
         </div>
@@ -371,7 +371,7 @@ function PracticeOverview() {
         <>
           <section className="method-group-block queue-section">
             <div className="module-group-head big">① 当前提分专题队列（按最近模拟优先级排序，共 {queueMods.length} 个 · 已过 {queuePassedCount} 个）</div>
-            <p className="muted" style={{ margin: '6px 0 10px' }}>提分技巧专题优先，标签含首轮/延续/新增/合并来源；每档 4 题 · 答对 3 题过关。下一轮模拟考后：未过关专题延续保留，已过关出队，重复考点合并进原专题，新角度以 71+ 新 id 补入。</p>
+            <p className="muted" style={{ margin: '6px 0 10px' }}>提分技巧专题优先，标签含首轮/延续/新增/合并来源；每档 10 题 · 答对 8 题过关。下一轮模拟考后：未过关专题延续保留，已过关出队，重复考点合并进原专题，新角度以 71+ 新 id 补入。</p>
             <div className="kp-grid">{queueMods.map(renderCard)}</div>
           </section>
           {extraBoostMods.length > 0 && (

@@ -74,13 +74,13 @@ describe('multi-subject fixed question bank（三科 60 节点 + 40 客观 + 3 �
     expect(en.modules).toHaveLength(10);
     expect(en.modules.every((m) => m.id > 60)).toBe(true);
     for (const mod of en.modules) {
-      for (const tier of TIER_ORDER) expect(mod.levels[tier]).toHaveLength(4);
+      for (const tier of TIER_ORDER) expect(mod.levels[tier]).toHaveLength(10);
       expect(mod.mini.options).toHaveLength(4);
       expect(mod.mini.source).toContain('非官方真题');
     }
     expect(en.mock.questions).toHaveLength(50);
     expect(en.mock.minutes).toBe(120);
-    expect(Object.values(en.allQuestions)).toHaveLength(en.modules.length * 13 + 50 + WEEKLY_MOCK_PAPERS.length * 50);
+    expect(Object.values(en.allQuestions)).toHaveLength(en.modules.reduce((sum, m) => sum + 1 + m.levels.basic.length + m.levels.improve.length + m.levels.challenge.length, 0) + 50 + WEEKLY_MOCK_PAPERS.length * 50);
     expect(en.paper!.questionIds).toHaveLength(50);
     expect(en.paper!.parts.map((p) => p.questionIds.length)).toEqual([20, 20, 10]);
     for (const q of Object.values(en.allQuestions)) {

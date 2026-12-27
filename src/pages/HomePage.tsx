@@ -221,7 +221,7 @@ export function HomePage() {
             </div>
             <p className="muted" style={{ fontSize: 12, margin: '8px 0' }}>注：六板块现状分合计 58（6+12+6+8+13+13），阶段预算合计 70（7+14+7+12+15+15），最终预算合计 85（8+17+8+16+18+18）；分数为训练预算，不作提分承诺。</p>
             <p style={{ fontSize: 13, margin: '6px 0' }}>
-              <b>已掌握不重复、专题不锁前置：</b>模拟测已达标的主旨题、基础细节定位和简单写作结构不再单开课，融入提分专题直接练失分点；所有提分专题均可直接练习。每档 4 题、答对 3 题过关；每次周模拟考后按最新失分重排滚动专题队列，重复考点合并进原专题。
+              <b>已掌握不重复、专题不锁前置：</b>模拟测已达标的主旨题、基础细节定位和简单写作结构不再单开课，融入提分专题直接练失分点；所有提分专题均可直接练习。每档 10 题、答对 8 题过关；每次周模拟考后按最新失分重排滚动专题队列，重复考点合并进原专题。
             </p>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
               {nextBoost && <Link className="btn primary small" to={`/practice/${nextBoost.moduleId}/basic?subject=english`}>直达当前优先专题：{modules.find((m) => m.id === nextBoost.moduleId)?.title ?? nextBoost.moduleId} →</Link>}

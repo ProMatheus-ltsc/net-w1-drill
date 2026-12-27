@@ -313,7 +313,7 @@ function buildTaskFromCode(date: string, code: string, queue: QueueTopicRef[], i
     minutes: 25,
     mode: 'station',
     tier: 'all',
-    standard: '完成基础/提升/挑战三档（每档 4 题，各答对 3/4）即达标（站内自动判定）',
+    standard: '完成基础/提升/挑战三档（每档 10 题，各答对 8/10）即达标（站内自动判定）',
     suggestion: preFirstMock
       ? `推进 ${total} 个提分专题，当前快照已完成 ${doneCount}/${total}，按优先级推进（当日任务已固定，练完不跳）`
       : `本周提分队列（合并去重后共 ${total} 个）已完成 ${doneCount}/${total} · ${sourceMockLabel}按模拟优先级排序`,

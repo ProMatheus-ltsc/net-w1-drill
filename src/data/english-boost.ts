@@ -1,10 +1,38 @@
 import type { Module } from './course';
+import type { TierId } from './types';
 import { BOOST_61_65 } from './english-boost-a';
 import { BOOST_66_70 } from './english-boost-b';
 import { EN_BOOST_NEXT_MODULES } from './english-boost-next';
+import { EN_BOOST_EXTRA_A } from './english-boost-extra-a';
+import { EN_BOOST_EXTRA_B } from './english-boost-extra-b';
+import { EN_BOOST_EXTRA_66 } from './english-boost-extra-66';
+import { EN_BOOST_EXTRA_67 } from './english-boost-extra-67';
+import { EN_BOOST_EXTRA_68 } from './english-boost-extra-68';
 
-/** 首轮 10 个失分提分技巧专题（id 61—70，每档 4 题 + mini 1 题，preview=full） */
-export const EN_BOOST_MODULES: Module[] = [...BOOST_61_65, ...BOOST_66_70];
+const EXTRA_TIERS: Record<number, Record<TierId, unknown[]>> = {
+  ...EN_BOOST_EXTRA_A,
+  66: EN_BOOST_EXTRA_66,
+  67: EN_BOOST_EXTRA_67,
+  68: EN_BOOST_EXTRA_68,
+  ...EN_BOOST_EXTRA_B,
+};
+
+function withExtraTiers(m: Module): Module {
+  const extra = EXTRA_TIERS[m.id];
+  if (!extra) return m;
+  return {
+    ...m,
+    tip: m.tip.replace('三档各 4 题、每档答对 3 题过关', '三档各 10 题、每档答对 8 题过关'),
+    levels: {
+      basic: [...m.levels.basic, ...(extra.basic as typeof m.levels.basic)],
+      improve: [...m.levels.improve, ...(extra.improve as typeof m.levels.improve)],
+      challenge: [...m.levels.challenge, ...(extra.challenge as typeof m.levels.challenge)],
+    },
+  };
+}
+
+/** 首轮 10 个失分提分技巧专题（id 61—70，每档扩充至 10 题 + mini 1 题，preview=full） */
+export const EN_BOOST_MODULES: Module[] = [...BOOST_61_65, ...BOOST_66_70].map(withExtraTiers);
 
 export type BaseCategory = 'mastered' | 'consolidate' | 'basic';
 

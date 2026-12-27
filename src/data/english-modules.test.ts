@@ -208,11 +208,11 @@ describe('学位英语 60 个单点知识点 + 三档单点小练（ZPD 阶梯 1
     expect(en.allQuestions['en01b01']).toBeUndefined();
     expect(en.allQuestions['en60c04']).toBeUndefined();
     expect(en.allQuestions['en2-01']).toBe(ENGLISH_QUESTIONS[0]);
-    expect(Object.keys(en.allQuestions)).toHaveLength(en.modules.length * 13 + 50 + WEEKLY_MOCK_PAPERS.length * 50);
+    expect(Object.keys(en.allQuestions)).toHaveLength(en.modules.reduce((sum, m) => sum + 1 + m.levels.basic.length + m.levels.improve.length + m.levels.challenge.length, 0) + 50 + WEEKLY_MOCK_PAPERS.length * 50);
     expect(en.mock.questions).toHaveLength(50);
     expect(en.mock.minutes).toBe(120);
     for (const node of en.modules) {
-      for (const tier of TIER_ORDER) expect(node.levels[tier]).toHaveLength(4);
+      for (const tier of TIER_ORDER) expect(node.levels[tier]).toHaveLength(10);
       expect(node.mini.options).toHaveLength(4);
       expect(node.mini.source).toContain('非官方真题');
     }

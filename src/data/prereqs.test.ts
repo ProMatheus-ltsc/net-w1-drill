@@ -73,7 +73,7 @@ describe('四科前置关系表：合法、无环、有初始开放节点、同�
   it('档位内不锁：即使模块有前置未达标，tierUnlocked 仍为 true；topic 与档位题数规则全站一致', () => {
     for (const sid of ['network', 'ds', 'db', 'english'] as SubjectId[]) {
       const s = SUBJECTS[sid];
-      const expectedLen = sid === 'english' ? 4 : 10;
+      const expectedLen = 10;
       const allIds: string[] = [];
       for (const m of s.modules) {
         expect(tierUnlocked(emptyState(), m.id, 'basic')).toBe(true);
