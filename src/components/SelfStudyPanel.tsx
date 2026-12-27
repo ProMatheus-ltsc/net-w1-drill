@@ -7,7 +7,7 @@ type Props = {
 };
 
 /**
- * 自习精讲面板：展示节点的深度自学讲义（学习目标、分节讲解、例题步骤、
+ * 自习精讲面板：展示节点的深度自学讲义（学习目标、自学路径、分节讲解、例题步骤、
  * 内联示意图、必背结论、公式速记、易混点对比、折叠自测），学生只靠站内即可自习教材。
  */
 export function SelfStudyPanel({ subjectId, moduleId }: Props) {
@@ -51,6 +51,15 @@ export function SelfStudyPanel({ subjectId, moduleId }: Props) {
           <li><a href="#ss-selfcheck">自测</a></li>
         </ol>
       </nav>
+
+      <div className="ss-steps card">
+        <h4>🗺️ 自学路径（照顺序走）</h4>
+        <ol className="ss-step-list">
+          {entry.studySteps.map((step, i) => (
+            <li key={i}>{step}</li>
+          ))}
+        </ol>
+      </div>
 
       {entry.svg && (
         <div className="ss-svg card">
