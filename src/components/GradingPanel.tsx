@@ -35,7 +35,7 @@ export function GradingPanel({ submission }: { submission: EnglishSubmission }) 
     <section className="grading-panel card" aria-label="AI 老师批改结果">
       <div className="grading-head">
         <div>
-          <p className="eyebrow">AI 老师批改 · {paperTitle} · {SOURCE_LABEL[submission.source]}</p>
+          <p className="gp-source muted">AI 老师批改 · {paperTitle} · {SOURCE_LABEL[submission.source]}</p>
           <h3>{graded ? `主观题 ${grading.total} / ${subjMax} 分` : '主观题已提交，等待 AI 老师批改'}</h3>
           <p className="muted">
             提交时间：{formatDateTime(submission.submittedAt)}

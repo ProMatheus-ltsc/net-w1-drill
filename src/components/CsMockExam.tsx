@@ -481,43 +481,45 @@ export function CsMockExam() {
 
   return (
     <div className="page cm-page">
-      <div className="cm-hero card">
-        <p className="eyebrow">随机限时模考 · 题库池抽题</p>
-        <h2>{subject.name} · 随机限时模考</h2>
-        <p>从独立题库池每次随机抽题并打乱选项，题量、题型与分值按下方蓝图固定；作答交卷后自动判分，概念默写与综合应用题登录提交后由 AI 老师按要点批改。本卷结果与专项三档练习、节点完成口径相互独立。</p>
-        <div className="cm-stat-grid">
-          <div className="cm-stat"><span>自动判分最佳</span><b>{autoBest != null ? `${autoBest}/50` : '—'}</b></div>
-          <div className="cm-stat"><span>AI 整卷最佳</span><b>{fullBest != null ? `${fullBest}/100` : '待批改后生成'}</b></div>
-          <div className="cm-stat"><span>题库池规模</span><b>单选/多选/判断/填空/概念 {poolSize} 题 + 综合题 {essayPoolSize} 题</b></div>
-          <div className="cm-stat"><span>模考错题</span><b>{wrongCount} 道</b></div>
-        </div>
+      <section className="cm-hero-clean">
+        <h2>{subject.name} · 限时模考</h2>
+        <p className="cm-lede">从题库池随机抽题，限时 {MOCK_BLUEPRINT.minutes} 分钟、满分 {MOCK_BLUEPRINT.fullScore} 分（目标 {MOCK_BLUEPRINT.passScore} 分）；客观部分交卷即出分，概念默写与综合应用提交后由 AI 按要点批改。与专项三档进度独立。</p>
 
-        <div className="cm-blueprint">
-          {MOCK_BLUEPRINT.sections.map((sec) => (
-            <div className="cm-bp-row" key={sec.kind}>
-              <b>{sec.label} · {sec.count} 题 × {sec.points} 分</b>
-              <span>共 {sec.count * sec.points} 分</span>
-              <span className="cm-bp-rule">{sec.rule}</span>
-            </div>
-          ))}
-          <div className="cm-bp-row">
-            <b>合计</b>
-            <span>满分 {MOCK_BLUEPRINT.fullScore} 分 · 限时 {MOCK_BLUEPRINT.minutes} 分钟</span>
-            <span className="cm-bp-rule">自动判分 {MOCK_BLUEPRINT.autoMax} 分（参考线 {MOCK_BLUEPRINT.autoReferenceScore}/{MOCK_BLUEPRINT.autoMax}），主观题 {MOCK_BLUEPRINT.manualMax} 分；整卷目标 {MOCK_BLUEPRINT.passScore} 分。</span>
+        {(autoBest != null || fullBest != null || wrongCount > 0 || poolSize > 0) && (
+          <div className="cm-meta-line">
+            {autoBest != null && <span>自动判分最佳 <b>{autoBest}/50</b></span>}
+            {fullBest != null && <span>整卷最佳 <b>{fullBest}/100</b></span>}
+            {wrongCount > 0 && <span className="cm-wrong-em">模考错题 <b>{wrongCount}</b> 道</span>}
+            <span className="cm-muted">题库池：客观与默写 {poolSize} 题 + 综合 {essayPoolSize} 题（自编模拟题，非官方真题）</span>
           </div>
-        </div>
+        )}
+
+        <table className="cm-bp-table">
+          <thead>
+            <tr><th>题型</th><th>题量与分值</th><th>计分规则</th></tr>
+          </thead>
+          <tbody>
+            {MOCK_BLUEPRINT.sections.map((sec) => (
+              <tr key={sec.kind}>
+                <td><b>{sec.label}</b></td>
+                <td className="nowrap">{sec.count} 题 × {sec.points} 分 = {sec.count * sec.points} 分</td>
+                <td className="cm-bp-rule">{sec.rule}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
 
         <div className="cm-actions">
-          <button type="button" className="btn primary" onClick={startNew}>开始模考</button>
+          <button type="button" className="btn primary hero-cta" onClick={startNew}>开始模考</button>
           {draft && <button type="button" className="btn ghost" onClick={continueDraft}>继续上次未交卷</button>}
           {wrongCount > 0 && <button type="button" className="btn ghost" onClick={startRedo}>模考错题重做（{wrongCount}）</button>}
-          <Link className="btn ghost" to="/practice">先去练专项</Link>
+          <Link className="text-link" to="/practice">先去练专项</Link>
         </div>
-        <p className="cm-muted" style={{ marginTop: 8 }}>每次抽题与上一次尽量不重复；未交卷草稿保留在本机，离开后可从本页继续。</p>
-      </div>
+        <p className="cm-muted">未交卷草稿保存在本机，离开后可继续。</p>
+      </section>
 
-      <div className="card">
-        <h3 style={{ fontSize: 15, color: 'var(--navy)', margin: '0 0 10px' }}>历次模考记录</h3>
+      <section className="cm-history-clean">
+        <h3>历次模考记录</h3>
         {merged.records.length === 0 && merged.legacy.length === 0 ? (
           <p className="cm-muted">还没有模考记录，点击「开始模考」完成第一套。</p>
         ) : (
@@ -528,7 +530,7 @@ export function CsMockExam() {
             onViewLegacy={setLegacyView}
           />
         )}
-      </div>
+      </section>
     </div>
   );
 }
@@ -563,7 +565,7 @@ function RunningView(props: {
       <div className="quiz card">
         <div className="cm-quiz-bar">
           <div className="cm-quiz-meta">
-            <span className="cm-kind-badge">{meta.label} · {item.points} 分</span>
+            <span className="cm-kind-plain">{meta.label} · {item.points} 分</span>
             <span>第 {index + 1} / {items.length} 题</span>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -614,7 +616,7 @@ function RunningView(props: {
                 );
               })}
             </div>
-            <p className="cm-muted">已选 {Array.isArray(answers[item.id]) ? (answers[item.id] as number[]).length : 0} 项 · 全部选对得分，漏选/错选不得分，可多次改选。</p>
+            <p className="cm-muted">多选全对才得分，可多次改选。</p>
           </>
         )}
 

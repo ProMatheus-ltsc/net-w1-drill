@@ -8,6 +8,7 @@ import { TagChips } from '../components/TagChips';
 import { PassageBlock } from '../components/PassageBlock';
 import { CheckinReminderBar } from '../components/CheckinReminderBar';
 import { CURRENT_TOPIC_QUEUE } from '../data/english-boost';
+import '../styles-study.css';
 
 type Round = {
   moduleId: number | null;
@@ -35,7 +36,6 @@ function TierPracticePage() {
   const navigate = useNavigate();
   const { state, commit, subject, subjectId, setSubjectId } = useStudy();
   const [searchParams] = useSearchParams();
-  // 支持 ?subject=english 等直达指定科目的练习上下文（打卡页跳转时也会先 setSubjectId）
   useEffect(() => {
     const target = searchParams.get('subject') as SubjectId | null;
     if (target && SUBJECT_ORDER.includes(target) && target !== subjectId) setSubjectId(target);
@@ -178,10 +178,10 @@ function TierPracticePage() {
     return (
       <div className="page">
         <CheckinReminderBar />
-        <div className="card lock-banner">
-          <h3 style={{ marginTop: 0 }}>🔒 本知识点暂未解锁</h3>
-          <p>《{mod.title}》需先过：{unmet.map((u) => `《${u.title}》`).join('、')}</p>
-          <small>前置解锁条件（仅用于解锁后续节点，不代表前置节点完成）：{unmet.map((u) => `《${u.title}》${u.preview === 'full' ? '三档全通关' : '基础关必过'}`).join('；')}。知识点之间的前置未达标前锁定，同一知识点内部三档均可直接练习。</small>
+        <div className="lock-banner">
+          <h3>本知识点暂未解锁</h3>
+          <p>需先过：{unmet.map((u) => `《${u.title}》`).join('、')}</p>
+          <small>前置条件仅用于解锁后续节点，不代表前置节点完成；同一知识点内三档不锁定。</small>
           <div className="result-actions">
             {unmet.map((u) => (
               <Link key={u.id} className="btn ghost small" to={`/practice/${u.id}/basic?subject=${subject.id}`}>去练前置：{u.title}</Link>
@@ -193,7 +193,7 @@ function TierPracticePage() {
       </div>
     );
   }
-  if (!round) return <div className="page"><div className="empty card">正在准备题目…</div></div>;
+  if (!round) return <div className="page"><div className="empty">正在准备题目…</div></div>;
 
   if (round.done) {
     return (
@@ -220,16 +220,16 @@ function TierPracticePage() {
 
   return (
     <div className="practice-shell">
-      <div className="quiz card">
+      <div className="quiz">
         <div className="quiz-top">
-          <span className="quiz-info">{round.moduleTitle} · {levelName} · 第 {round.index + 1} / {round.questions.length} 题</span>
-          <span className="quiz-score">已答对 {round.correct} 题</span>
+          <span className="quiz-info">{round.moduleTitle} · {levelName}</span>
+          <span className="quiz-count-num">第 <b>{round.index + 1}</b> / {round.questions.length} 题</span>
         </div>
         <div className="progress quiz-progress"><i style={{ width: `${percent(round.index + (answered ? 1 : 0), round.questions.length)}%` }} /></div>
         {q.passage && <PassageBlock label={q.passageLabel} text={q.passage} />}
-        <span className="q-topic">{q.topic}</span>
+        <p className="q-topic">{q.topic}</p>
         <h2 className="q-title">{q.q}</h2>
-        {q.figure && <div className="q-figure-note">原题含图：请对照 408 原卷题图作答（本站未附原图，可结合教材对应章节与解析理解）</div>}
+        {q.figure && <p className="q-figure-note">原题含图：请对照 408 原卷题图作答（本站未附原图，可结合教材对应章节与解析理解）</p>}
         <div className="options">
           {q.options.map((opt, i) => {
             let cls = 'option';
@@ -253,10 +253,10 @@ function TierPracticePage() {
           </div>
         )}
         <div className="quiz-nav">
-          <span className="hint">{answered ? '先看解析，再进入下一题' : '先独立作答，再看解析'}</span>
-          <div style={{ display: 'flex', gap: 7 }}>
-            <Link className="btn ghost small" to="/practice">退出本局</Link>
-            <button type="button" className="btn primary small" disabled={!answered} onClick={nextQuestion}>{isLast ? '查看结果' : '下一题'} →</button>
+          <span className="hint">{answered ? '' : '先独立作答，提交后看解析'}</span>
+          <div className="quiz-nav-btns">
+            <Link className="btn ghost small" to="/practice">退出</Link>
+            <button type="button" className="btn primary" disabled={!answered} onClick={nextQuestion}>{isLast ? '查看结果' : '下一题 →'}</button>
           </div>
         </div>
       </div>
@@ -271,7 +271,6 @@ function PracticeOverview() {
   const [searchParams] = useSearchParams();
   const modules = subject.modules;
   const wc = wrongCount(state, subject.allQuestions);
-  const totalQuestions = modules.reduce((n, m) => n + TIER_ORDER.reduce((s, t) => s + m.levels[t].length, 0), 0);
   const isEnglish = subject.id === 'english';
   const focusParam = Number(searchParams.get('module') || '');
   const focusMod = Number.isFinite(focusParam) && focusParam > 0 ? modules.find((m) => m.id === focusParam) ?? null : null;
@@ -280,7 +279,6 @@ function PracticeOverview() {
 
   const passedModules = moduleDoneCount(state, modules);
   const passedTiers = passedCount(state, modules);
-  const unlockedCount = modules.filter((m) => nodeUnlocked(state, modules, m.id)).length;
 
   const matches = (m: Module) => {
     const unlocked = nodeUnlocked(state, modules, m.id);
@@ -303,60 +301,43 @@ function PracticeOverview() {
 
   const renderCard = (mod: Module) => {
     const mp = getModuleProgress(state, mod.id);
-    const done = modulePassedCount(state, mod.id);
     const nextTier = nextTierForModule(state, mod.id);
     const unlocked = nodeUnlocked(state, modules, mod.id);
     const unmet = unmetPrereqs(state, modules, mod);
     const unmetShort = unmet.slice(0, 2).map((u) => u.title).join('、') + (unmet.length > 2 ? ` 等${unmet.length}项` : '');
+    const ordinal = isEnglish ? modules.findIndex((x) => x.id === mod.id) + 1 : mod.no;
     return (
-      <article key={mod.id} id={`kp-card-${mod.id}`} className={`kp-card card ${!unlocked ? 'locked' : ''} ${focusMod?.id === mod.id ? 'focused-card' : ''}`}>
-        <div className="kp-head">
-          <div className="module-icon">{isEnglish ? (modules.findIndex((x) => x.id === mod.id) + 1 || mod.no) : mod.no}</div>
+      <article key={mod.id} id={`kp-card-${mod.id}`} className={`kp-card ${!unlocked ? 'locked' : ''} ${focusMod?.id === mod.id ? 'focused-card' : ''}`}>
+        <div className="kp-info">
+          <span className="kp-no">{String(ordinal).padStart(2, '0')}</span>
           <div className="kp-title">
-            <h3>{mod.title}</h3>
-            <p>{mod.sub}</p>
-          </div>
-          <div className="kp-badges">
-            {isEnglish && <span className="pill boost-pill">提分</span>}
-            {!unlocked && <span className="pill lock-badge">🔒 未解锁 · 需先过：{unmetShort}</span>}
-            <span className={`pill ${done === 3 ? '' : 'gray'}`}>{done} / 3 档</span>
+            <Link className="kp-title-link" to={`/learn?module=${mod.id}`}>{mod.title}</Link>
+            {!unlocked && <small className="kp-prereq">需先过：{unmetShort}</small>}
           </div>
         </div>
-        <div className="st-seg" aria-label="三档进度">
-          {TIER_ORDER.map((tier) => (
-            <span key={tier} className={`st-seg-cell ${mp[tier].passed ? 'on' : ''}`} title={LEVELS[tier].name} />
-          ))}
-        </div>
-        <div className="kp-levels">
-          {TIER_ORDER.map((tier) => {
-            const level = LEVELS[tier];
+        <div className="kp-tier-cells">
+          {!unlocked ? (
+            unmet[0] ? (
+              <Link className="kp-prereq-link" to={`/practice/${unmet[0].id}/basic?subject=${subject.id}`}>先完成前置 →</Link>
+            ) : (
+              <span className="kp-prereq-link muted">先完成前置</span>
+            )
+          ) : TIER_ORDER.map((tier) => {
             const ts = mp[tier];
-            const isNext = tier === nextTier;
-            const status = ts.passed ? '已过关' : ts.attempts ? '进行中' : '未练';
-            const line = passLine(mod.levels[tier].length);
+            const total = mod.levels[tier].length;
+            const line = passLine(total);
             return (
-              <div key={tier} className={`kp-level-row ${unlocked ? '' : 'locked'}`}>
-                <div className="kp-level-main">
-                  <div className="kp-level-name">
-                    <b>{level.name}</b>
-                    <span className={`tier-status ${ts.passed ? 'pass' : 'now'}`}>{unlocked ? status : '未解锁'}</span>
-                  </div>
-                  <small>{unlocked ? `${level.subtitle} · 答对 ${line}/${mod.levels[tier].length} 过关` : '需先完成前置知识点'} · 最高 {ts.best}/{mod.levels[tier].length} · 已练 {ts.attempts} 次</small>
-                </div>
-                {unlocked ? (
-                  <Link className={`btn ${ts.passed ? 'ghost' : isNext ? 'accent' : 'ghost'} small`} to={`/practice/${mod.id}/${tier}?subject=${subject.id}`}>
-                    {ts.passed ? '再练' : ts.attempts ? '继续练习' : '开始练习'}
-                  </Link>
-                ) : (
-                  <button type="button" className="btn ghost small" disabled>先完成前置</button>
-                )}
-              </div>
+              <Link
+                key={tier}
+                to={`/practice/${mod.id}/${tier}?subject=${subject.id}`}
+                className={`kp-tier-cell ${ts.passed ? 'passed' : ''} ${tier === nextTier ? 'next' : ''}`}
+                title={`${LEVELS[tier].name}：最佳 ${ts.best}/${total}，答对 ${line}/${total} 过关`}
+              >
+                <span>{LEVELS[tier].name}</span>
+                <b>{ts.attempts || ts.passed ? `${ts.best}/${total}` : '开始'}</b>
+              </Link>
             );
           })}
-        </div>
-        <div className="kp-foot">
-          <span className="kp-req">同一模块三档可直接练；三档全过才算通关</span>
-          <Link to={`/learn?module=${mod.id}`}>回看本知识点知识卡 →</Link>
         </div>
       </article>
     );
@@ -376,90 +357,85 @@ function PracticeOverview() {
   return (
     <div className="page">
       <CheckinReminderBar />
-      <div className="topline">
+      <div className="topline practice-topline">
         <div>
-          <h2>{subject.name} · 专项练习 · 按知识点三档通关</h2>
-          <p>共 {modules.length} 个模块，每模块基础、提升、挑战三档练习；每档过关线按本档题量计算（每档 10 题需答对 8 题）。自学闭环：自测练习 → 错题归因 → 三档练透。同一知识点内部三档均可直接练习；知识点之间按前置关系解锁：有前置且前置未达标的知识点锁定置灰并标明「需先过」哪些前置，无前置或前置已达标的知识点不置灰、可直接进入。</p>
-          <p className="muted">提升/挑战档可按需随时加练。{isEnglish
-            ? `优先从上方「当前提分专题队列」按优先级练提分专题（每档 10 题 · 答对 8 题过关，三档全过为专题通关；考点重复的新错点会合并进原专题，不重复开新卡），全部专题不设前置锁定、可直接练习。整卷限时模考（含主观题在线作答与 AI 批改）在「限时模考」（卷二随时可考，周模拟每周六 14:00 定时解锁）。`
-            : `三档共 ${totalQuestions} 题：基础关为教材同步练习，提升关为牛客网专项过渡题与知识卡补齐题，挑战关为 408、04735 历年真题与综合应用题，题源标注在每道题下方。`}</p>
-          {isEnglish && <div style={{ marginTop: 8 }}><Link className="btn ghost small" to="/method">查看 7 大方法总览</Link></div>}
+          <h2>{subject.name} · 专项练习</h2>
+          <p>按知识点三档通关：每档答对 8/10 过关，三档全过才算通关。同一知识点内三档不锁定，相邻知识点按前置关系解锁。</p>
         </div>
-        <Link className="btn ghost small" to="/wrong">错题本 {wc ? `(${wc})` : ''}</Link>
+        {wc > 0 && (
+          <Link className="btn ghost small" to="/wrong">错题本 ({wc})</Link>
+        )}
       </div>
 
-      <div className="st-summary">
-        <div className="st-stat"><span>三档全过</span><b>{passedModules} / {modules.length}</b></div>
-        <div className="st-stat"><span>已过关档位</span><b>{passedTiers} / {modules.length * 3}</b></div>
-        <div className="st-stat"><span>已解锁可练</span><b>{unlockedCount} / {modules.length}</b></div>
-        <div className="st-stat"><span>错题待复习</span><b>{wc}</b></div>
+      <div className="practice-progress-strip">
+        <span>已三档全过 <b>{passedModules}</b>/{modules.length}</span>
+        <div className="ps-bar wide"><i style={{ width: `${modules.length ? (passedModules / modules.length) * 100 : 0}%` }} /></div>
+        <span className="quiet-count">已过 {passedTiers}/{modules.length * 3} 档</span>
       </div>
 
       {!focusMod && (
         <div className="st-toolbar">
           <div className="st-chip-row">
             {tabBtn('all', '全部')}
-            {tabBtn('doing', '进行中 / 未通关')}
-            {tabBtn('done', '三档已通关')}
+            {tabBtn('doing', '未通关')}
+            {tabBtn('done', '已通关')}
             {tabBtn('locked', '未解锁')}
           </div>
-          <input className="st-search" type="search" placeholder="搜索知识点标题…" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input className="st-search" type="search" placeholder="搜索知识点" aria-label="搜索知识点标题" value={query} onChange={(e) => setQuery(e.target.value)} />
         </div>
       )}
 
       {focusMod && (
-        <div className="card focus-banner">
-          <div>
-            <b>已定位到节点 {focusMod.no} · {focusMod.title}</b>
-            <span className="muted">每日打卡要求：完成本节点基础/提升/挑战三档（各答对 {passLine(focusMod.levels.basic.length)}/{focusMod.levels.basic.length}）即达标</span>
-          </div>
-          <Link className="btn ghost small" to={`/practice?subject=${subject.id}`}>返回全部 {modules.length} 个模块</Link>
+        <div className="focus-bar">
+          <b>节点 {focusMod.no} · {focusMod.title}</b>
+          <Link className="text-link" to={`/practice?subject=${subject.id}`}>返回全部 {modules.length} 个模块</Link>
         </div>
       )}
 
       {focusMod ? (
-        <div className="kp-grid">{renderCard(focusMod)}</div>
+        <div className="kp-list">{renderCard(focusMod)}</div>
       ) : isEnglish ? (
         <>
-          <section className="method-group-block queue-section">
-            <div className="module-group-head big">① 当前提分专题队列（按最近模拟优先级排序，共 {queueMods.length} 个 · 已过 {queuePassedCount} 个）</div>
-            <p className="muted" style={{ margin: '6px 0 10px' }}>提分技巧专题优先，标签含首轮/延续/新增/合并来源；每档 10 题 · 答对 8 题过关。下一轮模拟考后：未过关专题延续保留，已过关出队，重复考点合并进原专题，新角度以 71+ 新 id 补入。</p>
-            <div className="kp-grid">{visibleQueue.map(renderCard)}</div>
-          </section>
+          {visibleQueue.length > 0 && (
+            <section className="queue-section">
+              <div className="list-group-head">提分专题队列 · 已通关 {queuePassedCount}/{queueMods.length}</div>
+              <div className="kp-list">{visibleQueue.map(renderCard)}</div>
+            </section>
+          )}
           {visibleExtra.length > 0 && (
-            <section className="method-group-block">
-              <div className="module-group-head big">考后新提分专题（id 71—150 预留，去重后尚未排入当前队列）</div>
-              <div className="kp-grid">{visibleExtra.map(renderCard)}</div>
+            <section className="queue-section">
+              <div className="list-group-head">考后新增专题</div>
+              <div className="kp-list">{visibleExtra.map(renderCard)}</div>
             </section>
           )}
           {visibleHistory.length > 0 && (
-            <section className="method-group-block">
-              <div className="module-group-head big">已过关 / 历史提分专题（已完成出队，可随时复习）</div>
-              <div className="kp-grid">{visibleHistory.map(renderCard)}</div>
+            <section className="queue-section">
+              <div className="list-group-head">已通关专题（可复习）</div>
+              <div className="kp-list">{visibleHistory.map(renderCard)}</div>
             </section>
           )}
           {visibleQueue.length + visibleExtra.length + visibleHistory.length === 0 && (
-            <div className="empty card">当前筛选条件下没有匹配的专题，换个条件或清除搜索试试。</div>
+            <div className="empty">当前筛选下没有匹配的专题，换个条件试试。</div>
           )}
         </>
       ) : (
-        <>
-          <div className="kp-grid">{visibleAll.map(renderCard)}</div>
-          {visibleAll.length === 0 && (
-            <div className="empty card">当前筛选条件下没有匹配的知识点，换个条件或清除搜索试试。</div>
-          )}
-        </>
+        <div className="kp-list">
+          {visibleAll.map(renderCard)}
+          {visibleAll.length === 0 && <div className="empty">当前筛选下没有匹配的知识点，换个条件试试。</div>}
+        </div>
       )}
 
       {wc > 0 && (
-        <div className="wrong-cta card" style={{ marginTop: 16 }}>
-          <div><b>错题本里有 {wc} 道待复习</b><span>连续答对 2 次才移出；可以先重做错题，再继续关卡。</span></div>
-          <Link className="btn ghost" to="/practice/wrong">重练错题</Link>
+        <div className="wrong-inline-bar">
+          <span>错题本还有 <b>{wc}</b> 道待复习（连续答对 2 次移出）</span>
+          <Link className="btn ghost small" to="/practice/wrong">重练错题</Link>
         </div>
       )}
-      <div className="source-note">
-        <b>固定题库：</b>{modules.length} 个{isEnglish ? '提分专题模块' : '知识点模块'} × 3 档，共 {totalQuestions} 道{isEnglish ? `（另加 ${modules.length} 道 mini 小练，合计 ${totalQuestions + modules.length} 题），另设 ${subject.mock.questions.length} 道客观题整卷限时模考（含主观题）` : `；另设 ${subject.mock.questions.length} 道客观题 + ${subject.mock.essays?.length ?? 0} 道综合应用题限时模考`}。{subject.sourceNote}
-      </div>
+
+      <details className="quiet-details">
+        <summary>题库来源与前置规则说明</summary>
+        <p>前置条件仅用于解锁后续节点，不代表前置节点完成；同一知识点内三档不锁定。{modules.length} 个模块 × 3 档，共 {modules.reduce((n, m) => n + TIER_ORDER.reduce((s, t) => s + m.levels[t].length, 0), 0)} 道题。{isEnglish ? `另设 ${subject.mock.questions.length} 道客观题整卷限时模考（含主观题）。` : `基础关为教材同步练习，提升关为牛客网专项过渡题与知识卡补齐题，挑战关为 408、04735 历年真题与综合应用题。`} {subject.sourceNote}</p>
+      </details>
     </div>
   );
 }
@@ -487,7 +463,7 @@ function ResultView({ round, onRetry, onNext }: {
   const topics = [...new Set(wrongQs.map((q) => q.topic))];
   const wc = wrongCount(state, subject.allQuestions);
   return (
-    <div className="result card">
+    <div className="result">
       <div className="result-head">
         <div className="result-score">{score}<small> / {total}</small></div>
         <h2>{isWrongRound ? '错题重练完成' : pass ? (allThreePassed ? '本知识点三档已通关' : '本档过关') : '再练一次就稳了'}</h2>
@@ -496,9 +472,9 @@ function ResultView({ round, onRetry, onNext }: {
             ? wc ? `还剩 ${wc} 道错题待复习；连续答对 2 次才会移出。` : '错题本已清空，保持这个状态。'
             : pass
               ? allThreePassed
-                ? `「${round.moduleTitle}」的基础、提升、挑战三档已全部通关，可以换下一个知识点。`
-                : `达到 ${passLine(total)}/${total} 过关线。还差：${remainingTiers.map((t) => LEVELS[t].name).join('、')}；三档全部过关后才算本知识点完成。`
-              : `先看下面错题解析；回到本知识点对应知识卡复习后，再重练一次。`}
+                ? `「${round.moduleTitle}」三档已全部通关，可以换下一个知识点。`
+                : `还差：${remainingTiers.map((t) => LEVELS[t].name).join('、')} 未过，三档全过才算节点完成。`
+              : `过关线 ${passLine(total)}/${total}，先看下面错题解析再重练。`}
         </p>
       </div>
       <div className="result-stats">
@@ -506,27 +482,26 @@ function ResultView({ round, onRetry, onNext }: {
         <div className="result-stat"><span>用时</span><b>{formatSeconds(round.seconds || 1)}</b></div>
         <div className="result-stat"><span>错题</span><b>{wrongQs.length} 道</b></div>
       </div>
-      {!isWrongRound && <div className="note-box"><b>当前知识点：</b>{round.moduleTitle} · {level?.name}。同一知识点内三档不锁定，可直接练任意档；相邻知识点按前置关系解锁，前置达标后自动开放。</div>}
-      {topics.length > 0 && <div className="note-box"><b>需要回看的知识点：</b>{topics.join('、')}。可以回到“知识点”对应卡片，把判据再看一遍。</div>}
-      <h3 style={{ fontSize: 14, color: 'var(--navy)', margin: '0 0 7px' }}>错题回看</h3>
-      {wrongQs.length > 0 ? (
-        <div className="review-list">
-          {wrongQs.map((q) => (
-            <div className="review-item" key={q.id}>
-              <div className="ri-q">{q.q}</div>
-              <div className="ri-a">正确答案：{q.options[q.answer]}</div>
-              <div className="ri-exp">{q.explain}</div>
-              {q.passage && (
-                <details className="ri-passage-wrap">
-                  <summary>查看材料</summary>
-                  <div className="ri-passage">{q.passage}</div>
-                </details>
-              )}
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="note-box" style={{ background: 'var(--green-soft)', borderColor: '#cfe7da', color: '#2c5e47' }}>本局全对，保持这个状态。</div>
+      {topics.length > 0 && <p className="result-topics">需回看的点：{topics.join('、')}</p>}
+      {wrongQs.length > 0 && (
+        <>
+          <h3 className="result-review-h">错题解析</h3>
+          <div className="review-list">
+            {wrongQs.map((q) => (
+              <div className="review-item" key={q.id}>
+                <div className="ri-q">{q.q}</div>
+                <div className="ri-a">正确答案：{q.options[q.answer]}</div>
+                <div className="ri-exp">{q.explain}</div>
+                {q.passage && (
+                  <details className="ri-passage-wrap">
+                    <summary>查看材料</summary>
+                    <div className="ri-passage">{q.passage}</div>
+                  </details>
+                )}
+              </div>
+            ))}
+          </div>
+        </>
       )}
       <div className="result-actions">
         {isWrongRound ? (
@@ -541,8 +516,7 @@ function ResultView({ round, onRetry, onNext }: {
           <button type="button" className="btn primary" onClick={onRetry}>再练一次</button>
         )}
         <Link className="btn ghost" to="/learn">回看知识点</Link>
-        <Link className="btn ghost" to="/practice">返回知识点列表</Link>
-        <Link className="btn ghost" to="/wrong">看错题本</Link>
+        <Link className="btn ghost" to="/practice">返回列表</Link>
       </div>
     </div>
   );

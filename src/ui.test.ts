@@ -13,6 +13,7 @@ import mockEngineSource from './data/mock-engine.ts?raw';
 import reportPageSource from './pages/ReportPage.tsx?raw';
 import methodPageSource from './pages/MethodPage.tsx?raw';
 import checkinPageSource from './pages/CheckinPage.tsx?raw';
+import wrongPageSource from './pages/WrongPage.tsx?raw';
 import stylesSource from './styles.css?raw';
 import gradingPanelSource from './components/GradingPanel.tsx?raw';
 import englishHistorySource from './components/EnglishMockHistory.tsx?raw';
@@ -42,7 +43,8 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
   });
 
   it('首页科目卡片由 SUBJECT_ORDER 渲染四张卡，三科专业课 + 学位英语，且不出现独立「计网W2」/「W2 专项」/ 考纲入口', () => {
-    expect(subjectGridSource).toContain('三科专业课各配知识点与三档题库；学位英语按模考失分配滚动提分专题与三档小练（每档 10 题、答对 8 题过关），已配置周模拟卷每周六 14:00 定时开启，并保留模拟卷（二）整卷限时模考（含主观题在线作答与 AI 批改）；账号共用，切换科目不影响彼此进度。');
+    expect(subjectGridSource).toContain('subject-tabs');
+    expect(subjectGridSource).not.toContain('账号共用，切换科目不影响彼此进度');
     expect(subjectGridSource).toContain('SUBJECT_ORDER.map');
     expect(subjectGridSource).not.toContain('计网W2');
     expect(subjectGridSource).not.toContain('W2 专项');
@@ -123,14 +125,17 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     expect(checkinPageSource).toContain('达标标准：基础、提升、挑战三档全部过关（每档答对 8/10）');
     expect(checkinPageSource).not.toContain('基础关通过（8/10）');
     expect(checkinPageSource).not.toContain('基础关未通过 8/10（未达标）');
-    expect(checkinPageSource).toContain('三档全过才算节点完成');
-    expect(checkinPageSource).toContain('英语任务：已完成 {progress.completedEnglish}/{progress.plannedEnglish} 项（截至今天）');
-    expect(checkinPageSource).toContain('英语任务完成（截至今天）');
-    // 每天固定 1 个专业节点（含周日），不再保留无节点复盘缓冲日
-    expect(checkinPageSource).toContain('每天固定 1 个（周日同样排新节点，不单独留复盘缓冲日）');
+    expect(checkinPageSource).toContain('isNodeRequirementMet');
+    expect(checkinPageSource).toContain('planProgress');
+    expect(checkinPageSource).toContain('progress.completedNodes}');
+    expect(checkinPageSource).toContain('progress.completedEnglish}');
+    expect(checkinPageSource).toContain('英语任务（截至今天）');
+    expect(checkinPageSource).toContain('每天固定 1 个');
     expect(checkinPageSource).not.toContain('复盘缓冲日：不排新专业课节点');
     expect(checkinPageSource).not.toContain("kind === 'review' ? '复盘'");
-    expect(checkinPageSource).toContain("task.kind === 'weeklyMock') return '该周模拟卷尚未交卷");
+    expect(checkinPageSource).toContain('unmetNodes');
+    expect(checkinPageSource).toContain('pendingEnglish');
+    expect(checkinPageSource).toContain("task.kind === 'weeklyMock'");
     expect(checkinPageSource).not.toContain('totalEnglishPlanned');
     expect(homeSource).not.toContain('totalEnglishPlanned');
     // 预习要求只用于前置解锁，不能与节点完成混为一谈
@@ -302,4 +307,44 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     expect(csMockExamSource).not.toContain('<pre className="essay-answer">');
     expect(mockEngineSource).not.toContain('from \'./study\'');
   });
+
+  it('前端 17 条视觉原则：去多余说明/小标签/框套框/等大卡/阴影渐变/Emoji/编造分钟/超大圆角', () => {
+    const cleanCss = readFileSync(new URL('./styles-clean.css', import.meta.url), 'utf8');
+    const enhJs = readFileSync(new URL('../public/enhancements.js', import.meta.url), 'utf8');
+    const redesigned = [homeSource, learnSource, practiceSource, checkinPageSource, reportPageSource, methodPageSource, subjectGridSource];
+    // 标题上方小标签退出主要页面
+    for (const src of redesigned) {
+      expect(src).not.toContain('page-kicker');
+      expect(src).not.toContain('eyebrow');
+      expect(src).not.toContain('课前预习');
+    }
+    // 编造/预估分钟数不再出现在核心页面展示中
+    expect(learnSource).not.toContain('mod.minutes');
+    expect(checkinPageSource).not.toContain('预计 {');
+    expect(checkinPageSource).not.toContain('约 {');
+    expect(methodPageSource).not.toContain('card.minutes');
+    // 装饰性 Emoji 退出重构页面与增强脚本
+    for (const src of [learnSource, checkinPageSource, wrongPageSource, enhJs, subjectGridSource]) {
+      expect(/[\u{1F300}-\u{1FAFF}]/u.test(src)).toBe(false);
+      expect(src).not.toContain('🧭');
+      expect(src).not.toContain('🔒');
+    }
+    expect(enhJs).not.toContain('coach-kicker');
+    // 新样式表不含渐变与任何非 none 阴影，圆角不超过 6px（50% 仅不允许出现在胶囊文本）
+    expect(cleanCss).not.toContain('linear-gradient');
+    expect(cleanCss).not.toContain('radial-gradient');
+    expect(cleanCss).not.toContain('conic-gradient');
+    const shadows = cleanCss.match(/box-shadow\s*:[^;}]+/g) ?? [];
+    for (const s of shadows) expect(s.replace(/\s+/g, ' ')).toContain('none');
+    const radii = [...cleanCss.matchAll(/border-radius\s*:\s*([0-9.]+)px/g)].map((m) => Number(m[1]));
+    for (const r of radii) expect(r).toBeLessThanOrEqual(6);
+    // 保留 Codex 增强层挂载点与 class 钩子（防重构破坏线上增强）
+    const ssPanel = readFileSync(new URL('./components/SelfStudyPanel.tsx', import.meta.url), 'utf8');
+    for (const hook of ['ss-panel', 'ss-head', 'ss-overview', 'ss-steps', 'ss-textbook']) {
+      expect(ssPanel).toContain(hook);
+    }
+    expect(cleanCss).toContain('.math-coach');
+    expect(cleanCss).toContain('.foundation-drill');
+  });
+
 });

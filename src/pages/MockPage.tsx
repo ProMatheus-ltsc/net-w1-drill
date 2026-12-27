@@ -278,27 +278,15 @@ export function MockPage() {
       const wrongBankCount = Object.keys(state.wrong).filter((id) => id.startsWith('en')).length;
       return (
         <div className="page">
-          <div className="mock-intro card" style={{ maxWidth: 920, margin: '0 auto' }}>
-            <p className="eyebrow">全卷限时模考 · 标准 {ENGLISH_FULL_MINUTES} 分钟 · 满分 {ENGLISH_FULL_SCORE} 分</p>
-            <h2>{subject.name} · 周模拟与平行卷列表</h2>
+          <div className="mock-intro-clean">
+            <h2>{subject.name} · 限时模考</h2>
+            <p className="mock-meta-line">标准 {ENGLISH_FULL_MINUTES} 分钟 · 满分 {ENGLISH_FULL_SCORE} 分 · 参考目标 {ENGLISH_PASS_SCORE} 分（客观 {activeQuestions.length} 题 + 主观 {subjItems.length} 题）· 平行难度自编模拟卷（非官方真题）</p>
             <WeeklyMockReminderBar />
-            <p>
-              所有模拟卷统一按学位办确认题型结构：Part I 词汇语法（10 分）、Part II 阅读（20 分）、Part III 完形（10 分）、Part IV 汉译英（20 分）、Part V 英译汉（20 分）、Part VI 写作（20 分，120 词左右）。
-              限时 {activeMinutes} 分钟；已配置的周模拟卷在对应周六 14:00（北京时间）定时解锁，暂未预置新卷的周六按最新模考结果定制中（期间不记缺卡）。均为平行难度自编模拟卷（非官方真题）。未解锁试卷不会显示题干或文章。
-            </p>
-            <div className="mock-facts">
-              <div className="mock-fact"><span>每套题量</span><b>{activeQuestions.length + subjItems.length} 题（客观 {activeQuestions.length} + 主观 {subjItems.length}）</b></div>
-              <div className="mock-fact"><span>时限</span><b>120 分钟（标准）</b></div>
-              <div className="mock-fact"><span>满分</span><b>{ENGLISH_FULL_SCORE} 分</b></div>
-              <div className="mock-fact"><span>周卷开启</span><b>已配置卷周六 14:00</b></div>
-            </div>
-            {submitError && <div className="note-box" style={{ marginBottom: 12 }}>{submitError}</div>}
+            {submitError && <div className="inline-error-text">{submitError}</div>}
             {!thisSatPaper && (
-              <div className="note-box" style={{ marginBottom: 12 }}>
-                本周新模拟卷按最近模考结果定制中，专题学习照常进行（未预置新卷的周六不记模考缺卡）。
-              </div>
+              <p className="inline-notice-text">本周新模拟卷按最近模考结果定制中，专题学习照常进行（未预置新卷的周六不记模考缺卡）。</p>
             )}
-            <div className="mock-paper-grid" style={{ display: 'grid', gap: 12, marginTop: 14 }}>
+            <div className="mock-paper-list-clean">
               {ALL_ENGLISH_MOCKS.map((cfg) => {
                 const unlocked = isPaperUnlocked(cfg.paperId, nowMs);
                 const paperDone = submittedPaperIds.includes(cfg.paperId);
@@ -308,57 +296,45 @@ export function MockPage() {
                 // state.mockBest 仅对应卷二（english-mock-2）客观题最佳；周卷只认 history 按 paperId 的成绩，不冒充卷二最佳
                 const localBest = cfg.paperId === 'english-mock-2' ? state.mockBest : 0;
                 const bestCorrect = Math.max(localBest, recs.reduce((b, h) => Math.max(b, h.objective?.correct ?? 0), 0));
-                const bestScore = recs.reduce((b, h) => Math.max(b, h.objective?.score ?? 0), 0);
                 const isLatestUnlocked = cfg.paperId === latestUnlockedId;
                 const isPastDue = cfg.timed && unlocked && !isLatestUnlocked;
                 const unlockLabel = cfg.unlockAt ? `${cfg.unlockAt.slice(0, 10)} 14:00` : '';
-                const msLeft = cfg.unlockAt ? Math.max(0, Date.parse(cfg.unlockAt) - nowMs) : 0;
-                const daysLeft = Math.floor(msLeft / 86400000);
-                const hoursLeft = Math.floor((msLeft % 86400000) / 3600000);
-                const minsLeft = Math.floor((msLeft % 3600000) / 60000);
                 const latestLabel = !latest
                   ? '尚未交卷'
                   : latest.status === 'graded' && latest.grading && latest.objective
                     ? `整卷 ${Math.round((latest.objective.score + latest.grading.total) * 10) / 10} / 100`
-                    : `客观 答对 ${latest.objective?.correct ?? 0}/${objectiveTotal} · 主观待 AI 批改`;
+                    : `客观答对 ${latest.objective?.correct ?? 0}/${objectiveTotal} · 主观待批改`;
                 return (
-                  <div key={cfg.paperId} className="mock-paper-card card" data-paper-id={cfg.paperId} style={{ padding: 14, border: isLatestUnlocked && unlocked && !paperDone ? '2px solid var(--teal, #0f766e)' : undefined }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-                      <b>{cfg.title}</b>
-                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                        {!cfg.timed && <span className="ck-mini-status info">随时可考 · 可重做</span>}
-                        {cfg.timed && !unlocked && <span className="ck-mini-status pending">🔒 未解锁</span>}
-                        {cfg.timed && unlocked && paperDone && <span className="ck-mini-status ok">✓ 已交卷</span>}
-                        {cfg.timed && unlocked && !paperDone && isLatestUnlocked && <span className="ck-mini-status info">已解锁，请安排 120 分钟一次完成</span>}
-                        {isPastDue && !paperDone && <span className="ck-mini-status warn">往期补做 / 往期卷 · 可考</span>}
+                  <div key={cfg.paperId} className={`mock-paper-row ${!unlocked ? 'locked' : ''} ${isLatestUnlocked && unlocked && !paperDone ? 'next-paper' : ''}`} data-paper-id={cfg.paperId}>
+                    <div className="mp-row-main">
+                      <div className="mp-title-line">
+                        <b>{cfg.title}</b>
+                        {!unlocked && <span className="mp-lock-text">未解锁 · {unlockLabel} 开启</span>}
+                        {cfg.timed && unlocked && paperDone && <span className="status-ok-text">已交卷</span>}
+                        {isPastDue && !paperDone && <span className="mp-past-text">往期卷可补做</span>}
+                      </div>
+                      <p className="mp-sub-line">{cfg.windowLabel} · {cfg.questions.length} 客观 + {cfg.subjective.length} 主观题</p>
+                      <div className="mp-stats-line">
+                        <span>交卷 {recs.length} 次</span>
+                        {bestCorrect > 0 && <span>客观最佳 {bestCorrect}/{objectiveTotal}</span>}
+                        <span>{latestLabel}</span>
                       </div>
                     </div>
-                    <p className="muted" style={{ margin: '6px 0' }}>{cfg.windowLabel} · 满分 {ENGLISH_FULL_SCORE} 分 · 标准 {ENGLISH_FULL_MINUTES} 分钟 · 客观 {cfg.questions.length} + 主观 {cfg.subjective.length} 题 · 平行难度自编模拟卷（非官方真题）</p>
-                    {cfg.timed && !unlocked && (
-                      <p className="muted" style={{ margin: '4px 0 8px' }}>🔒 周六 14:00 定时开启 · {unlockLabel}（倒计时约 {daysLeft} 天 {hoursLeft} 小时 {minsLeft} 分）</p>
-                    )}
-                    <div className="st-paper-stats">
-                      <span>交卷 {recs.length} 次</span>
-                      <span>最佳客观：答对 {bestCorrect}/{objectiveTotal} · 折算 {bestScore}/{ENGLISH_OBJECTIVE_SCORE}</span>
-                      <span>最近一次：{latestLabel}</span>
-                    </div>
-                    <div style={{ display: 'flex', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
-                      <button type="button" className="btn primary small" disabled={!unlocked} onClick={() => start(cfg.paperId)}>
-                        {unlocked ? (paperDone ? '再考一次' : '开始模考') : '定时解锁后开考'}
-                      </button>
-                      {cfg.paperId === activePaperId && <span className="ck-mini-status info">当前选中</span>}
-                    </div>
+                    <button type="button" className={`btn small ${unlocked && !paperDone ? 'primary' : 'ghost'}`} disabled={!unlocked} onClick={() => start(cfg.paperId)}>
+                      {unlocked ? (paperDone ? '再考一次' : '开始模考') : `${cfg.unlockAt?.slice(5, 10)} 解锁`}
+                    </button>
                   </div>
                 );
               })}
             </div>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
-              <Link className="btn ghost" to="/practice" onClick={() => setSubjectId('english')}>先去练提分专题</Link>
-              <Link className="btn ghost" to="/wrong">看英语错题本（{wrongBankCount}）</Link>
+            <div className="mock-links-line">
+              <Link className="btn ghost" to="/practice" onClick={() => setSubjectId('english')}>练提分专题</Link>
+              {wrongBankCount > 0 && <Link className="btn ghost" to="/wrong">英语错题本（{wrongBankCount}）</Link>}
             </div>
-            <div className="source-note" style={{ marginTop: 16 }}>
-              全部试卷为固定平行难度自编题库（非官方真题，非西北大学官方真题）。整卷参考目标 {ENGLISH_PASS_SCORE}/{ENGLISH_FULL_SCORE}（合格线以正式通知为准）。已交卷后可在下方历次模考记录展开逐题回顾与 AI 批改结果。
-            </div>
+            <details className="quiet-details">
+              <summary>题型与计分说明</summary>
+              <p>题型结构：Part I 词汇语法（10 分）、Part II 阅读（20 分）、Part III 完形（10 分）、Part IV 汉译英（20 分）、Part V 英译汉（20 分）、Part VI 写作（20 分，120 词左右）。全部试卷为平行难度自编题库（非西北大学官方真题），整卷参考目标 {ENGLISH_PASS_SCORE}/{ENGLISH_FULL_SCORE}（合格线以正式通知为准）。</p>
+            </details>
             {history.length > 0 && <EnglishMockHistory submissions={history} />}
           </div>
         </div>

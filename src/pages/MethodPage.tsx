@@ -33,27 +33,21 @@ function SelfStudyLoopGuide() {
   const done = moduleDoneCount(state, subject.modules);
   const read = learnedCount(state, subject.modules);
   return (
-    <section className="card" style={{ padding: 20, marginBottom: 18 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
-        <div>
-          <h3 style={{ margin: '0 0 4px' }}>{subject.short} · 自主学习闭环</h3>
-          <p className="muted" style={{ margin: 0, fontSize: 13 }}>
-            当前已读知识卡 {read}/{subject.modules.length}（已读不等于通关），三档全过 {done}/{subject.modules.length}。
-            前置解锁条件只决定后续节点是否开放练习，节点完成一律以基础、提升、挑战三档全过为准。
-          </p>
-        </div>
-        <Link className="btn ghost small" to="/checkin">查看今日自学计划</Link>
+    <section className="loop-guide-clean">
+      <div className="loop-guide-head">
+        <h3>{subject.short} · 自主学习闭环</h3>
+        <p className="quiet-count">已读知识卡 {read}/{subject.modules.length} · 三档全过 {done}/{subject.modules.length}</p>
       </div>
-      <div className="module-grid" style={{ marginTop: 14 }}>
+      <ol className="loop-flow-list">
         {SELF_STUDY_STEPS.map((s) => (
-          <div className="module-card card" key={s.no} style={{ boxShadow: 'none' }}>
-            <div className="module-icon">{s.no}</div>
-            <h3>{s.title}</h3>
+          <li key={s.no} className="loop-flow-item">
+            <span className="loop-step-no">{s.no}</span>
+            <h4>{s.title}</h4>
             <p>{s.desc}</p>
-            <div className="mc-link"><Link to={s.to}>{s.cta} →</Link></div>
-          </div>
+            <Link to={s.to}>{s.cta} →</Link>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }
@@ -133,14 +127,10 @@ export function MethodPage() {
           ))}
         </aside>
 
-        <article className="lesson card">
-          <div className="lesson-meta">
-            <span className="pill">方法模块 {card.no} / 07</span>
-            <span className="pill orange">{card.minutes}</span>
-            <span className="pill gray">来源：{card.source}</span>
-          </div>
+        <article className="lesson">
           <h2>{card.title}</h2>
           <p className="sub">{card.sub}</p>
+          <p className="lesson-source-line">来源：{card.source}</p>
           <div className="lesson-copy" dangerouslySetInnerHTML={{ __html: card.content }} />
 
           <section className="lesson-syllabus">

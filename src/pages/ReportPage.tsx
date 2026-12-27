@@ -189,26 +189,19 @@ function SubjectSwitch() {
     };
   });
   return (
-    <div className="rp-subject-switch">
+    <div className="rp-subject-switch" role="tablist" aria-label="报告科目切换">
       {overview.map((s) => (
         <button
           key={s.id}
           type="button"
+          role="tab"
+          aria-selected={s.id === subjectId}
           className={`rp-subj-card${s.id === subjectId ? ' active' : ''}`}
           onClick={() => setSubjectId(s.id)}
         >
           <span className="rp-subj-name">{s.name}</span>
-          <span className="rp-subj-metrics">
-            <span className="rp-subj-metric">
-              专题通关 <b>{s.done}/{s.total}</b>
-            </span>
-            <span className="rp-subj-metric">
-              过关档数 <b>{s.tiers}</b>
-            </span>
-            <span className="rp-subj-metric">
-              待复习错题 <b>{s.wrong}</b> 道
-            </span>
-          </span>
+          <span className="rp-subj-bar"><i style={{ width: `${s.total ? Math.round((s.done / s.total) * 100) : 0}%` }} /></span>
+          <span className="rp-subj-num">{s.done}/{s.total} 通关{s.wrong > 0 ? ` · 错题 ${s.wrong}` : ''}</span>
         </button>
       ))}
     </div>
@@ -287,8 +280,8 @@ function ReportPageInner() {
     <div className="rp-page">
       <div className="rp-head">
         <div>
-          <h2>{subject.name} · 学习报告与数据分析</h2>
-          <p>围绕自主学习闭环：看讲解 → 自测练习 → 查错因 → 补薄弱 → 模考检验；只统计本站已完成的作答。</p>
+          <h2>{subject.name} · 学习报告</h2>
+          <p>{planLine}{todayPlan && todayPlan.checked ? '（今日已打卡）' : ''}</p>
         </div>
         <div className="rp-head-actions">
           <Link className="btn ghost small" to="/practice">去练习</Link>
@@ -306,74 +299,51 @@ function ReportPageInner() {
         </div>
       ) : (
         <>
-          {/* KPI 卡 */}
-          <div className="rp-kpis">
-            <div className="rp-kpi">
-              <span className="rp-kpi-label">节点/专题完成（三档全过）</span>
-              <span className="rp-kpi-value">{d.doneCount}<small>/ {modules.length}</small></span>
-              <span className="rp-kpi-note">基础、提升、挑战三档全部过关才算完成</span>
+          <div className="rp-kpis-clean">
+            <div className="rp-kpi-clean primary">
+              <b>{d.doneCount}<small>/{modules.length}</small></b>
+              <span>三档全过节点</span>
             </div>
-            <div className="rp-kpi">
-              <span className="rp-kpi-label">三档关卡通过</span>
-              <span className="rp-kpi-value">{d.tierPassed}<small>/ {d.totalTier} 档</small></span>
-              <span className="rp-kpi-note">每档按题量 80% 过关（10 题对 8）</span>
+            <div className="rp-kpi-clean">
+              <b>{d.tierPassed}<small>/{d.totalTier}</small></b>
+              <span>已过档位</span>
             </div>
-            <div className="rp-kpi">
-              <span className="rp-kpi-label">已读知识卡</span>
-              <span className="rp-kpi-value">{d.learnedNow}<small>/ {modules.length}</small></span>
-              <span className="rp-kpi-note">已读卡不计入通关，仅代表看过讲解</span>
+            <div className="rp-kpi-clean">
+              <b>{d.learnedNow}<small>/{modules.length}</small></b>
+              <span>已读知识卡</span>
             </div>
-            <div className="rp-kpi">
-              <span className="rp-kpi-label">累计正确率（加权）</span>
-              <span className="rp-kpi-value">
-                {d.combined.total > 0 ? `${Math.round(d.combined.acc * 100)}%` : '—'}
-                <small>{d.combined.correct}/{d.combined.total} 题</small>
-              </span>
-              <span className="rp-kpi-note">按正确数之和 / 作答数之和加权</span>
+            <div className="rp-kpi-clean">
+              <b>{d.combined.total > 0 ? `${Math.round(d.combined.acc * 100)}%` : '—'}</b>
+              <span>{d.combined.total > 0 ? `${d.combined.correct}/${d.combined.total} 题正确` : '累计正确率'}</span>
             </div>
-            <div className="rp-kpi">
-              <span className="rp-kpi-label">待复习错题</span>
-              <span className="rp-kpi-value">{d.wrongNow}<small>道</small></span>
-              <span className="rp-kpi-note">连续答对 2 次后移出错题本</span>
+            <div className="rp-kpi-clean">
+              <b>{d.wrongNow}</b>
+              <span>待复习错题</span>
             </div>
-            <div className="rp-kpi">
-              <span className="rp-kpi-label">{isEnglish ? '模考最佳（仅客观题）' : csMock.hasFull ? '模考最佳（整卷）' : '模考最佳（自动判分）'}</span>
-              <span className="rp-kpi-value">
-                {isEnglish ? <>{state.mockBest}<small>/ {mockTotal} 题</small></> : csMock.value}
-              </span>
-              <span className="rp-kpi-note">{isEnglish ? `参考线 ${refLine}/${mockTotal}；主观题不计入此口径` : csMock.detail}</span>
+            <div className="rp-kpi-clean">
+              <b>{isEnglish ? <>{state.mockBest}<small>/{mockTotal}</small></> : csMock.value}</b>
+              <span>{isEnglish ? '模考最佳（客观）' : csMock.hasFull ? '模考最佳（整卷）' : '模考最佳'}</span>
             </div>
           </div>
 
-          {/* 自学计划联动 */}
           <div className="rp-section">
             <div className="rp-section-head">
               <div>
-                <h3>今日自学计划与本周进度</h3>
-                <p>计划完成情况与本站诊断结合看；落后按截至昨天口径，今天进行中的任务不计入落后。</p>
+                <h3>今日自学计划</h3>
+                <p>{inRange && todayPlan && !todayPlan.checked ? '今天还有未完成项，建议先按计划推进再补薄弱专题。' : '今天进行中任务不计入昨日欠账。'}</p>
               </div>
-              <Link className="btn ghost small" to="/checkin">看打卡日历</Link>
+              <Link className="text-link" to="/checkin">看打卡日历</Link>
             </div>
-            <div className="rp-plan-grid">
-              <div className="rp-plan-card">
-                <h4>今天自学计划</h4>
-                <p className="rp-plan-line">{planLine}</p>
-                {todayPlan && todayPlan.checked && (
-                  <p className="rp-plan-line" style={{ color: 'var(--green)' }}>今天两组任务均已打卡完成。</p>
-                )}
-                {inRange && todayPlan && !todayPlan.checked && (
-                  <p className="rp-plan-line" style={{ color: 'var(--orange)' }}>今天还有未完成项，建议先按计划推进再补薄弱专题。</p>
-                )}
+            <div className="rp-plan-bars">
+              <div className="rp-plan-bar">
+                <div className="rp-bar-top"><span>专业课节点（截至今天计划）</span><b>{planStat.completedDueNodes}/{planStat.plannedNodes}</b></div>
+                <div className="rp-bar-track"><i style={{ width: `${planStat.plannedNodes ? Math.round((planStat.completedDueNodes / planStat.plannedNodes) * 100) : 0}%` }} /></div>
+                <small className={planStat.overdueDelta > 0 ? 'warn' : ''}>{planStat.overdueDelta > 0 ? `昨日欠账还欠 ${planStat.overdueDelta} 个` : '无专业课欠账'}</small>
               </div>
-              <div className="rp-plan-card">
-                <h4>计划概览（截至今天）</h4>
-                <p className="rp-plan-line">
-                  专业课节点：截至今天计划已完成 {planStat.completedDueNodes}/{planStat.plannedNodes}；昨日欠账还完 {planStat.completedOverdueNodes}/{planStat.overdueNodes}（差额 {planStat.overdueDelta}，含今天补做）。
-                </p>
-                <p className="rp-plan-line">
-                  英语任务：截至今天已完成 {planStat.completedEnglish}/{planStat.plannedEnglish}；昨日欠账还完 {planStat.completedOverdueEnglish}/{planStat.overdueEnglish}（差额 {planStat.overdueEnglishDelta}，含今天补做）。
-                </p>
-                <p className="rp-plan-line">缺卡待补 {planStat.pendingMakeupItems} 项 · 缺卡 {planStat.missedDays} 天。</p>
+              <div className="rp-plan-bar">
+                <div className="rp-bar-top"><span>英语任务（截至今天）</span><b>{planStat.completedEnglish}/{planStat.plannedEnglish}</b></div>
+                <div className="rp-bar-track"><i style={{ width: `${planStat.plannedEnglish ? Math.round((planStat.completedEnglish / planStat.plannedEnglish) * 100) : 0}%` }} /></div>
+                <small className={planStat.overdueEnglishDelta > 0 || planStat.pendingMakeupItems > 0 ? 'warn' : ''}>{planStat.overdueEnglishDelta > 0 ? `昨日欠账还欠 ${planStat.overdueEnglishDelta} 项 · ` : ''}{planStat.pendingMakeupItems > 0 ? `缺卡待补 ${planStat.pendingMakeupItems} 项（${planStat.missedDays} 天）` : '无缺卡待补'}</small>
               </div>
             </div>
           </div>
@@ -383,21 +353,22 @@ function ReportPageInner() {
             <div className="rp-section-head">
               <div>
                 <h3>三档专项 · 各档拆解</h3>
-                <p>基础关、提升关、挑战关分别看过关数、练习次数与已作答档的平均最佳正确率。</p>
               </div>
             </div>
-            <div className="rp-tiers">
-              {tierStats.map((t) => (
-                <div className="rp-tier" key={t.tier}>
-                  <div className="rp-tier-name">{TIER_LABEL[t.tier]}</div>
-                  <div className="rp-tier-row"><span>已过档数</span><b>{t.passed}/{modules.length}</b></div>
-                  <div className="rp-tier-row"><span>练习次数</span><b>{t.attempts}</b></div>
-                  <div className="rp-tier-row">
-                    <span>已作答档平均最佳</span>
-                    <b>{t.attempts > 0 ? `${Math.round(t.avgBest * 100)}%` : '—'}</b>
+            <div className="rp-tier-bars">
+              {tierStats.map((t) => {
+                const pct = modules.length ? Math.round((t.passed / modules.length) * 100) : 0;
+                return (
+                  <div className="rp-tier-bar" key={t.tier}>
+                    <div className="rp-bar-top">
+                      <span>{TIER_LABEL[t.tier]}</span>
+                      <b>已过 {t.passed}/{modules.length} · 练习 {t.attempts} 次</b>
+                    </div>
+                    <div className="rp-bar-track"><i style={{ width: `${pct}%` }} /></div>
+                    <small>{t.attempts > 0 ? `已作答档平均最佳 ${Math.round(t.avgBest * 100)}%` : '尚未作答'}</small>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -453,10 +424,8 @@ function ReportPageInner() {
                       <tr key={r.module.id}>
                         <td>
                           <div className="rp-mod-title">{r.module.title}</div>
-                          {r.unlocked ? (
-                            <div className="rp-mod-sub">前置解锁条件已满足</div>
-                          ) : (
-                            <div className="rp-mod-sub">需先过：{r.prereqNames.join('、') || '前置专题'}</div>
+                          {!r.unlocked && (
+                            <div className="rp-mod-sub locked">需先过：{r.prereqNames.join('、') || '前置专题'}</div>
                           )}
                         </td>
                         <td>{tierCell('basic')}</td>
@@ -579,31 +548,31 @@ function ReportPageInner() {
             {actionable.length === 0 ? (
               <p className="rp-note">当前没有明显薄弱点；保持每天复习错题，可再安排一次限时模考检验。</p>
             ) : (
-              <div className="rp-advice-list">
-                {actionable.map((a) => (
-                  <div key={a.moduleId} className={`rp-advice-item${a.category === 'wrong-repeat' ? ' weak' : ''}${a.category === 'ready-mock' ? ' mock' : ''}`}>
-                    <div className="rp-advice-head">
-                      <b>{a.moduleTitle}</b>
-                      <span className={`rp-badge ${a.category === 'ready-mock' ? 'ok' : a.category === 'wrong-repeat' ? 'weak' : 'warn'}`}>
-                        {CATEGORY_LABEL[a.category]}
-                      </span>
+              <div className="rp-advice-clean">
+                {actionable.map((a, i) => (
+                  <div key={a.moduleId} className="rp-advice-row">
+                    <span className="rp-advice-rank">{i + 1}</span>
+                    <div className="rp-advice-body">
+                      <div className="rp-advice-head">
+                        <b>{a.moduleTitle}</b>
+                        <span className={`rp-advice-cat ${a.category}`}>{CATEGORY_LABEL[a.category]}</span>
+                      </div>
+                      <p className="rp-advice-reason">{a.reason}</p>
                     </div>
-                    <p className="rp-advice-reason">{a.reason}</p>
-                    <div className="rp-chips" style={{ marginTop: 8 }}>
-                      <Link className="rp-chip" to={a.to}>进入对应练习</Link>
-                      {a.wrongCount > 0 && <Link className="rp-chip" to="/wrong">去错题本归因重练</Link>}
+                    <div className="rp-advice-links">
+                      <Link className="btn ghost small" to={a.to}>去练</Link>
+                      {a.wrongCount > 0 && <Link className="text-link" to="/wrong">错题本</Link>}
                     </div>
                   </div>
                 ))}
                 {next && (
-                  <div className="rp-advice-item">
-                    <div className="rp-advice-head"><b>下一档推荐</b></div>
-                    <p className="rp-advice-reason">
-                      「{next.moduleTitle}」的{TIER_LABEL[next.tier]}可直接进入；建议把同一专题三档都过关。
-                    </p>
-                    <div className="rp-chips" style={{ marginTop: 8 }}>
-                      <Link className="rp-chip" to={next.to}>去练{TIER_LABEL[next.tier]}</Link>
+                  <div className="rp-advice-row next">
+                    <span className="rp-advice-rank">→</span>
+                    <div className="rp-advice-body">
+                      <div className="rp-advice-head"><b>「{next.moduleTitle}」{TIER_LABEL[next.tier]}</b></div>
+                      <p className="rp-advice-reason">下一档可直接进入，建议把同一专题三档都过关。</p>
                     </div>
+                    <Link className="btn primary small" to={next.to}>去练{TIER_LABEL[next.tier]}</Link>
                   </div>
                 )}
               </div>
