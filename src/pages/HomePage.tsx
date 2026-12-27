@@ -70,7 +70,7 @@ export function HomePage() {
       title: '每日打卡 · 专业课 + 学位英语',
       sub: todayPlan
         ? `${todayKey.slice(5)} 第 ${todayPlan.day.index}/${PLAN_TOTAL_DAYS} 天 · 专业课达标 ${todayPlan.metCount}/${todayPlan.nodeCount} · 英语达标 ${todayPlan.englishMetCount}/${todayPlan.englishCount}${missedSummary.totalItems ? ` · 缺卡待补 ${missedSummary.totalItems} 项` : ''}`
-        : `${PLAN_START} 至 ${PLAN_END} · 已完成 ${planStat.completedNodes}/60 专业课节点 · 英语必做 ${planStat.completedEnglish}/${planStat.totalEnglishPlanned} 项`,
+        : `${PLAN_START} 至 ${PLAN_END} · 已完成 ${planStat.completedNodes}/60 专业课节点 · 英语任务 ${planStat.completedEnglish}/${planStat.plannedEnglish} 项`,
       cta: todayPlan?.checked ? '看日历' : '去打卡',
       to: '/checkin',
       done: Boolean(todayPlan?.checked),
@@ -246,7 +246,7 @@ export function HomePage() {
           <div>
             <h3 style={{ margin: '0 0 6px' }}>每日打卡概览 · 专业课 60 节点 + 学位英语任务</h3>
             <p className="muted" style={{ margin: 0, fontSize: 13 }}>
-              专业课完成 {planStat.completedNodes}/60（截至今天计划 {planStat.plannedNodes}） · 英语必做任务完成 {planStat.completedEnglish}/{planStat.totalEnglishPlanned} 项（截至今天计划 {planStat.plannedEnglish}）
+              专业课完成 {planStat.completedNodes}/60（截至今天计划 {planStat.plannedNodes}） · 英语任务完成 {planStat.completedEnglish}/{planStat.plannedEnglish} 项（截至今天）
             </p>
             {missedSummary.totalItems > 0 ? (
               <p style={{ margin: '8px 0 0', color: '#b42318', fontSize: 13.5 }}>
@@ -275,7 +275,7 @@ export function HomePage() {
           <div className="module-icon"><CalendarCheck size={17} /></div>
           <h3>每日打卡 · 60 天计划</h3>
           <p>{PLAN_START}—{PLAN_END} 共 60 天：计网 18 + 数据结构 22 + 数据库 20 个节点，学位英语由滚动提分专题队列驱动（普通日队列首个未通关专题，周六 14:00 定时模考，春节豁免与过渡回炉不计缺卡），缺卡自动进周末补卡清单。</p>
-          <div className="mc-link">已完成 {planStat.completedNodes}/60 节点 · 英语 {planStat.completedEnglish} 项{missedSummary.totalItems ? ` · 缺卡待补 ${missedSummary.totalItems} 项` : ''} →</div>
+          <div className="mc-link">已完成 {planStat.completedNodes}/60 节点 · 英语 {planStat.completedEnglish}/{planStat.plannedEnglish} 项{missedSummary.totalItems ? ` · 缺卡待补 ${missedSummary.totalItems} 项` : ''} →</div>
         </Link>
         <Link className="module-card card" to="/practice">
           <div className="module-icon"><ListChecks size={17} /></div>

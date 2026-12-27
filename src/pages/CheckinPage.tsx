@@ -114,7 +114,7 @@ export function CheckinPage() {
   const makeupStates = states.filter((s) => s.status === 'makeup');
 
   const csPct = Math.min(100, Math.round((progress.completedNodes / PLAN_NODES_TOTAL) * 100));
-  const enPct = Math.min(100, Math.round((progress.totalEnglishPlanned ? progress.completedEnglish / progress.totalEnglishPlanned : 0) * 100));
+  const enPct = Math.min(100, Math.round((progress.plannedEnglish ? progress.completedEnglish / progress.plannedEnglish : 0) * 100));
   const planPct = Math.min(100, Math.round((progress.plannedNodes / PLAN_NODES_TOTAL) * 100));
 
   const doFullCheckin = (date: string) => {
@@ -411,7 +411,7 @@ export function CheckinPage() {
         <div className="ck-progress-top">
           <div>
             <span className="ck-kicker">第 {progress.dayNumber > 0 && progress.dayNumber <= PLAN_TOTAL_DAYS ? progress.dayNumber : (progress.dayNumber === 0 ? 0 : PLAN_TOTAL_DAYS)} / {PLAN_TOTAL_DAYS} 天</span>
-            <h3>专业课 60 节点：已完成 {progress.completedNodes}/60 · 英语必做任务：已完成 {progress.completedEnglish}/{progress.totalEnglishPlanned} 项</h3>
+            <h3>专业课 60 节点：已完成 {progress.completedNodes}/60 · 英语任务：已完成 {progress.completedEnglish}/{progress.plannedEnglish} 项（截至今天）</h3>
             <p className="ck-muted">
               专业课计划进度：应完成 {progress.plannedNodes} 个 · 实际完成 {progress.completedNodes} 个 ·{' '}
               {progress.delta > 0 ? <b className="ck-ahead">超前 {progress.delta} 个</b> : progress.delta < 0 ? <b className="ck-behind">落后 {Math.abs(progress.delta)} 个</b> : <b>与计划同步</b>}
@@ -435,7 +435,7 @@ export function CheckinPage() {
         </div>
         <div className="ck-progress-bars">
           <div className="ck-bar-row"><span>专业课节点完成</span><div className="ck-bar"><i style={{ width: `${csPct}%` }} /></div><b>{progress.completedNodes}/60</b></div>
-          <div className="ck-bar-row"><span>英语必做任务完成</span><div className="ck-bar en"><i style={{ width: `${enPct}%` }} /></div><b>{progress.completedEnglish}/{progress.totalEnglishPlanned}</b></div>
+          <div className="ck-bar-row"><span>英语任务完成（截至今天）</span><div className="ck-bar en"><i style={{ width: `${enPct}%` }} /></div><b>{progress.completedEnglish}/{progress.plannedEnglish}</b></div>
           <div className="ck-bar-row"><span>专业课计划应完成</span><div className="ck-bar plan"><i style={{ width: `${planPct}%` }} /></div><b>{progress.plannedNodes}/60</b></div>
         </div>
       </section>

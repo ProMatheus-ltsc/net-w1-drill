@@ -120,9 +120,11 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     expect(checkinPageSource).not.toContain('基础关通过（8/10）');
     expect(checkinPageSource).not.toContain('基础关未通过 8/10（未达标）');
     expect(checkinPageSource).toContain('三档全过才算节点完成');
-    expect(checkinPageSource).toContain('英语必做任务：已完成');
+    expect(checkinPageSource).toContain('英语任务：已完成 {progress.completedEnglish}/{progress.plannedEnglish} 项（截至今天）');
+    expect(checkinPageSource).toContain('英语任务完成（截至今天）');
     expect(checkinPageSource).toContain("task.kind === 'weeklyMock') return '该周模拟卷尚未交卷");
-    expect(checkinPageSource).not.toContain('英语任务完成</span>');
+    expect(checkinPageSource).not.toContain('totalEnglishPlanned');
+    expect(homeSource).not.toContain('totalEnglishPlanned');
     // 预习要求只用于前置解锁，不能与节点完成混为一谈
     expect(practiceSource).toContain('仅用于解锁后续节点，不代表前置节点完成');
     expect(learnSource).toContain('仅用于解锁后续节点，不代表前置节点完成');

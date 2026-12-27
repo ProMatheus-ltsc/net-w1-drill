@@ -318,6 +318,7 @@ describe('口径一致：英语必做任务分母不纳入不计缺卡的过渡�
     const expectedRequired = PLAN_DAYS.flatMap((d) => d.englishTasks).filter((t) => !t.nonBlocking).length;
     expect(expectedRequired).toBe(9); // 6 个首轮提分专题 + 3 套周模拟（静态队列下其余为不计缺卡回炉/达标态）
     expect(prog.totalEnglishPlanned).toBe(expectedRequired);
+    expect(prog.plannedEnglish).toBe(1); // 第 1 天只应显示截至今天这 1 项，不再拿全周期 59 项做分母
     expect(prog.totalEnglishPlanned).toBeGreaterThanOrEqual(prog.plannedEnglish);
     const end = planProgress(PLAN_END, {}, {});
     expect(end.totalEnglishPlanned).toBe(end.plannedEnglish);
