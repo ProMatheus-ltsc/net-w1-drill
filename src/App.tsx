@@ -3,7 +3,7 @@ import { HashRouter, Link, Navigate, Route, Routes, useLocation, useNavigate } f
 import { Layout } from '@shared/core/components/Layout';
 import { ToastContainer } from '@shared/core/components/Toast';
 import { useToast } from '@shared/core/hooks/useToast';
-import { BarChart3, BookOpen, CalendarCheck, GraduationCap, Home, ListChecks, LogIn, RotateCcw, Timer } from 'lucide-react';
+import { BarChart3, BookOpen, CalendarCheck, GraduationCap, Home, ListChecks, RotateCcw, Timer } from 'lucide-react';
 import { useStudy } from './state/StudyContext';
 import { SUBJECT_ORDER, SUBJECTS, type SubjectId } from './data/subjects';
 import { HomePage } from './pages/HomePage';
@@ -60,13 +60,13 @@ function SubjectBar() {
 }
 
 function Shell() {
-  const { user, logout, syncStatus, ready, subjectId } = useStudy();
+  const { user, authReady, logout, syncStatus, ready, subjectId, loadError, retryLoad } = useStudy();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (syncStatus === 'error') showToast('云端同步失败，学习记录仍保存在本机', 'warning', 2600);
-  }, [syncStatus, showToast]);
+    if (syncStatus === 'error' && !loadError) showToast('云端保存失败，正在自动重试…', 'warning', 2600);
+  }, [syncStatus, loadError, showToast]);
 
   // 四科均为「知识点 + 三档练习」；学位英语另保留整卷限时模考（/mock）
   const navItems = [
@@ -77,20 +77,49 @@ function Shell() {
     { to: '/wrong', icon: RotateCcw, label: '错题本' },
     { to: '/mock', icon: Timer, label: '限时模考' },
     { to: '/report', icon: BarChart3, label: '学习报告' },
-    ...(user ? [] : [{ to: '/login', icon: LogIn, label: '登录 / 注册' }]),
   ];
+
+  const loading = (
+    <div className="page"><div className="empty card">正在从云端读取学习记录…</div></div>
+  );
+
+  if (!authReady) {
+    return (
+      <Layout navItems={[]} appConfig={{ name: '计算机学位考试学习站', icon: GraduationCap }} storageKey="cs-degree-nav-expanded" user={null}>
+        {loading}
+        <ToastContainer />
+      </Layout>
+    );
+  }
+
+  if (!user) {
+    return (
+      <Layout navItems={[]} appConfig={{ name: '计算机学位考试学习站', icon: GraduationCap }} storageKey="cs-degree-nav-expanded" user={null}>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="*" element={<LoginPage />} />
+        </Routes>
+        <ToastContainer />
+      </Layout>
+    );
+  }
 
   return (
     <Layout
       navItems={navItems}
       appConfig={{ name: '计算机学位考试学习站', icon: GraduationCap }}
       storageKey="cs-degree-nav-expanded"
-      user={user ? { username: user.nickname } : null}
-      onLogout={user ? async () => { await logout(); showToast('已退出登录，继续本地模式', 'info'); navigate('/'); } : undefined}
+      user={{ username: user.nickname }}
+      onLogout={async () => { await logout(); showToast('已退出登录', 'info'); navigate('/'); }}
     >
-      {!ready ? (
-        <div className="page"><div className="empty card">正在读取学习记录…</div></div>
-      ) : (
+      {loadError ? (
+        <div className="page">
+          <div className="empty card">
+            <p>{loadError}</p>
+            <button type="button" className="btn primary" onClick={retryLoad}>重新加载</button>
+          </div>
+        </div>
+      ) : !ready ? loading : (
         <>
           <SubjectBar />
           <Routes>
@@ -106,7 +135,7 @@ function Shell() {
             <Route path="/wrong" element={<WrongPage />} />
             <Route path="/mock" element={<MockPage />} />
             <Route path="/report" element={<ReportPage />} />
-            <Route path="/login" element={<LoginPage />} />
+            <Route path="/login" element={<Navigate to="/" replace />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </>

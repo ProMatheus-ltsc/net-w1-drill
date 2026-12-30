@@ -8,6 +8,7 @@ import type { Module } from './course';
 import { buildMockQuestions } from './mock-build';
 import { MOCK_PAPER_SPECS } from './mock-essay';
 import type { Question } from './types';
+import { formatDsModule } from './code-format';
 
 /** 数据结构 22 个细分节点（id 1—22，全部按课前预习设计，preview 均为 basic） */
 export const DS_MODULES: Module[] = [
@@ -17,7 +18,7 @@ export const DS_MODULES: Module[] = [
   ...DS_EXPAND_D,
   ...DS_EXPAND_E,
   ...DS_EXPAND_F,
-];
+].map(formatDsModule);
 
 export const DS_ALL_QUESTIONS: Record<string, Question> = {};
 for (const mod of DS_MODULES) {

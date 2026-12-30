@@ -389,13 +389,29 @@ describe('planProgress 昨日欠账精确口径：未来提前完成不掩盖昨
     const t = day.englishTasks[0];
     expect(t.kind).toBe('boostTopic');
     const prog: ProgressLookup = { english: { [t.moduleId]: { basic: true, improve: true, challenge: true } } };
-    // 12-27 与 12-28 两个截止日均落在同一未过关专题上，该专题达标后两日任务都计入完成
-    const pToday = planProgress(date, {}, prog);
-    expect(pToday.completedEnglish).toBe(2);
+    // 英语 1 天 1 个专题：12-27 固定 61，12-28 固定下一个专题 62；只过 61 时今天任务不算完成
+    const ctx = { progress: prog, snapshot: { '2026-12-27': 'b:61', '2026-12-28': 'b:62' }, today: date };
+    const pToday = planProgress(date, {}, prog, ctx);
+    expect(pToday.completedEnglish).toBe(1);
     // 12-27 已是截止日之前的日期，其达标任务计入昨日欠账口径；当天 12-28 任务不计 overdue
     expect(pToday.completedOverdueEnglish).toBe(1);
-    const pNext = planProgress('2026-12-29', {}, prog);
-    expect(pNext.completedOverdueEnglish).toBe(2);
+    const pNext = planProgress('2026-12-29', {}, prog, ctx);
+    expect(pNext.completedOverdueEnglish).toBe(1);
     expect(pNext.overdueEnglishDelta).toBe(pNext.completedOverdueEnglish - pNext.overdueEnglish);
+  });
+
+  it('英语 1 天 1 卡：前一天专题未过关，今天也排下一个专题，不重复占用同一专题', () => {
+    const snap = { '2026-12-27': 'b:61' };
+    const r28 = resolveEnglishTasksForDate('2026-12-28', { today: '2026-12-28', progress: {}, snapshot: snap });
+    expect(r28.tasks[0].moduleId).toBe(62);
+    expect(r28.snapshot['2026-12-28']).toBe('b:62');
+    // 只完成 61（汉译英）：昨天任务达标，今天任务不达标，今天英语不能打卡
+    const prog: ProgressLookup = { english: { 61: { basic: true, improve: true, challenge: true } } };
+    const ctx = { progress: prog, snapshot: r28.snapshot, today: '2026-12-28' };
+    expect(isEnglishTaskMet(r28.tasks[0], prog, undefined)).toBe(false);
+    expect(canGroupCheckin('english', '2026-12-28', '2026-12-28', {}, prog, ctx)).toBe(false);
+    const d27 = dayStateFor('2026-12-27', '2026-12-28', {}, prog, ctx)!;
+    expect(d27.englishAllMet).toBe(true);
+    expect(canGroupCheckin('english', '2026-12-27', '2026-12-28', {}, prog, ctx)).toBe(true);
   });
 });

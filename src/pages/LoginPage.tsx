@@ -5,7 +5,7 @@ import { useStudy } from '../state/StudyContext';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function LoginPage() {
-  const { login, sendRegisterCode, register, user, logout } = useStudy();
+  const { login, sendRegisterCode, register } = useStudy();
   const navigate = useNavigate();
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
@@ -99,27 +99,12 @@ export function LoginPage() {
     }
   };
 
-  if (user) {
-    return (
-      <div className="page login-page">
-        <div className="login-card card">
-          <h1>已登录</h1>
-          <p className="muted">当前账号：{user.nickname}（{user.email}）</p>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button type="button" className="btn primary" onClick={() => navigate('/')}>回到学习首页</button>
-            <button type="button" className="btn ghost" onClick={() => void logout()}>退出登录</button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="page login-page">
       <div className="login-card card">
         <p className="eyebrow">云端同步（可选）</p>
         <h1>{mode === 'login' ? '登录学习账号' : '注册学习账号'}</h1>
-        <p className="muted">不登录也能直接学习：记录保存在当前浏览器。登录后，学习进度、错题和模考成绩会同步到云端。</p>
+        <p className="muted">学习记录全部保存在云端，请先登录学习账号。学习进度、打卡记录、错题和模考成绩会在登录后自动同步。</p>
         <div className="auth-tabs">
           <button type="button" className={mode === 'login' ? 'active' : ''} onClick={() => switchMode('login')}>登录</button>
           <button type="button" className={mode === 'register' ? 'active' : ''} onClick={() => switchMode('register')}>注册</button>

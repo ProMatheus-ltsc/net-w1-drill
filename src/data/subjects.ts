@@ -7,6 +7,7 @@ import { buildMockQuestions } from './mock-build';
 import { attachPrereqs, CS_PREREQS, attachEnglishPrereqs } from './prereqs';
 import { applyCoveragePatches } from './coverage-patches';
 import { CS_TIER_OVERRIDES } from './cs-tier-overrides';
+import { formatDsModule } from './code-format';
 import { MOCK_PAPER_SPECS, type MockEssayQuestion } from './mock-essay';
 import { ENGLISH_ALL_QUESTIONS, ENGLISH_PAPER, ENGLISH_QUESTIONS, type EnglishPaper } from './english';
 import { EN_METHOD_CARDS } from './english-modules';
@@ -91,7 +92,7 @@ function collectQuestions(modules: Module[]): Record<string, Question> {
 }
 
 const NETWORK_MODULES = applyCoveragePatches('network', attachPrereqs(applyTierOverrides('network', [...NET_MODULES, ...W2_MODULES, ...W34_MODULES]), CS_PREREQS.network));
-const DS_MODULES_P = applyCoveragePatches('ds', attachPrereqs(applyTierOverrides('ds', DS_MODULES), CS_PREREQS.ds));
+const DS_MODULES_P = applyCoveragePatches('ds', attachPrereqs(applyTierOverrides('ds', DS_MODULES), CS_PREREQS.ds)).map(formatDsModule);
 const DB_MODULES_P = applyCoveragePatches('db', attachPrereqs(applyTierOverrides('db', DB_MODULES), CS_PREREQS.db));
 const EN_MODULES_P = attachEnglishPrereqs([...EN_BOOST_NEXT_MODULES, ...EN_BOOST_MODULES]);
 const boostQuestionMap: Record<string, Question> = {};

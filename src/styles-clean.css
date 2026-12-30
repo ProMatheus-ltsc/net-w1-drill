@@ -3258,3 +3258,100 @@ div.max-w-7xl:has(.home-page) > .subject-bar {
     font-size: 11.5px !important;
   }
 }
+
+
+/* 数据结构等题干的换行代码/多行解析：保留原文换行，避免代码挤成一行 */
+.q-title,
+.mini-q,
+.wrong-q,
+.ri-q,
+.ri-a,
+.ri-exp,
+.feedback p,
+.mini-fb p,
+.st-answer-body p,
+.q-figure-note,
+.ss-example-q,
+.ss-check-q,
+.ss-check-a,
+.option span,
+.obj-q,
+.obj-explain {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.q-title, .mini-q, .wrong-q, .ri-q, .ri-exp, .feedback p, .mini-fb p, .st-answer-body p {
+  line-height: 1.75;
+}
+.lesson-copy code, .lesson-point-copy code {
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+}
+.lesson-copy pre, .lesson-point-copy pre, .ss-rich pre {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #f3f6f8;
+  border: 1px solid #dde6ea;
+  color: #1c2f3a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+/* 代码块（多语句 C 代码）与自习精讲里保留换行的文本 */
+code.code-multi {
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #f3f6f8;
+  border: 1px solid #dde6ea;
+  color: #1c2f3a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.ss-rich code.code-multi,
+.lesson-copy code.code-multi,
+.lesson-point-copy code.code-multi {
+  display: block;
+  white-space: pre-wrap;
+  background: #f3f6f8;
+  border: 1px solid #dde6ea;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.ss-rich code,
+.ss-example-q code,
+.ss-check-a code,
+.lesson-copy code,
+.lesson-point-copy code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+.ss-example-q,
+.ss-example-answer,
+.ss-check summary,
+.ss-step-list li,
+.mini-opt {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.ss-example-steps li {
+  white-space: pre-wrap;
+  word-break: break-word;
+}

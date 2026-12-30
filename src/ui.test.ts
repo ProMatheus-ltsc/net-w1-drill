@@ -33,7 +33,8 @@ describe('导航与首页：四科均为知识点 + 三档练习（学位英语�
     for (const label of ['首页', '每日打卡', '知识点', '专项练习', '错题本', '限时模考', '学习报告']) {
       expect(appSource, `nav missing ${label}`).toContain(`label: '${label}'`);
     }
-    const navBlock = appSource.slice(appSource.indexOf('const navItems = ['), appSource.indexOf('...(user ? [] :'));
+    const navStart = appSource.indexOf('const navItems = [');
+    const navBlock = appSource.slice(navStart, appSource.indexOf('];', navStart));
     const navLines = navBlock.split('\n').filter((l) => l.includes("label: '"));
     expect(navLines).toHaveLength(7);
     expect(navBlock).not.toContain('isPaper');

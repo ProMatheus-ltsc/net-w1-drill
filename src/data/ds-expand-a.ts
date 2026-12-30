@@ -122,7 +122,10 @@ const inputs: SimpleModuleInput[] = [
     sub: '结点结构、头结点、插入删除改指针与建表方法',
     minutes: '8 分钟',
     source: '教材第2章2.3节',
-    content: `<ul><li><b>结点结构</b>：每个结点由<b>数据域</b>（存值）和<b>指针域</b>（存后继地址）组成，像手拉手的队伍：每个人只记得后面的人是谁。</li><li><b>头指针与头结点</b>：头指针指向链表的第一个结点；<b>头结点</b>是首元结点之前附设的结点，它让空表处理和“在首元前插入/删除首元”与普通位置统一。带头结点的空表：<code>head->next == NULL</code>。</li><li><b>查找</b>：按位置或按值查找都要从首元结点顺着 next 一个个数，时间复杂度 O(n)，不能随机存取；求表长也要遍历，O(n)。</li><li><b>插入（先连后断）</b>：在 p 结点后插入 s：<code>s->next = p->next; p->next = s;</code> 顺序不能颠倒，否则 p 原来的后继会丢失。</li><li><b>删除</b>：删除 p 的后继：<code>q = p->next; p->next = q->next; free(q);</code> 已知前驱时只需改指针，O(1)。</li><li><b>建立链表</b>：头插法每次插在头结点之后，得到与输入<b>逆序</b>的链表；尾插法设尾指针，得到与输入同序的链表。</li></ul>`,
+    content: `<ul><li><b>结点结构</b>：每个结点由<b>数据域</b>（存值）和<b>指针域</b>（存后继地址）组成，像手拉手的队伍：每个人只记得后面的人是谁。</li><li><b>头指针与头结点</b>：头指针指向链表的第一个结点；<b>头结点</b>是首元结点之前附设的结点，它让空表处理和“在首元前插入/删除首元”与普通位置统一。带头结点的空表：<code>head->next == NULL</code>。</li><li><b>查找</b>：按位置或按值查找都要从首元结点顺着 next 一个个数，时间复杂度 O(n)，不能随机存取；求表长也要遍历，O(n)。</li><li><b>插入（先连后断）</b>：在 p 结点后插入 s：<pre class="code-block">s->next = p->next;
+p->next = s;</pre> 顺序不能颠倒，否则 p 原来的后继会丢失。</li><li><b>删除</b>：删除 p 的后继：<pre class="code-block">q = p->next;
+p->next = q->next;
+free(q);</pre> 已知前驱时只需改指针，O(1)。</li><li><b>建立链表</b>：头插法每次插在头结点之后，得到与输入<b>逆序</b>的链表；尾插法设尾指针，得到与输入同序的链表。</li></ul>`,
     tip: '结点=数据域+指针域；头结点统一首元操作，带头结点空表 head->next==NULL；插入先连后断；头插法逆序、尾插法顺序；查找 O(n)、改链 O(1)。',
     mini: {
       id: 'ds3m',
@@ -178,7 +181,12 @@ const inputs: SimpleModuleInput[] = [
     sub: '循环判空与遍历、尾指针用法、双向链表插入与删除',
     minutes: '8 分钟',
     source: '教材第2章2.3节',
-    content: `<ul><li><b>循环单链表</b>：把单链表尾结点的 next 从 NULL 改为指向头结点，整条链表头尾相接成环。带头结点的循环单链表判空条件：<code>head->next == head</code>。</li><li><b>循环链表的遍历</b>：从任意一个结点出发，顺着 next 一直走都能访问到表中全部结点；遍历结束的标志是“又回到出发点”。</li><li><b>尾指针的妙用</b>：循环单链表若只设尾指针 rear，则 rear->next 就是头结点，访问表头、表尾都是 O(1)，合并两个循环链表也只需改两条指针。</li><li><b>双向链表</b>：每个结点有<b>两个指针域</b> prior（指向前驱）和 next（指向后继），可以双向遍历。带头结点的双向循环链表判空：<code>head->next == head</code> 且 <code>head->prior == head</code>。</li><li><b>双向链表的删除</b>：删除 p：<code>p->prior->next = p->next; p->next->prior = p->prior; free(p);</code>，已知 p 指针时 O(1)。</li><li><b>双向链表的插入</b>：在 p 之后插入 s，先让 s 接住两边再改邻居：<code>s->next = p->next; p->next->prior = s; s->prior = p; p->next = s;</code>。</li></ul>`,
+    content: `<ul><li><b>循环单链表</b>：把单链表尾结点的 next 从 NULL 改为指向头结点，整条链表头尾相接成环。带头结点的循环单链表判空条件：<code>head->next == head</code>。</li><li><b>循环链表的遍历</b>：从任意一个结点出发，顺着 next 一直走都能访问到表中全部结点；遍历结束的标志是“又回到出发点”。</li><li><b>尾指针的妙用</b>：循环单链表若只设尾指针 rear，则 rear->next 就是头结点，访问表头、表尾都是 O(1)，合并两个循环链表也只需改两条指针。</li><li><b>双向链表</b>：每个结点有<b>两个指针域</b> prior（指向前驱）和 next（指向后继），可以双向遍历。带头结点的双向循环链表判空：<code>head->next == head</code> 且 <code>head->prior == head</code>。</li><li><b>双向链表的删除</b>：删除 p：<pre class="code-block">p->prior->next = p->next;
+p->next->prior = p->prior;
+free(p);</pre>，已知 p 指针时 O(1)。</li><li><b>双向链表的插入</b>：在 p 之后插入 s，先让 s 接住两边再改邻居：<pre class="code-block">s->next = p->next;
+p->next->prior = s;
+s->prior = p;
+p->next = s;</pre>。</li></ul>`,
     tip: '循环链表尾指回头，判空 head->next==head；任意结点可遍历全表；双向链表有 prior/next 可双向查找，已知 p 删除插入 O(1)；循环链表设尾指针可 O(1) 访问首尾与合并。',
     mini: {
       id: 'ds4m',

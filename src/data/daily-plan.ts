@@ -397,7 +397,14 @@ export function resolveEnglishTasksForDate(date: string, ctx: EnglishTaskContext
     if (!queueReadyForLatest && priorMock) {
       code = `r:${priorMock.paperId}`;
     } else {
-      const nextUnpassed = queue.find((q) => !isPassed(q.moduleId));
+      // 英语 1 天 1 个专题：更早日期已固化的专题不再重复排给今天（未过关也只能算该日欠账）
+      const assignedBefore = new Set<number>();
+      for (const [d, snapCode] of Object.entries(prevSnap)) {
+        if (d < date && snapCode.startsWith('b:')) assignedBefore.add(Number(snapCode.slice(2)));
+      }
+      const nextUnpassed =
+        queue.find((q) => !isPassed(q.moduleId) && !assignedBefore.has(q.moduleId)) ??
+        queue.find((q) => !isPassed(q.moduleId));
       code = nextUnpassed ? `b:${nextUnpassed.moduleId}` : 'c:done';
     }
   }

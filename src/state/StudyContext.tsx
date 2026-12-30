@@ -10,15 +10,15 @@ type StudyContextValue = {
   user: User | null;
   authReady: boolean;
   ready: boolean;
+  loadError: string | null;
+  retryLoad: () => void;
   subject: Subject;
   subjectId: SubjectId;
   subjectStates: Record<SubjectId, StudyState>;
   setSubjectId: (id: SubjectId) => void;
   state: StudyState;
   commit: (updater: (prev: StudyState) => StudyState) => void;
-  /** 指定科目写入（如打卡页跨科目写英语 dailyTaskSnapshot，不切换当前选中科目） */
   commitSubject: (id: SubjectId, updater: (prev: StudyState) => StudyState) => void;
-  /** 跨科目每日打卡记录与更新入口（写入后走同一份本地/云端 /state 同步） */
   checkins: CheckinMap;
   patchCheckins: (updater: (prev: CheckinMap) => CheckinMap) => void;
   subjectStatesSnapshot: () => Record<SubjectId, StudyState>;
@@ -31,64 +31,59 @@ type StudyContextValue = {
 };
 
 const StudyContext = createContext<StudyContextValue | null>(null);
-const LOCAL_KEY = 'cs-degree-study-v4';
-const LEGACY_KEY = 'net-w1-study-v3';
 
-function loadLocal(): RootState {
-  try {
-    const raw = localStorage.getItem(LOCAL_KEY);
-    if (raw) return normalizeRoot(JSON.parse(raw));
-    const legacy = localStorage.getItem(LEGACY_KEY);
-    if (legacy) return normalizeRoot(JSON.parse(legacy));
-    return emptyRoot();
-  } catch {
-    return emptyRoot();
-  }
-}
+const LOAD_ERROR_TEXT = '云端学习记录读取失败，请检查网络后重试。';
 
 export function StudyProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [root, setRoot] = useState<RootState>(() => loadLocal());
+  const [loadedFor, setLoadedFor] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [reloadTick, setReloadTick] = useState(0);
+  const [root, setRoot] = useState<RootState>(() => emptyRoot());
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('local');
   const [lastSaved, setLastSaved] = useState<string | null>(null);
   const rootRef = useRef(root);
   rootRef.current = root;
   const saveTimer = useRef<number | null>(null);
 
+  // 只有「已登录且云端记录已成功加载」时才允许写云端，杜绝空状态覆盖云端
+  const ready = authReady && !!user && loadedFor === user.id && !loadError;
+  const canWriteRef = useRef(false);
+  canWriteRef.current = ready;
+
   const subjectId = root.activeSubject;
   const subject = SUBJECTS[subjectId];
   const state = root.subjects[subjectId];
 
   const persist = useCallback((next: RootState, currentUser: User | null) => {
-    try {
-      localStorage.setItem(LOCAL_KEY, JSON.stringify(next));
-    } catch {
-      /* ignore quota errors */
-    }
-    if (!currentUser) {
-      setSyncStatus('local');
-      return;
-    }
+    if (!currentUser || !canWriteRef.current) return;
     if (saveTimer.current) window.clearTimeout(saveTimer.current);
     setSyncStatus('saving');
-    saveTimer.current = window.setTimeout(async () => {
+    const body = JSON.stringify(next);
+    let attempt = 0;
+    const send = async () => {
+      if (!canWriteRef.current) return;
+      attempt += 1;
       try {
-        const res = await api<{ saved: boolean; updatedAt: string }>('/state', {
-          method: 'PUT',
-          body: JSON.stringify(next),
-        });
+        const res = await api<{ saved: boolean; updatedAt: string }>('/state', { method: 'PUT', body });
+        if (!canWriteRef.current) return;
         setSyncStatus('saved');
         setLastSaved(res.updatedAt);
       } catch {
+        if (!canWriteRef.current) return;
         setSyncStatus('error');
+        if (attempt < 6) {
+          saveTimer.current = window.setTimeout(send, 1200 * attempt);
+        }
       }
-    }, 500);
+    };
+    saveTimer.current = window.setTimeout(send, 400);
   }, []);
 
   const patchCheckins = useCallback(
     (updater: (prev: CheckinMap) => CheckinMap) => {
+      if (!canWriteRef.current) return;
       const current = rootRef.current;
       const nextRoot: RootState = { ...current, checkins: normalizeCheckins(updater(current.checkins ?? {})) };
       rootRef.current = nextRoot;
@@ -100,6 +95,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
 
   const commitSubject = useCallback(
     (id: SubjectId, updater: (prev: StudyState) => StudyState) => {
+      if (!canWriteRef.current) return;
       const current = rootRef.current;
       const nextSubject = normalizeState(updater(current.subjects[id]));
       const nextRoot: RootState = {
@@ -122,6 +118,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
 
   const setSubjectId = useCallback(
     (id: SubjectId) => {
+      if (!canWriteRef.current) return;
       const current = rootRef.current;
       if (current.activeSubject === id) return;
       const nextRoot: RootState = { ...current, activeSubject: id };
@@ -142,42 +139,39 @@ export function StudyProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!authReady) return;
     let cancelled = false;
-    setReady(false);
+    setLoadError(null);
+    setLoadedFor(null);
+    if (!user) {
+      rootRef.current = emptyRoot();
+      setRoot(emptyRoot());
+      setSyncStatus('local');
+      setLastSaved(null);
+      return () => { cancelled = true; };
+    }
     async function load() {
-      if (!user) {
-        const local = loadLocal();
-        if (!cancelled) {
-          rootRef.current = local;
-          setRoot(local);
-          setSyncStatus('local');
-          setLastSaved(null);
-          setReady(true);
-        }
-        return;
-      }
+      if (!user) return;
       try {
         const data = await api<{ state: unknown; updatedAt: string | null }>('/state');
         if (cancelled) return;
+        let next: RootState;
+        let updatedAt = data.updatedAt;
         if (data.state) {
-          const normalized = normalizeRoot(data.state);
-          rootRef.current = normalized;
-          setRoot(normalized);
-          try { localStorage.setItem(LOCAL_KEY, JSON.stringify(normalized)); } catch { /* ignore */ }
-          setLastSaved(data.updatedAt);
-          setSyncStatus('saved');
+          next = normalizeRoot(data.state);
         } else {
-          const local = loadLocal();
-          rootRef.current = local;
-          setRoot(local);
+          // 新账号：首次在云端建立空记录
+          next = emptyRoot();
           const saved = await api<{ saved: boolean; updatedAt: string }>('/state', {
             method: 'PUT',
-            body: JSON.stringify(local),
+            body: JSON.stringify(next),
           });
-          if (!cancelled) {
-            setLastSaved(saved.updatedAt);
-            setSyncStatus('saved');
-          }
+          if (cancelled) return;
+          updatedAt = saved.updatedAt;
         }
+        rootRef.current = next;
+        setRoot(next);
+        setLastSaved(updatedAt);
+        setSyncStatus('saved');
+        setLoadedFor(user!.id);
       } catch (error) {
         if (cancelled) return;
         if (error instanceof ApiError && error.status === 401) {
@@ -185,18 +179,19 @@ export function StudyProvider({ children }: { children: ReactNode }) {
           setSyncStatus('local');
         } else {
           setSyncStatus('error');
+          setLoadError(LOAD_ERROR_TEXT);
         }
-      } finally {
-        if (!cancelled) setReady(true);
       }
     }
     void load();
     return () => { cancelled = true; };
-  }, [authReady, user]);
+  }, [authReady, user, reloadTick]);
 
   useEffect(() => () => {
     if (saveTimer.current) window.clearTimeout(saveTimer.current);
   }, []);
+
+  const retryLoad = useCallback(() => setReloadTick((n) => n + 1), []);
 
   const login = useCallback(async (email: string, password: string) => {
     const data = await api<{ user: User }>('/auth/login', {
@@ -225,6 +220,9 @@ export function StudyProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(async () => {
     try { await api('/auth/logout', { method: 'POST' }); } catch { /* ignore */ }
+    if (saveTimer.current) window.clearTimeout(saveTimer.current);
+    setLoadedFor(null);
+    setLoadError(null);
     setUser(null);
     setSyncStatus('local');
   }, []);
@@ -235,6 +233,8 @@ export function StudyProvider({ children }: { children: ReactNode }) {
         user,
         authReady,
         ready,
+        loadError,
+        retryLoad,
         subject,
         subjectId,
         subjectStates: root.subjects,
